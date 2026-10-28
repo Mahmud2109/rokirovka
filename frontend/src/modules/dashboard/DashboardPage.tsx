@@ -1,0 +1,416 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import { Button, Alert, TextField } from "@mui/material";
+import { useSession } from "../../app/Session";
+import { AuthDialog } from "../../app/AuthDialog";
+import { useResource } from "../../shared/useResource";
+import {
+  PageIntro,
+  Empty,
+  Loading,
+  ErrorMessage,
+  ProgressBar,
+  SectionTitle,
+} from "../../shared/ui";
+import { Icon } from "../../shared/Icon";
+import type { Dashboard } from "../../shared/types";
+import { post, api } from "../../shared/api";
+
+export default function DashboardPage() {
+  const {
+    user,
+    loading: sessionLoading,
+    ensureUser,
+    setUser,
+    refresh,
+  } = useSession();
+  const [auth, setAuth] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [profileSaved, setProfileSaved] = useState(false);
+  const { data, loading, error } = useResource<Dashboard>(
+    user ? "/dashboard/" : null,
+  );
+  const start = async () => {
+    setBusy(true);
+    try {
+      await ensureUser();
+    } catch (e) {
+      setMessage((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (sessionLoading) return <Loading />;
+  if (!user)
+    return (
+      <>
+        <PageIntro
+          eyebrow="SIZNING SHAXMAT YO‘LINGIZ"
+          title="O‘sishingiz shu yerdan boshlanadi."
+          description="Bajarilgan darslar, yechilgan vaziyatlar va keyingi maqsad — hammasi bir joyda."
+        />
+        <Empty
+          title="Birinchi yurishga tayyormisiz?"
+          text="Mehmon profilini oching va hoziroq o‘rganishni boshlang. Keyin akkaunt yaratib progressni saqlashingiz mumkin."
+        />
+        <div className="center-actions">
+          <Button
+            variant="contained"
+            size="large"
+            onClick={start}
+            disabled={busy}
+          >
+            Mehmon sifatida boshlash
+            <Icon name="ArrowUpRight" />
+          </Button>
+          <Button onClick={() => setAuth(true)}>Akkauntga kirish</Button>
+        </div>
+        <ErrorMessage message={message} />
+        <AuthDialog open={auth} onClose={() => setAuth(false)} />
+      </>
+    );
+  const stats = [
+    [
+      "BookOpen",
+      "Tugallangan dars",
+      data?.completed_lessons || 0,
+      `${data?.total_lessons || 30} ta darsdan`,
+    ],
+    [
+      "Target",
+      "Yechilgan puzzle",
+      data?.puzzles_solved || 0,
+      "Har bir yechim — yangi tajriba",
+    ],
+    [
+      "Flame",
+      "Kunlik davomiylik",
+      `${data?.streak || 0} kun`,
+      "Bugun ham mashq qiling",
+    ],
+    [
+      "Zap",
+      "Storm rekordi",
+      data?.storm_best || 0,
+      "Shaxsiy eng yaxshi natija",
+    ],
+  ];
+  const allLessonsDone =
+    !!data &&
+    data.total_lessons > 0 &&
+    data.completed_lessons >= data.total_lessons;
+  const topicNames: Record<string, string> = {
+    fork: "Qo‘sh hujum",
+    pin: "Bog‘lash",
+    mateIn1: "Bir yurishda mot",
+    mateIn2: "Ikki yurishda mot",
+    endgame: "Endshpil",
+    hangingPiece: "Himoyasiz dona",
+    discoveredAttack: "Ochilgan hujum",
+    skewer: "Shish hujum",
+    promotion: "Piyodaning aylanishi",
+  };
+  const topicCounts: Record<string, number> = {};
+  for (const mistake of data?.mistakes || [])
+    for (const topic of mistake.puzzle__themes) {
+      if (topicNames[topic]) topicCounts[topic] = (topicCounts[topic] || 0) + 1;
+    }
+  const weakTopics = Object.entries(topicCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+  return (
+    <>
+      <PageIntro
+        eyebrow="MENING MASHG‘ULOTIM"
+        title={`Xush kelibsiz, ${user.name}.`}
+        description="Bugungi kichik qadam ertangi o‘yiningizni o‘zgartiradi. Davom etishga tayyormisiz?"
+        action={
+          <div className="profile-rating">
+            <Icon name="Target" />
+            <strong>{user.puzzle_rating}</strong>
+            <span>Puzzle reytingi</span>
+          </div>
+        }
+      />
+      {user.is_guest && (
+        <Alert
+          severity="info"
+          action={
+            <Button color="inherit" onClick={() => setAuth(true)}>
+              Saqlash
+            </Button>
+          }
+          sx={{ mb: 3 }}
+        >
+          Siz mehmon sifatida o‘rganyapsiz. Progressni boshqa qurilmalarda ham
+          ochish uchun akkaunt yarating.
+        </Alert>
+      )}
+      <ErrorMessage message={error || message} />
+      {loading ? (
+        <Loading count={4} />
+      ) : (
+        <>
+          <div className="stats-grid">
+            {stats.map(([icon, title, value, note]) => (
+              <div className="stat-card" key={String(title)}>
+                <span>
+                  <Icon name={String(icon)} />
+                  {title}
+                </span>
+                <strong>{value}</strong>
+                <small>{note}</small>
+              </div>
+            ))}
+          </div>
+          <div className="dashboard-grid">
+            <section className="continue-card">
+              <div className="eyebrow">
+                <span />
+                NAVBATDAGI QADAM
+              </div>
+              <h2>
+                {allLessonsDone
+                  ? "Yo‘l xaritasini yakunladingiz!"
+                  : data?.continue_lesson?.title ||
+                    "64 katak va birinchi yurish"}
+              </h2>
+              <p>
+                {allLessonsDone
+                  ? "Endi bilimni partiyalarda qo‘llang va takrorlashlar bilan mustahkamlang."
+                  : data?.continue_lesson?.summary ||
+                    "Doska bilan tanishing va birinchi amaliy mashqingizni bajaring."}
+              </p>
+              <Button
+                component={Link}
+                to={
+                  allLessonsDone
+                    ? "/puzzles"
+                    : `/learn/${data?.continue_lesson?.slug || "doska-va-rux"}`
+                }
+                variant="contained"
+              >
+                {allLessonsDone ? "Mashqqa o‘tish" : "Darsni davom ettirish"}
+                <Icon name="ArrowUpRight" size={18} />
+              </Button>
+              <div className="dashboard-course-progress">
+                <span>
+                  Umumiy o‘quv yo‘li
+                  <strong>
+                    {data?.completed_lessons || 0} / {data?.total_lessons || 30}
+                  </strong>
+                </span>
+                <ProgressBar
+                  value={
+                    ((data?.completed_lessons || 0) /
+                      (data?.total_lessons || 30)) *
+                    100
+                  }
+                />
+              </div>
+            </section>
+            <section className="daily-goal-card">
+              <div
+                className="goal-ring"
+                style={
+                  {
+                    "--goal": `${Math.min(100, ((data?.today_solved || 0) / user.daily_goal) * 100)}%`,
+                  } as React.CSSProperties
+                }
+              >
+                <div>
+                  <strong>{data?.today_solved || 0}</strong>
+                  <span>/ {user.daily_goal}</span>
+                </div>
+              </div>
+              <h3>Bugungi maqsad</h3>
+              <p>
+                {(data?.today_solved || 0) >= user.daily_goal
+                  ? "Bugungi maqsadga erishdingiz!"
+                  : "Bir nechta puzzle bilan kunni foydali davom ettiring."}
+              </p>
+              <Button component={Link} to="/puzzles">
+                Mashq qilish
+                <Icon name="ArrowRight" size={16} />
+              </Button>
+            </section>
+          </div>
+          {weakTopics.length > 0 && (
+            <section className="panel weak-topics">
+              <SectionTitle
+                eyebrow="SO‘NGGI XATOLARINGIZDAN"
+                title="Shu g‘oyalarni yana sinang."
+              />
+              {weakTopics.map(([topic, count]) => (
+                <Link
+                  className="simple-row"
+                  key={topic}
+                  to={`/puzzles?mode=practice&theme=${topic}`}
+                >
+                  <Icon name="Target" />
+                  <span>
+                    {topicNames[topic]}
+                    <small>So‘nggi 20 xato ichida {count} marta uchradi</small>
+                  </span>
+                  <Icon name="ArrowUpRight" size={16} />
+                </Link>
+              ))}
+            </section>
+          )}
+          <section className="panel activity-panel">
+            <SectionTitle
+              eyebrow="SO‘NGGI 28 KUN"
+              title="Izchillik natija beradi."
+            />
+            <div className="activity-grid">
+              {data?.activity.map((d) => (
+                <div
+                  key={d.date}
+                  title={`${d.date}: ${d.puzzles} puzzle`}
+                  className={d.active ? "active" : ""}
+                  style={
+                    d.active
+                      ? { opacity: Math.min(1, 0.4 + d.puzzles / 12) }
+                      : {}
+                  }
+                >
+                  <span>{new Date(d.date + "T00:00:00").getDate()}</span>
+                </div>
+              ))}
+            </div>
+            <div className="activity-caption">
+              <span>Har bir faol kun — bilimni mustahkamlash.</span>
+              <span>
+                Kamroq <i />
+                <i />
+                <i /> Ko‘proq
+              </span>
+            </div>
+          </section>
+          <div className="dashboard-grid">
+            <section className="panel">
+              <SectionTitle title="Takrorlash vaqti keldi" />
+              {data?.review_lessons.length ? (
+                data.review_lessons.map((l) => (
+                  <Link
+                    className="simple-row"
+                    to={`/learn/${l.slug}?review=1`}
+                    key={l.slug}
+                  >
+                    <Icon name="RotateCcw" />
+                    <span>{l.title}</span>
+                    <Icon name="ChevronRight" size={17} />
+                  </Link>
+                ))
+              ) : (
+                <p className="muted">
+                  Bajarilgan darslar keyingi takrorlash vaqti kelganda shu yerda
+                  ko‘rinadi.
+                </p>
+              )}
+            </section>
+            <section className="panel">
+              <SectionTitle title="So‘nggi mashqlar" />
+              {data?.history.length ? (
+                data.history.slice(0, 5).map((r, i) => (
+                  <div className="simple-row" key={i}>
+                    <Icon name={r.mode === "storm" ? "Zap" : "Target"} />
+                    <span>
+                      {r.mode === "storm"
+                        ? "Puzzle Storm"
+                        : r.mode === "streak"
+                          ? "Puzzle Streak"
+                          : "Puzzle mashqi"}
+                      <small>
+                        {new Date(r.date).toLocaleDateString("uz-UZ")}
+                      </small>
+                    </span>
+                    <strong>{r.score} ta</strong>
+                  </div>
+                ))
+              ) : (
+                <p className="muted">
+                  Birinchi mashqdan keyin natijalaringiz shu yerda ko‘rinadi.
+                </p>
+              )}
+            </section>
+          </div>
+          <div className="profile-controls">
+            <form
+              className="profile-name"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                setProfileSaved(false);
+                setMessage("");
+                try {
+                  await api("/preferences/", {
+                    method: "PATCH",
+                    body: JSON.stringify({ name: displayName }),
+                  });
+                  await refresh();
+                  setDisplayName("");
+                  setProfileSaved(true);
+                } catch (error) {
+                  setMessage((error as Error).message);
+                }
+              }}
+            >
+              <TextField
+                size="small"
+                label="Ko‘rinadigan ism"
+                placeholder={user.name}
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                inputProps={{ minLength: 2, maxLength: 80 }}
+                required
+              />
+              <Button type="submit" disabled={!displayName.trim()}>
+                Saqlash
+              </Button>
+            </form>
+            <label htmlFor="daily-goal">
+              Kunlik puzzle maqsadi
+              <select
+                id="daily-goal"
+                value={user.daily_goal}
+                onChange={async (e) => {
+                  try {
+                    await api("/preferences/", {
+                      method: "PATCH",
+                      body: JSON.stringify({
+                        daily_goal: Number(e.target.value),
+                      }),
+                    });
+                    await refresh();
+                  } catch (err) {
+                    setMessage((err as Error).message);
+                  }
+                }}
+              >
+                {[5, 10, 20, 30].map((n) => (
+                  <option key={n} value={n}>
+                    {n} ta puzzle
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button
+              color="inherit"
+              onClick={async () => {
+                await post("/auth/logout/");
+                setUser(null);
+              }}
+            >
+              Profildan chiqish
+              <Icon name="LogOut" size={16} />
+            </Button>
+          </div>
+          {profileSaved && <Alert severity="success">Ismingiz saqlandi.</Alert>}
+        </>
+      )}
+      <AuthDialog open={auth} onClose={() => setAuth(false)} />
+    </>
+  );
+}

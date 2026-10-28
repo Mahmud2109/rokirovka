@@ -1,0 +1,98 @@
+# Rokirovka
+
+O‘zbekcha shaxmat ta’limi, mashqlar, o‘yinlar va O‘zbekiston shaxmati arxivi. Django REST API, React/TypeScript, MUI va Stockfish.
+
+## Mahalliy ishga tushirish
+
+Python 3.12+, Node.js 22 LTS (22.12+) yoki 24 LTS va npm kerak. Windows PowerShell:
+
+Tayyor muhitda `./scripts/start.ps1`, birinchi o‘rnatishda `./scripts/start.ps1 -Setup` ishlaydi. `./scripts/verify.ps1` mahalliy tekshiruvlarni birgalikda bajaradi. Jarayonlarni to‘xtatish: `./scripts/start.ps1 -Stop`.
+
+```powershell
+python -m venv backend/.venv
+backend/.venv/Scripts/python.exe -m pip install -r backend/requirements-dev.txt
+cd frontend
+npm ci
+cd ../backend
+.venv/Scripts/python.exe manage.py migrate
+.venv/Scripts/python.exe manage.py seed_academy
+.venv/Scripts/python.exe manage.py seed_archive
+.venv/Scripts/python.exe manage.py install_engine
+.venv/Scripts/python.exe manage.py runserver 127.0.0.1:8026
+```
+
+Ikkinchi terminal:
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Sayt: http://127.0.0.1:5186. API: http://127.0.0.1:8026/api/health/. Django sessiya va CSRF cookie nomlari boshqa mahalliy loyihalardan ajratilgan. Boshlash uchun mehmon profili yetarli; akkauntga aylantirish mavjud progressni saqlaydi. Ommaviy reytingli navbat uchun ro‘yxatdan o‘tgan akkaunt kerak.
+
+Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qilingan SHA-256 bilan tekshiradi. Boshqa CPU/OS yoki tayyor server uchun `STOCKFISH_PATH` ni aniq binary manziliga o‘rnating. Native engine lokal o‘yinda va tahlilda ishlatiladi.
+
+## Imkoniyatlar
+
+- 6 bosqichli yo‘l xaritasi; 30 original o‘zbekcha dars va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va atamalar lug‘ati.
+- Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
+- Stockfish bilan 6 darajada o‘yin, bitta qurilmada o‘yin, do‘stga taklif, reytingli matchmaking; server soatlari, rokirovka, en passant, aylanish, mot va durang.
+- PGN import/eksport, yurishlarni qayta ko‘rish, FEN doskasi va uch variantli engine tahlili.
+- 1–5 turli turnirlar, juftlash, bye, natijalar, Buchholz va g‘alaba bo‘yicha saralash. Turlarni tashkilotchi boshqaradi.
+- Koordinatalar, ot safari, doska xotirasi, himoyasiz dona, haqiqiy grossmeyster yurishi va endshpil missiyasi.
+- 7 kitob va 2 video manbasi, shaxsiy bookmarklar; dars/puzzle statistikasi va kundalik maqsad.
+- O‘zbek shaxmatchilari, davri ko‘rsatilgan rasmiy FIDE reytinglari, mavsumlar, manbali natijalar va partiyalar.
+- Mobil/desktop, yorug‘/qorong‘i ko‘rinish, doskani klaviatura bilan boshqarish va qidiruv.
+
+## Kontentni yangilash
+
+```powershell
+cd backend
+.venv/Scripts/python.exe manage.py import_lichess --limit 1800
+.venv/Scripts/python.exe manage.py sync_fide
+.venv/Scripts/python.exe manage.py export_content
+.venv/Scripts/python.exe manage.py seed_academy
+.venv/Scripts/python.exe manage.py seed_archive
+.venv/Scripts/python.exe manage.py createsuperuser
+```
+
+Import va seed idempotent; foydalanuvchi urinishlari o‘chirilmaydi. Yangi checkout `content/puzzles.json` va `content/fide-ratings.json` orqali tayyor saralovni internet so‘rovisiz seed qiladi. Lichess importer butun arxivni yuklamaydi: zstd oqimidan cheklangan saralov olinadi. FIDE importer faqat rasmiy oylik qiymatlarni o‘qiydi. Yangilangandan keyin `export_content` faqat ommaviy kontentni snapshotga yozadi. [Manba va aniqlik izohlari](content/README.md), [uchinchi tomon komponentlari](docs/third-party.md).
+
+Admin: `/admin/`. Standart administrator yoki parol yuborilmaydi. Tahririyat foydalanuvchisini `createsuperuser` bilan yarating.
+
+## Tekshiruvlar
+
+```powershell
+cd backend
+.venv/Scripts/python.exe manage.py test --noinput
+.venv/Scripts/python.exe -m ruff check .
+.venv/Scripts/python.exe -m ruff format --check .
+```
+
+```powershell
+cd frontend
+npm test
+npm run build
+```
+
+Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Brauzer tekshiruvlari va bosqichlar dalillari [implementation log](docs/implementation.md) da qayd etiladi.
+
+## Docker va server
+
+`.env.example` dan `.env` yarating va yangi maxfiy qiymatlarni tanlang:
+
+```powershell
+docker compose build
+docker compose run --rm backend python manage.py migrate
+docker compose run --rm backend python manage.py seed_academy
+docker compose run --rm backend python manage.py seed_archive
+docker compose up -d
+```
+
+Mahalliy Docker manzili: http://localhost:8086. PostgreSQL doimiy volume’da saqlanadi. Haqiqiy domen uchun tashqi HTTPS reverse proxy, to‘g‘ri `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DJANGO_COOKIE_SECURE=1` va `DJANGO_SECURE_SSL_REDIRECT=1` ni sozlang. Tashqi proxy `X-Forwarded-Proto` ni ishonchli belgilashi, backend esa to‘g‘ridan-to‘g‘ri internetga ochilmasligi kerak.
+
+Bu repo hozircha hech qanday production domeniga chiqarilmagan. Ushbu kompyuterda Docker o‘rnatilmaganligi sababli container build va PostgreSQL integratsiyasi lokal bajarilmadi. PostgreSQL testlari GitHub Actions’da sozlangan; masofaviy CI hali bajarilmagan. Standart Docker engine’i distributiv paketidan o‘rnatiladi; mahalliy o‘rnatishda rasmiy Stockfish 19 tekshirilgan. Jarayonlar, baza backup/restore va engine resurs chegaralarini server ehtiyojiga moslang.
+
+## Tuzilma
+
+`frontend/src/app` — router/theme/layout/session; `modules` — ta’lim, training, o‘yin, arxiv va dashboard; `shared` — typed API va UI. `backend/apps` — accounts, academy, training, play, archive. `content` — manba manifestlari va canonical ma’lumot. `deploy` — hosting konfiguratsiyasi. Runtime bazalar, tokenlar, engine binary va brauzer artefaktlari Git’ga kiritilmaydi.

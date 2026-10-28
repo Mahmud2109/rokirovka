@@ -1,0 +1,426 @@
+.race-create,
+.race-lobby {
+  max-width: 650px;
+  margin: 20px auto;
+  text-align: center;
+  padding: 45px;
+}
+.race-create > svg {
+  color: var(--green);
+}
+.race-create h2,
+.race-lobby h2 {
+  font-size: 28px;
+  margin: 22px 0 16px;
+}
+.race-create p,
+.race-lobby p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 15px auto 25px;
+  max-width: 420px;
+}
+.race-lobby .MuiButton-root {
+  font-size: 11px;
+  margin: 7px;
+}
+.race-scoreboard {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.race-scoreboard > div {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px 20px;
+  min-width: 180px;
+  flex: 1;
+}
+.race-scoreboard > div.own {
+  border-color: #9bbd7c;
+  background: var(--hero);
+}
+.race-scoreboard > div > span {
+  font-size: 12px;
+  color: var(--muted);
+  align-self: center;
+}
+.race-scoreboard strong {
+  font-size: 12px;
+  align-self: center;
+}
+.race-scoreboard b {
+  font-size: 25px;
+  grid-row: 1/3;
+  grid-column: 3;
+  align-self: center;
+  letter-spacing: -0.04em;
+}
+.race-scoreboard small {
+  font-size: 9px;
+  color: var(--muted);
+  grid-column: 2;
+}
+.educational-games {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.educational-game {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.educational-art {
+  height: 170px;
+  display: grid;
+  place-items: center;
+  background: var(--card-accent);
+  position: relative;
+  overflow: hidden;
+  color: #35462d;
+}
+.educational-art > svg {
+  position: relative;
+  z-index: 2;
+}
+.educational-art > i {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #405b2e22;
+  border-radius: 26px;
+  transform: rotate(35deg);
+}
+.educational-art > i:nth-of-type(2) {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  transform: rotate(0);
+}
+.educational-game > div:last-child {
+  padding: 25px;
+}
+.educational-game .overline {
+  font-size: 8px;
+}
+.educational-game h2 {
+  font-size: 23px;
+  margin-top: 10px;
+}
+.educational-game p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+  min-height: 65px;
+}
+.drill-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9px;
+  color: var(--muted);
+  margin: 23px 0 18px;
+}
+.drill-stats strong {
+  font-size: 10px;
+  color: var(--green);
+}
+.educational-game .MuiButton-root {
+  font-size: 11px;
+}
+.drill-board > .board-players {
+  min-height: 50px;
+  line-height: 1.7;
+}
+.drill-panel {
+  margin-top: 10px;
+}
+.drill-panel > h3 {
+  font-size: 19px;
+  line-height: 1.65;
+}
+.target-square {
+  font:
+    650 65px/1.3 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--green);
+  padding: 20px;
+}
+.drill-instructions {
+  font-size: 11px;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+.drill-choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-top: 25px;
+}
+.drill-choices > .MuiButton-root {
+  font-size: 12px;
+}
+.tournament-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.tournament-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.tournament-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--subtle);
+  color: var(--green);
+  flex-shrink: 0;
+}
+.tournament-card > div:nth-child(2) {
+  flex: 1;
+}
+.tournament-card h3 {
+  font-size: 21px;
+  margin-top: 10px;
+}
+.tournament-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.tournament-card > svg {
+  color: var(--muted);
+}
+.tournament-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin-bottom: 27px;
+}
+.tournament-toolbar > span:nth-child(2) {
+  font-size: 11px;
+  color: var(--muted);
+}
+.tournament-toolbar .MuiButton-root {
+  font-size: 11px;
+}
+.tournament-toolbar > .MuiButton-root:first-of-type {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .educational-games {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .educational-game p {
+    min-height: 65px;
+  }
+  .educational-game > div:last-child {
+    padding: 23px;
+  }
+}
+@media (max-width: 700px) {
+  .race-create,
+  .race-lobby {
+    padding: 28px 22px;
+  }
+  .race-create h2,
+  .race-lobby h2 {
+    font-size: 24px;
+  }
+  .race-create p,
+  .race-lobby p {
+    font-size: 11px;
+  }
+  .race-scoreboard {
+    gap: 9px;
+  }
+  .race-scoreboard > div {
+    min-width: 135px;
+    padding: 13px;
+  }
+  .race-scoreboard strong {
+    font-size: 10px;
+  }
+  .race-scoreboard b {
+    font-size: 21px;
+  }
+  .educational-games {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .educational-game {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+  .educational-art {
+    height: 100%;
+    min-height: 220px;
+  }
+  .educational-art > svg {
+    width: 38px;
+  }
+  .educational-art > i {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+  }
+  .educational-art > i:nth-of-type(2) {
+    width: 160px;
+    height: 160px;
+  }
+  .educational-game > div:last-child {
+    padding: 22px 17px;
+  }
+  .educational-game .overline {
+    font-size: 7px;
+  }
+  .educational-game h2 {
+    font-size: 21px;
+    margin-top: 9px;
+  }
+  .educational-game p {
+    font-size: 10px;
+    min-height: 0;
+    margin-top: 12px;
+  }
+  .drill-stats {
+    font-size: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+  }
+  .drill-stats strong {
+    font-size: 9px;
+  }
+  .educational-game .MuiButton-root {
+    font-size: 9px;
+    padding: 9px;
+  }
+  .drill-panel {
+    width: 100%;
+    margin-top: 0;
+  }
+  .drill-panel > h3 {
+    font-size: 18px;
+  }
+  .drill-board {
+    width: 100%;
+  }
+  .drill-board > .board-players {
+    font-size: 11px;
+  }
+  .tournament-card {
+    padding: 20px;
+    gap: 15px;
+  }
+  .tournament-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+  .tournament-icon > svg {
+    width: 24px;
+  }
+  .tournament-card h3 {
+    font-size: 17px;
+  }
+  .tournament-card p {
+    font-size: 10px;
+  }
+  .tournament-card > svg {
+    display: none;
+  }
+  .tournament-toolbar {
+    gap: 12px;
+  }
+  .tournament-toolbar .MuiButton-root {
+    font-size: 9px;
+  }
+  .tournament-toolbar > .MuiButton-root:first-of-type {
+    margin-left: 0;
+  }
+  .race-lobby .MuiButton-root {
+    font-size: 10px;
+  }
+}
+.board-cell,
+.board-cell-piece {
+  width: 100%;
+  height: 100%;
+}
+.board-cell:focus-visible {
+  outline: 3px solid #e3aa33;
+  outline-offset: -3px;
+  position: relative;
+  z-index: 3;
+}
+.board-cell-piece {
+  position: relative;
+}
+.race-countdown {
+  aspect-ratio: 1;
+  background: var(--hero);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+.race-countdown > svg {
+  color: var(--green);
+}
+.race-countdown h2 {
+  font-size: 26px;
+}
+.race-countdown p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.profile-name .MuiInputBase-input {
+  font-size: 11px;
+}
+.profile-name .MuiButton-root {
+  font-size: 10px;
+}
+.profile-controls {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.profile-name .MuiTextField-root {
+  width: 190px;
+}
+@media (max-width: 700px) {
+  .profile-name {
+    margin-bottom: 24px;
+  }
+  .profile-name .MuiTextField-root {
+    width: 100%;
+  }
+  .profile-name .MuiButton-root {
+    margin: 0;
+  }
+}

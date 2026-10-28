@@ -1,0 +1,359 @@
+import io
+import random
+from datetime import timedelta
+
+import chess
+import chess.pgn
+from django.db import transaction
+from django.utils import timezone
+from rest_framework.exceptions import PermissionDenied, ValidationError
+
+from apps.accounts.models import Account
+from common.api import integer
+
+from .engine import computer_move
+from .models import Game, MatchTicket
+
+
+def board_of(game):
+    board = chess.Board(game.start_fen)
+    for move in game.moves:
+        board.push_uci(move)
+    return board
+
+
+def color_of(game, user):
+    if not user.is_authenticated:
+        return None
+    if game.white_id == user.pk:
+        return "white"
+    if game.black_id == user.pk:
+        return "black"
+    return None
+
+
+def finish(game, result, termination):
+    if game.status == "finished":
+        return
+    game.status, game.result, game.termination = "finished", result, termination
+    game.ended_at = timezone.now()
+    game.revision += 1
+    if game.rated and not game.ratings_applied and game.white_id and game.black_id:
+        users = {
+            u.pk: u
+            for u in Account.objects.select_for_update()
+            .filter(pk__in=sorted([game.white_id, game.black_id]))
+            .order_by("pk")
+        }
+        white, black = users[game.white_id], users[game.black_id]
+        expected = 1 / (1 + 10 ** ((black.play_rating - white.play_rating) / 400))
+        score = 1 if result == "1-0" else 0 if result == "0-1" else 0.5
+        delta = round(24 * (score - expected))
+        white.play_rating = max(100, white.play_rating + delta)
+        black.play_rating = max(100, black.play_rating - delta)
+        white.save(update_fields=["play_rating"])
+        black.save(update_fields=["play_rating"])
+        game.ratings_applied = True
+
+
+def expire_clock(game):
+    if game.status != "active" or game.mode == "local" or not game.last_move_at:
+        return
+    board = board_of(game)
+    elapsed = max(0, int((timezone.now() - game.last_move_at).total_seconds() * 1000))
+    remaining = game.white_ms if board.turn else game.black_ms
+    if elapsed >= remaining:
+        if board.turn:
+            game.white_ms = 0
+        else:
+            game.black_ms = 0
+        result = (
+            "1/2-1/2" if board.has_insufficient_material(not board.turn) else ("0-1" if board.turn else "1-0")
+        )
+        finish(game, result, "time")
+        game.save()
+
+
+def apply_move(game, move, board):
+    now = timezone.now()
+    if game.last_move_at and game.mode != "local":
+        elapsed = max(0, int((now - game.last_move_at).total_seconds() * 1000))
+        if board.turn:
+            game.white_ms = max(0, game.white_ms - elapsed) + game.increment_ms
+        else:
+            game.black_ms = max(0, game.black_ms - elapsed) + game.increment_ms
+    board.push(move)
+    game.moves = [*game.moves, move.uci()]
+    game.fen, game.last_move_at = board.fen(), now
+    game.revision += 1
+    game.draw_offer_by = None
+    outcome = board.outcome()
+    if outcome:
+        finish(game, outcome.result(), outcome.termination.name.lower())
+
+
+def game_payload(game, user):
+    board = board_of(game)
+    trial, san = chess.Board(game.start_fen), []
+    for uci in game.moves:
+        move = chess.Move.from_uci(uci)
+        san.append(trial.san(move))
+        trial.push(move)
+
+    def player(account, color):
+        if account:
+            return {
+                "id": account.id,
+                "name": account.display_name,
+                "rating": account.play_rating,
+                "kind": "human",
+            }
+        return {
+            "id": None,
+            "name": f"Stockfish · {game.ai_level}-daraja"
+            if game.mode == "computer"
+            else "Raqib kutilmoqda"
+            if game.status == "waiting"
+            else f"{color} tomon",
+            "rating": None,
+            "kind": "computer" if game.mode == "computer" else "empty",
+        }
+
+    return {
+        "id": str(game.id),
+        "mode": game.mode,
+        "status": game.status,
+        "fen": game.fen,
+        "start_fen": game.start_fen,
+        "moves": game.moves,
+        "san": san,
+        "result": game.result,
+        "termination": game.termination,
+        "white": player(game.white, "Oq"),
+        "black": player(game.black, "Qora"),
+        "viewer_color": color_of(game, user),
+        "turn": "white" if board.turn else "black",
+        "white_ms": game.white_ms,
+        "black_ms": game.black_ms,
+        "last_move_at": game.last_move_at,
+        "increment_ms": game.increment_ms,
+        "server_now": timezone.now(),
+        "revision": game.revision,
+        "draw_offer_by": game.draw_offer_by_id,
+        "rated": game.rated,
+        "created_at": game.created_at,
+        "tournament": str(game.tournament_id) if game.tournament_id else None,
+        "check": board.is_check(),
+        "can_claim_draw": board.can_claim_draw(),
+    }
+
+
+def time_control(data):
+    seconds = integer(data.get("minutes", 10)) * 60
+    increment = integer(data.get("increment", 5))
+    if seconds not in (60, 180, 300, 600, 900, 1800) or increment not in (0, 2, 3, 5, 10, 15):
+        raise ValidationError("Vaqt nazorati noto‘g‘ri.")
+    return seconds * 1000, increment * 1000
+
+
+@transaction.atomic
+def create_game(user, data):
+    mode = data.get("mode", "computer")
+    if mode not in ("computer", "friend", "local"):
+        raise ValidationError("O‘yin rejimi noto‘g‘ri.")
+    color = data.get("color", "random")
+    if color not in ("white", "black", "random"):
+        raise ValidationError("Dona rangi noto‘g‘ri.")
+    if color == "random":
+        color = random.choice(["white", "black"])
+    initial, increment = time_control(data)
+    level = integer(data.get("level", 3))
+    if not 1 <= level <= 6:
+        raise ValidationError("Daraja 1 dan 6 gacha bo‘lsin.")
+    game = Game(
+        mode=mode,
+        ai_level=level,
+        initial_ms=initial,
+        white_ms=initial,
+        black_ms=initial,
+        increment_ms=increment,
+        status="waiting" if mode == "friend" else "active",
+        last_move_at=timezone.now() if mode != "friend" else None,
+    )
+    if color == "white" or mode == "local":
+        game.white = user
+    else:
+        game.black = user
+    if mode == "computer" and color == "black":
+        board = chess.Board()
+        apply_move(game, computer_move(board, level), board)
+    game.save()
+    return game
+
+
+@transaction.atomic
+def join_game(user, pk):
+    game = Game.objects.select_for_update().get(pk=pk)
+    if color_of(game, user):
+        return game
+    if game.mode != "friend" or game.status != "waiting" or game.tournament_id:
+        raise ValidationError("Bu o‘yinga qo‘shilib bo‘lmaydi.")
+    if game.white_id:
+        game.black = user
+    else:
+        game.white = user
+    game.status, game.last_move_at = "active", timezone.now()
+    game.save()
+    return game
+
+
+@transaction.atomic
+def move_game(user, pk, uci, revision):
+    game = Game.objects.select_for_update().get(pk=pk)
+    expire_clock(game)
+    color = color_of(game, user)
+    if not color:
+        raise PermissionDenied("Bu o‘yinda siz ishtirokchi emassiz.")
+    if game.status == "finished" and game.termination == "time":
+        return game
+    if game.status != "active":
+        raise ValidationError("O‘yin hozir faol emas.")
+    if revision != game.revision:
+        raise ValidationError("Vaziyat yangilandi. Doskani yangilab yana yuring.")
+    board = board_of(game)
+    if game.mode != "local" and (board.turn != (color == "white")):
+        raise ValidationError("Hozir raqibning navbati.")
+    try:
+        move = chess.Move.from_uci(uci)
+    except ValueError:
+        raise ValidationError("Yurish noto‘g‘ri.")
+    if move not in board.legal_moves:
+        raise ValidationError("Bu yurish qoidalarga mos emas.")
+    apply_move(game, move, board)
+    if game.mode == "computer" and game.status == "active":
+        ai_move = computer_move(board, game.ai_level)
+        apply_move(game, ai_move, board)
+    game.save()
+    return game
+
+
+@transaction.atomic
+def game_action(user, pk, action):
+    game = Game.objects.select_for_update().get(pk=pk)
+    color = color_of(game, user)
+    if not color:
+        raise PermissionDenied("Bu o‘yinda siz ishtirokchi emassiz.")
+    expire_clock(game)
+    if game.status == "finished":
+        return game
+    if action == "cancel" and game.status == "waiting":
+        finish(game, "*", "cancelled")
+    elif game.status != "active":
+        raise ValidationError("O‘yin hali boshlanmagan.")
+    elif action == "resign":
+        finish(game, "0-1" if color == "white" else "1-0", "resignation")
+    elif action == "offer_draw" and game.mode != "computer":
+        game.draw_offer_by = user
+        game.revision += 1
+    elif action == "accept_draw" and game.draw_offer_by_id and game.draw_offer_by_id != user.pk:
+        finish(game, "1/2-1/2", "agreement")
+    elif action == "claim_draw" and board_of(game).can_claim_draw():
+        finish(game, "1/2-1/2", "claim")
+    else:
+        raise ValidationError("Bu amalni hozir bajarib bo‘lmaydi.")
+    game.save()
+    return game
+
+
+def export_pgn(game):
+    pgn = chess.pgn.Game.from_board(board_of(game))
+    pgn.headers.update(
+        {
+            "Event": "Rokirovka",
+            "Site": "Rokirovka",
+            "Date": game.created_at.strftime("%Y.%m.%d"),
+            "White": game.white.display_name
+            if game.white
+            else "Stockfish"
+            if game.mode == "computer"
+            else "Oq tomon",
+            "Black": game.black.display_name
+            if game.black
+            else "Stockfish"
+            if game.mode == "computer"
+            else "Qora tomon",
+            "Result": game.result,
+        }
+    )
+    return str(pgn)
+
+
+def parse_pgn(text):
+    if not isinstance(text, str) or not text.strip() or len(text) > 100000:
+        raise ValidationError("100 000 belgidan oshmagan PGN matnini kiriting.")
+    game = chess.pgn.read_game(io.StringIO(text))
+    if not game or game.errors:
+        raise ValidationError("PGN yozuvida xato bor. Yurishlar va sarlavhalarni tekshiring.")
+    board = game.board()
+    if not board.is_valid():
+        raise ValidationError("Boshlang‘ich pozitsiya noto‘g‘ri.")
+    moves, san = [], []
+    for move in game.mainline_moves():
+        if len(moves) >= 600:
+            raise ValidationError("Partiya 600 yarim yurishdan oshmasin.")
+        san.append(board.san(move))
+        moves.append(move.uci())
+        board.push(move)
+    return {
+        "start_fen": game.board().fen(),
+        "moves": moves,
+        "san": san,
+        "headers": dict(game.headers),
+        "fen": board.fen(),
+    }
+
+
+@transaction.atomic
+def find_match(user, data):
+    if user.is_guest:
+        raise ValidationError("Ommaviy reytingli o‘yin uchun akkaunt yarating.")
+    initial, increment = time_control(data)
+    ticket, _ = MatchTicket.objects.get_or_create(
+        user=user, defaults={"initial_ms": initial, "increment_ms": increment}
+    )
+    ticket = MatchTicket.objects.select_for_update().get(pk=ticket.pk)
+    if ticket.game_id and ticket.game.status == "active":
+        return ticket.game
+    candidate = (
+        MatchTicket.objects.select_for_update(skip_locked=True)
+        .filter(
+            game__isnull=True,
+            initial_ms=initial,
+            increment_ms=increment,
+            updated_at__gte=timezone.now() - timedelta(minutes=2),
+        )
+        .exclude(user=user)
+        .order_by("updated_at")
+        .first()
+    )
+    if candidate:
+        white, black = random.sample([user, candidate.user], 2)
+        game = Game.objects.create(
+            white=white,
+            black=black,
+            mode="rated",
+            rated=True,
+            white_ms=initial,
+            black_ms=initial,
+            initial_ms=initial,
+            increment_ms=increment,
+            last_move_at=timezone.now(),
+        )
+        candidate.game = game
+        candidate.save()
+        ticket.game = game
+    else:
+        ticket.game = None
+    ticket.initial_ms, ticket.increment_ms = initial, increment
+    ticket.save()
+    return ticket.game

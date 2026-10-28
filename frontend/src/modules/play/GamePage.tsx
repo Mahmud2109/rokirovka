@@ -1,0 +1,424 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router";
+import {
+  Alert,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  Tooltip,
+} from "@mui/material";
+import { useSession } from "../../app/Session";
+import { api, post } from "../../shared/api";
+import { ErrorMessage, Loading, Pill } from "../../shared/ui";
+import { Icon } from "../../shared/Icon";
+import Board from "../../shared/Board";
+import { clockText, replayFen } from "./chess-utils";
+import type { Game } from "./types";
+
+export default function GamePage() {
+  const { id } = useParams();
+  const { user, ensureUser, refresh } = useSession();
+  const [game, setGame] = useState<Game | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  const [offset, setOffset] = useState(0);
+  const [index, setIndex] = useState<number | null>(null);
+  const [flipped, setFlipped] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const moving = useRef(false);
+  const terminal = useRef(false);
+  const latest = useRef({ id: "", revision: -1 });
+  const receive = useCallback((incoming: Game) => {
+    if (
+      latest.current.id === incoming.id &&
+      incoming.revision < latest.current.revision
+    )
+      return;
+    latest.current = { id: incoming.id, revision: incoming.revision };
+    terminal.current = incoming.status === "finished";
+    setGame((previous) =>
+      !previous || incoming.revision >= previous.revision ? incoming : previous,
+    );
+    setOffset(new Date(incoming.server_now).getTime() - Date.now());
+  }, []);
+  useEffect(() => {
+    let active = true;
+    terminal.current = false;
+    latest.current = { id: "", revision: -1 };
+    const controller = new AbortController();
+    const load = () => {
+      if (moving.current || terminal.current) return;
+      api<Game>(`/games/${id}/`, { signal: controller.signal })
+        .then((g) => {
+          if (active) receive(g);
+        })
+        .catch((e) => {
+          if (active && e.name !== "AbortError") setError(e.message);
+        });
+    };
+    load();
+    const poll = window.setInterval(load, 1500);
+    const clock = window.setInterval(() => {
+      if (!terminal.current) setNow(Date.now());
+    }, 200);
+    return () => {
+      active = false;
+      controller.abort();
+      clearInterval(poll);
+      clearInterval(clock);
+    };
+  }, [id, receive]);
+  const move = async (uci: string) => {
+    if (!game || moving.current) return;
+    moving.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      receive(
+        await post<Game>(`/games/${id}/move/`, {
+          move: uci,
+          revision: game.revision,
+        }),
+      );
+      setIndex(null);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      moving.current = false;
+      setBusy(false);
+    }
+  };
+  const act = async (action: string) => {
+    setBusy(true);
+    setError("");
+    try {
+      await ensureUser();
+      receive(await post<Game>(`/games/${id}/action/`, { action }));
+      setConfirm(false);
+      await refresh();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const join = async () => {
+    setBusy(true);
+    try {
+      await ensureUser();
+      receive(await post<Game>(`/games/${id}/join/`));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!game)
+    return error ? <ErrorMessage message={error} /> : <Loading count={2} />;
+  const myTurn =
+    game.mode === "local"
+      ? !!game.viewer_color
+      : game.viewer_color === game.turn;
+  const active = game.status === "active";
+  const count = index ?? game.moves.length;
+  const fen =
+    index === null ? game.fen : replayFen(game.start_fen, game.moves, count);
+  const orientation = flipped
+    ? game.viewer_color === "black"
+      ? "white"
+      : "black"
+    : game.viewer_color || "white";
+  const elapsed =
+    active && game.last_move_at
+      ? Math.max(0, now + offset - new Date(game.last_move_at).getTime())
+      : 0;
+  const clock = (color: "white" | "black") =>
+    game.mode === "local"
+      ? "∞"
+      : clockText(
+          (color === "white" ? game.white_ms : game.black_ms) -
+            (active && game.turn === color ? elapsed : 0),
+        );
+  const playerCard = (color: "white" | "black") => (
+    <div
+      className={`player-bar ${active && game.turn === color ? "on-turn" : ""}`}
+    >
+      <div className="player-avatar">
+        {game[color].kind === "computer" ? (
+          <Icon name="Sparkles" size={22} />
+        ) : (
+          game[color].name.charAt(0)
+        )}
+      </div>
+      <div>
+        <strong>{game[color].name}</strong>
+        <small>
+          {game[color].rating
+            ? `${game[color].rating} · Rokirovka`
+            : "Mashq partiyasi"}
+        </small>
+      </div>
+      <span
+        className={`game-clock ${active && game.turn === color ? "running" : ""}`}
+      >
+        {clock(color)}
+      </span>
+    </div>
+  );
+  return (
+    <>
+      <div className="training-top">
+        <Link
+          to={game.tournament ? `/tournaments/${game.tournament}` : "/play"}
+          className="back-link"
+        >
+          <Icon name="ChevronLeft" size={16} />
+          {game.tournament ? "Turnir jadvali" : "O‘ynash"}
+        </Link>
+        <Pill>
+          {game.rated
+            ? "Reytingli"
+            : game.mode === "computer"
+              ? "Kompyuter bilan"
+              : game.mode === "local"
+                ? "Bir doskada"
+                : game.mode === "tournament"
+                  ? "Turnir partiyasi"
+                  : "Do‘st bilan"}
+        </Pill>
+        <Tooltip title="Doskani aylantirish">
+          <IconButton
+            aria-label="Doskani aylantirish"
+            onClick={() => setFlipped((x) => !x)}
+          >
+            <Icon name="RotateCcw" size={17} />
+          </IconButton>
+        </Tooltip>
+      </div>
+      <ErrorMessage message={error} />
+      <div className="training-layout game-layout">
+        <div className="game-board-column">
+          {playerCard(orientation === "white" ? "black" : "white")}
+          <Board
+            fen={fen}
+            orientation={orientation}
+            onMove={move}
+            disabled={!active || !myTurn || busy || index !== null}
+          />
+          {playerCard(orientation === "white" ? "white" : "black")}
+          <div className="board-foot">
+            <span>
+              <Icon name="Shield" size={14} />
+              Vaqt va yurishlar serverda tekshiriladi
+            </span>
+            <a href={`/api/games/${id}/pgn/`} download>
+              <Icon name="Download" size={13} />
+              PGN
+            </a>
+          </div>
+        </div>
+        <aside className="panel game-sidebar">
+          <div className="game-status">
+            <span className="overline">
+              {game.status === "waiting"
+                ? "RAQIB KUTILMOQDA"
+                : game.status === "finished"
+                  ? "PARTIYA YAKUNLANDI"
+                  : busy
+                    ? "KOMPYUTER O‘YLAYAPTI…"
+                    : myTurn
+                      ? "SIZNING YURISHINGIZ"
+                      : "RAQIBNING YURISHI"}
+            </span>
+            {game.check && active && <Pill>Shoh!</Pill>}
+          </div>
+          {game.status === "waiting" && (
+            <div className="invite-card">
+              <Icon name="Users" size={32} />
+              <h3>Do‘stingizni taklif eting.</h3>
+              <p>
+                Havolani boshqa qurilmada yoki boshqa brauzer profilida oching.
+              </p>
+              {game.viewer_color ? (
+                <>
+                  <div className="invite-url">{window.location.href}</div>
+                  <Button
+                    fullWidth
+                    variant="contained"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(
+                          window.location.href,
+                        );
+                        setCopied(true);
+                      } catch {
+                        setError("Havolani manzil satridan nusxalang.");
+                      }
+                    }}
+                  >
+                    {copied ? "Havola nusxalandi" : "Havolani nusxalash"}
+                    <Icon name="Copy" size={16} />
+                  </Button>
+                  <Button fullWidth onClick={() => act("cancel")}>
+                    Taklifni bekor qilish
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  fullWidth
+                  variant="contained"
+                  onClick={join}
+                  disabled={busy}
+                >
+                  O‘yinga qo‘shilish
+                  <Icon name="ArrowRight" size={17} />
+                </Button>
+              )}
+            </div>
+          )}
+          {game.status === "finished" && (
+            <div className="game-result">
+              <Icon name="Flag" size={30} />
+              <strong>
+                {game.result === "1/2-1/2"
+                  ? "Durang"
+                  : game.result === "*"
+                    ? "Bekor qilindi"
+                    : `${game.result === "1-0" ? "Oq" : "Qora"} g‘alaba qozondi`}
+              </strong>
+              <p>
+                {(
+                  {
+                    checkmate: "Mot",
+                    resignation: "Taslim bo‘lish",
+                    time: "Vaqt tugadi",
+                    stalemate: "Pat",
+                    insufficient_material: "Mot uchun dona yetarli emas",
+                    agreement: "Kelishilgan durang",
+                    claim: "Durang talabi",
+                    cancelled: "Taklif bekor qilindi",
+                  } as Record<string, string>
+                )[game.termination] || game.termination}
+              </p>
+              <Button
+                component={Link}
+                to={`/analysis?game=${id}`}
+                variant="contained"
+                fullWidth
+              >
+                Partiyani tahlil qilish
+                <Icon name="Focus" size={17} />
+              </Button>
+              <Button
+                component={Link}
+                to={
+                  game.tournament ? `/tournaments/${game.tournament}` : "/play"
+                }
+                fullWidth
+              >
+                {game.tournament ? "Turnir jadvaliga qaytish" : "Yangi partiya"}
+              </Button>
+            </div>
+          )}
+          <div className="move-list">
+            <div className="move-list-heading">
+              <span>YURISHLAR</span>
+              <span>{game.san.length} yarim yurish</span>
+            </div>
+            {game.san.length === 0 ? (
+              <p className="muted">Birinchi yurish bilan partiya boshlanadi.</p>
+            ) : (
+              Array.from({ length: Math.ceil(game.san.length / 2) }, (_, i) => (
+                <div className="move-pair" key={i}>
+                  <span>{i + 1}.</span>
+                  {game.san.slice(i * 2, i * 2 + 2).map((san, j) => (
+                    <button
+                      key={j}
+                      className={count === i * 2 + j + 1 ? "active" : ""}
+                      onClick={() => setIndex(i * 2 + j + 1)}
+                    >
+                      {san}
+                    </button>
+                  ))}
+                </div>
+              ))
+            )}
+          </div>
+          <div className="replay-controls">
+            <IconButton aria-label="Boshiga" onClick={() => setIndex(0)}>
+              <Icon name="RotateCcw" size={17} />
+            </IconButton>
+            <IconButton
+              aria-label="Oldingi yurish"
+              onClick={() => setIndex(Math.max(0, count - 1))}
+            >
+              <Icon name="ChevronLeft" size={18} />
+            </IconButton>
+            <IconButton
+              aria-label="Keyingi yurish"
+              onClick={() =>
+                setIndex(count + 1 >= game.moves.length ? null : count + 1)
+              }
+            >
+              <Icon name="ChevronRight" size={18} />
+            </IconButton>
+            <Button size="small" onClick={() => setIndex(null)}>
+              Hozirgi vaziyat
+            </Button>
+          </div>
+          {active && game.viewer_color && (
+            <div className="game-actions">
+              {game.draw_offer_by && game.draw_offer_by !== user?.id && (
+                <Alert
+                  severity="info"
+                  action={
+                    <Button onClick={() => act("accept_draw")}>
+                      Qabul qilish
+                    </Button>
+                  }
+                >
+                  Raqib durang taklif qildi.
+                </Alert>
+              )}
+              {game.mode !== "computer" && game.mode !== "local" && (
+                <Button disabled={busy} onClick={() => act("offer_draw")}>
+                  Durang taklif qilish
+                </Button>
+              )}
+              {game.can_claim_draw && (
+                <Button onClick={() => act("claim_draw")}>
+                  Durang talab qilish
+                </Button>
+              )}
+              <Button
+                color="inherit"
+                onClick={() => setConfirm(true)}
+                disabled={busy}
+              >
+                Taslim bo‘lish
+                <Icon name="Flag" size={15} />
+              </Button>
+            </div>
+          )}
+        </aside>
+      </div>
+      <Dialog open={confirm} onClose={() => setConfirm(false)}>
+        <DialogTitle>Partiyani taslim bo‘lib yakunlaysizmi?</DialogTitle>
+        <DialogContent>
+          Natija raqib g‘alabasi sifatida saqlanadi.
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirm(false)}>Davom ettirish</Button>
+          <Button onClick={() => act("resign")} color="error" disabled={busy}>
+            Taslim bo‘lish
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+}

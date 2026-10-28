@@ -1,0 +1,518 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router";
+import { Alert, Button, MenuItem, Select } from "@mui/material";
+import { Chess } from "chess.js";
+import { PageIntro, ErrorMessage, Loading, Pill } from "../../shared/ui";
+import { Icon } from "../../shared/Icon";
+import { useResource } from "../../shared/useResource";
+import { useSession } from "../../app/Session";
+import { api, post } from "../../shared/api";
+import Board from "../../shared/Board";
+import type { Run, TrainingCatalog } from "../../shared/types";
+
+const modes = [
+  {
+    key: "practice",
+    title: "O‘z darajangizda",
+    subtitle: "O‘ylang. Hisoblang. Yeching.",
+    description:
+      "Sizning darajangizga yaqin vaziyatlar. Birinchi mustaqil urinish reytingga ta’sir qiladi.",
+    icon: "Target",
+    color: "#dbe8ce",
+    tag: "REYTINGLI",
+  },
+  {
+    key: "storm",
+    title: "Puzzle Storm",
+    subtitle: "Uch daqiqalik chaqmoq.",
+    description:
+      "Vaqtga qarshi o‘ynang. To‘g‘ri yurishlar combo’ni to‘ldiradi; xato 10 soniya vaqt oladi.",
+    icon: "Zap",
+    color: "#f1dcb9",
+    tag: "3 DAQIQA",
+  },
+  {
+    key: "streak",
+    title: "Puzzle Streak",
+    subtitle: "Har yurishning ahamiyati bor.",
+    description:
+      "Vaqt cheklanmagan. Birinchi xatogacha iloji boricha ko‘p vaziyatni yeching.",
+    icon: "Flame",
+    color: "#e9d7e2",
+    tag: "BITTA IMKONIYAT",
+  },
+  {
+    key: "daily",
+    title: "Bugungi puzzle",
+    subtitle: "Bir kun. Bir yangi g‘oya.",
+    description:
+      "Bugun hamma uchun bir xil vaziyat. Shoshilmay yeching va yechimni doskada qayta ko‘ring.",
+    icon: "Sun",
+    color: "#e8e4c3",
+    tag: "KUNLIK",
+  },
+  {
+    key: "review",
+    title: "Xatolardan o‘rganing",
+    subtitle: "Kecha qiyin edi. Bugun tushunarli.",
+    description:
+      "Oldin xato qilingan vaziyatlarga qayting. G‘oyani mustahkamlang va javobni mustaqil toping.",
+    icon: "RotateCcw",
+    color: "#cddfe8",
+    tag: "TAKRORLASH",
+  },
+];
+const modeName = (key: string) =>
+  key === "race"
+    ? "Puzzle poygasi"
+    : modes.find((m) => m.key === key)?.title || key;
+
+export function TrainingSession({
+  id,
+  onRestart,
+}: {
+  id: string;
+  onRestart: () => void;
+}) {
+  const { data, loading, error } = useResource<Run>(`/training/runs/${id}/`);
+  const [run, setRun] = useState<Run | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [moveError, setMoveError] = useState("");
+  const [remaining, setRemaining] = useState(0);
+  const [step, setStep] = useState<number | null>(null);
+  const { refresh } = useSession();
+  const expired = useRef(false);
+  useEffect(() => {
+    setRun(data);
+    setStep(null);
+    expired.current = false;
+  }, [data]);
+  useEffect(() => {
+    if (!run?.expires_at || run.finished) return;
+    const offset = new Date(run.server_now).getTime() - Date.now();
+    const tick = () => {
+      const seconds = Math.max(
+        0,
+        Math.ceil(
+          (new Date(run.expires_at!).getTime() - Date.now() - offset) / 1000,
+        ),
+      );
+      setRemaining(seconds);
+      if (seconds === 0 && !expired.current) {
+        expired.current = true;
+        api<Run>(`/training/runs/${id}/`)
+          .then(setRun)
+          .catch((e) => setMoveError(e.message));
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 250);
+    return () => clearInterval(timer);
+  }, [run?.expires_at, run?.finished, id]);
+  useEffect(() => {
+    if (!run?.starts_at || run.puzzle || run.finished) return;
+    const delay = Math.max(
+      0,
+      new Date(run.starts_at).getTime() - new Date(run.server_now).getTime(),
+    );
+    const timer = window.setTimeout(
+      () =>
+        api<Run>(`/training/runs/${id}/`)
+          .then(setRun)
+          .catch((e) => setMoveError(e.message)),
+      delay + 80,
+    );
+    return () => clearTimeout(timer);
+  }, [run?.starts_at, run?.puzzle, run?.finished, id]);
+  const action = async (path: string, body: unknown = {}) => {
+    if (busy) return;
+    setBusy(true);
+    setMoveError("");
+    try {
+      const updated = await post<Run>(`/training/runs/${id}/${path}/`, body);
+      setRun(updated);
+      setStep(null);
+      if (updated.puzzle_done) await refresh();
+    } catch (e) {
+      setMoveError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const stop = async () => {
+    try {
+      setRun(await api<Run>(`/training/runs/${id}/`, { method: "DELETE" }));
+    } catch (e) {
+      setMoveError((e as Error).message);
+    }
+  };
+  if (loading) return <Loading count={2} />;
+  if (error || !run)
+    return <ErrorMessage message={error || "Mashq topilmadi."} />;
+  let fen = run.puzzle?.fen;
+  if (step !== null && run.solution) {
+    const board = new Chess(run.solution.fen);
+    for (const move of run.solution.moves.slice(0, step)) {
+      board.move({
+        from: move.slice(0, 2),
+        to: move.slice(2, 4),
+        promotion: move[4],
+      });
+    }
+    fen = board.fen();
+  }
+  return (
+    <>
+      <div className="training-top">
+        <Link to="/puzzles" className="back-link">
+          <Icon name="ChevronLeft" size={16} />
+          Barcha mashqlar
+        </Link>
+        <Pill>{modeName(run.mode)}</Pill>
+        <Button
+          size="small"
+          color="inherit"
+          onClick={stop}
+          disabled={run.finished}
+        >
+          Mashqni yakunlash
+        </Button>
+      </div>
+      <div className="training-layout">
+        <div className="training-board-wrap">
+          <div className="board-players">
+            <span>
+              <span
+                className={
+                  run.puzzle?.color === "black" ? "black-dot" : "white-dot"
+                }
+              />
+              {run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi
+            </span>
+            <span>Vaziyat #{run.position}</span>
+          </div>
+          {!fen && run.starts_at && (
+            <div className="race-countdown">
+              <Icon name="Zap" size={45} />
+              <h2>Poyga boshlanmoqda…</h2>
+              <p>Barcha ishtirokchilar bir vaqtda boshlaydi.</p>
+            </div>
+          )}
+          {fen && (
+            <Board
+              fen={fen}
+              orientation={run.puzzle?.color}
+              disabled={
+                busy ||
+                run.puzzle_done ||
+                run.finished ||
+                (!!run.starts_at &&
+                  new Date(run.starts_at).getTime() > Date.now())
+              }
+              onMove={(uci) => action("move", { move: uci })}
+            />
+          )}
+          <div className="board-foot">
+            <span>
+              <Icon name="Shield" size={14} />
+              Yurishlar serverda tekshiriladi
+            </span>
+            <span>
+              {run.mode === "practice" ? "Reytingli mashq" : "Shaxsiy mashq"}
+            </span>
+          </div>
+        </div>
+        <aside className="training-panel">
+          <div className="training-panel-heading">
+            <span className="overline">{modeName(run.mode)}</span>
+            <Icon
+              name={modes.find((m) => m.key === run.mode)?.icon || "Target"}
+              size={28}
+            />
+          </div>
+          <div className="training-stat-main">
+            {run.expires_at ? (
+              <>
+                <span>QOLGAN VAQT</span>
+                <strong className={remaining <= 20 ? "time-low" : ""}>
+                  {Math.floor(remaining / 60)}:
+                  {String(remaining % 60).padStart(2, "0")}
+                </strong>
+              </>
+            ) : (
+              <>
+                <span>YECHILGAN PUZZLE</span>
+                <strong>
+                  {run.score}
+                  <small>ta</small>
+                </strong>
+              </>
+            )}
+          </div>
+          <div className="training-stats">
+            <div>
+              <strong>{run.score}</strong>
+              <span>To‘g‘ri</span>
+            </div>
+            <div>
+              <strong>{run.mistakes}</strong>
+              <span>Xato</span>
+            </div>
+            <div>
+              <strong>
+                {run.mode === "practice" ? run.rating : run.combo}
+              </strong>
+              <span>{run.mode === "practice" ? "Reyting" : "Combo"}</span>
+            </div>
+          </div>
+          <ErrorMessage message={moveError} />
+          {run.puzzle_done && !run.finished && (
+            <Alert
+              severity={run.correct === false ? "info" : "success"}
+              sx={{ my: 2 }}
+            >
+              {run.correct === false
+                ? "Bu vaziyatni keyin yana mashq qiling."
+                : "Yaxshi topdingiz! Yechim g‘oyasini eslab qoling."}
+            </Alert>
+          )}
+          {run.finished && (
+            <div className="run-finished">
+              <Icon name="Flag" size={30} />
+              <h2>Mashq yakunlandi.</h2>
+              <p>
+                {run.score} ta vaziyat yechildi. Har bir urinish yangi tajriba.
+              </p>
+              <Button variant="contained" fullWidth onClick={onRestart}>
+                Yana mashq qilish
+                <Icon name="RotateCcw" size={17} />
+              </Button>
+              <Button component={Link} to="/dashboard" fullWidth>
+                Natijalarimni ko‘rish
+              </Button>
+            </div>
+          )}
+          {run.solution && (
+            <div className="solution">
+              <span className="overline">YECHIMNI TUSHUNING</span>
+              <p>{run.solution.explanation}</p>
+              <div className="solution-moves">
+                <button
+                  className={step === 0 ? "active" : ""}
+                  onClick={() => setStep(0)}
+                  aria-label="Boshlang‘ich vaziyat"
+                >
+                  <Icon name="RotateCcw" size={14} />
+                </button>
+                {run.solution.san.map((m, i) => (
+                  <button
+                    className={step === i + 1 ? "active" : ""}
+                    onClick={() => setStep(i + 1)}
+                    key={i}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
+              <small className="muted">
+                Yurish ustiga bosib doskada ko‘ring.
+              </small>
+              {run.solution.source_url && (
+                <a
+                  className="source-link"
+                  href={run.solution.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Asl partiya · Lichess
+                  <Icon name="ExternalLink" size={13} />
+                </a>
+              )}
+            </div>
+          )}
+          {!run.finished && (
+            <div className="training-next">
+              {run.puzzle_done ? (
+                <Button
+                  variant="contained"
+                  fullWidth
+                  size="large"
+                  disabled={busy}
+                  onClick={() => action("next")}
+                >
+                  Keyingi puzzle
+                  <Icon name="ArrowRight" size={18} />
+                </Button>
+              ) : (
+                <>
+                  <h3>Eng kuchli davomni toping.</h3>
+                  <p className="muted">
+                    Avval raqibning tahdidini, keyin shoh berishlar va
+                    olishlarni tekshiring.
+                  </p>
+                  <Button
+                    fullWidth
+                    variant="outlined"
+                    disabled={busy}
+                    onClick={() => action("reveal")}
+                  >
+                    Yechimni ochish
+                  </Button>
+                  <small className="muted">
+                    Yechimni ochish muvaffaqiyatsiz urinish sifatida saqlanadi.
+                  </small>
+                </>
+              )}
+            </div>
+          )}
+        </aside>
+      </div>
+    </>
+  );
+}
+
+export default function PuzzlesPage() {
+  const [params, setParams] = useSearchParams();
+  const { ensureUser } = useSession();
+  const { data, loading, error } = useResource<TrainingCatalog>("/training/");
+  const [theme, setTheme] = useState(params.get("theme") || "all");
+  const [busy, setBusy] = useState(false);
+  const [startError, setStartError] = useState("");
+  const selected = modes.some((mode) => mode.key === params.get("mode"))
+    ? params.get("mode")!
+    : "practice";
+  const availableThemes = (
+    data?.themes || [{ key: "all", title: "Aralash", count: 0 }]
+  ).filter((t) => t.key === "all" || t.count > 0);
+  const activeTheme = availableThemes.some((item) => item.key === theme)
+    ? theme
+    : "all";
+  const runId = params.get("run");
+  const begin = async (mode: string) => {
+    setBusy(true);
+    setStartError("");
+    try {
+      await ensureUser();
+      const run = await post<Run>("/training/start/", {
+        mode,
+        theme: activeTheme,
+      });
+      setParams({ mode, run: run.id });
+    } catch (e) {
+      setStartError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (runId)
+    return (
+      <TrainingSession
+        key={runId}
+        id={runId}
+        onRestart={() => setParams({ mode: selected })}
+      />
+    );
+  return (
+    <>
+      <PageIntro
+        eyebrow="KUNDALIK MASHG‘ULOT"
+        title="Bir vaziyat. Ming imkoniyat."
+        description="Taktik ko‘rishni o‘stiring, hisoblashni mashq qiling va har bir xatodan yangi g‘oya toping."
+        action={
+          <div className="catalog-count">
+            <strong>{data?.total.toLocaleString() || "…"}</strong>
+            <span>saralangan puzzle</span>
+          </div>
+        }
+      />
+      <ErrorMessage message={error || startError} />
+      {loading && <Loading />}
+      <div className="puzzles-layout">
+        <div className="puzzle-modes">
+          {modes.map((mode) => (
+            <button
+              key={mode.key}
+              className={`puzzle-mode-option ${selected === mode.key ? "selected" : ""}`}
+              onClick={() => setParams({ mode: mode.key })}
+            >
+              <span className="mode-icon" style={{ background: mode.color }}>
+                <Icon name={mode.icon} size={25} />
+              </span>
+              <span>
+                <strong>{mode.title}</strong>
+                <small>{mode.subtitle}</small>
+              </span>
+              <Icon name="ChevronRight" size={18} />
+            </button>
+          ))}
+          <Link className="race-link" to="/puzzles/race">
+            <Icon name="Users" />
+            Do‘stlar bilan puzzle poygasi
+            <Icon name="ArrowUpRight" size={16} />
+          </Link>
+        </div>
+        <div className="puzzle-start-card">
+          <div
+            className="puzzle-start-art"
+            style={
+              {
+                "--card-accent": modes.find((m) => m.key === selected)?.color,
+              } as React.CSSProperties
+            }
+          >
+            <Icon
+              name={modes.find((m) => m.key === selected)?.icon || "Target"}
+              size={84}
+            />
+            <span />
+            <span />
+            <span />
+          </div>
+          <Pill>{modes.find((m) => m.key === selected)?.tag}</Pill>
+          <h2>{modeName(selected)}</h2>
+          <p>{modes.find((m) => m.key === selected)?.description}</p>
+          {selected !== "daily" && (
+            <div className="theme-select">
+              <label htmlFor="puzzle-theme">Mavzu</label>
+              <Select
+                id="puzzle-theme"
+                value={activeTheme}
+                onChange={(e) => setTheme(e.target.value)}
+                size="small"
+                fullWidth
+                inputProps={{ "aria-label": "Puzzle mavzusi" }}
+              >
+                {availableThemes.map((t) => (
+                  <MenuItem value={t.key} key={t.key}>
+                    {t.title} · {t.count}
+                  </MenuItem>
+                ))}
+              </Select>
+            </div>
+          )}
+          <Button
+            variant="contained"
+            size="large"
+            fullWidth
+            disabled={busy || !data?.total}
+            onClick={() => begin(selected)}
+          >
+            {busy ? "Tayyorlanmoqda…" : "Mashqni boshlash"}
+            <Icon name="ArrowUpRight" />
+          </Button>
+          <small className="muted">
+            Mehmon sifatida ham boshlashingiz mumkin. Natijalar profilingizda
+            saqlanadi.
+          </small>
+        </div>
+      </div>
+      <div className="info-callout">
+        <Icon name="Lightbulb" />
+        <p>
+          Tezlik — alohida mashq. Yangi mavzuni o‘rganayotganda avval vaqt
+          cheklanmagan rejimda g‘oyani tushunib oling.
+        </p>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,322 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { Button, MenuItem, Select } from "@mui/material";
+import { Icon } from "../../shared/Icon";
+import { PageIntro, ErrorMessage, SectionTitle, Pill } from "../../shared/ui";
+import { useSession } from "../../app/Session";
+import { useResource } from "../../shared/useResource";
+import { api, post } from "../../shared/api";
+import type { Game } from "./types";
+
+export default function PlayPage() {
+  const { user, ensureUser } = useSession();
+  const navigate = useNavigate();
+  const [mode, setMode] = useState("computer");
+  const [color, setColor] = useState("white");
+  const [level, setLevel] = useState(3);
+  const [minutes, setMinutes] = useState(10);
+  const [increment, setIncrement] = useState(5);
+  const [busy, setBusy] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [error, setError] = useState("");
+  const history = useResource<Game[]>(user ? "/games/" : null);
+  const config = { mode, color, level, minutes, increment };
+  useEffect(() => {
+    if (!waiting) return;
+    let cancelled = false;
+    const timer = window.setInterval(async () => {
+      try {
+        const data = await post<{ game: Game | null }>("/matchmaking/", {
+          minutes,
+          increment,
+        });
+        if (data.game && !cancelled) {
+          setWaiting(false);
+          navigate(`/play/${data.game.id}`);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError((e as Error).message);
+          setWaiting(false);
+        }
+      }
+    }, 2500);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [waiting, minutes, increment, navigate]);
+  const start = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      await ensureUser();
+      if (mode === "rated") {
+        const data = await post<{ game: Game | null }>("/matchmaking/", config);
+        if (data.game) navigate(`/play/${data.game.id}`);
+        else setWaiting(true);
+      } else {
+        const game = await post<Game>("/games/", config);
+        navigate(`/play/${game.id}`);
+      }
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <PageIntro
+        eyebrow="DOSKA SIZNI KUTYAPTI"
+        title="Endi sizning yurishingiz."
+        description="Bilimingizni partiyada sinang. Kompyuter bilan mashq qiling, do‘stingizni taklif eting yoki onlayn raqib izlang."
+        action={
+          <Button component={Link} to="/analysis" variant="outlined">
+            <Icon name="Focus" size={18} />
+            Tahlil doskasi
+          </Button>
+        }
+      />
+      <div className="play-setup">
+        <div className="play-mode-list">
+          {[
+            [
+              "computer",
+              "Kompyuter bilan",
+              "Stockfish bilan olti darajada mashq.",
+              "Sparkles",
+              "#dbe8ce",
+            ],
+            [
+              "friend",
+              "Do‘st bilan",
+              "Taklif havolasini ulashing va boshlang.",
+              "Users",
+              "#cddfe8",
+            ],
+            [
+              "rated",
+              "Raqib topish",
+              "Akkaunt bilan reytingli onlayn partiya.",
+              "Swords",
+              "#f1dcb9",
+            ],
+            [
+              "local",
+              "Bir doskada",
+              "Ikki kishi, bitta qurilma. Erkin mashq.",
+              "Grid2X2",
+              "#e9d7e2",
+            ],
+          ].map(([key, title, text, icon, bg]) => (
+            <button
+              className={`play-mode ${mode === key ? "selected" : ""}`}
+              key={key}
+              onClick={() => {
+                if (!waiting) setMode(key);
+              }}
+            >
+              <span style={{ background: bg }}>
+                <Icon name={icon} size={26} />
+              </span>
+              <div>
+                <strong>{title}</strong>
+                <small>{text}</small>
+              </div>
+              <Icon name="ChevronRight" size={17} />
+            </button>
+          ))}
+          <div className="play-extra">
+            <Link to="/tournaments">
+              <Icon name="Trophy" />
+              Turnirlar
+              <Icon name="ArrowUpRight" size={16} />
+            </Link>
+            <Link to="/games">
+              <Icon name="Grid2X2" />
+              O‘quv o‘yinlari
+              <Icon name="ArrowUpRight" size={16} />
+            </Link>
+          </div>
+        </div>
+        <section className="play-config panel">
+          <div className="play-config-art" aria-hidden="true">
+            ♞<span>♟</span>
+          </div>
+          <h2>
+            {mode === "computer"
+              ? "Munosib raqib, foydali mashq."
+              : mode === "friend"
+                ? "Do‘stlik — doskada ham."
+                : mode === "rated"
+                  ? "Yangi raqib. Yangi tajriba."
+                  : "Bir doska. Ikki fikr."}
+          </h2>
+          {mode === "computer" && (
+            <label className="field-label">
+              Kompyuter darajasi
+              <Select
+                inputProps={{ "aria-label": "Kompyuter darajasi" }}
+                fullWidth
+                size="small"
+                value={level}
+                disabled={busy || waiting}
+                onChange={(e) => setLevel(Number(e.target.value))}
+              >
+                {[
+                  [1, "1 · Boshlang‘ich"],
+                  [2, "2 · O‘rganayotgan"],
+                  [3, "3 · Havaskor"],
+                  [4, "4 · Tajribali"],
+                  [5, "5 · Kuchli"],
+                  [6, "6 · Eng kuchli"],
+                ].map(([value, title]) => (
+                  <MenuItem key={value} value={value}>
+                    {title}
+                  </MenuItem>
+                ))}
+              </Select>
+            </label>
+          )}
+          {mode !== "rated" && mode !== "local" && (
+            <div className="color-select" role="group" aria-label="Dona rangi">
+              {[
+                ["white", "♔", "Oq"],
+                ["random", "◐", "Tasodifiy"],
+                ["black", "♚", "Qora"],
+              ].map(([key, symbol, title]) => (
+                <button
+                  key={key}
+                  aria-pressed={color === key}
+                  disabled={busy || waiting}
+                  className={color === key ? "selected" : ""}
+                  onClick={() => setColor(key)}
+                >
+                  <span>{symbol}</span>
+                  {title}
+                </button>
+              ))}
+            </div>
+          )}
+          {mode !== "local" && (
+            <div className="time-select">
+              <label className="field-label">
+                Daqiqa
+                <Select
+                  inputProps={{ "aria-label": "Daqiqa" }}
+                  fullWidth
+                  size="small"
+                  value={minutes}
+                  disabled={busy || waiting}
+                  onChange={(e) => setMinutes(Number(e.target.value))}
+                >
+                  {[1, 3, 5, 10, 15, 30].map((n) => (
+                    <MenuItem key={n} value={n}>
+                      {n} daqiqa
+                    </MenuItem>
+                  ))}
+                </Select>
+              </label>
+              <label className="field-label">
+                Har yurishga
+                <Select
+                  inputProps={{ "aria-label": "Har yurishga" }}
+                  fullWidth
+                  size="small"
+                  value={increment}
+                  disabled={busy || waiting}
+                  onChange={(e) => setIncrement(Number(e.target.value))}
+                >
+                  {[0, 2, 3, 5, 10, 15].map((n) => (
+                    <MenuItem key={n} value={n}>
+                      +{n} soniya
+                    </MenuItem>
+                  ))}
+                </Select>
+              </label>
+            </div>
+          )}
+          <ErrorMessage message={error} />
+          {waiting ? (
+            <div className="match-waiting">
+              <span className="waiting-pulse" />
+              <strong>Raqib qidirilmoqda…</strong>
+              <p className="muted">
+                {minutes} + {increment} vaqt nazoratida. Boshqa o‘yinchi
+                qo‘shilgach partiya avtomatik ochiladi.
+              </p>
+              <Button
+                variant="outlined"
+                fullWidth
+                onClick={async () => {
+                  setWaiting(false);
+                  await api("/matchmaking/", { method: "DELETE" });
+                }}
+              >
+                Qidiruvni to‘xtatish
+              </Button>
+            </div>
+          ) : (
+            <Button
+              variant="contained"
+              size="large"
+              fullWidth
+              disabled={busy}
+              onClick={start}
+            >
+              {busy
+                ? "Doska tayyorlanmoqda…"
+                : mode === "friend"
+                  ? "Taklif yaratish"
+                  : mode === "rated"
+                    ? "Raqib qidirish"
+                    : "O‘yinni boshlash"}
+              <Icon name="ArrowUpRight" size={18} />
+            </Button>
+          )}
+          <small className="muted">
+            {mode === "computer"
+              ? "Darajalar mashq uchun. Ular FIDE yoki onlayn reytingga tenglashtirilmaydi."
+              : mode === "local"
+                ? "Bitta qurilmada navbat bilan yuring. Bu rejimda vaqt cheklanmaydi."
+                : "Yurishlar va vaqt server tomonidan boshqariladi."}
+          </small>
+        </section>
+      </div>
+      {history.data && history.data.length > 0 && (
+        <section className="home-section">
+          <SectionTitle title="So‘nggi partiyalaringiz" />
+          <div className="game-history">
+            {history.data.slice(0, 8).map((game) => (
+              <Link
+                className="game-history-row"
+                to={`/play/${game.id}`}
+                key={game.id}
+              >
+                <Icon name={game.mode === "computer" ? "Sparkles" : "Swords"} />
+                <div>
+                  <strong>
+                    {game.white.name} — {game.black.name}
+                  </strong>
+                  <small>
+                    {new Date(game.created_at).toLocaleDateString("uz-UZ")} ·{" "}
+                    {game.san.length} yarim yurish
+                  </small>
+                </div>
+                <Pill>
+                  {game.status === "finished"
+                    ? game.result
+                    : game.status === "waiting"
+                      ? "Taklif"
+                      : "Davom etmoqda"}
+                </Pill>
+                <Icon name="ArrowUpRight" size={16} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,59 @@
+from django.contrib import admin
+from django.urls import path
+
+from apps.academy import views as academy
+from apps.accounts import views as accounts
+from apps.archive import views as archive
+from apps.play import tournaments
+from apps.play import views as play
+from apps.training import drills, races
+from apps.training import views as training
+from common.health import health
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/health/", health),
+    path("api/session/", accounts.session_view),
+    path("api/session/guest/", accounts.guest),
+    path("api/auth/register/", accounts.register),
+    path("api/auth/login/", accounts.sign_in),
+    path("api/auth/logout/", accounts.sign_out),
+    path("api/preferences/", accounts.preferences),
+    path("api/curriculum/", academy.curriculum),
+    path("api/lessons/<slug:slug>/", academy.lesson_detail),
+    path("api/lessons/<slug:slug>/answer/", academy.lesson_answer),
+    path("api/lessons/<slug:slug>/review/", academy.lesson_review),
+    path("api/resources/", academy.resources),
+    path("api/bookmarks/", academy.bookmarks),
+    path("api/glossary/", academy.glossary),
+    path("api/dashboard/", academy.dashboard),
+    path("api/search/", academy.search),
+    path("api/training/", training.catalog),
+    path("api/training/start/", training.begin),
+    path("api/training/runs/<uuid:pk>/", training.run_detail),
+    path("api/training/runs/<uuid:pk>/move/", training.move),
+    path("api/training/runs/<uuid:pk>/next/", training.next_puzzle),
+    path("api/training/runs/<uuid:pk>/reveal/", training.reveal),
+    path("api/games/", play.games),
+    path("api/games/<uuid:pk>/", play.detail),
+    path("api/games/<uuid:pk>/join/", play.join),
+    path("api/games/<uuid:pk>/move/", play.move),
+    path("api/games/<uuid:pk>/action/", play.action),
+    path("api/games/<uuid:pk>/pgn/", play.pgn),
+    path("api/analysis/", play.analyze),
+    path("api/pgn/import/", play.import_pgn),
+    path("api/matchmaking/", play.matchmaking),
+    path("api/uzbekistan/", archive.overview),
+    path("api/uzbekistan/players/<slug:slug>/", archive.player_detail),
+    path("api/uzbekistan/events/<slug:slug>/", archive.event_detail),
+    path("api/uzbekistan/games/<slug:slug>/", archive.master_game),
+    path("api/races/", races.create),
+    path("api/races/<uuid:pk>/", races.detail),
+    path("api/races/<uuid:pk>/start/", races.start),
+    path("api/drills/", drills.drills),
+    path("api/drills/<uuid:pk>/", drills.drill_detail),
+    path("api/drills/<uuid:pk>/answer/", drills.drill_answer),
+    path("api/tournaments/", tournaments.collection),
+    path("api/tournaments/<uuid:pk>/", tournaments.detail),
+    path("api/tournaments/<uuid:pk>/advance/", tournaments.advance),
+]

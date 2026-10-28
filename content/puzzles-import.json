@@ -1,0 +1,8 @@
+{
+  "source": "https://database.lichess.org/lichess_db_puzzle.csv.zst",
+  "license": "CC0-1.0",
+  "imported_at": "2026-10-28T22:07:59.045428+00:00",
+  "count": 1800,
+  "selection": "400 <= rating <= 2400; popularity >= 50; legal line; bounded streamed prefix",
+  "format": "First source move is the opponent move and is applied before storing the playable position."
+}

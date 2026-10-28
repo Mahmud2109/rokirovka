@@ -1,0 +1,266 @@
+from datetime import timedelta
+
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from rest_framework.decorators import api_view
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+
+from common.api import member
+
+from .models import Bookmark, GlossaryTerm, Lesson, LessonProgress, Resource, Stage
+from .services import answer_lesson, review_lesson
+
+
+def lesson_summary(lesson):
+    return {
+        "slug": lesson.slug,
+        "title": lesson.title,
+        "summary": lesson.summary,
+        "minutes": lesson.minutes,
+        "order": lesson.order,
+        "stage": lesson.stage.slug,
+        "exercise_count": len(lesson.exercises),
+    }
+
+
+@api_view(["GET"])
+def curriculum(request):
+    progress = (
+        {p.lesson_id: p for p in LessonProgress.objects.filter(user=request.user)}
+        if request.user.is_authenticated
+        else {}
+    )
+    stages = []
+    for stage in Stage.objects.prefetch_related("lessons"):
+        lessons = []
+        for lesson in stage.lessons.filter(is_published=True):
+            p = progress.get(lesson.pk)
+            lessons.append(
+                {
+                    **lesson_summary(lesson),
+                    "completed": bool(p and p.completed_at),
+                    "solved_count": len(p.solved) if p else 0,
+                    "review_due": p.review_due if p else None,
+                }
+            )
+        stages.append(
+            {
+                "slug": stage.slug,
+                "title": stage.title,
+                "subtitle": stage.subtitle,
+                "description": stage.description,
+                "icon": stage.icon,
+                "color": stage.color,
+                "order": stage.order,
+                "objectives": stage.objectives,
+                "lessons": lessons,
+            }
+        )
+    return Response(stages)
+
+
+@api_view(["GET"])
+def lesson_detail(request, slug):
+    lesson = get_object_or_404(Lesson.objects.select_related("stage"), slug=slug, is_published=True)
+    p = (
+        LessonProgress.objects.filter(user=request.user, lesson=lesson).first()
+        if request.user.is_authenticated
+        else None
+    )
+    return Response(
+        {
+            **lesson_summary(lesson),
+            "stage_title": lesson.stage.title,
+            "sections": lesson.sections,
+            "sources": lesson.sources,
+            "exercises": [{k: v for k, v in e.items() if k not in ("moves",)} for e in lesson.exercises],
+            "progress": {
+                "solved": p.solved if p else [],
+                "completed": bool(p and p.completed_at),
+                "review_due": p.review_due if p else None,
+            },
+        }
+    )
+
+
+@api_view(["POST"])
+def lesson_answer(request, slug):
+    user = member(request)
+    lesson = get_object_or_404(Lesson, slug=slug, is_published=True)
+    return Response(
+        answer_lesson(user, lesson, request.data.get("exercise_id"), str(request.data.get("move", "")))
+    )
+
+
+@api_view(["POST"])
+def lesson_review(request, slug):
+    user = member(request)
+    lesson = get_object_or_404(Lesson, slug=slug, is_published=True)
+    answers = request.data.get("answers")
+    if not isinstance(answers, dict):
+        raise ValidationError("Javoblarni yuboring.")
+    return Response(review_lesson(user, lesson, answers))
+
+
+@api_view(["GET"])
+def resources(request):
+    saved = (
+        set(Bookmark.objects.filter(user=request.user, kind="resource").values_list("slug", flat=True))
+        if request.user.is_authenticated
+        else set()
+    )
+    return Response(
+        [
+            {
+                **{
+                    f: getattr(r, f)
+                    for f in [
+                        "slug",
+                        "kind",
+                        "title",
+                        "author",
+                        "description",
+                        "level",
+                        "topics",
+                        "language",
+                        "url",
+                        "sample_url",
+                        "color",
+                    ]
+                },
+                "saved": r.slug in saved,
+            }
+            for r in Resource.objects.all()
+        ]
+    )
+
+
+@api_view(["GET", "POST"])
+def bookmarks(request):
+    user = member(request)
+    if request.method == "GET":
+        return Response(list(Bookmark.objects.filter(user=user).values("kind", "slug")))
+    kind, slug = request.data.get("kind"), request.data.get("slug")
+    model = {"lesson": Lesson, "resource": Resource}.get(kind)
+    if not model or not model.objects.filter(slug=slug).exists():
+        raise ValidationError("Saqlanadigan material topilmadi.")
+    obj, created = Bookmark.objects.get_or_create(user=user, kind=kind, slug=slug)
+    if not created:
+        obj.delete()
+    return Response({"saved": created})
+
+
+@api_view(["GET"])
+def glossary(request):
+    return Response(
+        list(GlossaryTerm.objects.order_by("term").values("term", "english", "russian", "description"))
+    )
+
+
+@api_view(["GET"])
+def dashboard(request):
+    from apps.play.models import Game
+    from apps.training.models import DrillAttempt, PuzzleAttempt, TrainingRun
+
+    user = member(request)
+    today = timezone.localdate()
+    attempts = PuzzleAttempt.objects.filter(user=user)
+    completed = LessonProgress.objects.filter(user=user, completed_at__isnull=False)
+    games = Game.objects.filter(white=user) | Game.objects.filter(black=user)
+    finished_drills = DrillAttempt.objects.filter(user=user, finished=True)
+    activity = []
+    all_dates = set(attempts.values_list("created_at__date", flat=True)) | set(
+        completed.values_list("completed_at__date", flat=True)
+    )
+    all_dates |= set(finished_drills.values_list("created_at__date", flat=True))
+    all_dates |= {
+        day for day in games.filter(status="finished").values_list("ended_at__date", flat=True) if day
+    }
+    for offset in range(27, -1, -1):
+        day = today - timedelta(days=offset)
+        activity.append(
+            {
+                "date": str(day),
+                "puzzles": attempts.filter(created_at__date=day).count(),
+                "active": day in all_dates,
+            }
+        )
+    streak = 0
+    day = today if today in all_dates else today - timedelta(days=1)
+    while day in all_dates:
+        streak += 1
+        day -= timedelta(days=1)
+    recent = (
+        LessonProgress.objects.filter(user=user, completed_at__isnull=True, lesson__is_published=True)
+        .select_related("lesson__stage")
+        .order_by("-updated_at")
+        .first()
+    )
+    next_lesson = (
+        recent.lesson
+        if recent
+        else Lesson.objects.filter(is_published=True)
+        .exclude(pk__in=completed.values_list("lesson_id", flat=True))
+        .select_related("stage")
+        .first()
+    )
+    runs = TrainingRun.objects.filter(user=user)
+    history = [
+        {"mode": r.mode, "score": r.score, "mistakes": r.mistakes, "date": r.created_at}
+        for r in runs.order_by("-created_at")[:10]
+    ]
+    mistakes = list(
+        attempts.filter(solved=False)
+        .order_by("-created_at")
+        .values("puzzle__id", "puzzle__themes", "puzzle__rating", "created_at")[:20]
+    )
+    return Response(
+        {
+            "completed_lessons": completed.count(),
+            "total_lessons": Lesson.objects.filter(is_published=True).count(),
+            "puzzles_solved": attempts.filter(solved=True).count(),
+            "today_solved": attempts.filter(solved=True, created_at__date=today).count(),
+            "accuracy": round(100 * attempts.filter(solved=True).count() / attempts.count())
+            if attempts.exists()
+            else None,
+            "streak": streak,
+            "activity": activity,
+            "history": history,
+            "mistakes": mistakes,
+            "review_lessons": [
+                lesson_summary(p.lesson)
+                for p in completed.select_related("lesson__stage").filter(review_due__lte=timezone.now())
+            ],
+            "continue_lesson": lesson_summary(next_lesson) if next_lesson else None,
+            "games_played": games.filter(status="finished").count(),
+            "drills_played": DrillAttempt.objects.filter(user=user, finished=True).count(),
+            "storm_best": runs.filter(mode="storm").order_by("-score").values_list("score", flat=True).first()
+            or 0,
+        }
+    )
+
+
+@api_view(["GET"])
+def search(request):
+    query = request.query_params.get("q", "").strip()[:100]
+    if len(query) < 2:
+        return Response([])
+    from django.db.models import Q
+
+    from apps.archive.models import Event, Player
+
+    results = []
+    for lesson in Lesson.objects.filter(
+        Q(title__icontains=query) | Q(summary__icontains=query), is_published=True
+    )[:12]:
+        results.append({"title": lesson.title, "kind": "Dars", "url": f"/learn/{lesson.slug}"})
+    for book in Resource.objects.filter(Q(title__icontains=query) | Q(author__icontains=query))[:8]:
+        results.append({"title": book.title, "kind": "Kutubxona", "url": "/library"})
+    for player in Player.objects.filter(name__icontains=query)[:6]:
+        results.append(
+            {"title": player.name, "kind": "Shaxmatchi", "url": f"/uzbekistan/players/{player.slug}"}
+        )
+    for event in Event.objects.filter(title__icontains=query)[:6]:
+        results.append({"title": event.title, "kind": "Turnir", "url": f"/uzbekistan/events/{event.slug}"})
+    return Response(results)

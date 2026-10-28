@@ -1,0 +1,269 @@
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router";
+import { Alert, Button } from "@mui/material";
+import { Chess } from "chess.js";
+import { useResource } from "../../shared/useResource";
+import { ErrorMessage, Loading, Pill, ProgressBar } from "../../shared/ui";
+import { Icon } from "../../shared/Icon";
+import Board from "../../shared/Board";
+import { post } from "../../shared/api";
+import { useSession } from "../../app/Session";
+import type { Lesson } from "../../shared/types";
+
+export default function LessonPage() {
+  const { slug } = useParams();
+  const [params] = useSearchParams();
+  const review = params.has("review");
+  const { ensureUser } = useSession();
+  const {
+    data: lesson,
+    loading,
+    error,
+  } = useResource<Lesson>(`/lessons/${slug}/`);
+  const [index, setIndex] = useState(0);
+  const [fen, setFen] = useState("");
+  const [solved, setSolved] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState("");
+  const [correct, setCorrect] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [requestError, setRequestError] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [reviewSaved, setReviewSaved] = useState(false);
+  const exercise = lesson?.exercises[index];
+  useEffect(() => {
+    setIndex(0);
+    setSolved(review ? [] : lesson?.progress.solved || []);
+    setAnswers({});
+    setReviewSaved(false);
+  }, [lesson, review]);
+  useEffect(() => {
+    setFen(exercise?.fen || "");
+    setFeedback("");
+    setCorrect(null);
+    setRequestError("");
+  }, [exercise]);
+  const move = async (uci: string) => {
+    if (!lesson || !exercise || busy || correct) return;
+    setBusy(true);
+    setRequestError("");
+    try {
+      await ensureUser();
+      const data = await post<{
+        correct: boolean;
+        explanation: string;
+        solved: string[];
+        completed: boolean;
+      }>(`/lessons/${slug}/answer/`, { exercise_id: exercise.id, move: uci });
+      setCorrect(data.correct);
+      setFeedback(data.explanation);
+      if (data.correct) {
+        const game = new Chess(exercise.fen);
+        game.move({
+          from: uci.slice(0, 2),
+          to: uci.slice(2, 4),
+          promotion: uci[4],
+        });
+        setFen(game.fen());
+        setSolved((prev) => [...new Set([...prev, exercise.id])]);
+        setAnswers((prev) => ({ ...prev, [exercise.id]: uci }));
+      }
+    } catch (e) {
+      setRequestError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const saveReview = async () => {
+    setBusy(true);
+    try {
+      await post(`/lessons/${slug}/review/`, { answers });
+      setReviewSaved(true);
+    } catch (e) {
+      setRequestError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (loading) return <Loading count={2} />;
+  if (error || !lesson)
+    return <ErrorMessage message={error || "Dars topilmadi."} />;
+  const completed = solved.length === lesson.exercises.length;
+  return (
+    <>
+      <Link to={`/learn?stage=${lesson.stage}`} className="back-link">
+        <Icon name="ChevronLeft" size={16} />
+        {lesson.stage_title}
+      </Link>
+      <div className="lesson-layout">
+        <article className="lesson-article">
+          <div className="eyebrow">
+            <span />
+            {review
+              ? "TAKRORLASH"
+              : `DARS ${String(lesson.order).padStart(2, "0")}`}
+          </div>
+          <h1>{lesson.title}</h1>
+          <p className="article-lead">{lesson.summary}</p>
+          <div className="article-meta">
+            <span>
+              <Icon name="Clock3" size={15} />
+              {lesson.minutes} daqiqa
+            </span>
+            <span>
+              <Icon name="Target" size={15} />
+              {lesson.exercises.length} ta amaliy mashq
+            </span>
+            <span>Rokirovka darslari</span>
+          </div>
+          {lesson.sections.map((s, i) => (
+            <section key={s.title}>
+              <span className="article-section-number">0{i + 1}</span>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </section>
+          ))}
+          <div className="article-note">
+            <Icon name="Lightbulb" />
+            <p>
+              Donani bosib, keyin manzilni bosing yoki doskada sudrab yuring.
+              Doskaga o‘ng tugma bilan chiziqlar chizib fikringizni
+              tekshirishingiz mumkin.
+            </p>
+          </div>
+          <div className="sources">
+            <span className="overline">QO‘SHIMCHA O‘RGANISH</span>
+            {lesson.sources.map((s) => (
+              <a href={s.url} target="_blank" rel="noreferrer" key={s.url}>
+                {s.title}
+                <Icon name="ExternalLink" size={14} />
+              </a>
+            ))}
+            <small>Matn va o‘quv pozitsiyalari Rokirovka uchun tuzilgan.</small>
+          </div>
+        </article>
+        <aside className="exercise-panel">
+          <div className="exercise-heading">
+            <Pill>
+              <Icon name="Target" size={14} />
+              Doskada sinab ko‘ring
+            </Pill>
+            <span>
+              {index + 1} / {lesson.exercises.length}
+            </span>
+          </div>
+          {exercise && (
+            <>
+              <h3>{exercise.prompt}</h3>
+              <div className="turn-label">
+                <span
+                  className={
+                    exercise.fen.split(" ")[1] === "w"
+                      ? "white-dot"
+                      : "black-dot"
+                  }
+                />
+                {exercise.fen.split(" ")[1] === "w" ? "Oq" : "Qora"} yuradi
+              </div>
+              {fen && (
+                <Board
+                  fen={fen}
+                  orientation={
+                    exercise.fen.split(" ")[1] === "w" ? "white" : "black"
+                  }
+                  onMove={move}
+                  disabled={busy || correct === true}
+                />
+              )}
+              <ErrorMessage message={requestError} />
+              {feedback && (
+                <Alert severity={correct ? "success" : "info"} sx={{ mt: 2 }}>
+                  {feedback}
+                </Alert>
+              )}
+              <div className="exercise-controls">
+                <Button
+                  size="small"
+                  onClick={() => {
+                    setFen(exercise.fen);
+                    setCorrect(null);
+                    setFeedback("");
+                  }}
+                  startIcon={<Icon name="RotateCcw" size={16} />}
+                >
+                  Qayta urinish
+                </Button>
+                <Button
+                  size="small"
+                  onClick={() => {
+                    setFeedback(exercise.hint);
+                    setCorrect(false);
+                  }}
+                  startIcon={<Icon name="Lightbulb" size={16} />}
+                >
+                  Ishora
+                </Button>
+              </div>
+              <div className="exercise-progress">
+                <span>
+                  {solved.length} / {lesson.exercises.length} mashq bajarildi
+                </span>
+                <ProgressBar
+                  value={(solved.length / lesson.exercises.length) * 100}
+                />
+              </div>
+              {index < lesson.exercises.length - 1 && (
+                <Button
+                  variant="contained"
+                  fullWidth
+                  onClick={() => setIndex((i) => i + 1)}
+                  disabled={!solved.includes(exercise.id)}
+                >
+                  Keyingi mashq
+                  <Icon name="ArrowRight" size={17} />
+                </Button>
+              )}
+              {completed && (
+                <div className="lesson-success">
+                  <Icon name="CheckCircle2" size={28} />
+                  <strong>
+                    {reviewSaved
+                      ? "Takrorlash saqlandi!"
+                      : "Dars mashqlari bajarildi!"}
+                  </strong>
+                  <p>
+                    {reviewSaved
+                      ? "Navbatdagi takrorlash profilingizda ko‘rinadi."
+                      : "G‘oyani tushundingiz va doskada qo‘lladingiz."}
+                  </p>
+                  {review && !reviewSaved ? (
+                    <Button
+                      fullWidth
+                      variant="contained"
+                      onClick={saveReview}
+                      disabled={
+                        busy ||
+                        Object.keys(answers).length !== lesson.exercises.length
+                      }
+                    >
+                      Takrorlashni saqlash
+                    </Button>
+                  ) : (
+                    <Button
+                      component={Link}
+                      to="/learn"
+                      fullWidth
+                      variant="contained"
+                    >
+                      Yo‘l xaritasiga qaytish
+                      <Icon name="ArrowRight" size={17} />
+                    </Button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </aside>
+      </div>
+    </>
+  );
+}

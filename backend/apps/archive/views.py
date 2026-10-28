@@ -1,0 +1,129 @@
+from django.shortcuts import get_object_or_404
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+from apps.play.services import parse_pgn
+
+from .models import Event, MasterGame, Player, Season
+
+
+def player_data(player):
+    rating = player.ratings.order_by("-period").first()
+    return {
+        "slug": player.slug,
+        "name": player.name,
+        "title": player.title,
+        "born": player.born,
+        "bio": player.bio,
+        "color": player.color,
+        "fide_id": player.fide_id,
+        "fide_url": f"https://ratings.fide.com/profile/{player.fide_id}",
+        "rating": {
+            "period": rating.period,
+            "standard": rating.standard,
+            "rapid": rating.rapid,
+            "blitz": rating.blitz,
+            "source_url": rating.source_url,
+        }
+        if rating
+        else None,
+    }
+
+
+def event_data(event):
+    return {
+        "slug": event.slug,
+        "title": event.title,
+        "kind": event.kind,
+        "location": event.location,
+        "start_date": event.start_date,
+        "end_date": event.end_date,
+        "summary": event.summary,
+        "source_url": event.source_url,
+        "verification": event.verification,
+        "checked_on": event.checked_on,
+        "results": [
+            {
+                "name": r.player.name if r.player else r.team,
+                "player_slug": r.player.slug if r.player else None,
+                "rank": r.rank,
+                "score": r.score,
+                "award": r.award,
+                "category": r.category,
+                "source_url": r.source_url,
+            }
+            for r in event.results.select_related("player")
+        ],
+    }
+
+
+def game_data(game, include_moves=False):
+    data = {
+        "slug": game.slug,
+        "white": game.white,
+        "black": game.black,
+        "date": game.date,
+        "result": game.result,
+        "summary": game.summary,
+        "source_url": game.source_url,
+        "event_title": game.event.title if game.event else "",
+    }
+    if include_moves:
+        data.update(parse_pgn(game.pgn))
+        data["pgn"] = game.pgn
+    return data
+
+
+@api_view(["GET"])
+def overview(request):
+    return Response(
+        {
+            "players": [player_data(p) for p in Player.objects.prefetch_related("ratings")],
+            "seasons": [
+                {
+                    "slug": s.slug,
+                    "title": s.title,
+                    "year": s.year,
+                    "description": s.description,
+                    "events": [event_data(e) for e in s.events.prefetch_related("results__player")],
+                }
+                for s in Season.objects.all()
+            ],
+            "games": [
+                game_data(g) for g in MasterGame.objects.select_related("event").order_by("-date")[:12]
+            ],
+        }
+    )
+
+
+@api_view(["GET"])
+def player_detail(request, slug):
+    player = get_object_or_404(Player, slug=slug)
+    data = player_data(player)
+    data["history"] = list(player.ratings.values("period", "standard", "rapid", "blitz", "source_url"))
+    data["results"] = [
+        {
+            "event": r.event.title,
+            "event_slug": r.event.slug,
+            "date": r.event.end_date,
+            "rank": r.rank,
+            "score": r.score,
+            "award": r.award,
+            "category": r.category,
+            "source_url": r.source_url,
+        }
+        for r in player.results.select_related("event")
+    ]
+    data["games"] = [game_data(g) for g in player.games.select_related("event").order_by("-date")]
+    return Response(data)
+
+
+@api_view(["GET"])
+def event_detail(request, slug):
+    event = get_object_or_404(Event, slug=slug)
+    return Response({**event_data(event), "games": [game_data(g) for g in event.games.all()]})
+
+
+@api_view(["GET"])
+def master_game(request, slug):
+    return Response(game_data(get_object_or_404(MasterGame.objects.select_related("event"), slug=slug), True))

@@ -1,0 +1,223 @@
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Chessboard } from "react-chessboard";
+import { Chess, type Square } from "chess.js";
+import { Dialog, DialogContent, DialogTitle, Button } from "@mui/material";
+
+interface Props {
+  fen: string;
+  orientation?: "white" | "black";
+  onMove?: (uci: string) => void | Promise<void>;
+  disabled?: boolean;
+  highlighted?: string[];
+  onSquare?: (square: string) => void;
+  hidePieces?: boolean;
+  label?: string;
+}
+export default function Board({
+  fen,
+  orientation = "white",
+  onMove,
+  disabled = false,
+  highlighted = [],
+  onSquare,
+  hidePieces = false,
+  label = "Shaxmat doskasi",
+}: Props) {
+  const id = useId();
+  const container = useRef<HTMLDivElement>(null);
+  const [focusedSquare, setFocusedSquare] = useState("a1");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [promotion, setPromotion] = useState<{
+    from: string;
+    to: string;
+  } | null>(null);
+  const game = useMemo(() => {
+    try {
+      return new Chess(fen);
+    } catch {
+      return new Chess();
+    }
+  }, [fen]);
+  useEffect(() => {
+    setSelected(null);
+    setPromotion(null);
+  }, [fen]);
+  useEffect(() => {
+    // The board library's draggable pieces are also focusable. Use one roving
+    // square focus target and keep pointer drag behavior on those pieces.
+    container.current
+      ?.querySelectorAll<HTMLElement>(
+        '[data-board-cell] button, [data-board-cell] [role="button"]',
+      )
+      .forEach((el) => {
+        el.tabIndex = -1;
+        el.setAttribute("aria-hidden", "true");
+      });
+  }, [fen, hidePieces, disabled]);
+  const styles: Record<string, React.CSSProperties> = {};
+  for (const s of highlighted)
+    styles[s] = { backgroundColor: "rgba(237, 193, 93, .6)" };
+  if (selected) {
+    styles[selected] = { backgroundColor: "rgba(198, 216, 82, .65)" };
+    for (const m of game.moves({ square: selected as Square, verbose: true }))
+      styles[m.to] = {
+        backgroundImage:
+          "radial-gradient(circle, rgba(18,40,29,.24) 20%, transparent 24%)",
+      };
+  }
+  const tryMove = (from: string, to: string) => {
+    if (disabled || !onMove) return false;
+    const choices = game
+      .moves({ square: from as Square, verbose: true })
+      .filter((m) => m.to === to);
+    if (!choices.length) {
+      setSelected(null);
+      return false;
+    }
+    if (choices.some((m) => m.promotion)) {
+      setPromotion({ from, to });
+      return false;
+    }
+    setSelected(null);
+    void onMove(from + to);
+    return false;
+  };
+  const clickSquare = (square: string) => {
+    if (disabled) return;
+    if (onSquare) {
+      onSquare(square);
+      return;
+    }
+    if (selected && selected !== square) {
+      const possible = game
+        .moves({ square: selected as Square, verbose: true })
+        .some((m) => m.to === square);
+      if (possible) {
+        tryMove(selected, square);
+        return;
+      }
+    }
+    const piece = game.get(square as Square);
+    setSelected(piece?.color === game.turn() ? square : null);
+  };
+  const keyboardSquare = (event: React.KeyboardEvent, square: string) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      event.stopPropagation();
+      clickSquare(square);
+      return;
+    }
+    const direction = orientation === "white" ? 1 : -1;
+    const delta: Record<string, [number, number]> = {
+      ArrowLeft: [-direction, 0],
+      ArrowRight: [direction, 0],
+      ArrowUp: [0, direction],
+      ArrowDown: [0, -direction],
+    };
+    if (!delta[event.key]) return;
+    event.preventDefault();
+    const [dx, dy] = delta[event.key];
+    const file = Math.max(0, Math.min(7, square.charCodeAt(0) - 97 + dx));
+    const rank = Math.max(1, Math.min(8, Number(square[1]) + dy));
+    const target = String.fromCharCode(97 + file) + rank;
+    setFocusedSquare(target);
+    container.current
+      ?.querySelector<HTMLElement>(`[data-board-cell="${target}"]`)
+      ?.focus();
+  };
+  return (
+    <div className="chessboard" aria-label={label} ref={container}>
+      <Chessboard
+        options={{
+          id: `board-${id}`,
+          position: hidePieces ? "8/8/8/8/8/8/8/8" : fen,
+          boardOrientation: orientation,
+          allowDragging: !disabled && !!onMove,
+          allowDrawingArrows: true,
+          animationDurationInMs:
+            onSquare ||
+            hidePieces ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? 0
+              : 160,
+          darkSquareStyle: { backgroundColor: "#789780" },
+          lightSquareStyle: { backgroundColor: "#eef0dc" },
+          darkSquareNotationStyle: { color: "#eef0dc", fontSize: 11 },
+          lightSquareNotationStyle: { color: "#45614b", fontSize: 11 },
+          boardStyle: { borderRadius: 6, overflow: "hidden" },
+          squareStyles: styles,
+          squareRenderer: ({ square, piece, children }) => {
+            const names: Record<string, string> = {
+              p: "piyoda",
+              n: "ot",
+              b: "fil",
+              r: "rux",
+              q: "farzin",
+              k: "shoh",
+            };
+            const code = hidePieces ? "" : piece?.pieceType || "";
+            const description = code
+              ? `${code[0] === "w" ? "oq" : "qora"} ${names[code.slice(-1).toLowerCase()] || "dona"}`
+              : "bo‘sh";
+            return (
+              <div
+                className="board-cell"
+                data-board-cell={square}
+                role="button"
+                aria-label={`${square}: ${description}`}
+                aria-disabled={disabled || (!onMove && !onSquare)}
+                aria-pressed={selected === square}
+                tabIndex={focusedSquare === square ? 0 : -1}
+                onFocus={() => setFocusedSquare(square)}
+                onKeyDown={(event) => keyboardSquare(event, square)}
+                style={{ ...styles[square] }}
+              >
+                <div
+                  className="board-cell-piece"
+                  style={{ pointerEvents: onSquare ? "none" : undefined }}
+                >
+                  {hidePieces ? null : children}
+                </div>
+              </div>
+            );
+          },
+          onPieceDrop: ({ sourceSquare, targetSquare }) =>
+            targetSquare ? tryMove(sourceSquare, targetSquare) : false,
+          onSquareClick: ({ square }) => clickSquare(square),
+        }}
+      />
+      <Dialog
+        open={!!promotion}
+        onClose={() => setPromotion(null)}
+        aria-labelledby="promotion-title"
+      >
+        <DialogTitle id="promotion-title">
+          Piyodani qaysi donaga aylantirasiz?
+        </DialogTitle>
+        <DialogContent>
+          <div className="promotion-options">
+            {[
+              ["q", "Farzin", "♕"],
+              ["r", "Rux", "♖"],
+              ["b", "Fil", "♗"],
+              ["n", "Ot", "♘"],
+            ].map(([piece, title, symbol]) => (
+              <Button
+                key={piece}
+                aria-label={title}
+                onClick={() => {
+                  if (promotion)
+                    void onMove?.(promotion.from + promotion.to + piece);
+                  setPromotion(null);
+                }}
+              >
+                <span>{symbol}</span>
+                {title}
+              </Button>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

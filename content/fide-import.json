@@ -1,0 +1,38 @@
+[
+  {
+    "player": "abdusattorov",
+    "fide_id": "14204118",
+    "source": "https://ratings.fide.com/profile/14204118",
+    "latest_period": "2026-10-01"
+  },
+  {
+    "player": "sindarov",
+    "fide_id": "14205483",
+    "source": "https://ratings.fide.com/profile/14205483",
+    "latest_period": "2026-10-01"
+  },
+  {
+    "player": "yakubboev",
+    "fide_id": "14203987",
+    "source": "https://ratings.fide.com/profile/14203987",
+    "latest_period": "2026-10-01"
+  },
+  {
+    "player": "vokhidov",
+    "fide_id": "14204223",
+    "source": "https://ratings.fide.com/profile/14204223",
+    "latest_period": "2026-10-01"
+  },
+  {
+    "player": "khamdamova",
+    "fide_id": "14210444",
+    "source": "https://ratings.fide.com/profile/14210444",
+    "latest_period": "2026-10-01"
+  },
+  {
+    "player": "kasimdzhanov",
+    "fide_id": "14200244",
+    "source": "https://ratings.fide.com/profile/14200244",
+    "latest_period": "2026-10-01"
+  }
+]
