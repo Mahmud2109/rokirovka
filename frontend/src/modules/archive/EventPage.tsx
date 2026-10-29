@@ -20,6 +20,7 @@ import { Icon } from "../../shared/Icon";
 import { dateLabel, MasterGameRow } from "./UzbekistanPage";
 import type { Event } from "./types";
 import { DataTable } from "../../shared/DataTable";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 export default function EventPage() {
   const { slug } = useParams();
@@ -29,6 +30,7 @@ export default function EventPage() {
     error,
     reload,
   } = useResource<Event>(`/uzbekistan/events/${slug}/`);
+  usePageTitle(event?.title);
   if (loading) return <Loading />;
   if (error || !event)
     return (
@@ -36,7 +38,10 @@ export default function EventPage() {
     );
   return (
     <>
-      <Link to="/uzbekistan" className="back-link">
+      <Link
+        to={`/uzbekistan?season=${event.start_date.slice(0, 4)}#seasons`}
+        className="back-link"
+      >
         <Icon name="ChevronLeft" size={16} />
         Mavsumlar arxivi
       </Link>
@@ -52,7 +57,7 @@ export default function EventPage() {
             rel="noreferrer"
             variant="outlined"
           >
-            Rasmiy manba
+            Natijalar manbasi
             <Icon name="ExternalLink" size={16} />
           </Button>
         }
@@ -79,6 +84,7 @@ export default function EventPage() {
               <TableCell>O‘rin</TableCell>
               <TableCell>Ishtirokchi / jamoa</TableCell>
               <TableCell>Yo‘nalish</TableCell>
+              <TableCell>Ochko / hisob</TableCell>
               <TableCell>Natija</TableCell>
               <TableCell>Manba</TableCell>
             </TableRow>
@@ -101,8 +107,11 @@ export default function EventPage() {
                   )}
                 </TableCell>
                 <TableCell>{result.category}</TableCell>
+                <TableCell className="event-result-score">
+                  {result.score || "—"}
+                </TableCell>
                 <TableCell>
-                  <Pill>{result.award || result.score || "—"}</Pill>
+                  {result.award ? <Pill>{result.award}</Pill> : "—"}
                 </TableCell>
                 <TableCell>
                   <a
@@ -132,8 +141,8 @@ export default function EventPage() {
       <div className="info-callout">
         <Icon name="Shield" />
         <p>
-          Arxivda rasmiy manbada tasdiqlangan tanlangan natijalar keltirilgan.
-          Individual va jamoaviy natijalar o‘z yo‘nalishi bilan belgilanadi.
+          Tanlangan O‘zbekiston natijalari keltirilgan. Jamoaviy ochkolar,
+          individual ochkolar va tay-brek hisobi alohida belgilangan.
         </p>
       </div>
     </>

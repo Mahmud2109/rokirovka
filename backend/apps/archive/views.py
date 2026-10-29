@@ -13,7 +13,7 @@ from .ratings import REFRESH_SECONDS, get_rating_list, source_url
 
 
 def player_data(player):
-    rating = player.ratings.order_by("-period").first()
+    rating = max(player.ratings.all(), key=lambda item: item.period, default=None)
     return {
         "slug": player.slug,
         "name": player.name,
@@ -58,7 +58,7 @@ def event_data(event):
                 "category": r.category,
                 "source_url": r.source_url,
             }
-            for r in event.results.select_related("player")
+            for r in event.results.all()
         ],
     }
 
@@ -98,9 +98,9 @@ def overview(request):
                     "title": s.title,
                     "year": s.year,
                     "description": s.description,
-                    "events": [event_data(e) for e in s.events.prefetch_related("results__player")],
+                    "events": [event_data(e) for e in s.events.all()],
                 }
-                for s in Season.objects.all()
+                for s in Season.objects.prefetch_related("events__results__player")
             ],
             "games": [
                 game_data(g)
@@ -117,7 +117,7 @@ def overview(request):
 
 @api_view(["GET"])
 def player_detail(request, slug):
-    player = get_object_or_404(Player, slug=slug)
+    player = get_object_or_404(Player.objects.prefetch_related("ratings"), slug=slug)
     data = player_data(player)
     data["history"] = list(player.ratings.values("period", "standard", "rapid", "blitz", "source_url"))
     data["results"] = [
@@ -131,7 +131,7 @@ def player_detail(request, slug):
             "category": r.category,
             "source_url": r.source_url,
         }
-        for r in player.results.select_related("event")
+        for r in player.results.select_related("event").order_by("-event__end_date", "category", "rank")
     ]
     data["games"] = [
         game_data(g)
@@ -142,7 +142,9 @@ def player_detail(request, slug):
 
 @api_view(["GET"])
 def event_detail(request, slug):
-    event = get_object_or_404(Event, slug=slug)
+    event = get_object_or_404(
+        Event.objects.prefetch_related("results__player", "games__event", "games__players"), slug=slug
+    )
     return Response({**event_data(event), "games": [game_data(g) for g in event.games.all()]})
 
 

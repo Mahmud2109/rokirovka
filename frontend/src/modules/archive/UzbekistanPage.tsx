@@ -15,6 +15,7 @@ import { Icon } from "../../shared/Icon";
 import type { Archive, MasterGame, Player } from "./types";
 import { PlayerPhoto } from "./PlayerPhoto";
 import { gameYear, masterGameLink } from "./master-games";
+import { filterCompetitionSeasons } from "./competitions";
 import {
   disciplines,
   ratingNumber,
@@ -97,6 +98,31 @@ export default function UzbekistanPage() {
     ? requested
     : "all";
   const query = params.get("q") || "";
+  const eventQuery = params.get("eventq") || "";
+  const eventKinds = [
+    ...new Set(
+      data?.seasons.flatMap((season) =>
+        season.events.map((event) => event.kind),
+      ),
+    ),
+  ];
+  const requestedKind = params.get("kind") || "all";
+  const eventKind = eventKinds.includes(requestedKind) ? requestedKind : "all";
+  const seasons = filterCompetitionSeasons(data?.seasons || [], {
+    year,
+    kind: eventKind,
+    query: eventQuery,
+  });
+  const eventCount = seasons.reduce(
+    (total, season) => total + season.events.length,
+    0,
+  );
+  const resultCount = seasons.reduce(
+    (total, season) =>
+      total +
+      season.events.reduce((sum, event) => sum + event.results.length, 0),
+    0,
+  );
   const discipline = validDiscipline(params.get("discipline"));
   const sort = params.get("sort") === "name" ? "name" : "rating";
   const players =
@@ -113,7 +139,7 @@ export default function UzbekistanPage() {
   const setFilter = (key: string, value: string) => {
     const next = new URLSearchParams(params);
     next.set(key, value);
-    setParams(next);
+    setParams(next, { preventScrollReset: true });
   };
   const period = data?.players
     .flatMap((player) => (player.rating ? [player.rating.period] : []))
@@ -123,7 +149,7 @@ export default function UzbekistanPage() {
     const next = new URLSearchParams(params);
     if (value === "all") next.delete("season");
     else next.set("season", value);
-    setParams(next);
+    setParams(next, { preventScrollReset: true });
   };
   return (
     <>
@@ -214,7 +240,40 @@ export default function UzbekistanPage() {
         />
       )}
       <section className="home-section" id="seasons">
-        <SectionTitle title="Mavsumlar va natijalar" />
+        <div className="archive-season-heading">
+          <SectionTitle title="Mavsumlar va natijalar" />
+          {data && (
+            <span role="status" aria-live="polite">
+              {eventCount} musobaqa · {resultCount} natija
+            </span>
+          )}
+        </div>
+        <div className="archive-event-toolbar">
+          <SearchField
+            label="Turnir yoki shaxmatchini topish"
+            value={eventQuery}
+            onChange={(value) => {
+              const next = new URLSearchParams(params);
+              if (value) next.set("eventq", value);
+              else next.delete("eventq");
+              setParams(next, { replace: true, preventScrollReset: true });
+            }}
+          />
+          <TextField
+            select
+            label="Musobaqa turi"
+            size="small"
+            value={eventKind}
+            onChange={(event) => setFilter("kind", event.target.value)}
+          >
+            <MenuItem value="all">Barcha musobaqalar</MenuItem>
+            {eventKinds.map((kind) => (
+              <MenuItem key={kind} value={kind}>
+                {kind}
+              </MenuItem>
+            ))}
+          </TextField>
+        </div>
         <div className="filter-row">
           <Button
             variant={year === "all" ? "contained" : "text"}
@@ -234,66 +293,75 @@ export default function UzbekistanPage() {
             </Button>
           ))}
         </div>
-        {data?.seasons
-          .filter((s) => year === "all" || year === s.slug)
-          .map((season) => (
-            <div className="archive-season" key={season.slug}>
-              <div className="season-year">
-                <strong>{season.year}</strong>
-                <span>MAVSUMI</span>
-              </div>
-              <div className="event-list">
-                {season.events.map((event) => (
-                  <Paper
-                    component={Link}
-                    className="event-card"
-                    to={`/uzbekistan/events/${event.slug}`}
-                    key={event.slug}
-                  >
-                    <div className="event-date">
-                      <strong>
-                        {months[
-                          new Date(
-                            event.start_date + "T12:00:00Z",
-                          ).getUTCMonth()
-                        ].slice(0, 3)}
-                      </strong>
-                      <span>
-                        {event.start_date.slice(5, 7) ===
-                        event.end_date.slice(5, 7)
-                          ? event.start_date.slice(8) +
-                            " — " +
-                            event.end_date.slice(8)
-                          : event.start_date.slice(8) +
-                            " " +
-                            months[
-                              Number(event.start_date.slice(5, 7)) - 1
-                            ].slice(0, 3) +
-                            " — " +
-                            event.end_date.slice(8) +
-                            " " +
-                            months[
-                              Number(event.end_date.slice(5, 7)) - 1
-                            ].slice(0, 3)}
-                      </span>
-                    </div>
-                    <div className="event-copy">
-                      <div>
-                        <Pill>{event.kind}</Pill>
-                      </div>
-                      <h3>{event.title}</h3>
-                      <p>{event.summary}</p>
-                      <span className="event-location">
-                        <Icon name="Flag" size={13} />
-                        {event.location}
-                      </span>
-                    </div>
-                    <Icon name="ArrowUpRight" size={19} />
-                  </Paper>
-                ))}
-              </div>
+        {seasons.map((season) => (
+          <div className="archive-season" key={season.slug}>
+            <div className="season-year">
+              <strong>{season.year}</strong>
+              <span>MAVSUMI</span>
             </div>
-          ))}
+            <div className="event-list">
+              {season.events.map((event) => (
+                <Paper
+                  component={Link}
+                  className="event-card"
+                  to={`/uzbekistan/events/${event.slug}`}
+                  key={event.slug}
+                >
+                  <div className="event-date">
+                    <strong>
+                      {months[
+                        new Date(event.start_date + "T12:00:00Z").getUTCMonth()
+                      ].slice(0, 3)}
+                    </strong>
+                    <span>
+                      {event.start_date.slice(5, 7) ===
+                      event.end_date.slice(5, 7)
+                        ? event.start_date.slice(8) +
+                          " — " +
+                          event.end_date.slice(8)
+                        : event.start_date.slice(8) +
+                          " " +
+                          months[
+                            Number(event.start_date.slice(5, 7)) - 1
+                          ].slice(0, 3) +
+                          " — " +
+                          event.end_date.slice(8) +
+                          " " +
+                          months[Number(event.end_date.slice(5, 7)) - 1].slice(
+                            0,
+                            3,
+                          )}
+                    </span>
+                  </div>
+                  <div className="event-copy">
+                    <div>
+                      <Pill>{event.kind}</Pill>
+                    </div>
+                    <h3>{event.title}</h3>
+                    <p>{event.summary}</p>
+                    <span className="event-location">
+                      <Icon name="Flag" size={13} />
+                      {event.location}
+                    </span>
+                  </div>
+                  <Icon name="ArrowUpRight" size={19} />
+                </Paper>
+              ))}
+            </div>
+          </div>
+        ))}
+        {data && eventCount === 0 && (
+          <Empty
+            title="Musobaqa topilmadi"
+            text="Boshqa yil yoki musobaqa turini tanlang, yoxud qidiruvni tozalang."
+            action="Barcha musobaqalar"
+            onAction={() => {
+              const next = new URLSearchParams(params);
+              for (const key of ["season", "kind", "eventq"]) next.delete(key);
+              setParams(next, { preventScrollReset: true });
+            }}
+          />
+        )}
       </section>
       {(data?.games.length || 0) > 0 && (
         <section className="home-section" id="master-games">
