@@ -1,14 +1,23 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Button, MenuItem, Select, Paper, ButtonBase } from "@mui/material";
-import { PageIntro, ErrorMessage, Loading, Pill } from "../../shared/ui";
+import {
+  Button,
+  MenuItem,
+  TextField,
+  Paper,
+  Typography,
+  List,
+  ListItem,
+} from "@mui/material";
+import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
 import { post } from "../../shared/api";
-import type { Run, TrainingCatalog } from "../../shared/types";
+import type { Dashboard, Run, TrainingCatalog } from "../../shared/types";
 import { trainingName as modeName } from "../../shared/training";
 import { TrainingSession } from "./TrainingSession";
+import { SetupModePicker } from "../../shared/SetupModePicker";
 
 const modes = [
   {
@@ -62,9 +71,40 @@ const modes = [
     tag: "TAKRORLASH",
   },
 ];
+const modeFacts: Record<string, string[][]> = {
+  practice: [
+    ["Target", "Shaxsiy reyting"],
+    ["Clock3", "Vaqtsiz"],
+  ],
+  storm: [
+    ["Clock3", "3 daqiqa"],
+    ["X", "Xato −10 s"],
+    ["ArrowRight", "Avtomatik davom"],
+  ],
+  streak: [
+    ["Flame", "Birinchi xatogacha"],
+    ["Clock3", "Vaqtsiz"],
+  ],
+  daily: [
+    ["Sun", "Kuniga bitta"],
+    ["Users", "Barchaga bir xil"],
+  ],
+  review: [
+    ["RotateCcw", "Oldingi xatolar"],
+    ["Clock3", "Vaqtsiz"],
+  ],
+};
+const topicDetails: Record<string, string[]> = {
+  mateIn1: ["Crown", "Bir yurishda yakuniy zarba"],
+  fork: ["Swords", "Bir yurish bilan ikki nishon"],
+  pin: ["LockKeyhole", "Harakati cheklangan dona"],
+  hangingPiece: ["Shield", "Himoyasiz donani toping"],
+  endgame: ["Flag", "Kam dona bilan aniq o‘yin"],
+  promotion: ["ArrowUp", "Piyodani oxirgi qatorga olib boring"],
+};
 export default function PuzzlesPage() {
   const [params, setParams] = useSearchParams();
-  const { ensureUser } = useSession();
+  const { ensureUser, user, loading: sessionLoading } = useSession();
   const { data, loading, error, reload } =
     useResource<TrainingCatalog>("/training/");
   const theme = params.get("theme") || "all";
@@ -75,10 +115,23 @@ export default function PuzzlesPage() {
     setParams(next);
   };
   const [busy, setBusy] = useState(false);
+  const starting = useRef(false);
   const [startError, setStartError] = useState("");
   const selected = modes.some((mode) => mode.key === params.get("mode"))
     ? params.get("mode")!
     : "practice";
+  const review = useResource<Pick<Dashboard, "mistakes">>(
+    selected === "review" && user && !params.get("run") ? "/dashboard/" : null,
+    user?.id || 0,
+  );
+  const reviewLoading =
+    selected === "review" &&
+    (sessionLoading ||
+      (!!user && (review.loading || (!review.data && !review.error))));
+  const reviewEmpty =
+    selected === "review" &&
+    !sessionLoading &&
+    (!user || (!review.loading && review.data?.mistakes.length === 0));
   const availableThemes: TrainingCatalog["themes"] = (
     data?.themes || [{ key: "all", title: "Aralash", count: 0 }]
   ).filter((t) => t.key === "all" || t.count > 0);
@@ -88,6 +141,8 @@ export default function PuzzlesPage() {
   const topic = availableThemes.find((item) => item.key === activeTheme);
   const runId = params.get("run");
   const begin = async (mode: string) => {
+    if (starting.current) return;
+    starting.current = true;
     setBusy(true);
     setStartError("");
     try {
@@ -104,6 +159,7 @@ export default function PuzzlesPage() {
     } catch (e) {
       setStartError((e as Error).message);
     } finally {
+      starting.current = false;
       setBusy(false);
     }
   };
@@ -132,164 +188,248 @@ export default function PuzzlesPage() {
         title="Shaxmat mashqlari."
         description="Bir vaziyatni puxta hisoblang yoki tezkor rejimda o‘zingizni sinang."
         action={
-          <div className="catalog-count">
-            <strong>{data?.total.toLocaleString() || "…"}</strong>
-            <span>saralangan puzzle</span>
-          </div>
+          <Pill>{data?.total.toLocaleString("uz-UZ") || "…"} ta puzzle</Pill>
         }
       />
-      <ErrorMessage
-        message={error || startError}
-        onRetry={error ? reload : undefined}
-      />
-      {loading && <Loading />}
-      <div className="puzzles-layout">
-        <div className="puzzle-modes">
-          {modes.map((mode) => (
-            <ButtonBase
-              key={mode.key}
-              className={`puzzle-mode-option ${selected === mode.key ? "selected" : ""}`}
-              aria-pressed={selected === mode.key}
-              onClick={() =>
-                setParams({
-                  mode: mode.key,
-                  ...(activeTheme === "all" ? {} : { theme: activeTheme }),
-                })
-              }
-            >
-              <span className="mode-icon" style={{ background: mode.color }}>
-                <Icon name={mode.icon} size={25} />
-              </span>
-              <span>
-                <strong>{mode.title}</strong>
-                <small>{mode.subtitle}</small>
-              </span>
-              <Icon name="ChevronRight" size={18} />
-            </ButtonBase>
-          ))}
-          <Link className="race-link" to="/puzzles/race">
-            <Icon name="Users" />
-            Do‘stlar bilan puzzle poygasi
-            <Icon name="ArrowUpRight" size={16} />
-          </Link>
-        </div>
-        <Paper component="div" className="puzzle-start-card" id="puzzle-setup">
-          <Pill>{modes.find((m) => m.key === selected)?.tag}</Pill>
-          <h2>{modeName(selected)}</h2>
-          <p>{modes.find((m) => m.key === selected)?.description}</p>
-          {selected !== "daily" && (
-            <div className="theme-select">
-              <label htmlFor="puzzle-theme">Mavzu</label>
-              <Select
+      <ErrorMessage message={error} onRetry={error ? reload : undefined} />
+      <div className="activity-setup">
+        <aside className="setup-sidebar">
+          <SetupModePicker
+            label="Mashq turi"
+            modes={[
+              ...modes.map((mode) => ({
+                value: mode.key,
+                title: mode.title,
+                description: mode.subtitle,
+                icon: mode.icon,
+              })),
+              {
+                value: "race",
+                title: "Puzzle poygasi",
+                description: "2–8 kishi, bir xil vaziyatlar",
+                icon: "Users",
+                to: "/puzzles/race",
+              },
+            ]}
+            value={selected}
+            disabled={busy}
+            onChange={(mode) => {
+              setStartError("");
+              setParams({
+                mode,
+                ...(activeTheme === "all" ? {} : { theme: activeTheme }),
+              });
+            }}
+          />
+        </aside>
+        <Paper
+          component="form"
+          className="setup-card"
+          id="puzzle-setup"
+          aria-busy={busy || loading}
+          aria-labelledby="puzzle-setup-title"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void begin(reviewEmpty ? "practice" : selected);
+          }}
+        >
+          <div className="setup-card-header">
+            <Typography component="h2" id="puzzle-setup-title">
+              {modeName(selected)}
+            </Typography>
+            <Typography component="p">
+              {modes.find((mode) => mode.key === selected)?.description}
+            </Typography>
+          </div>
+          <List disablePadding className="setup-facts">
+            {modeFacts[selected].map(([icon, text]) => (
+              <ListItem disablePadding key={text}>
+                <Icon name={icon} size={15} />
+                <span>{text}</span>
+              </ListItem>
+            ))}
+          </List>
+          <div className="setup-card-body">
+            {reviewEmpty && (
+              <div className="setup-local-note">
+                <Icon name="CheckCircle2" size={23} />
+                <div>
+                  <strong>Hali xato qayd etilmagan</strong>
+                  <p>
+                    Oddiy mashqdan boshlang. Xato qilingan vaziyatlar keyin shu
+                    bo‘limda to‘planadi.
+                  </p>
+                </div>
+              </div>
+            )}
+            {reviewLoading && (
+              <Typography component="p" className="setup-loading-note">
+                Xatolaringiz tekshirilmoqda…
+              </Typography>
+            )}
+            {selected === "review" && (
+              <ErrorMessage message={review.error} onRetry={review.reload} />
+            )}
+            {selected !== "daily" && !reviewEmpty && !reviewLoading && (
+              <TextField
+                select
+                className="setup-field"
                 id="puzzle-theme"
+                label="Mavzu"
                 value={activeTheme}
-                onChange={(e) => setTheme(e.target.value)}
+                onChange={(event) => {
+                  setStartError("");
+                  setTheme(event.target.value);
+                }}
                 size="small"
                 fullWidth
-                inputProps={{ "aria-label": "Puzzle mavzusi" }}
+                disabled={busy}
               >
-                {availableThemes.map((t) => (
-                  <MenuItem value={t.key} key={t.key}>
-                    {t.title} · {t.count}
+                {availableThemes.map((item) => (
+                  <MenuItem value={item.key} key={item.key}>
+                    {item.title} · {item.count.toLocaleString("uz-UZ")}
                   </MenuItem>
                 ))}
-              </Select>
-            </div>
-          )}
-          {selected !== "daily" && topic?.description && (
-            <div className="puzzle-topic-note">
-              <strong>{topic.title}</strong>
-              <p>{topic.description}</p>
-              <small>{topic.focus}</small>
-              {topic.guide && (
-                <Link to={"/guides/" + topic.guide}>
-                  G‘oyani misolda ko‘rish
-                  <Icon name="ArrowUpRight" size={14} />
-                </Link>
+              </TextField>
+            )}
+            {selected !== "daily" &&
+              !reviewEmpty &&
+              !reviewLoading &&
+              activeTheme !== "all" &&
+              topic?.description && (
+                <div className="setup-topic-note">
+                  <Icon name="Lightbulb" size={18} />
+                  <div>
+                    <strong>{topic.title}</strong>
+                    <p>{topic.description}</p>
+                    {topic.guide && (
+                      <Link to={"/guides/" + topic.guide}>
+                        Qo‘llanmani o‘qish{" "}
+                        <Icon name="ArrowUpRight" size={13} />
+                      </Link>
+                    )}
+                  </div>
+                </div>
               )}
+            <ErrorMessage message={startError} />
+          </div>
+          <div className="setup-footer">
+            <div className="setup-selection-summary">
+              <Icon name={selected === "daily" ? "Sun" : "Target"} size={18} />
+              <div>
+                <strong>
+                  {reviewEmpty
+                    ? "Xatolar ro‘yxati bo‘sh"
+                    : selected === "daily"
+                      ? "Bugungi vaziyat"
+                      : topic?.title || "Aralash"}
+                </strong>
+                <span>
+                  {reviewEmpty
+                    ? "Oddiy mashqda boshlang"
+                    : selected === "review"
+                      ? "Oldingi xatolaringizdan"
+                      : selected === "daily"
+                        ? "Barcha uchun bir xil"
+                        : `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`}
+                </span>
+              </div>
             </div>
-          )}
-          <Button
-            variant="contained"
-            size="large"
-            fullWidth
-            disabled={busy || !data?.total}
-            onClick={() => begin(selected)}
-          >
-            {busy ? "Tayyorlanmoqda…" : "Mashqni boshlash"}
-            <Icon name="ArrowUpRight" />
-          </Button>
-          <small className="muted">
-            Mehmon sifatida ham boshlashingiz mumkin. Natijalar profilingizda
-            saqlanadi.
-          </small>
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={
+                busy ||
+                !data?.total ||
+                reviewLoading ||
+                (selected === "review" && !!review.error)
+              }
+            >
+              {busy
+                ? "Tayyorlanmoqda…"
+                : loading || reviewLoading
+                  ? "Yuklanmoqda…"
+                  : reviewEmpty
+                    ? "Oddiy mashqni boshlash"
+                    : selected === "storm"
+                      ? "Storm’ni boshlash"
+                      : selected === "streak"
+                        ? "Streak’ni boshlash"
+                        : selected === "daily"
+                          ? "Bugungi puzzleni ochish"
+                          : "Mashqni boshlash"}
+              <Icon name="ArrowRight" size={18} />
+            </Button>
+          </div>
+          <Typography component="p" className="setup-guest-note">
+            Mehmon sifatida ham boshlash mumkin. Natijalar saqlanadi.
+          </Typography>
         </Paper>
       </div>
       {data && (
         <section
-          className="topic-explorer"
+          className="setup-topics"
           aria-labelledby="topic-explorer-title"
         >
-          <div className="topic-explorer-heading">
-            <span className="overline">Bitta mavzu — aniq maqsad</span>
-            <h2 id="topic-explorer-title">
-              Bugun qaysi ko‘nikmani mashq qilasiz?
-            </h2>
-            <p className="muted">
-              Avval g‘oyani tushuning, keyin shu mavzuda bir nechta vaziyatni
-              mustaqil yeching.
-            </p>
+          <div className="setup-topics-heading">
+            <Typography component="h2" id="topic-explorer-title">
+              Mavzu bo‘yicha mashqlar
+            </Typography>
+            <Typography component="p">
+              Bir mavzuni tanlab, shu turdagi vaziyatlarni yeching.
+            </Typography>
           </div>
-          <div className="topic-cards">
+          <div className="setup-topic-grid">
             {data.themes
-              .filter(
-                (item) =>
-                  [
-                    "mateIn1",
-                    "fork",
-                    "pin",
-                    "hangingPiece",
-                    "endgame",
-                    "promotion",
-                  ].includes(item.key) && item.count > 0,
-              )
+              .filter((item) => item.key in topicDetails && item.count > 0)
               .map((item) => (
                 <Paper
                   component={Link}
                   key={item.key}
                   to={"/puzzles?mode=practice&theme=" + item.key}
+                  className={
+                    "setup-topic-card" +
+                    (activeTheme === item.key ? " is-selected" : "")
+                  }
                   onClick={() =>
                     requestAnimationFrame(() =>
-                      document
-                        .getElementById("puzzle-setup")
-                        ?.scrollIntoView({ block: "start" }),
+                      document.getElementById("puzzle-setup")?.scrollIntoView({
+                        block: "start",
+                        behavior: "smooth",
+                      }),
                     )
                   }
-                  className={
-                    activeTheme === item.key
-                      ? "topic-card selected"
-                      : "topic-card"
-                  }
                 >
+                  <span className="setup-topic-icon">
+                    <Icon name={topicDetails[item.key][0]} size={21} />
+                  </span>
                   <div>
-                    <h3>{item.title}</h3>
-                    <Icon name="ArrowUpRight" size={17} />
+                    <Typography component="h3">{item.title}</Typography>
+                    <Typography component="p">
+                      {topicDetails[item.key][1]}
+                    </Typography>
+                    <span className="setup-topic-count">
+                      {item.count.toLocaleString("uz-UZ")} ta puzzle
+                    </span>
                   </div>
-                  <p>{item.description}</p>
-                  <span>{item.count} ta puzzle</span>
+                  <Icon name="ArrowUpRight" size={16} />
                 </Paper>
               ))}
           </div>
+          <Button
+            component={Link}
+            to="/guides/20-daqiqalik-mashgulot"
+            color="inherit"
+            size="small"
+            className="setup-study-link"
+          >
+            <Icon name="BookOpen" size={17} />
+            20 daqiqalik mashg‘ulot rejasi{" "}
+            <Icon name="ArrowUpRight" size={14} />
+          </Button>
         </section>
       )}
-      <div className="info-callout">
-        <Icon name="Lightbulb" />
-        <p>Qisqa va izchil mashq uchun 20 daqiqalik reja.</p>
-        <Link to="/guides/20-daqiqalik-mashgulot">
-          Rejani ochish
-          <Icon name="ArrowUpRight" size={15} />
-        </Link>
-      </div>
     </>
   );
 }

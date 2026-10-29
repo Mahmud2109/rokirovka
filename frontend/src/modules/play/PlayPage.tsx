@@ -1,6 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Button, MenuItem, Select, ButtonBase, Paper } from "@mui/material";
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Button,
+  MenuItem,
+  TextField,
+  Typography,
+  ButtonBase,
+  Paper,
+} from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import { PageIntro, ErrorMessage, SectionTitle, Pill } from "../../shared/ui";
 import { useSession } from "../../app/Session";
@@ -9,8 +20,44 @@ import { api, post } from "../../shared/api";
 import type { Game } from "./types";
 import { authLink } from "../../shared/navigation";
 
+import { SetupModePicker, type SetupMode } from "../../shared/SetupModePicker";
+import { initialTimeControl, timePresets } from "./time-controls";
+
+const playModes: SetupMode[] = [
+  {
+    value: "computer",
+    title: "Kompyuter bilan",
+    description: "Stockfish · 6 daraja",
+    icon: "Swords",
+  },
+  {
+    value: "friend",
+    title: "Do‘st bilan",
+    description: "Havola yuborib taklif qiling",
+    icon: "Users",
+  },
+  {
+    value: "rated",
+    title: "Raqib topish",
+    description: "Reytingli onlayn partiya",
+    icon: "Trophy",
+  },
+  {
+    value: "local",
+    title: "Bir doskada",
+    description: "Ikki kishi, bitta qurilma",
+    icon: "Grid2X2",
+  },
+];
+const playTitles: Record<string, string> = {
+  computer: "Stockfish bilan o‘ynash",
+  friend: "Do‘st bilan partiya",
+  rated: "Onlayn raqib topish",
+  local: "Bir doskada o‘ynash",
+};
+
 export default function PlayPage() {
-  const { user, ensureUser } = useSession();
+  const { user, ensureUser, loading: sessionLoading } = useSession();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const mode = ["computer", "friend", "rated", "local"].includes(
@@ -20,8 +67,15 @@ export default function PlayPage() {
     : "computer";
   const [color, setColor] = useState("white");
   const [level, setLevel] = useState(3);
-  const [minutes, setMinutes] = useState(10);
-  const [increment, setIncrement] = useState(5);
+  const initial = initialTimeControl(params);
+  const [minutes, setMinutes] = useState(initial.minutes);
+  const [increment, setIncrement] = useState(initial.increment);
+  const [customTime, setCustomTime] = useState(
+    !timePresets.some(
+      (p) => p.minutes === initial.minutes && p.increment === initial.increment,
+    ),
+  );
+  const creating = useRef(false);
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [error, setError] = useState("");
@@ -53,10 +107,22 @@ export default function PlayPage() {
     };
   }, [waiting, minutes, increment, navigate]);
   const start = async () => {
+    if (creating.current || sessionLoading) return;
     if (mode === "rated" && (!user || user.is_guest)) {
-      navigate(authLink("login", "/play?mode=rated"));
+      navigate(
+        authLink(
+          "login",
+          "/play?" +
+            new URLSearchParams({
+              mode: "rated",
+              minutes: String(minutes),
+              increment: String(increment),
+            }),
+        ),
+      );
       return;
     }
+    creating.current = true;
     setBusy(true);
     setError("");
     try {
@@ -72,6 +138,7 @@ export default function PlayPage() {
     } catch (e) {
       setError((e as Error).message);
     } finally {
+      creating.current = false;
       setBusy(false);
     }
   };
@@ -80,7 +147,7 @@ export default function PlayPage() {
       <PageIntro
         eyebrow="O‘YIN"
         title="Shaxmat o‘ynash."
-        description="Kompyuter bilan mashq qiling yoki do‘stingizni taklif eting."
+        description="Raqib, rang va vaqtni tanlab partiyani boshlang."
         action={
           <Button component={Link} to="/analysis" variant="outlined">
             <Icon name="Focus" size={18} />
@@ -88,184 +155,237 @@ export default function PlayPage() {
           </Button>
         }
       />
-      <div className="play-setup">
-        <div className="play-mode-list">
-          {[
-            [
-              "computer",
-              "Kompyuter bilan",
-              "Stockfish bilan olti darajada mashq.",
-              "Swords",
-              "#dbe8ce",
-            ],
-            [
-              "friend",
-              "Do‘st bilan",
-              "Taklif havolasini ulashing va boshlang.",
-              "Users",
-              "#cddfe8",
-            ],
-            [
-              "rated",
-              "Raqib topish",
-              "Akkaunt bilan reytingli onlayn partiya.",
-              "Swords",
-              "#f1dcb9",
-            ],
-            [
-              "local",
-              "Bir doskada",
-              "Ikki kishi, bitta qurilma. Erkin mashq.",
-              "Grid2X2",
-              "#e9d7e2",
-            ],
-          ].map(([key, title, text, icon, bg]) => (
-            <ButtonBase
-              className={`play-mode ${mode === key ? "selected" : ""}`}
-              aria-pressed={mode === key}
-              key={key}
-              onClick={() => {
-                if (!waiting) setParams({ mode: key });
-              }}
+      <div className="activity-setup">
+        <aside className="setup-sidebar">
+          <SetupModePicker
+            label="O‘yin turi"
+            modes={playModes}
+            value={mode}
+            disabled={busy || waiting}
+            onChange={(value) => {
+              setError("");
+              setParams({ mode: value });
+            }}
+          />
+          <div className="setup-secondary-links">
+            <Button
+              component={Link}
+              to="/tournaments"
+              size="small"
+              color="inherit"
             >
-              <span style={{ background: bg }}>
-                <Icon name={icon} size={26} />
-              </span>
-              <div>
-                <strong>{title}</strong>
-                <small>{text}</small>
-              </div>
-              <Icon name="ChevronRight" size={17} />
-            </ButtonBase>
-          ))}
-          <div className="play-extra">
-            <Link to="/tournaments">
-              <Icon name="Trophy" />
+              <Icon name="Trophy" size={16} />
               Turnirlar
-              <Icon name="ArrowUpRight" size={16} />
-            </Link>
-            <Link to="/games">
-              <Icon name="Grid2X2" />
+            </Button>
+            <Button component={Link} to="/games" size="small" color="inherit">
+              <Icon name="Grid2X2" size={16} />
               O‘quv o‘yinlari
-              <Icon name="ArrowUpRight" size={16} />
-            </Link>
+            </Button>
           </div>
-        </div>
-        <Paper component="section" className="play-config panel">
-          <div className="play-config-art" aria-hidden="true">
-            ♞<span>♟</span>
+        </aside>
+        <Paper
+          component="form"
+          className="setup-card"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void start();
+          }}
+          aria-labelledby="play-setup-title"
+        >
+          <div className="setup-card-header">
+            <Typography component="h2" id="play-setup-title">
+              {playTitles[mode]}
+            </Typography>
+            <Typography component="p">
+              {mode === "computer"
+                ? "O‘zingizga mos daraja va vaqtni tanlang."
+                : mode === "friend"
+                  ? "Taklif havolasini do‘stingizga yuborasiz."
+                  : mode === "rated"
+                    ? "Bir xil vaqt tanlagan o‘yinchi bilan juftlanasiz."
+                    : "Bitta qurilmada navbat bilan yuring. Vaqt cheklanmaydi."}
+            </Typography>
           </div>
-          <h2>
-            {mode === "computer"
-              ? "Kompyuter bilan mashq"
-              : mode === "friend"
-                ? "Do‘stingizni taklif qiling"
-                : mode === "rated"
-                  ? "Reytingli partiya"
-                  : "Bir qurilmada ikki kishi"}
-          </h2>
-          {mode === "computer" && (
-            <label className="field-label">
-              Kompyuter darajasi
-              <Select
-                inputProps={{ "aria-label": "Kompyuter darajasi" }}
+          <div className="setup-card-body">
+            {mode === "computer" && (
+              <TextField
+                select
+                className="setup-field"
+                label="Kompyuter darajasi"
+                value={level}
                 fullWidth
                 size="small"
-                value={level}
                 disabled={busy || waiting}
-                onChange={(e) => setLevel(Number(e.target.value))}
+                onChange={(event) => setLevel(Number(event.target.value))}
               >
                 {[
-                  [1, "1 · Boshlang‘ich"],
-                  [2, "2 · O‘rganayotgan"],
-                  [3, "3 · Havaskor"],
-                  [4, "4 · Tajribali"],
-                  [5, "5 · Kuchli"],
-                  [6, "6 · Eng kuchli"],
-                ].map(([value, title]) => (
-                  <MenuItem key={value} value={value}>
-                    {title}
+                  "Boshlang‘ich",
+                  "O‘rganayotgan",
+                  "Havaskor",
+                  "Tajribali",
+                  "Kuchli",
+                  "Eng kuchli",
+                ].map((title, index) => (
+                  <MenuItem key={title} value={index + 1}>
+                    {index + 1} · {title}
                   </MenuItem>
                 ))}
-              </Select>
-            </label>
-          )}
-          {mode !== "rated" && mode !== "local" && (
-            <div className="color-select" role="group" aria-label="Dona rangi">
-              {[
-                ["white", "♔", "Oq"],
-                ["random", "◐", "Tasodifiy"],
-                ["black", "♚", "Qora"],
-              ].map(([key, symbol, title]) => (
-                <ButtonBase
-                  key={key}
-                  aria-pressed={color === key}
-                  disabled={busy || waiting}
-                  className={color === key ? "selected" : ""}
-                  onClick={() => setColor(key)}
-                >
-                  <span>{symbol}</span>
-                  {title}
-                </ButtonBase>
-              ))}
-            </div>
-          )}
-          {mode !== "local" && (
-            <div className="time-select">
-              <label className="field-label">
-                Daqiqa
-                <Select
-                  inputProps={{ "aria-label": "Daqiqa" }}
-                  fullWidth
-                  size="small"
-                  value={minutes}
-                  disabled={busy || waiting}
-                  onChange={(e) => setMinutes(Number(e.target.value))}
-                >
-                  {[1, 3, 5, 10, 15, 30].map((n) => (
-                    <MenuItem key={n} value={n}>
-                      {n} daqiqa
-                    </MenuItem>
+              </TextField>
+            )}
+            {mode !== "rated" && mode !== "local" && (
+              <Box component="fieldset" className="setup-fieldset">
+                <Typography component="legend">Dona rangi</Typography>
+                <div className="setup-colors">
+                  {[
+                    ["white", "Oq"],
+                    ["random", "Tasodifiy"],
+                    ["black", "Qora"],
+                  ].map(([value, title]) => (
+                    <ButtonBase
+                      type="button"
+                      key={value}
+                      className={
+                        "setup-color" + (color === value ? " is-selected" : "")
+                      }
+                      aria-pressed={color === value}
+                      disabled={busy || waiting}
+                      onClick={() => setColor(value)}
+                    >
+                      {value === "random" ? (
+                        <Icon name="Shuffle" size={16} />
+                      ) : (
+                        <span
+                          className={
+                            value === "white" ? "white-dot" : "black-dot"
+                          }
+                        />
+                      )}
+                      {title}
+                    </ButtonBase>
                   ))}
-                </Select>
-              </label>
-              <label className="field-label">
-                Har yurishga
-                <Select
-                  inputProps={{ "aria-label": "Har yurishga" }}
-                  fullWidth
-                  size="small"
-                  value={increment}
-                  disabled={busy || waiting}
-                  onChange={(e) => setIncrement(Number(e.target.value))}
-                >
-                  {[0, 2, 3, 5, 10, 15].map((n) => (
-                    <MenuItem key={n} value={n}>
-                      +{n} soniya
-                    </MenuItem>
+                </div>
+              </Box>
+            )}
+            {mode !== "local" && (
+              <Box component="fieldset" className="setup-fieldset">
+                <Typography component="legend">Vaqt nazorati</Typography>
+                <div className="setup-time-presets">
+                  {timePresets.map((preset) => (
+                    <ButtonBase
+                      type="button"
+                      key={preset.minutes + "+" + preset.increment}
+                      className={
+                        "setup-time-preset" +
+                        (minutes === preset.minutes &&
+                        increment === preset.increment
+                          ? " is-selected"
+                          : "")
+                      }
+                      aria-pressed={
+                        minutes === preset.minutes &&
+                        increment === preset.increment
+                      }
+                      disabled={busy || waiting}
+                      onClick={() => {
+                        setMinutes(preset.minutes);
+                        setIncrement(preset.increment);
+                        setCustomTime(false);
+                      }}
+                    >
+                      <strong>
+                        {preset.minutes} <span>+</span> {preset.increment}
+                      </strong>
+                      <span>{preset.title}</span>
+                    </ButtonBase>
                   ))}
-                </Select>
-              </label>
-            </div>
-          )}
-          <ErrorMessage message={error} />
+                </div>
+                <Accordion
+                  className="setup-custom-time"
+                  disableGutters
+                  expanded={customTime}
+                  disabled={busy || waiting}
+                  onChange={(_, expanded) => setCustomTime(expanded)}
+                >
+                  <AccordionSummary
+                    expandIcon={<Icon name="ChevronDown" size={15} />}
+                  >
+                    Vaqtni sozlash
+                  </AccordionSummary>
+                  <AccordionDetails>
+                    <TextField
+                      select
+                      label="Daqiqa"
+                      size="small"
+                      value={minutes}
+                      disabled={busy || waiting}
+                      onChange={(event) =>
+                        setMinutes(Number(event.target.value))
+                      }
+                    >
+                      {[1, 3, 5, 10, 15, 30].map((n) => (
+                        <MenuItem key={n} value={n}>
+                          {n} daqiqa
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                    <TextField
+                      select
+                      label="Har yurishga"
+                      size="small"
+                      value={increment}
+                      disabled={busy || waiting}
+                      onChange={(event) =>
+                        setIncrement(Number(event.target.value))
+                      }
+                    >
+                      {[0, 2, 3, 5, 10, 15].map((n) => (
+                        <MenuItem key={n} value={n}>
+                          +{n} soniya
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  </AccordionDetails>
+                </Accordion>
+              </Box>
+            )}
+            {mode === "local" && (
+              <div className="setup-local-note">
+                <Icon name="Users" size={24} />
+                <div>
+                  <strong>Ikki kishi, bir doska</strong>
+                  <p>
+                    Oq birinchi yuradi. Har bir yurishdan keyin navbat ikkinchi
+                    o‘yinchiga o‘tadi.
+                  </p>
+                </div>
+              </div>
+            )}
+            {mode === "rated" && (!user || user.is_guest) && (
+              <Typography component="p" className="setup-account-note">
+                <Icon name="UserRound" size={16} />
+                Reytingli partiya uchun akkauntga kiring.
+              </Typography>
+            )}
+            <ErrorMessage message={error} />
+          </div>
           {waiting ? (
-            <div className="match-waiting">
-              <span className="waiting-pulse" />
-              <strong>Raqib qidirilmoqda…</strong>
-              <p className="muted">
-                {minutes} + {increment} vaqt nazoratida. Boshqa o‘yinchi
-                qo‘shilgach partiya avtomatik ochiladi.
-              </p>
+            <div className="setup-match-waiting" role="status">
+              <div>
+                <span className="waiting-pulse" />
+                <strong>Raqib qidirilmoqda</strong>
+                <p>
+                  {minutes} + {increment} · Juftlik topilgach doska ochiladi.
+                </p>
+              </div>
               <Button
-                variant="outlined"
-                fullWidth
+                type="button"
+                color="inherit"
                 onClick={async () => {
                   try {
                     await api("/matchmaking/", { method: "DELETE" });
                     setWaiting(false);
-                  } catch (error) {
-                    setError((error as Error).message);
+                  } catch (e) {
+                    setError((e as Error).message);
                   }
                 }}
               >
@@ -273,32 +393,45 @@ export default function PlayPage() {
               </Button>
             </div>
           ) : (
-            <Button
-              variant="contained"
-              size="large"
-              fullWidth
-              disabled={busy}
-              onClick={start}
-            >
-              {busy
-                ? "Doska tayyorlanmoqda…"
-                : mode === "friend"
-                  ? "Taklif yaratish"
-                  : mode === "rated"
-                    ? !user || user.is_guest
-                      ? "Kirish va raqib topish"
-                      : "Raqib qidirish"
-                    : "O‘yinni boshlash"}
-              <Icon name="ArrowUpRight" size={18} />
-            </Button>
+            <div className="setup-footer">
+              <div className="setup-selection-summary">
+                <Icon name={mode === "local" ? "Users" : "Clock3"} size={18} />
+                <div>
+                  <strong>
+                    {mode === "local"
+                      ? "Vaqtsiz partiya"
+                      : `${minutes} + ${increment}`}
+                  </strong>
+                  <span>
+                    {mode === "computer"
+                      ? `${level}-daraja · ${color === "white" ? "Oq" : color === "black" ? "Qora" : "Tasodifiy rang"}`
+                      : mode === "friend"
+                        ? "Havola orqali taklif"
+                        : mode === "rated"
+                          ? "Reytingli partiya"
+                          : "Bitta qurilmada"}
+                  </span>
+                </div>
+              </div>
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                disabled={busy || sessionLoading}
+              >
+                {busy
+                  ? "Tayyorlanmoqda…"
+                  : mode === "friend"
+                    ? "Taklif yaratish"
+                    : mode === "rated"
+                      ? !user || user.is_guest
+                        ? "Akkauntga kirish"
+                        : "Raqib qidirish"
+                      : "O‘yinni boshlash"}
+                <Icon name="ArrowRight" size={18} />
+              </Button>
+            </div>
           )}
-          <small className="muted">
-            {mode === "computer"
-              ? "Darajalar mashq uchun. Ular FIDE yoki onlayn reytingga tenglashtirilmaydi."
-              : mode === "local"
-                ? "Bitta qurilmada navbat bilan yuring. Bu rejimda vaqt cheklanmaydi."
-                : "Vaqt nazoratini tanlang va boshlang."}
-          </small>
         </Paper>
       </div>
       <ErrorMessage
