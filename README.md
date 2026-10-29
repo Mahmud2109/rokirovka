@@ -37,7 +37,7 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 - 6 bosqichli yo‘l xaritasi va amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 60 ta atama.
 - Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
 - Stockfish bilan 6 darajada o‘yin, bitta qurilmada o‘yin, do‘stga taklif, reytingli matchmaking; server soatlari, rokirovka, en passant, aylanish, mot va durang.
-- PGN matni yoki faylini ochish va yuklab olish, yurishlarni klaviaturada qayta ko‘rish, FEN pozitsiyasini havola orqali ulashish va uch variantli engine tahlili.
+- PGN matni yoki faylini ochish va yuklab olish, yurishlarni klaviaturada qayta ko‘rish, joriy FEN’ni nusxalash va pozitsiya havolasini ulashish. Stockfish’ning uch variantini doskada sinash va asl partiya davomiga qaytish.
 - 1–5 turli turnirlar, juftlash, bye, natijalar, Buchholz va g‘alaba bo‘yicha saralash. Turlarni tashkilotchi boshqaradi.
 - Koordinatalar, ot safari, doska xotirasi, himoyasiz dona, haqiqiy grossmeyster yurishi va endshpil missiyasi.
 - 14 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 12 yurishma-yurish doska misoli, 14 tekshiruv savoli, mundarija va shaxsiy saqlash. Misolni joriy pozitsiyasidan tahlilga ochish mumkin.
@@ -77,7 +77,7 @@ npm test
 npm run build
 ```
 
-Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, to‘liq ko‘rik [usability review](docs/usability-review.md) da, mashq va tahlil [training workflow review](docs/training-workflows.md) da, kontent va tahririy soddalashtirish [content review](docs/content-review.md) da qayd etilgan.
+Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, to‘liq ko‘rik [usability review](docs/usability-review.md) da, mashq va tahlil [training workflow review](docs/training-workflows.md) da, kontent va tahririy soddalashtirish [content review](docs/content-review.md) da, variantlarni doskada sinash [analysis review](docs/analysis-variations.md) da qayd etilgan.
 
 ## Docker va server
 

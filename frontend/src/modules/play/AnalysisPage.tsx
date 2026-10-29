@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Alert, Button, TextField, IconButton } from "@mui/material";
+import {
+  Alert,
+  Button,
+  TextField,
+  IconButton,
+  InputAdornment,
+  Snackbar,
+} from "@mui/material";
 import { Chess } from "chess.js";
 import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -9,6 +16,7 @@ import { api } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import {
   analysisPgn,
+  analysisVariation,
   movePrefix,
   normalizeFen,
   replayFen,
@@ -17,6 +25,20 @@ import {
 import type { AnalysisLine, Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink } from "../../shared/training";
+
+interface AnalysisSource {
+  white: string;
+  black: string;
+  source_url?: string;
+  headers?: Record<string, string>;
+}
+interface AnalysisSnapshot {
+  start: string;
+  moves: string[];
+  san: string[];
+  index: number;
+  source: AnalysisSource | null;
+}
 
 export default function AnalysisPage() {
   const [params] = useSearchParams();
@@ -37,19 +59,21 @@ export default function AnalysisPage() {
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState("");
   const [fenInput, setFenInput] = useState("");
-  const [lines, setLines] = useState<AnalysisLine[]>([]);
+  const [engineResult, setEngineResult] = useState<{
+    fen: string;
+    lines: AnalysisLine[];
+  } | null>(null);
   const [busy, setBusy] = useState(false);
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [flipped, setFlipped] = useState(false);
-  const [source, setSource] = useState<{
-    white: string;
-    black: string;
-    source_url?: string;
-    headers?: Record<string, string>;
-  } | null>(null);
+  const [source, setSource] = useState<AnalysisSource | null>(null);
+  const [savedLine, setSavedLine] = useState<AnalysisSnapshot | null>(null);
+  const moveList = useRef<HTMLDivElement>(null);
+  const activeMove = useRef<HTMLButtonElement>(null);
   const fen = replayFen(start, moves, index);
+  const lines = engineResult?.fen === fen ? engineResult.lines : [];
   const position = new Chess(fen);
   usePageTitle(
     source ? `${source.white} — ${source.black}: tahlil` : "Tahlil doskasi",
@@ -60,6 +84,7 @@ export default function AnalysisPage() {
     setSan([]);
     setIndex(0);
     setSource(null);
+    setSavedLine(null);
     setError("");
     setNotice("");
     setFenInput(linkedFen || "");
@@ -122,8 +147,18 @@ export default function AnalysisPage() {
     analysisRequest.current?.abort();
     analysisRequest.current = null;
     setBusy(false);
-    setLines([]);
   }, [fen]);
+  useEffect(() => {
+    const list = moveList.current,
+      active = activeMove.current;
+    if (!list || !active) return;
+    const listRect = list.getBoundingClientRect(),
+      activeRect = active.getBoundingClientRect();
+    if (activeRect.top < listRect.top)
+      list.scrollTop -= listRect.top - activeRect.top + 5;
+    else if (activeRect.bottom > listRect.bottom)
+      list.scrollTop += activeRect.bottom - listRect.bottom + 5;
+  }, [index, moves.length]);
   useEffect(
     () => () => {
       analysisRequest.current?.abort();
@@ -137,6 +172,7 @@ export default function AnalysisPage() {
       const target = event.target as HTMLElement | null;
       if (
         loadingSource ||
+        importing ||
         event.defaultPrevented ||
         event.altKey ||
         event.ctrlKey ||
@@ -153,25 +189,72 @@ export default function AnalysisPage() {
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         setIndex((value) => Math.min(moves.length, value + 1));
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        setIndex(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        setIndex(moves.length);
       }
     };
     window.addEventListener("keydown", replayKey);
     return () => window.removeEventListener("keydown", replayKey);
-  }, [moves.length, loadingSource]);
-  const move = (uci: string) => {
-    const board = new Chess(fen);
-    const result = board.move({
-      from: uci.slice(0, 2),
-      to: uci.slice(2, 4),
-      promotion: uci[4],
-    });
-    setMoves([...moves.slice(0, index), uci]);
-    setSan([...san.slice(0, index), result.san]);
-    setIndex(index + 1);
+  }, [moves.length, loadingSource, importing]);
+  const rememberLine = () => {
+    if (!savedLine) setSavedLine({ start, moves, san, index, source });
+  };
+  const restoreLine = () => {
+    if (!savedLine) return;
+    setStart(savedLine.start);
+    setMoves(savedLine.moves);
+    setSan(savedLine.san);
+    setIndex(savedLine.index);
+    setSource(savedLine.source);
+    setSavedLine(null);
+    setError("");
     setNotice("");
-    setSource((value) =>
-      value ? { ...value, headers: { ...value.headers, Result: "*" } } : null,
-    );
+  };
+  const move = (uci: string) => {
+    if (moves[index] === uci) {
+      setIndex(index + 1);
+      setNotice("");
+      return;
+    }
+    try {
+      const next = analysisVariation(start, moves, index, [uci]);
+      if (index < moves.length || source) rememberLine();
+      setMoves(next.moves);
+      setSan(next.san);
+      setIndex(index + 1);
+      setNotice("");
+      setError("");
+      setSource((value) =>
+        value ? { ...value, headers: { ...value.headers, Result: "*" } } : null,
+      );
+    } catch {
+      setError(
+        "Variantni davom ettirib bo‘lmadi. Yurish va pozitsiyani tekshiring.",
+      );
+    }
+  };
+  const previewLine = (line: AnalysisLine) => {
+    if (engineResult?.fen !== fen || busy || importing || loadingSource) return;
+    try {
+      const next = analysisVariation(start, moves, index, line.moves);
+      rememberLine();
+      setMoves(next.moves);
+      setSan(next.san);
+      setIndex(index + 1);
+      setSource((value) =>
+        value ? { ...value, headers: { ...value.headers, Result: "*" } } : null,
+      );
+      setError("");
+      setNotice("");
+    } catch {
+      setError(
+        "Engine variantini ochib bo‘lmadi. Vaziyatni qayta tahlil qiling.",
+      );
+    }
   };
   const analyze = async () => {
     const controller = new AbortController();
@@ -187,7 +270,8 @@ export default function AnalysisPage() {
         body: JSON.stringify({ fen }),
         signal: controller.signal,
       });
-      if (!controller.signal.aborted) setLines(data.lines);
+      if (!controller.signal.aborted)
+        setEngineResult({ fen, lines: data.lines });
     } catch (e) {
       if (!controller.signal.aborted) setError((e as Error).message);
     } finally {
@@ -225,6 +309,7 @@ export default function AnalysisPage() {
         black: data.headers.Black || "Qora",
         headers: data.headers,
       });
+      setSavedLine(null);
       setFenInput(data.start_fen);
       setSourceError(false);
       setError("");
@@ -266,6 +351,7 @@ export default function AnalysisPage() {
       setSan([]);
       setIndex(0);
       setSource(null);
+      setSavedLine(null);
       setSourceError(false);
       setError("");
       setNotice("Pozitsiya ochildi.");
@@ -281,6 +367,16 @@ export default function AnalysisPage() {
       setNotice("Pozitsiya havolasi nusxalandi.");
     } catch {
       setError("Havolani nusxalab bo‘lmadi. Brauzer ruxsatini tekshiring.");
+    }
+  };
+  const copyFen = async () => {
+    try {
+      await navigator.clipboard.writeText(fen);
+      setNotice("FEN nusxalandi.");
+    } catch {
+      setError(
+        "FEN’ni nusxalab bo‘lmadi. Maydondagi matnni belgilab nusxalang.",
+      );
     }
   };
   const download = () => {
@@ -320,13 +416,20 @@ export default function AnalysisPage() {
             : undefined
         }
       />
-      {notice && (
-        <Alert severity="success" sx={{ mb: 2 }} onClose={() => setNotice("")}>
+      <Snackbar
+        open={!!notice}
+        autoHideDuration={4500}
+        onClose={(_, reason) => {
+          if (reason !== "clickaway") setNotice("");
+        }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+      >
+        <Alert severity="success" onClose={() => setNotice("")}>
           {notice}
         </Alert>
-      )}
+      </Snackbar>
       <div className="training-layout">
-        <div>
+        <div className="analysis-board">
           {source && (
             <div className="analysis-players">
               <strong>
@@ -340,6 +443,25 @@ export default function AnalysisPage() {
               )}
             </div>
           )}
+          <div className="analysis-position-bar">
+            <span>
+              <span
+                className={position.turn() === "w" ? "white-dot" : "black-dot"}
+              />
+              {position.turn() === "w" ? "Oq" : "Qora"} yuradi
+              {savedLine && <strong>Variant</strong>}
+            </span>
+            {savedLine && (
+              <Button
+                size="small"
+                onClick={restoreLine}
+                disabled={loadingSource || importing}
+              >
+                <Icon name="RotateCcw" size={15} />
+                Asosiy davomga qaytish
+              </Button>
+            )}
+          </div>
           {loadingSource ? (
             <Loading count={1} />
           ) : (
@@ -351,30 +473,37 @@ export default function AnalysisPage() {
               orientation={flipped ? "black" : "white"}
             />
           )}
-          <div className="replay-controls">
+          <div className="replay-controls analysis-replay-controls">
             <IconButton
               aria-label="Boshiga"
-              disabled={index === 0 || loadingSource}
+              disabled={index === 0 || loadingSource || importing}
               onClick={() => setIndex(0)}
             >
-              <Icon name="RotateCcw" size={18} />
+              <Icon name="ChevronsLeft" size={18} />
             </IconButton>
             <IconButton
               aria-label="Oldingi yurish"
-              disabled={index === 0 || loadingSource}
+              disabled={index === 0 || loadingSource || importing}
               onClick={() => setIndex(Math.max(0, index - 1))}
             >
               <Icon name="ChevronLeft" />
             </IconButton>
-            <span>
+            <span aria-live="polite" aria-label="Yurish raqami">
               {index} / {moves.length}
             </span>
             <IconButton
               aria-label="Keyingi yurish"
-              disabled={index === moves.length || loadingSource}
+              disabled={index === moves.length || loadingSource || importing}
               onClick={() => setIndex(Math.min(moves.length, index + 1))}
             >
               <Icon name="ChevronRight" />
+            </IconButton>
+            <IconButton
+              aria-label="Oxiriga"
+              disabled={index === moves.length || loadingSource || importing}
+              onClick={() => setIndex(moves.length)}
+            >
+              <Icon name="ChevronsRight" size={18} />
             </IconButton>
             <IconButton
               aria-label="Doskani aylantirish"
@@ -383,6 +512,32 @@ export default function AnalysisPage() {
               <Icon name="Shuffle" size={18} />
             </IconButton>
           </div>
+          <TextField
+            className="analysis-current-fen"
+            label="Joriy FEN"
+            value={loadingSource ? "" : fen}
+            fullWidth
+            size="small"
+            disabled={loadingSource || importing}
+            slotProps={{
+              input: {
+                readOnly: true,
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label="FEN’ni nusxalash"
+                      edge="end"
+                      onClick={copyFen}
+                      disabled={loadingSource || importing}
+                    >
+                      <Icon name="Copy" size={16} />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
+            }}
+            onFocus={(event) => event.target.select()}
+          />
           <div className="analysis-tools">
             <Button
               variant="outlined"
@@ -402,7 +557,7 @@ export default function AnalysisPage() {
             </Button>
           </div>
           <p className="analysis-keyboard muted">
-            Yurishlarni ← va → tugmalari bilan ham ko‘rishingiz mumkin.
+            ← →: yurishlar · Home / End: boshi va oxiri
           </p>
         </div>
         <aside className="analysis-sidebar">
@@ -437,13 +592,22 @@ export default function AnalysisPage() {
             {lines.length > 0 && (
               <div className="engine-lines">
                 {lines.map((line, i) => (
-                  <div key={i}>
+                  <button
+                    type="button"
+                    key={i}
+                    onClick={() => previewLine(line)}
+                    disabled={
+                      busy || importing || loadingSource || !line.moves.length
+                    }
+                    aria-label={`Stockfish ${i + 1}-variantini doskada ko‘rish`}
+                  >
                     <strong>{scoreText(line.cp, line.mate)}</strong>
                     <span>
                       {line.san.join(" ")}
-                      <small>Chuqurlik: {line.depth}</small>
+                      <small>Chuqurlik: {line.depth} · Doskada ko‘rish</small>
                     </span>
-                  </div>
+                    <Icon name="ChevronRight" size={15} />
+                  </button>
                 ))}
               </div>
             )}
@@ -453,14 +617,25 @@ export default function AnalysisPage() {
             </small>
           </section>
           <section className="panel">
-            <span className="overline">PARTIYA YURISHLARI</span>
-            <div className="analysis-moves">
+            <span className="overline">
+              {savedLine ? "VARIANT YURISHLARI" : "PARTIYA YURISHLARI"}
+            </span>
+            <div
+              className="analysis-moves"
+              ref={moveList}
+              role="region"
+              aria-label="Partiya yurishlari"
+              tabIndex={0}
+            >
               {san.length ? (
                 san.map((m, i) => (
                   <button
                     key={i}
+                    ref={index === i + 1 ? activeMove : undefined}
                     onClick={() => setIndex(i + 1)}
                     className={index === i + 1 ? "active" : ""}
+                    aria-current={index === i + 1 ? "step" : undefined}
+                    disabled={loadingSource || importing}
                   >
                     {movePrefix(start, i)}
                     {m}
@@ -538,6 +713,7 @@ export default function AnalysisPage() {
                 setSan([]);
                 setIndex(0);
                 setSource(null);
+                setSavedLine(null);
                 setSourceError(false);
                 setError("");
                 setFenInput("");

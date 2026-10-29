@@ -415,12 +415,32 @@
 .engine-lines {
   margin-top: 20px;
 }
-.engine-lines > div {
+.engine-lines > button {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   padding: 12px 0;
+  width: 100%;
+  border: 0;
   border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.engine-lines > button:hover:not(:disabled) {
+  background: var(--subtle);
+}
+.engine-lines > button:disabled {
+  opacity: 0.6;
+}
+.engine-lines > button > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.engine-lines > button > svg {
+  color: var(--muted);
+  margin-top: 3px;
 }
 .engine-lines strong {
   font-size: 13px;
@@ -444,6 +464,61 @@
   margin-top: 18px;
   max-height: 280px;
   overflow-y: auto;
+}
+.analysis-moves:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.analysis-position-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+.analysis-position-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.analysis-position-bar strong {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-left: 4px;
+  color: var(--green);
+}
+.analysis-position-bar > .MuiButton-root {
+  font-size: 12px;
+  padding: 3px 0;
+  line-height: 1.6;
+}
+.analysis-replay-controls {
+  gap: 4px;
+}
+.analysis-replay-controls > .MuiIconButton-root {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+}
+.analysis-replay-controls > span {
+  min-width: 62px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.analysis-current-fen.MuiTextField-root {
+  margin-top: 21px;
+}
+.analysis-current-fen input {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
 }
 .analysis-moves > button {
   font-size: 12px;
@@ -473,9 +548,12 @@
   justify-content: space-between;
   gap: 10px;
   padding: 0 0 18px;
+  min-width: 0;
 }
 .analysis-players > strong {
   font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .analysis-players > a {
   display: flex;
@@ -483,6 +561,11 @@
   gap: 5px;
   font-size: 12px;
   color: var(--green);
+  flex-shrink: 0;
+}
+.analysis-board {
+  min-width: 0;
+  width: 100%;
 }
 .rank-badge {
   display: grid;
@@ -942,16 +1025,16 @@
   font-size: 12px;
   font-weight: 500;
 }
-.engine-lines > div {
+.engine-lines > button {
   gap: 12px;
   padding: 14px 0;
 }
-.engine-lines > div > strong {
+.engine-lines > button > strong {
   font-size: 17px;
   font-weight: 550;
   min-width: 50px;
 }
-.engine-lines > div > span {
+.engine-lines > button > span {
   font-size: 12px;
   line-height: 1.7;
 }
@@ -1278,7 +1361,7 @@
   .analysis-moves > button {
     font-size: 13px;
   }
-  .engine-lines > div > span {
+  .engine-lines > button > span {
     font-size: 12px;
   }
   .game-status .overline {

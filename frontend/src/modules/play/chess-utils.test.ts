@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { Chess } from "chess.js";
 import {
   analysisPgn,
+  analysisVariation,
   movePrefix,
   normalizeFen,
   replayFen,
@@ -45,6 +46,59 @@ describe("Server clock display", () => {
     expect(clockText(1)).toBe("0:01"));
   it("handles a minute boundary without a 60-second field", () =>
     expect(clockText(59999)).toBe("1:00"));
+});
+
+describe("Exploring analysis variations", () => {
+  it("keeps the played prefix and replaces only the continuation without mutating the original line", () => {
+    const original = ["e2e4", "e7e5", "g1f3", "b8c6"];
+    const branch = analysisVariation(new Chess().fen(), original, 2, [
+      "f1c4",
+      "g8f6",
+    ]);
+    expect(branch.moves).toEqual(["e2e4", "e7e5", "f1c4", "g8f6"]);
+    expect(branch.san).toEqual(["e4", "e5", "Bc4", "Nf6"]);
+    expect(original).toEqual(["e2e4", "e7e5", "g1f3", "b8c6"]);
+  });
+  it("reconstructs castling rights before an engine continuation", () => {
+    const start = new Chess().fen();
+    const opening = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "d2d3"];
+    const branch = analysisVariation(start, opening, 6, ["e1g1", "f8c5"]);
+    const board = new Chess(replayFen(start, branch.moves, 8));
+    expect(branch.san[6]).toBe("O-O");
+    expect(board.get("g1")?.type).toBe("k");
+    expect(board.get("f1")?.type).toBe("r");
+    expect(board.get("h1")).toBeUndefined();
+  });
+  it("retains en passant state and removes the captured pawn", () => {
+    const start = "7k/8/8/3pP3/8/8/8/4K3 w - d6 0 2";
+    const branch = analysisVariation(start, [], 0, ["e5d6", "h8g7"]);
+    const board = new Chess(replayFen(start, branch.moves, 2));
+    expect(branch.san).toEqual(["exd6", "Kg7"]);
+    expect(board.get("d5")).toBeUndefined();
+    expect(board.get("d6")?.color).toBe("w");
+  });
+  it("keeps a custom black-to-move position and underpromotion", () => {
+    const start = "4k3/8/8/8/8/8/p7/7K b - - 0 42";
+    const branch = analysisVariation(start, [], 0, ["a2a1n"]);
+    expect(branch.san).toEqual(["a1=N"]);
+    const board = new Chess(replayFen(start, branch.moves, 1));
+    expect(board.get("a1")?.type).toBe("n");
+    expect(board.turn()).toBe("w");
+  });
+  it("rejects an illegal continuation without touching the source arrays", () => {
+    const original = ["e2e4", "e7e5"];
+    expect(() =>
+      analysisVariation(new Chess().fen(), original, 1, ["e2e5"]),
+    ).toThrow();
+    expect(original).toEqual(["e2e4", "e7e5"]);
+  });
+  it("rejects invalid cursors and empty continuations", () => {
+    for (const index of [-1, 2, 0.5])
+      expect(() =>
+        analysisVariation(new Chess().fen(), ["e2e4"], index, ["d2d4"]),
+      ).toThrow();
+    expect(() => analysisVariation(new Chess().fen(), [], 0, [])).toThrow();
+  });
 });
 
 describe("Portable analysis positions and games", () => {

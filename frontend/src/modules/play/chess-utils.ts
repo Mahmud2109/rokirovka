@@ -15,6 +15,34 @@ export function normalizeFen(value: string) {
   return new Chess(value.trim()).fen();
 }
 
+export function analysisVariation(
+  start: string,
+  moves: string[],
+  index: number,
+  continuation: string[],
+) {
+  if (
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index > moves.length ||
+    !continuation.length
+  )
+    throw new Error("Variantning boshlanishi noto‘g‘ri.");
+  const next = [...moves.slice(0, index), ...continuation];
+  if (next.length > 600)
+    throw new Error("Variant 600 yarim yurishdan oshmasin.");
+  const board = new Chess(start);
+  const san = next.map(
+    (uci) =>
+      board.move({
+        from: uci.slice(0, 2),
+        to: uci.slice(2, 4),
+        promotion: uci[4],
+      }).san,
+  );
+  return { moves: next, san };
+}
+
 export function movePrefix(start: string, index: number) {
   const fields = start.split(" ");
   const ply = (Number(fields[5]) - 1) * 2 + (fields[1] === "b" ? 1 : 0) + index;
