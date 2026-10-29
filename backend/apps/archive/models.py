@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 
 class Player(models.Model):
@@ -8,11 +9,29 @@ class Player(models.Model):
     title = models.CharField(max_length=10)
     born = models.PositiveIntegerField()
     bio = models.TextField()
+    details = models.JSONField(default=dict, blank=True)
     color = models.CharField(max_length=20, default="#b6d699")
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
         ordering = ["order"]
+
+
+class WorldRatingList(models.Model):
+    discipline = models.CharField(
+        max_length=12, choices=[("standard", "Standard"), ("rapid", "Rapid"), ("blitz", "Blitz")]
+    )
+    category = models.CharField(max_length=8, choices=[("open", "Open"), ("women", "Women")])
+    period = models.DateField(null=True, blank=True)
+    rows = models.JSONField(default=list)
+    checked_at = models.DateTimeField(null=True, blank=True)
+    next_refresh_at = models.DateTimeField(default=timezone.now)
+    last_error = models.CharField(max_length=240, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["discipline", "category"], name="unique_world_rating_list")
+        ]
 
 
 class RatingSnapshot(models.Model):

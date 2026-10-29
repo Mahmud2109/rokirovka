@@ -10,6 +10,7 @@ import {
 import { Icon } from "../../shared/Icon";
 import { ErrorMessage } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
+import { searchText } from "../../shared/text";
 import { exploreNavigation, primaryNavigation } from "../navigation";
 
 export function GlobalSearch({
@@ -34,12 +35,25 @@ export function GlobalSearch({
       : null,
   );
   const icons: Record<string, string> = {
+    "Bo‘lim": "Grid2X2",
     Dars: "GraduationCap",
     "Qo‘llanma": "Compass",
     Kutubxona: "BookOpen",
     Shaxmatchi: "UserRound",
     Turnir: "Trophy",
   };
+  const pages = [...primaryNavigation, ...exploreNavigation];
+  const pageMatches =
+    debounced.length >= 2
+      ? pages
+          .filter((item) =>
+            searchText(
+            `${item.label} ${"description" in item ? item.description : ""} ${item.to === "/ratings" ? "fide jahon rating elo" : ""}`,
+            ).includes(searchText(debounced)),
+          )
+          .map((item) => ({ title: item.label, kind: "Bo‘lim", url: item.to }))
+      : [];
+  const matches = [...pageMatches, ...(results.data || [])];
   return (
     <Dialog
       open={open}
@@ -120,7 +134,10 @@ export function GlobalSearch({
               <span className="nav-section-label">Tezkor o‘tish</span>
               {[
                 ...primaryNavigation.slice(0, 3),
-                ...exploreNavigation.slice(0, 3),
+                ...exploreNavigation.filter((item) => item.to === "/ratings"),
+                ...exploreNavigation
+                  .filter((item) => item.to !== "/ratings")
+                  .slice(0, 2),
               ].map((item) => (
                 <Link key={item.to} to={item.to} onClick={close}>
                   <span className="search-result-icon">
@@ -131,12 +148,12 @@ export function GlobalSearch({
                 </Link>
               ))}
             </>
-          ) : pending || results.loading ? (
+          ) : pending || (results.loading && !pageMatches.length) ? (
             <p className="search-status" role="status">
               Qidirilmoqda…
             </p>
-          ) : results.data?.length ? (
-            results.data.map((r) => (
+          ) : matches.length ? (
+            matches.map((r) => (
               <Link key={r.url + r.title} to={r.url} onClick={close}>
                 <span className="search-result-icon">
                   <Icon name={icons[r.kind] || "Search"} size={19} />

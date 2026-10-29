@@ -7,6 +7,7 @@ export interface Player {
   color: string;
   fide_id: string;
   fide_url: string;
+  details: PlayerDetails;
   rating: {
     period: string;
     standard: number | null;
@@ -14,6 +15,57 @@ export interface Player {
     blitz: number | null;
     source_url: string;
   } | null;
+}
+export interface PlayerPhotoData {
+  url: string;
+  source_url: string;
+  credit: string;
+  checked_on: string;
+}
+export interface PlayerDetails {
+  official_name?: string;
+  intro?: string;
+  photo?: PlayerPhotoData;
+  accounts?: {
+    platform: string;
+    username: string;
+    url: string;
+    source_url: string;
+    checked_on: string;
+  }[];
+  lichess_fide_url?: string;
+  highlights?: {
+    year: number;
+    title: string;
+    text: string;
+    source_url: string;
+    event_slug?: string;
+  }[];
+}
+export interface WorldRating {
+  rank: number;
+  fide_id: string;
+  name: string;
+  federation: string;
+  rating: number;
+  born: number | null;
+  expected_rating: number | null;
+  expected_rank: number | null;
+}
+export interface WorldRatings {
+  discipline: string;
+  category: string;
+  period: string;
+  checked_at: string;
+  next_refresh_at: string;
+  stale: boolean;
+  refresh_interval_seconds: number;
+  source_url: string;
+  players: WorldRating[];
+  profiles: Record<
+    string,
+    { slug: string; name: string; photo?: PlayerPhotoData }
+  >;
 }
 export interface EventResult {
   name: string;

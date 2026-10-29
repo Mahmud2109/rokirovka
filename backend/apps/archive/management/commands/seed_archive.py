@@ -1,13 +1,14 @@
 import io
 import json
-from datetime import date
+from datetime import date, timedelta
 
 import chess.pgn
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils.dateparse import parse_datetime
 
-from apps.archive.models import Event, MasterGame, Player, RatingSnapshot, Result, Season
+from apps.archive.models import Event, MasterGame, Player, RatingSnapshot, Result, Season, WorldRatingList
 
 PLAYERS = [
     (
@@ -120,6 +121,8 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         players, events = {}, {}
+        details_path = settings.BASE_DIR.parent / "content" / "player-profiles.json"
+        profiles = json.loads(details_path.read_text(encoding="utf-8")) if details_path.exists() else {}
         for i, (slug, fide_id, name, title, born, color, bio) in enumerate(PLAYERS):
             players[slug], _ = Player.objects.update_or_create(
                 slug=slug,
@@ -130,6 +133,7 @@ class Command(BaseCommand):
                     "born": born,
                     "color": color,
                     "bio": bio,
+                    "details": profiles.get(fide_id, {}),
                     "order": i,
                 },
             )
@@ -253,6 +257,20 @@ class Command(BaseCommand):
                 if player:
                     period = row.pop("period")
                     RatingSnapshot.objects.update_or_create(player=player, period=period, defaults=row)
+        world_path = settings.BASE_DIR.parent / "content" / "world-ratings.json"
+        if world_path.exists():
+            for record in json.loads(world_path.read_text(encoding="utf-8")):
+                checked = parse_datetime(record["checked_at"])
+                WorldRatingList.objects.get_or_create(
+                    discipline=record["discipline"],
+                    category=record["category"],
+                    defaults={
+                        "period": record["period"],
+                        "rows": record["players"],
+                        "checked_at": checked,
+                        "next_refresh_at": checked + timedelta(minutes=15),
+                    },
+                )
         self.stdout.write(
             self.style.SUCCESS(
                 f"{Player.objects.count()} players, {Event.objects.count()} sourced events, {MasterGame.objects.count()} replayable games."

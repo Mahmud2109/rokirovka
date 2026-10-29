@@ -1,10 +1,14 @@
+from datetime import timedelta
+
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from apps.play.services import parse_pgn
 
 from .models import Event, MasterGame, Player, Season
+from .ratings import REFRESH_SECONDS, get_rating_list, source_url
 
 
 def player_data(player):
@@ -15,6 +19,7 @@ def player_data(player):
         "title": player.title,
         "born": player.born,
         "bio": player.bio,
+        "details": player.details,
         "color": player.color,
         "fide_id": player.fide_id,
         "fide_url": f"https://ratings.fide.com/profile/{player.fide_id}",
@@ -127,3 +132,36 @@ def event_detail(request, slug):
 @api_view(["GET"])
 def master_game(request, slug):
     return Response(game_data(get_object_or_404(MasterGame.objects.select_related("event"), slug=slug), True))
+
+
+@api_view(["GET"])
+def world_ratings(request):
+    discipline = request.query_params.get("discipline", "standard")
+    category = request.query_params.get("category", "open")
+    try:
+        snapshot = get_rating_list(discipline, category)
+    except ValueError as error:
+        return Response({"detail": str(error)}, status=400)
+    if not snapshot.rows:
+        return Response(
+            {"detail": "FIDE reytingini yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring."}, status=503
+        )
+    return Response(
+        {
+            "discipline": discipline,
+            "category": category,
+            "period": snapshot.period,
+            "checked_at": snapshot.checked_at,
+            "next_refresh_at": snapshot.next_refresh_at,
+            "stale": bool(snapshot.last_error)
+            or not snapshot.checked_at
+            or snapshot.checked_at < timezone.now() - timedelta(minutes=30),
+            "refresh_interval_seconds": REFRESH_SECONDS,
+            "source_url": source_url(discipline, category),
+            "players": snapshot.rows,
+            "profiles": {
+                p.fide_id: {"slug": p.slug, "name": p.name, "photo": p.details.get("photo")}
+                for p in Player.objects.all()
+            },
+        }
+    )

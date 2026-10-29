@@ -74,11 +74,7 @@ export default function HomePage() {
         <div className="hero-copy">
           <span className="hero-kicker">Darslar, mashqlar va partiyalar</span>
           <h1>
-            Shaxmatni
-            <br />
-            <span>o‘zbekcha</span>
-            <br />
-            o‘rganing.
+            Shaxmatni <span>o‘zbekcha</span> o‘rganing.
           </h1>
           <p>
             Qoidalardan boshlab partiya tahliligacha. Darsni o‘qing, doskada

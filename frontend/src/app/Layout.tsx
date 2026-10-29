@@ -79,15 +79,13 @@ export function Layout() {
             <div className="footer-brand">
               <Brand />
               <p>O‘zbekcha shaxmat darslari va mashqlar.</p>
-              <span>
-                <span className="live-dot" />
-                O‘zbek tilida, shaxmat uchun.
-              </span>
             </div>
             <div className="footer-column">
               <h3>O‘rganish</h3>
               {primaryNavigation
-                .filter((item) => item.to !== "/uzbekistan")
+                .filter(
+                  (item) => !["/uzbekistan", "/ratings"].includes(item.to),
+                )
                 .map((item) => (
                   <Link to={item.to} key={item.to}>
                     {item.label}
@@ -98,7 +96,7 @@ export function Layout() {
             <div className="footer-column">
               <h3>Kashf etish</h3>
               {exploreNavigation
-                .filter((item) => item.to !== "/analysis")
+                .filter((item) => !["/analysis", "/ratings"].includes(item.to))
                 .map((item) => (
                   <Link to={item.to} key={item.to}>
                     {item.label}
@@ -107,7 +105,10 @@ export function Layout() {
                 ))}
             </div>
             <div className="footer-column">
-              <h3>Sizning makoningiz</h3>
+              <h3>Profil va shaxmat</h3>
+              <Link to="/ratings">
+                Jahon reytingi <Icon name="ArrowUpRight" size={13} />
+              </Link>
               <Link to="/dashboard">
                 Mening mashg‘ulotim
                 <Icon name="ArrowUpRight" size={13} />
@@ -128,7 +129,7 @@ export function Layout() {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Rokirovka</span>
-            <span>O‘rganing. O‘ynang. O‘sing.</span>
+            <span>Ta’lim · Amaliyot · O‘zbekiston shaxmati</span>
             <a href="#main">
               Yuqoriga
               <Icon name="ArrowUpRight" size={14} />

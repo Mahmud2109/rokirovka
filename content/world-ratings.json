@@ -1,0 +1,6056 @@
+[
+  {
+    "discipline": "standard",
+    "category": "open",
+    "period": "2026-10-01",
+    "checked_at": "2026-10-29T14:30:27.180967+00:00",
+    "source_url": "https://ratings.fide.com/top_lists.phtml?list=open&expected=show",
+    "players": [
+      {
+        "rank": 1,
+        "fide_id": "1503014",
+        "name": "Carlsen, Magnus",
+        "federation": "NOR",
+        "rating": 2823,
+        "born": 1990,
+        "expected_rating": 2823.0,
+        "expected_rank": 1
+      },
+      {
+        "rank": 2,
+        "fide_id": "2016192",
+        "name": "Nakamura, Hikaru",
+        "federation": "USA",
+        "rating": 2792,
+        "born": 1987,
+        "expected_rating": 2792.0,
+        "expected_rank": 2
+      },
+      {
+        "rank": 3,
+        "fide_id": "2020009",
+        "name": "Caruana, Fabiano",
+        "federation": "USA",
+        "rating": 2784,
+        "born": 1992,
+        "expected_rating": 2784.0,
+        "expected_rank": 3
+      },
+      {
+        "rank": 4,
+        "fide_id": "14205483",
+        "name": "Sindarov, Javokhir",
+        "federation": "UZB",
+        "rating": 2782,
+        "born": 2005,
+        "expected_rating": 2782.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 5,
+        "fide_id": "14204118",
+        "name": "Abdusattorov, Nodirbek",
+        "federation": "UZB",
+        "rating": 2780,
+        "born": 2004,
+        "expected_rating": 2780.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 6,
+        "fide_id": "5202213",
+        "name": "So, Wesley",
+        "federation": "USA",
+        "rating": 2770,
+        "born": 1993,
+        "expected_rating": 2770.0,
+        "expected_rank": 6
+      },
+      {
+        "rank": 7,
+        "fide_id": "25059530",
+        "name": "Praggnanandhaa R",
+        "federation": "IND",
+        "rating": 2763,
+        "born": 2005,
+        "expected_rating": 2763.0,
+        "expected_rank": 7
+      },
+      {
+        "rank": 8,
+        "fide_id": "12940690",
+        "name": "Keymer, Vincent",
+        "federation": "GER",
+        "rating": 2761,
+        "born": 2004,
+        "expected_rating": 2761.0,
+        "expected_rank": 8
+      },
+      {
+        "rank": 9,
+        "fide_id": "8603405",
+        "name": "Wei, Yi",
+        "federation": "CHN",
+        "rating": 2758,
+        "born": 1999,
+        "expected_rating": 2758.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 10,
+        "fide_id": "12573981",
+        "name": "Firouzja, Alireza",
+        "federation": "FRA",
+        "rating": 2757,
+        "born": 2003,
+        "expected_rating": 2757.0,
+        "expected_rank": 10
+      },
+      {
+        "rank": 11,
+        "fide_id": "24116068",
+        "name": "Giri, Anish",
+        "federation": "NED",
+        "rating": 2752,
+        "born": 1994,
+        "expected_rating": 2752.7,
+        "expected_rank": 11
+      },
+      {
+        "rank": 12,
+        "fide_id": "35009192",
+        "name": "Erigaisi Arjun",
+        "federation": "IND",
+        "rating": 2746,
+        "born": 2003,
+        "expected_rating": 2746.0,
+        "expected_rank": 12
+      },
+      {
+        "rank": 13,
+        "fide_id": "1170546",
+        "name": "Duda, Jan-Krzysztof",
+        "federation": "POL",
+        "rating": 2741,
+        "born": 1998,
+        "expected_rating": 2741.0,
+        "expected_rank": 13
+      },
+      {
+        "rank": 14,
+        "fide_id": "5000017",
+        "name": "Anand, Viswanathan",
+        "federation": "IND",
+        "rating": 2739,
+        "born": 1969,
+        "expected_rating": 2739.0,
+        "expected_rank": 14
+      },
+      {
+        "rank": 15,
+        "fide_id": "3503240",
+        "name": "Dominguez Perez, Leinier",
+        "federation": "USA",
+        "rating": 2732,
+        "born": 1983,
+        "expected_rating": 2732.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 16,
+        "fide_id": "12401137",
+        "name": "Le, Quang Liem",
+        "federation": "VIE",
+        "rating": 2732,
+        "born": 1991,
+        "expected_rating": 2732.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 17,
+        "fide_id": "44599790",
+        "name": "Erdogmus, Yagiz Kaan",
+        "federation": "TUR",
+        "rating": 2731,
+        "born": 2011,
+        "expected_rating": 2731.0,
+        "expected_rank": 17
+      },
+      {
+        "rank": 18,
+        "fide_id": "12521213",
+        "name": "Tabatabaei, M. Amin",
+        "federation": "IRI",
+        "rating": 2728,
+        "born": 2001,
+        "expected_rating": 2728.0,
+        "expected_rank": 18
+      },
+      {
+        "rank": 19,
+        "fide_id": "13300474",
+        "name": "Aronian, Levon",
+        "federation": "USA",
+        "rating": 2725,
+        "born": 1982,
+        "expected_rating": 2725.0,
+        "expected_rank": 19
+      },
+      {
+        "rank": 20,
+        "fide_id": "8603677",
+        "name": "Ding, Liren",
+        "federation": "CHN",
+        "rating": 2723,
+        "born": 1992,
+        "expected_rating": 2723.0,
+        "expected_rank": 20
+      },
+      {
+        "rank": 21,
+        "fide_id": "4168119",
+        "name": "Nepomniachtchi, Ian",
+        "federation": "RUS",
+        "rating": 2719,
+        "born": 1990,
+        "expected_rating": 2719.0,
+        "expected_rank": 21
+      },
+      {
+        "rank": 22,
+        "fide_id": "2093596",
+        "name": "Niemann, Hans Moke",
+        "federation": "USA",
+        "rating": 2717,
+        "born": 2003,
+        "expected_rating": 2717.0,
+        "expected_rank": 22
+      },
+      {
+        "rank": 23,
+        "fide_id": "623539",
+        "name": "Vachier-Lagrave, Maxime",
+        "federation": "FRA",
+        "rating": 2717,
+        "born": 1990,
+        "expected_rating": 2717.0,
+        "expected_rank": 22
+      },
+      {
+        "rank": 24,
+        "fide_id": "1039784",
+        "name": "Van Foreest, Jorden",
+        "federation": "NED",
+        "rating": 2716,
+        "born": 1999,
+        "expected_rating": 2716.0,
+        "expected_rank": 24
+      },
+      {
+        "rank": 25,
+        "fide_id": "4158814",
+        "name": "Andreikin, Dmitry",
+        "federation": "FID",
+        "rating": 2714,
+        "born": 1990,
+        "expected_rating": 2714.0,
+        "expected_rank": 25
+      },
+      {
+        "rank": 26,
+        "fide_id": "14203987",
+        "name": "Yakubboev, Nodirbek",
+        "federation": "UZB",
+        "rating": 2712,
+        "born": 2002,
+        "expected_rating": 2712.0,
+        "expected_rank": 26
+      },
+      {
+        "rank": 27,
+        "fide_id": "738590",
+        "name": "Rapport, Richard",
+        "federation": "HUN",
+        "rating": 2711,
+        "born": 1996,
+        "expected_rating": 2711.0,
+        "expected_rank": 27
+      },
+      {
+        "rank": 28,
+        "fide_id": "46616543",
+        "name": "Gukesh D",
+        "federation": "IND",
+        "rating": 2710,
+        "born": 2006,
+        "expected_rating": 2710.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 29,
+        "fide_id": "13401319",
+        "name": "Mamedyarov, Shakhriyar",
+        "federation": "AZE",
+        "rating": 2710,
+        "born": 1985,
+        "expected_rating": 2710.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 30,
+        "fide_id": "25092340",
+        "name": "Nihal Sarin",
+        "federation": "IND",
+        "rating": 2709,
+        "born": 2004,
+        "expected_rating": 2709.0,
+        "expected_rank": 30
+      },
+      {
+        "rank": 31,
+        "fide_id": "2040506",
+        "name": "Sevian, Samuel",
+        "federation": "USA",
+        "rating": 2708,
+        "born": 2000,
+        "expected_rating": 2708.0,
+        "expected_rank": 31
+      },
+      {
+        "rank": 32,
+        "fide_id": "12539929",
+        "name": "Maghsoodloo, Parham",
+        "federation": "IRI",
+        "rating": 2705,
+        "born": 2000,
+        "expected_rating": 2705.0,
+        "expected_rank": 32
+      },
+      {
+        "rank": 33,
+        "fide_id": "8603820",
+        "name": "Yu, Yangyi",
+        "federation": "CHN",
+        "rating": 2704,
+        "born": 1994,
+        "expected_rating": 2704.0,
+        "expected_rank": 33
+      },
+      {
+        "rank": 34,
+        "fide_id": "2900084",
+        "name": "Topalov, Veselin",
+        "federation": "BUL",
+        "rating": 2695,
+        "born": 1975,
+        "expected_rating": 2695.0,
+        "expected_rank": 34
+      },
+      {
+        "rank": 35,
+        "fide_id": "8602883",
+        "name": "Wang, Hao",
+        "federation": "CHN",
+        "rating": 2694,
+        "born": 1989,
+        "expected_rating": 2694.0,
+        "expected_rank": 35
+      },
+      {
+        "rank": 36,
+        "fide_id": "5029465",
+        "name": "Vidit, Santosh Gujrathi",
+        "federation": "IND",
+        "rating": 2693,
+        "born": 1994,
+        "expected_rating": 2693.0,
+        "expected_rank": 36
+      },
+      {
+        "rank": 37,
+        "fide_id": "24130737",
+        "name": "Fedoseev, Vladimir",
+        "federation": "SLO",
+        "rating": 2691,
+        "born": 1995,
+        "expected_rating": 2691.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 38,
+        "fide_id": "13400924",
+        "name": "Radjabov, Teimour",
+        "federation": "AZE",
+        "rating": 2689,
+        "born": 1987,
+        "expected_rating": 2689.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 39,
+        "fide_id": "2056437",
+        "name": "Liang, Awonder",
+        "federation": "USA",
+        "rating": 2685,
+        "born": 2003,
+        "expected_rating": 2685.0,
+        "expected_rank": 39
+      },
+      {
+        "rank": 40,
+        "fide_id": "24175439",
+        "name": "Esipenko, Andrey",
+        "federation": "RUS",
+        "rating": 2680,
+        "born": 2002,
+        "expected_rating": 2683.2,
+        "expected_rank": 40
+      },
+      {
+        "rank": 41,
+        "fide_id": "13413937",
+        "name": "Suleymanli, Aydin",
+        "federation": "AZE",
+        "rating": 2679,
+        "born": 2005,
+        "expected_rating": 2679.0,
+        "expected_rank": 42
+      },
+      {
+        "rank": 42,
+        "fide_id": "5072786",
+        "name": "Aravindh, Chithambaram VR.",
+        "federation": "IND",
+        "rating": 2677,
+        "born": 1999,
+        "expected_rating": 2677.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 43,
+        "fide_id": "25060783",
+        "name": "Pranav, V",
+        "federation": "IND",
+        "rating": 2677,
+        "born": 2006,
+        "expected_rating": 2677.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 44,
+        "fide_id": "35028600",
+        "name": "Pranesh M",
+        "federation": "IND",
+        "rating": 2674,
+        "born": 2006,
+        "expected_rating": 2680.1,
+        "expected_rank": 41
+      },
+      {
+        "rank": 45,
+        "fide_id": "24133795",
+        "name": "Sarana, Alexey",
+        "federation": "SRB",
+        "rating": 2671,
+        "born": 2000,
+        "expected_rating": 2671.0,
+        "expected_rank": 45
+      },
+      {
+        "rank": 46,
+        "fide_id": "24651516",
+        "name": "Bluebaum, Matthias",
+        "federation": "GER",
+        "rating": 2666,
+        "born": 1997,
+        "expected_rating": 2666.0,
+        "expected_rank": 47
+      },
+      {
+        "rank": 47,
+        "fide_id": "410608",
+        "name": "Howell, David W L",
+        "federation": "ENG",
+        "rating": 2665,
+        "born": 1990,
+        "expected_rating": 2665.0,
+        "expected_rank": 48
+      },
+      {
+        "rank": 48,
+        "fide_id": "14200244",
+        "name": "Kasimdzhanov, Rustam",
+        "federation": "UZB",
+        "rating": 2665,
+        "born": 1979,
+        "expected_rating": 2665.0,
+        "expected_rank": 48
+      },
+      {
+        "rank": 49,
+        "fide_id": "14102951",
+        "name": "Eljanov, Pavel",
+        "federation": "UKR",
+        "rating": 2664,
+        "born": 1983,
+        "expected_rating": 2664.0,
+        "expected_rank": 50
+      },
+      {
+        "rank": 50,
+        "fide_id": "4152956",
+        "name": "Vitiugov, Nikita",
+        "federation": "ENG",
+        "rating": 2663,
+        "born": 1987,
+        "expected_rating": 2663.0,
+        "expected_rank": 51
+      },
+      {
+        "rank": 51,
+        "fide_id": "703303",
+        "name": "Leko, Peter",
+        "federation": "HUN",
+        "rating": 2663,
+        "born": 1979,
+        "expected_rating": 2663.0,
+        "expected_rank": 51
+      },
+      {
+        "rank": 52,
+        "fide_id": "12923044",
+        "name": "Svane, Frederik",
+        "federation": "GER",
+        "rating": 2662,
+        "born": 2004,
+        "expected_rating": 2662.0,
+        "expected_rank": 53
+      },
+      {
+        "rank": 53,
+        "fide_id": "13409301",
+        "name": "Muradli, Mahammad",
+        "federation": "AZE",
+        "rating": 2662,
+        "born": 2003,
+        "expected_rating": 2662.0,
+        "expected_rank": 53
+      },
+      {
+        "rank": 54,
+        "fide_id": "13306553",
+        "name": "Martirosyan, Haik M.",
+        "federation": "ARM",
+        "rating": 2661,
+        "born": 2000,
+        "expected_rating": 2668.8,
+        "expected_rank": 46
+      },
+      {
+        "rank": 55,
+        "fide_id": "2023970",
+        "name": "Robson, Ray",
+        "federation": "USA",
+        "rating": 2659,
+        "born": 1994,
+        "expected_rating": 2659.0,
+        "expected_rank": 55
+      },
+      {
+        "rank": 56,
+        "fide_id": "1118358",
+        "name": "Wojtaszek, Radoslaw",
+        "federation": "POL",
+        "rating": 2658,
+        "born": 1987,
+        "expected_rating": 2658.0,
+        "expected_rank": 56
+      },
+      {
+        "rank": 57,
+        "fide_id": "44155573",
+        "name": "Murzin, Volodar",
+        "federation": "FID",
+        "rating": 2656,
+        "born": 2006,
+        "expected_rating": 2656.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 58,
+        "fide_id": "2047640",
+        "name": "Xiong, Jeffery",
+        "federation": "USA",
+        "rating": 2656,
+        "born": 2000,
+        "expected_rating": 2656.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 59,
+        "fide_id": "1226380",
+        "name": "Deac, Bogdan-Daniel",
+        "federation": "ROU",
+        "rating": 2654,
+        "born": 2001,
+        "expected_rating": 2654.9,
+        "expected_rank": 59
+      },
+      {
+        "rank": 60,
+        "fide_id": "3805662",
+        "name": "Martinez Alcantara, Jose Eduardo",
+        "federation": "MEX",
+        "rating": 2654,
+        "born": 1999,
+        "expected_rating": 2654.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 61,
+        "fide_id": "24126055",
+        "name": "Dubov, Daniil",
+        "federation": "RUS",
+        "rating": 2654,
+        "born": 1996,
+        "expected_rating": 2654.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 62,
+        "fide_id": "4116992",
+        "name": "Morozevich, Alexander",
+        "federation": "RUS",
+        "rating": 2654,
+        "born": 1977,
+        "expected_rating": 2654.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 63,
+        "fide_id": "24101605",
+        "name": "Artemiev, Vladislav",
+        "federation": "RUS",
+        "rating": 2653,
+        "born": 1998,
+        "expected_rating": 2653.0,
+        "expected_rank": 63
+      },
+      {
+        "rank": 64,
+        "fide_id": "14117908",
+        "name": "Kovalenko, Igor",
+        "federation": "UKR",
+        "rating": 2651,
+        "born": 1988,
+        "expected_rating": 2651.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 65,
+        "fide_id": "8601445",
+        "name": "Bu, Xiangzhi",
+        "federation": "CHN",
+        "rating": 2651,
+        "born": 1985,
+        "expected_rating": 2651.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 66,
+        "fide_id": "2285525",
+        "name": "Anton Guijarro, David",
+        "federation": "ESP",
+        "rating": 2650,
+        "born": 1995,
+        "expected_rating": 2650.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 67,
+        "fide_id": "14204223",
+        "name": "Vokhidov, Shamsiddin",
+        "federation": "UZB",
+        "rating": 2649,
+        "born": 2002,
+        "expected_rating": 2627.3,
+        "expected_rank": 93
+      },
+      {
+        "rank": 68,
+        "fide_id": "13306766",
+        "name": "Sargsyan, Shant",
+        "federation": "ARM",
+        "rating": 2648,
+        "born": 2002,
+        "expected_rating": 2648.0,
+        "expected_rank": 68
+      },
+      {
+        "rank": 69,
+        "fide_id": "5007003",
+        "name": "Harikrishna, Pentala",
+        "federation": "IND",
+        "rating": 2648,
+        "born": 1986,
+        "expected_rating": 2648.0,
+        "expected_rank": 68
+      },
+      {
+        "rank": 70,
+        "fide_id": "1510045",
+        "name": "Tari, Aryan",
+        "federation": "NOR",
+        "rating": 2647,
+        "born": 1999,
+        "expected_rating": 2647.0,
+        "expected_rank": 70
+      },
+      {
+        "rank": 71,
+        "fide_id": "5074452",
+        "name": "Karthikeyan, Murali",
+        "federation": "IND",
+        "rating": 2647,
+        "born": 1999,
+        "expected_rating": 2648.3,
+        "expected_rank": 67
+      },
+      {
+        "rank": 72,
+        "fide_id": "5084423",
+        "name": "Aryan Chopra",
+        "federation": "IND",
+        "rating": 2646,
+        "born": 2001,
+        "expected_rating": 2646.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 73,
+        "fide_id": "2004887",
+        "name": "Shankland, Sam",
+        "federation": "USA",
+        "rating": 2646,
+        "born": 1991,
+        "expected_rating": 2646.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 74,
+        "fide_id": "35093487",
+        "name": "Sadhwani, Raunak",
+        "federation": "IND",
+        "rating": 2645,
+        "born": 2005,
+        "expected_rating": 2644.7,
+        "expected_rank": 73
+      },
+      {
+        "rank": 75,
+        "fide_id": "44507356",
+        "name": "Gurel, Ediz",
+        "federation": "TUR",
+        "rating": 2642,
+        "born": 2008,
+        "expected_rating": 2642.0,
+        "expected_rank": 74
+      },
+      {
+        "rank": 76,
+        "fide_id": "13302507",
+        "name": "Hovhannisyan, Robert",
+        "federation": "ARM",
+        "rating": 2642,
+        "born": 1991,
+        "expected_rating": 2642.0,
+        "expected_rank": 74
+      },
+      {
+        "rank": 77,
+        "fide_id": "2805677",
+        "name": "Gelfand, Boris",
+        "federation": "ISR",
+        "rating": 2641,
+        "born": 1968,
+        "expected_rating": 2641.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 78,
+        "fide_id": "4135539",
+        "name": "Alekseenko, Kirill",
+        "federation": "AUT",
+        "rating": 2640,
+        "born": 1997,
+        "expected_rating": 2640.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 79,
+        "fide_id": "4262875",
+        "name": "Theodorou, Nikolas",
+        "federation": "GRE",
+        "rating": 2639,
+        "born": 2000,
+        "expected_rating": 2639.0,
+        "expected_rank": 79
+      },
+      {
+        "rank": 80,
+        "fide_id": "14101025",
+        "name": "Onischuk, Alexander",
+        "federation": "USA",
+        "rating": 2639,
+        "born": 1975,
+        "expected_rating": 2639.0,
+        "expected_rank": 79
+      },
+      {
+        "rank": 81,
+        "fide_id": "13306677",
+        "name": "Hakobyan, Aram",
+        "federation": "ARM",
+        "rating": 2638,
+        "born": 2001,
+        "expected_rating": 2640.3,
+        "expected_rank": 77
+      },
+      {
+        "rank": 82,
+        "fide_id": "24125890",
+        "name": "Oparin, Grigoriy",
+        "federation": "USA",
+        "rating": 2638,
+        "born": 1997,
+        "expected_rating": 2638.0,
+        "expected_rank": 81
+      },
+      {
+        "rank": 83,
+        "fide_id": "4162722",
+        "name": "Inarkiev, Ernesto",
+        "federation": "RUS",
+        "rating": 2637,
+        "born": 1985,
+        "expected_rating": 2617.0,
+        "expected_rank": 98
+      },
+      {
+        "rank": 84,
+        "fide_id": "8603332",
+        "name": "Lu, Shanglei",
+        "federation": "CHN",
+        "rating": 2637,
+        "born": 1995,
+        "expected_rating": 2637.0,
+        "expected_rank": 82
+      },
+      {
+        "rank": 85,
+        "fide_id": "13515110",
+        "name": "Lazavik, Denis",
+        "federation": "BLR",
+        "rating": 2636,
+        "born": 2006,
+        "expected_rating": 2636.0,
+        "expected_rank": 83
+      },
+      {
+        "rank": 86,
+        "fide_id": "30920019",
+        "name": "Mishra, Abhimanyu",
+        "federation": "USA",
+        "rating": 2636,
+        "born": 2009,
+        "expected_rating": 2636.0,
+        "expected_rank": 83
+      },
+      {
+        "rank": 87,
+        "fide_id": "1512668",
+        "name": "Christiansen, Johan-Sebastian",
+        "federation": "NOR",
+        "rating": 2633,
+        "born": 1998,
+        "expected_rating": 2633.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 88,
+        "fide_id": "4107012",
+        "name": "Antipov, Mikhail Al.",
+        "federation": "USA",
+        "rating": 2633,
+        "born": 1997,
+        "expected_rating": 2633.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 89,
+        "fide_id": "13401653",
+        "name": "Mamedov, Rauf",
+        "federation": "AZE",
+        "rating": 2632,
+        "born": 1988,
+        "expected_rating": 2632.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 90,
+        "fide_id": "14103320",
+        "name": "Ponomariov, Ruslan",
+        "federation": "UKR",
+        "rating": 2632,
+        "born": 1983,
+        "expected_rating": 2625.5,
+        "expected_rank": 97
+      },
+      {
+        "rank": 91,
+        "fide_id": "2905540",
+        "name": "Cheparinov, Ivan",
+        "federation": "BUL",
+        "rating": 2631,
+        "born": 1986,
+        "expected_rating": 2609.5,
+        "expected_rank": 100
+      },
+      {
+        "rank": 92,
+        "fide_id": "409561",
+        "name": "Maroroa Jones, Gawain C B",
+        "federation": "ENG",
+        "rating": 2630,
+        "born": 1987,
+        "expected_rating": 2629.7,
+        "expected_rank": 88
+      },
+      {
+        "rank": 93,
+        "fide_id": "35028561",
+        "name": "Mendonca, Leon Luke",
+        "federation": "IND",
+        "rating": 2629,
+        "born": 2006,
+        "expected_rating": 2616.6,
+        "expected_rank": 99
+      },
+      {
+        "rank": 94,
+        "fide_id": "14100010",
+        "name": "Ivanchuk, Vasyl",
+        "federation": "UKR",
+        "rating": 2628,
+        "born": 1969,
+        "expected_rating": 2628.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 95,
+        "fide_id": "8608288",
+        "name": "Xu, Xiangyu",
+        "federation": "CHN",
+        "rating": 2628,
+        "born": 1999,
+        "expected_rating": 2628.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 96,
+        "fide_id": "4126025",
+        "name": "Grischuk, Alexander",
+        "federation": "RUS",
+        "rating": 2628,
+        "born": 1983,
+        "expected_rating": 2628.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 97,
+        "fide_id": "1444948",
+        "name": "Bjerre, Jonas Buhl",
+        "federation": "DEN",
+        "rating": 2627,
+        "born": 2004,
+        "expected_rating": 2627.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 98,
+        "fide_id": "1000268",
+        "name": "Van Wely, Loek",
+        "federation": "NED",
+        "rating": 2627,
+        "born": 1972,
+        "expected_rating": 2628.1,
+        "expected_rank": 89
+      },
+      {
+        "rank": 99,
+        "fide_id": "30901561",
+        "name": "Jacobson, Brandon",
+        "federation": "USA",
+        "rating": 2627,
+        "born": 2003,
+        "expected_rating": 2627.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 100,
+        "fide_id": "2293307",
+        "name": "Santos Latasa, Jaime",
+        "federation": "ESP",
+        "rating": 2626,
+        "born": 1996,
+        "expected_rating": 2626.0,
+        "expected_rank": 96
+      }
+    ]
+  },
+  {
+    "discipline": "rapid",
+    "category": "open",
+    "period": "2026-10-01",
+    "checked_at": "2026-10-29T14:30:28.016884+00:00",
+    "source_url": "https://ratings.fide.com/top_lists.phtml?list=men_rapid&expected=show",
+    "players": [
+      {
+        "rank": 1,
+        "fide_id": "1503014",
+        "name": "Carlsen, Magnus",
+        "federation": "NOR",
+        "rating": 2801,
+        "born": 1990,
+        "expected_rating": 2801.0,
+        "expected_rank": 1
+      },
+      {
+        "rank": 2,
+        "fide_id": "4168119",
+        "name": "Nepomniachtchi, Ian",
+        "federation": "RUS",
+        "rating": 2748,
+        "born": 1990,
+        "expected_rating": 2748.0,
+        "expected_rank": 2
+      },
+      {
+        "rank": 3,
+        "fide_id": "14205483",
+        "name": "Sindarov, Javokhir",
+        "federation": "UZB",
+        "rating": 2747,
+        "born": 2005,
+        "expected_rating": 2747.0,
+        "expected_rank": 3
+      },
+      {
+        "rank": 4,
+        "fide_id": "35009192",
+        "name": "Erigaisi Arjun",
+        "federation": "IND",
+        "rating": 2740,
+        "born": 2003,
+        "expected_rating": 2740.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 5,
+        "fide_id": "13300474",
+        "name": "Aronian, Levon",
+        "federation": "USA",
+        "rating": 2738,
+        "born": 1982,
+        "expected_rating": 2738.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 6,
+        "fide_id": "2016192",
+        "name": "Nakamura, Hikaru",
+        "federation": "USA",
+        "rating": 2738,
+        "born": 1987,
+        "expected_rating": 2738.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 7,
+        "fide_id": "12573981",
+        "name": "Firouzja, Alireza",
+        "federation": "FRA",
+        "rating": 2737,
+        "born": 2003,
+        "expected_rating": 2737.0,
+        "expected_rank": 7
+      },
+      {
+        "rank": 8,
+        "fide_id": "25059530",
+        "name": "Praggnanandhaa R",
+        "federation": "IND",
+        "rating": 2730,
+        "born": 2005,
+        "expected_rating": 2730.0,
+        "expected_rank": 8
+      },
+      {
+        "rank": 9,
+        "fide_id": "25092340",
+        "name": "Nihal Sarin",
+        "federation": "IND",
+        "rating": 2712,
+        "born": 2004,
+        "expected_rating": 2712.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 10,
+        "fide_id": "623539",
+        "name": "Vachier-Lagrave, Maxime",
+        "federation": "FRA",
+        "rating": 2712,
+        "born": 1990,
+        "expected_rating": 2712.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 11,
+        "fide_id": "24101605",
+        "name": "Artemiev, Vladislav",
+        "federation": "RUS",
+        "rating": 2707,
+        "born": 1998,
+        "expected_rating": 2707.0,
+        "expected_rank": 11
+      },
+      {
+        "rank": 12,
+        "fide_id": "8603405",
+        "name": "Wei, Yi",
+        "federation": "CHN",
+        "rating": 2704,
+        "born": 1999,
+        "expected_rating": 2704.0,
+        "expected_rank": 12
+      },
+      {
+        "rank": 13,
+        "fide_id": "14204118",
+        "name": "Abdusattorov, Nodirbek",
+        "federation": "UZB",
+        "rating": 2704,
+        "born": 2004,
+        "expected_rating": 2704.0,
+        "expected_rank": 12
+      },
+      {
+        "rank": 14,
+        "fide_id": "24130737",
+        "name": "Fedoseev, Vladimir",
+        "federation": "SLO",
+        "rating": 2701,
+        "born": 1995,
+        "expected_rating": 2701.0,
+        "expected_rank": 14
+      },
+      {
+        "rank": 15,
+        "fide_id": "703303",
+        "name": "Leko, Peter",
+        "federation": "HUN",
+        "rating": 2700,
+        "born": 1979,
+        "expected_rating": 2700.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 16,
+        "fide_id": "5202213",
+        "name": "So, Wesley",
+        "federation": "USA",
+        "rating": 2699,
+        "born": 1993,
+        "expected_rating": 2699.0,
+        "expected_rank": 16
+      },
+      {
+        "rank": 17,
+        "fide_id": "5000017",
+        "name": "Anand, Viswanathan",
+        "federation": "IND",
+        "rating": 2694,
+        "born": 1969,
+        "expected_rating": 2694.0,
+        "expected_rank": 17
+      },
+      {
+        "rank": 18,
+        "fide_id": "8603677",
+        "name": "Ding, Liren",
+        "federation": "CHN",
+        "rating": 2693,
+        "born": 1992,
+        "expected_rating": 2693.0,
+        "expected_rank": 18
+      },
+      {
+        "rank": 19,
+        "fide_id": "12539929",
+        "name": "Maghsoodloo, Parham",
+        "federation": "IRI",
+        "rating": 2689,
+        "born": 2000,
+        "expected_rating": 2689.0,
+        "expected_rank": 19
+      },
+      {
+        "rank": 20,
+        "fide_id": "46616543",
+        "name": "Gukesh D",
+        "federation": "IND",
+        "rating": 2686,
+        "born": 2006,
+        "expected_rating": 2686.0,
+        "expected_rank": 20
+      },
+      {
+        "rank": 21,
+        "fide_id": "4102142",
+        "name": "Svidler, Peter",
+        "federation": "FID",
+        "rating": 2686,
+        "born": 1976,
+        "expected_rating": 2686.0,
+        "expected_rank": 20
+      },
+      {
+        "rank": 22,
+        "fide_id": "1170546",
+        "name": "Duda, Jan-Krzysztof",
+        "federation": "POL",
+        "rating": 2685,
+        "born": 1998,
+        "expected_rating": 2685.0,
+        "expected_rank": 22
+      },
+      {
+        "rank": 23,
+        "fide_id": "2020009",
+        "name": "Caruana, Fabiano",
+        "federation": "USA",
+        "rating": 2682,
+        "born": 1992,
+        "expected_rating": 2682.0,
+        "expected_rank": 23
+      },
+      {
+        "rank": 24,
+        "fide_id": "738590",
+        "name": "Rapport, Richard",
+        "federation": "HUN",
+        "rating": 2680,
+        "born": 1996,
+        "expected_rating": 2680.0,
+        "expected_rank": 24
+      },
+      {
+        "rank": 25,
+        "fide_id": "4158814",
+        "name": "Andreikin, Dmitry",
+        "federation": "FID",
+        "rating": 2676,
+        "born": 1990,
+        "expected_rating": 2676.0,
+        "expected_rank": 25
+      },
+      {
+        "rank": 26,
+        "fide_id": "2093596",
+        "name": "Niemann, Hans Moke",
+        "federation": "USA",
+        "rating": 2675,
+        "born": 2003,
+        "expected_rating": 2675.0,
+        "expected_rank": 26
+      },
+      {
+        "rank": 27,
+        "fide_id": "4126025",
+        "name": "Grischuk, Alexander",
+        "federation": "RUS",
+        "rating": 2671,
+        "born": 1983,
+        "expected_rating": 2671.0,
+        "expected_rank": 27
+      },
+      {
+        "rank": 28,
+        "fide_id": "14109603",
+        "name": "Karjakin, Sergey",
+        "federation": "RUS",
+        "rating": 2668,
+        "born": 1990,
+        "expected_rating": 2668.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 29,
+        "fide_id": "8603820",
+        "name": "Yu, Yangyi",
+        "federation": "CHN",
+        "rating": 2667,
+        "born": 1994,
+        "expected_rating": 2667.0,
+        "expected_rank": 29
+      },
+      {
+        "rank": 30,
+        "fide_id": "24126055",
+        "name": "Dubov, Daniil",
+        "federation": "RUS",
+        "rating": 2665,
+        "born": 1996,
+        "expected_rating": 2665.0,
+        "expected_rank": 30
+      },
+      {
+        "rank": 31,
+        "fide_id": "2040506",
+        "name": "Sevian, Samuel",
+        "federation": "USA",
+        "rating": 2664,
+        "born": 2000,
+        "expected_rating": 2664.0,
+        "expected_rank": 31
+      },
+      {
+        "rank": 32,
+        "fide_id": "13401319",
+        "name": "Mamedyarov, Shakhriyar",
+        "federation": "AZE",
+        "rating": 2663,
+        "born": 1985,
+        "expected_rating": 2663.0,
+        "expected_rank": 32
+      },
+      {
+        "rank": 33,
+        "fide_id": "24175439",
+        "name": "Esipenko, Andrey",
+        "federation": "RUS",
+        "rating": 2658,
+        "born": 2002,
+        "expected_rating": 2661.2,
+        "expected_rank": 33
+      },
+      {
+        "rank": 34,
+        "fide_id": "14103320",
+        "name": "Ponomariov, Ruslan",
+        "federation": "UKR",
+        "rating": 2657,
+        "born": 1983,
+        "expected_rating": 2650.5,
+        "expected_rank": 35
+      },
+      {
+        "rank": 35,
+        "fide_id": "24116068",
+        "name": "Giri, Anish",
+        "federation": "NED",
+        "rating": 2656,
+        "born": 1994,
+        "expected_rating": 2656.7,
+        "expected_rank": 34
+      },
+      {
+        "rank": 36,
+        "fide_id": "24133795",
+        "name": "Sarana, Alexey",
+        "federation": "SRB",
+        "rating": 2650,
+        "born": 2000,
+        "expected_rating": 2650.0,
+        "expected_rank": 36
+      },
+      {
+        "rank": 37,
+        "fide_id": "8602883",
+        "name": "Wang, Hao",
+        "federation": "CHN",
+        "rating": 2649,
+        "born": 1989,
+        "expected_rating": 2649.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 38,
+        "fide_id": "404853",
+        "name": "McShane, Luke J",
+        "federation": "ENG",
+        "rating": 2647,
+        "born": 1984,
+        "expected_rating": 2647.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 39,
+        "fide_id": "1126881",
+        "name": "Swiercz, Dariusz",
+        "federation": "USA",
+        "rating": 2646,
+        "born": 1994,
+        "expected_rating": 2646.0,
+        "expected_rank": 39
+      },
+      {
+        "rank": 40,
+        "fide_id": "605506",
+        "name": "Bacrot, Etienne",
+        "federation": "FRA",
+        "rating": 2645,
+        "born": 1983,
+        "expected_rating": 2645.0,
+        "expected_rank": 40
+      },
+      {
+        "rank": 41,
+        "fide_id": "14114038",
+        "name": "Onyshchuk, Volodymyr",
+        "federation": "UKR",
+        "rating": 2643,
+        "born": 1991,
+        "expected_rating": 2643.0,
+        "expected_rank": 41
+      },
+      {
+        "rank": 42,
+        "fide_id": "1007998",
+        "name": "L'Ami, Erwin",
+        "federation": "NED",
+        "rating": 2642,
+        "born": 1985,
+        "expected_rating": 2639.3,
+        "expected_rank": 44
+      },
+      {
+        "rank": 43,
+        "fide_id": "3503240",
+        "name": "Dominguez Perez, Leinier",
+        "federation": "USA",
+        "rating": 2641,
+        "born": 1983,
+        "expected_rating": 2641.0,
+        "expected_rank": 42
+      },
+      {
+        "rank": 44,
+        "fide_id": "13400924",
+        "name": "Radjabov, Teimour",
+        "federation": "AZE",
+        "rating": 2640,
+        "born": 1987,
+        "expected_rating": 2640.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 45,
+        "fide_id": "2000024",
+        "name": "Kamsky, Gata",
+        "federation": "FRA",
+        "rating": 2639,
+        "born": 1974,
+        "expected_rating": 2632.6,
+        "expected_rank": 52
+      },
+      {
+        "rank": 46,
+        "fide_id": "2023970",
+        "name": "Robson, Ray",
+        "federation": "USA",
+        "rating": 2639,
+        "born": 1994,
+        "expected_rating": 2639.0,
+        "expected_rank": 45
+      },
+      {
+        "rank": 47,
+        "fide_id": "4147235",
+        "name": "Tomashevsky, Evgeny",
+        "federation": "RUS",
+        "rating": 2638,
+        "born": 1987,
+        "expected_rating": 2638.0,
+        "expected_rank": 47
+      },
+      {
+        "rank": 48,
+        "fide_id": "14113147",
+        "name": "Kravtsiv, Martyn",
+        "federation": "UKR",
+        "rating": 2636,
+        "born": 1990,
+        "expected_rating": 2636.0,
+        "expected_rank": 48
+      },
+      {
+        "rank": 49,
+        "fide_id": "12940690",
+        "name": "Keymer, Vincent",
+        "federation": "GER",
+        "rating": 2635,
+        "born": 2004,
+        "expected_rating": 2635.0,
+        "expected_rank": 49
+      },
+      {
+        "rank": 50,
+        "fide_id": "14118084",
+        "name": "Nyzhnyk, Illya",
+        "federation": "UKR",
+        "rating": 2633,
+        "born": 1996,
+        "expected_rating": 2633.0,
+        "expected_rank": 50
+      },
+      {
+        "rank": 51,
+        "fide_id": "44155573",
+        "name": "Murzin, Volodar",
+        "federation": "FID",
+        "rating": 2631,
+        "born": 2006,
+        "expected_rating": 2631.0,
+        "expected_rank": 53
+      },
+      {
+        "rank": 52,
+        "fide_id": "13601520",
+        "name": "Jobava, Baadur",
+        "federation": "GEO",
+        "rating": 2631,
+        "born": 1983,
+        "expected_rating": 2638.6,
+        "expected_rank": 46
+      },
+      {
+        "rank": 53,
+        "fide_id": "14200244",
+        "name": "Kasimdzhanov, Rustam",
+        "federation": "UZB",
+        "rating": 2630,
+        "born": 1979,
+        "expected_rating": 2630.0,
+        "expected_rank": 54
+      },
+      {
+        "rank": 54,
+        "fide_id": "4116992",
+        "name": "Morozevich, Alexander",
+        "federation": "RUS",
+        "rating": 2629,
+        "born": 1977,
+        "expected_rating": 2629.0,
+        "expected_rank": 55
+      },
+      {
+        "rank": 55,
+        "fide_id": "13401653",
+        "name": "Mamedov, Rauf",
+        "federation": "AZE",
+        "rating": 2628,
+        "born": 1988,
+        "expected_rating": 2628.0,
+        "expected_rank": 56
+      },
+      {
+        "rank": 56,
+        "fide_id": "14603853",
+        "name": "Lenic, Luka",
+        "federation": "SLO",
+        "rating": 2627,
+        "born": 1988,
+        "expected_rating": 2627.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 57,
+        "fide_id": "12401137",
+        "name": "Le, Quang Liem",
+        "federation": "VIE",
+        "rating": 2626,
+        "born": 1991,
+        "expected_rating": 2626.0,
+        "expected_rank": 58
+      },
+      {
+        "rank": 58,
+        "fide_id": "5029465",
+        "name": "Vidit, Santosh Gujrathi",
+        "federation": "IND",
+        "rating": 2625,
+        "born": 1994,
+        "expected_rating": 2625.0,
+        "expected_rank": 59
+      },
+      {
+        "rank": 59,
+        "fide_id": "4162722",
+        "name": "Inarkiev, Ernesto",
+        "federation": "RUS",
+        "rating": 2625,
+        "born": 1985,
+        "expected_rating": 2605.0,
+        "expected_rank": 100
+      },
+      {
+        "rank": 60,
+        "fide_id": "13306553",
+        "name": "Martirosyan, Haik M.",
+        "federation": "ARM",
+        "rating": 2625,
+        "born": 2000,
+        "expected_rating": 2632.8,
+        "expected_rank": 51
+      },
+      {
+        "rank": 61,
+        "fide_id": "14102196",
+        "name": "Baklan, Vladimir",
+        "federation": "UKR",
+        "rating": 2624,
+        "born": 1978,
+        "expected_rating": 2624.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 62,
+        "fide_id": "2805677",
+        "name": "Gelfand, Boris",
+        "federation": "ISR",
+        "rating": 2624,
+        "born": 1968,
+        "expected_rating": 2624.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 63,
+        "fide_id": "13515110",
+        "name": "Lazavik, Denis",
+        "federation": "BLR",
+        "rating": 2624,
+        "born": 2006,
+        "expected_rating": 2624.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 64,
+        "fide_id": "2004887",
+        "name": "Shankland, Sam",
+        "federation": "USA",
+        "rating": 2624,
+        "born": 1991,
+        "expected_rating": 2624.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 65,
+        "fide_id": "2209390",
+        "name": "Shirov, Alexei",
+        "federation": "ESP",
+        "rating": 2622,
+        "born": 1972,
+        "expected_rating": 2622.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 66,
+        "fide_id": "14105730",
+        "name": "Korobov, Anton",
+        "federation": "UKR",
+        "rating": 2622,
+        "born": 1985,
+        "expected_rating": 2622.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 67,
+        "fide_id": "14116804",
+        "name": "Zherebukh, Yaroslav",
+        "federation": "USA",
+        "rating": 2622,
+        "born": 1993,
+        "expected_rating": 2622.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 68,
+        "fide_id": "13301004",
+        "name": "Grigoryan, Karen H.",
+        "federation": "ARM",
+        "rating": 2622,
+        "born": 1995,
+        "expected_rating": 2622.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 69,
+        "fide_id": "13300881",
+        "name": "Sargissian, Gabriel",
+        "federation": "ARM",
+        "rating": 2622,
+        "born": 1983,
+        "expected_rating": 2622.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 70,
+        "fide_id": "13306766",
+        "name": "Sargsyan, Shant",
+        "federation": "ARM",
+        "rating": 2622,
+        "born": 2002,
+        "expected_rating": 2622.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 71,
+        "fide_id": "2285525",
+        "name": "Anton Guijarro, David",
+        "federation": "ESP",
+        "rating": 2620,
+        "born": 1995,
+        "expected_rating": 2620.0,
+        "expected_rank": 70
+      },
+      {
+        "rank": 72,
+        "fide_id": "642908",
+        "name": "Moussard, Jules",
+        "federation": "FRA",
+        "rating": 2620,
+        "born": 1995,
+        "expected_rating": 2620.0,
+        "expected_rank": 70
+      },
+      {
+        "rank": 73,
+        "fide_id": "2293307",
+        "name": "Santos Latasa, Jaime",
+        "federation": "ESP",
+        "rating": 2620,
+        "born": 1996,
+        "expected_rating": 2620.0,
+        "expected_rank": 70
+      },
+      {
+        "rank": 74,
+        "fide_id": "14100010",
+        "name": "Ivanchuk, Vasyl",
+        "federation": "UKR",
+        "rating": 2619,
+        "born": 1969,
+        "expected_rating": 2619.0,
+        "expected_rank": 74
+      },
+      {
+        "rank": 75,
+        "fide_id": "2022036",
+        "name": "Hess, Robert",
+        "federation": "USA",
+        "rating": 2617,
+        "born": 1991,
+        "expected_rating": 2617.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 76,
+        "fide_id": "14101025",
+        "name": "Onischuk, Alexander",
+        "federation": "USA",
+        "rating": 2617,
+        "born": 1975,
+        "expected_rating": 2617.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 77,
+        "fide_id": "3518736",
+        "name": "Albornoz Cabrera, Carlos Daniel",
+        "federation": "CUB",
+        "rating": 2616,
+        "born": 2000,
+        "expected_rating": 2614.7,
+        "expected_rank": 84
+      },
+      {
+        "rank": 78,
+        "fide_id": "1304364",
+        "name": "Milov, Vadim",
+        "federation": "SUI",
+        "rating": 2616,
+        "born": 1972,
+        "expected_rating": 2617.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 79,
+        "fide_id": "4152956",
+        "name": "Vitiugov, Nikita",
+        "federation": "ENG",
+        "rating": 2616,
+        "born": 1987,
+        "expected_rating": 2616.0,
+        "expected_rank": 79
+      },
+      {
+        "rank": 80,
+        "fide_id": "14203987",
+        "name": "Yakubboev, Nodirbek",
+        "federation": "UZB",
+        "rating": 2615,
+        "born": 2002,
+        "expected_rating": 2615.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 81,
+        "fide_id": "3700488",
+        "name": "Bachmann, Axel",
+        "federation": "PAR",
+        "rating": 2615,
+        "born": 1989,
+        "expected_rating": 2615.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 82,
+        "fide_id": "2101246",
+        "name": "Leitao, Rafael",
+        "federation": "BRA",
+        "rating": 2615,
+        "born": 1979,
+        "expected_rating": 2615.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 83,
+        "fide_id": "8601429",
+        "name": "Wang, Yue",
+        "federation": "CHN",
+        "rating": 2615,
+        "born": 1987,
+        "expected_rating": 2615.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 84,
+        "fide_id": "400041",
+        "name": "Adams, Michael",
+        "federation": "ENG",
+        "rating": 2614,
+        "born": 1971,
+        "expected_rating": 2614.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 85,
+        "fide_id": "3805662",
+        "name": "Martinez Alcantara, Jose Eduardo",
+        "federation": "MEX",
+        "rating": 2614,
+        "born": 1999,
+        "expected_rating": 2614.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 86,
+        "fide_id": "922900",
+        "name": "Sedlak, Nikola",
+        "federation": "SRB",
+        "rating": 2614,
+        "born": 1983,
+        "expected_rating": 2618.3,
+        "expected_rank": 75
+      },
+      {
+        "rank": 87,
+        "fide_id": "5072786",
+        "name": "Aravindh, Chithambaram VR.",
+        "federation": "IND",
+        "rating": 2612,
+        "born": 1999,
+        "expected_rating": 2612.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 88,
+        "fide_id": "4174003",
+        "name": "Belous, Vladimir",
+        "federation": "RUS",
+        "rating": 2612,
+        "born": 1993,
+        "expected_rating": 2612.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 89,
+        "fide_id": "2905540",
+        "name": "Cheparinov, Ivan",
+        "federation": "BUL",
+        "rating": 2612,
+        "born": 1986,
+        "expected_rating": 2590.5,
+        "expected_rank": 120
+      },
+      {
+        "rank": 90,
+        "fide_id": "3802272",
+        "name": "Cori, Jorge",
+        "federation": "PER",
+        "rating": 2612,
+        "born": 1995,
+        "expected_rating": 2612.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 91,
+        "fide_id": "240990",
+        "name": "Dardha, Daniel",
+        "federation": "BEL",
+        "rating": 2612,
+        "born": 2005,
+        "expected_rating": 2619.5,
+        "expected_rank": 73
+      },
+      {
+        "rank": 92,
+        "fide_id": "1710400",
+        "name": "Grandelius, Nils",
+        "federation": "SWE",
+        "rating": 2611,
+        "born": 1993,
+        "expected_rating": 2611.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 93,
+        "fide_id": "24125890",
+        "name": "Oparin, Grigoriy",
+        "federation": "USA",
+        "rating": 2611,
+        "born": 1997,
+        "expected_rating": 2611.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 94,
+        "fide_id": "12809390",
+        "name": "Pultinevicius, Paulius",
+        "federation": "LTU",
+        "rating": 2611,
+        "born": 2001,
+        "expected_rating": 2611.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 95,
+        "fide_id": "1118358",
+        "name": "Wojtaszek, Radoslaw",
+        "federation": "POL",
+        "rating": 2611,
+        "born": 1987,
+        "expected_rating": 2611.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 96,
+        "fide_id": "1226380",
+        "name": "Deac, Bogdan-Daniel",
+        "federation": "ROU",
+        "rating": 2609,
+        "born": 2001,
+        "expected_rating": 2609.9,
+        "expected_rank": 94
+      },
+      {
+        "rank": 97,
+        "fide_id": "409561",
+        "name": "Maroroa Jones, Gawain C B",
+        "federation": "ENG",
+        "rating": 2609,
+        "born": 1987,
+        "expected_rating": 2608.7,
+        "expected_rank": 96
+      },
+      {
+        "rank": 98,
+        "fide_id": "13402129",
+        "name": "Safarli, Eltaj",
+        "federation": "AZE",
+        "rating": 2609,
+        "born": 1992,
+        "expected_rating": 2609.0,
+        "expected_rank": 95
+      },
+      {
+        "rank": 99,
+        "fide_id": "14120828",
+        "name": "Bortnyk, Olexandr",
+        "federation": "UKR",
+        "rating": 2607,
+        "born": 1996,
+        "expected_rating": 2607.0,
+        "expected_rank": 97
+      },
+      {
+        "rank": 100,
+        "fide_id": "3801497",
+        "name": "Cordova, Emilio",
+        "federation": "PER",
+        "rating": 2607,
+        "born": 1991,
+        "expected_rating": 2607.0,
+        "expected_rank": 97
+      }
+    ]
+  },
+  {
+    "discipline": "blitz",
+    "category": "open",
+    "period": "2026-10-01",
+    "checked_at": "2026-10-29T14:30:28.854970+00:00",
+    "source_url": "https://ratings.fide.com/top_lists.phtml?list=men_blitz&expected=show",
+    "players": [
+      {
+        "rank": 1,
+        "fide_id": "1503014",
+        "name": "Carlsen, Magnus",
+        "federation": "NOR",
+        "rating": 2860,
+        "born": 1990,
+        "expected_rating": 2860.0,
+        "expected_rank": 1
+      },
+      {
+        "rank": 2,
+        "fide_id": "14204118",
+        "name": "Abdusattorov, Nodirbek",
+        "federation": "UZB",
+        "rating": 2819,
+        "born": 2004,
+        "expected_rating": 2819.0,
+        "expected_rank": 2
+      },
+      {
+        "rank": 3,
+        "fide_id": "2016192",
+        "name": "Nakamura, Hikaru",
+        "federation": "USA",
+        "rating": 2800,
+        "born": 1987,
+        "expected_rating": 2800.0,
+        "expected_rank": 3
+      },
+      {
+        "rank": 4,
+        "fide_id": "12573981",
+        "name": "Firouzja, Alireza",
+        "federation": "FRA",
+        "rating": 2797,
+        "born": 2003,
+        "expected_rating": 2797.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 5,
+        "fide_id": "24126055",
+        "name": "Dubov, Daniil",
+        "federation": "RUS",
+        "rating": 2783,
+        "born": 1996,
+        "expected_rating": 2783.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 6,
+        "fide_id": "35009192",
+        "name": "Erigaisi Arjun",
+        "federation": "IND",
+        "rating": 2766,
+        "born": 2003,
+        "expected_rating": 2766.0,
+        "expected_rank": 6
+      },
+      {
+        "rank": 7,
+        "fide_id": "4168119",
+        "name": "Nepomniachtchi, Ian",
+        "federation": "RUS",
+        "rating": 2765,
+        "born": 1990,
+        "expected_rating": 2765.0,
+        "expected_rank": 7
+      },
+      {
+        "rank": 8,
+        "fide_id": "5202213",
+        "name": "So, Wesley",
+        "federation": "USA",
+        "rating": 2745,
+        "born": 1993,
+        "expected_rating": 2745.0,
+        "expected_rank": 8
+      },
+      {
+        "rank": 9,
+        "fide_id": "2020009",
+        "name": "Caruana, Fabiano",
+        "federation": "USA",
+        "rating": 2738,
+        "born": 1992,
+        "expected_rating": 2738.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 10,
+        "fide_id": "8603677",
+        "name": "Ding, Liren",
+        "federation": "CHN",
+        "rating": 2736,
+        "born": 1992,
+        "expected_rating": 2736.0,
+        "expected_rank": 10
+      },
+      {
+        "rank": 11,
+        "fide_id": "623539",
+        "name": "Vachier-Lagrave, Maxime",
+        "federation": "FRA",
+        "rating": 2734,
+        "born": 1990,
+        "expected_rating": 2734.0,
+        "expected_rank": 11
+      },
+      {
+        "rank": 12,
+        "fide_id": "24130737",
+        "name": "Fedoseev, Vladimir",
+        "federation": "SLO",
+        "rating": 2726,
+        "born": 1995,
+        "expected_rating": 2726.0,
+        "expected_rank": 12
+      },
+      {
+        "rank": 13,
+        "fide_id": "14205483",
+        "name": "Sindarov, Javokhir",
+        "federation": "UZB",
+        "rating": 2725,
+        "born": 2005,
+        "expected_rating": 2725.0,
+        "expected_rank": 13
+      },
+      {
+        "rank": 14,
+        "fide_id": "8603820",
+        "name": "Yu, Yangyi",
+        "federation": "CHN",
+        "rating": 2722,
+        "born": 1994,
+        "expected_rating": 2722.0,
+        "expected_rank": 14
+      },
+      {
+        "rank": 15,
+        "fide_id": "25092340",
+        "name": "Nihal Sarin",
+        "federation": "IND",
+        "rating": 2721,
+        "born": 2004,
+        "expected_rating": 2721.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 16,
+        "fide_id": "8601445",
+        "name": "Bu, Xiangzhi",
+        "federation": "CHN",
+        "rating": 2717,
+        "born": 1985,
+        "expected_rating": 2717.0,
+        "expected_rank": 16
+      },
+      {
+        "rank": 17,
+        "fide_id": "13300474",
+        "name": "Aronian, Levon",
+        "federation": "USA",
+        "rating": 2714,
+        "born": 1982,
+        "expected_rating": 2714.0,
+        "expected_rank": 17
+      },
+      {
+        "rank": 18,
+        "fide_id": "24101605",
+        "name": "Artemiev, Vladislav",
+        "federation": "RUS",
+        "rating": 2712,
+        "born": 1998,
+        "expected_rating": 2712.0,
+        "expected_rank": 18
+      },
+      {
+        "rank": 19,
+        "fide_id": "25059530",
+        "name": "Praggnanandhaa R",
+        "federation": "IND",
+        "rating": 2712,
+        "born": 2005,
+        "expected_rating": 2712.0,
+        "expected_rank": 18
+      },
+      {
+        "rank": 20,
+        "fide_id": "2093596",
+        "name": "Niemann, Hans Moke",
+        "federation": "USA",
+        "rating": 2711,
+        "born": 2003,
+        "expected_rating": 2711.0,
+        "expected_rank": 20
+      },
+      {
+        "rank": 21,
+        "fide_id": "8603332",
+        "name": "Lu, Shanglei",
+        "federation": "CHN",
+        "rating": 2710,
+        "born": 1995,
+        "expected_rating": 2710.0,
+        "expected_rank": 21
+      },
+      {
+        "rank": 22,
+        "fide_id": "8603405",
+        "name": "Wei, Yi",
+        "federation": "CHN",
+        "rating": 2709,
+        "born": 1999,
+        "expected_rating": 2709.0,
+        "expected_rank": 22
+      },
+      {
+        "rank": 23,
+        "fide_id": "5000017",
+        "name": "Anand, Viswanathan",
+        "federation": "IND",
+        "rating": 2706,
+        "born": 1969,
+        "expected_rating": 2706.0,
+        "expected_rank": 23
+      },
+      {
+        "rank": 24,
+        "fide_id": "1170546",
+        "name": "Duda, Jan-Krzysztof",
+        "federation": "POL",
+        "rating": 2704,
+        "born": 1998,
+        "expected_rating": 2704.0,
+        "expected_rank": 24
+      },
+      {
+        "rank": 25,
+        "fide_id": "4126025",
+        "name": "Grischuk, Alexander",
+        "federation": "RUS",
+        "rating": 2697,
+        "born": 1983,
+        "expected_rating": 2697.0,
+        "expected_rank": 25
+      },
+      {
+        "rank": 26,
+        "fide_id": "400041",
+        "name": "Adams, Michael",
+        "federation": "ENG",
+        "rating": 2695,
+        "born": 1971,
+        "expected_rating": 2695.0,
+        "expected_rank": 26
+      },
+      {
+        "rank": 27,
+        "fide_id": "14113147",
+        "name": "Kravtsiv, Martyn",
+        "federation": "UKR",
+        "rating": 2691,
+        "born": 1990,
+        "expected_rating": 2691.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 28,
+        "fide_id": "14120828",
+        "name": "Bortnyk, Olexandr",
+        "federation": "UKR",
+        "rating": 2690,
+        "born": 1996,
+        "expected_rating": 2690.0,
+        "expected_rank": 29
+      },
+      {
+        "rank": 29,
+        "fide_id": "4158814",
+        "name": "Andreikin, Dmitry",
+        "federation": "FID",
+        "rating": 2686,
+        "born": 1990,
+        "expected_rating": 2686.0,
+        "expected_rank": 30
+      },
+      {
+        "rank": 30,
+        "fide_id": "13306553",
+        "name": "Martirosyan, Haik M.",
+        "federation": "ARM",
+        "rating": 2686,
+        "born": 2000,
+        "expected_rating": 2693.8,
+        "expected_rank": 27
+      },
+      {
+        "rank": 31,
+        "fide_id": "4102142",
+        "name": "Svidler, Peter",
+        "federation": "FID",
+        "rating": 2684,
+        "born": 1976,
+        "expected_rating": 2684.0,
+        "expected_rank": 31
+      },
+      {
+        "rank": 32,
+        "fide_id": "35093487",
+        "name": "Sadhwani, Raunak",
+        "federation": "IND",
+        "rating": 2678,
+        "born": 2005,
+        "expected_rating": 2677.7,
+        "expected_rank": 32
+      },
+      {
+        "rank": 33,
+        "fide_id": "5029465",
+        "name": "Vidit, Santosh Gujrathi",
+        "federation": "IND",
+        "rating": 2677,
+        "born": 1994,
+        "expected_rating": 2677.0,
+        "expected_rank": 33
+      },
+      {
+        "rank": 34,
+        "fide_id": "12401137",
+        "name": "Le, Quang Liem",
+        "federation": "VIE",
+        "rating": 2675,
+        "born": 1991,
+        "expected_rating": 2675.0,
+        "expected_rank": 34
+      },
+      {
+        "rank": 35,
+        "fide_id": "44155573",
+        "name": "Murzin, Volodar",
+        "federation": "FID",
+        "rating": 2670,
+        "born": 2006,
+        "expected_rating": 2670.0,
+        "expected_rank": 35
+      },
+      {
+        "rank": 36,
+        "fide_id": "24133795",
+        "name": "Sarana, Alexey",
+        "federation": "SRB",
+        "rating": 2667,
+        "born": 2000,
+        "expected_rating": 2667.0,
+        "expected_rank": 36
+      },
+      {
+        "rank": 37,
+        "fide_id": "14107180",
+        "name": "Drozdovskij, Yuri",
+        "federation": "UKR",
+        "rating": 2663,
+        "born": 1984,
+        "expected_rating": 2663.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 38,
+        "fide_id": "46616543",
+        "name": "Gukesh D",
+        "federation": "IND",
+        "rating": 2659,
+        "born": 2006,
+        "expected_rating": 2659.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 39,
+        "fide_id": "13400924",
+        "name": "Radjabov, Teimour",
+        "federation": "AZE",
+        "rating": 2659,
+        "born": 1987,
+        "expected_rating": 2659.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 40,
+        "fide_id": "1039784",
+        "name": "Van Foreest, Jorden",
+        "federation": "NED",
+        "rating": 2659,
+        "born": 1999,
+        "expected_rating": 2659.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 41,
+        "fide_id": "2040506",
+        "name": "Sevian, Samuel",
+        "federation": "USA",
+        "rating": 2658,
+        "born": 2000,
+        "expected_rating": 2658.0,
+        "expected_rank": 41
+      },
+      {
+        "rank": 42,
+        "fide_id": "911925",
+        "name": "Indjic, Aleksandar",
+        "federation": "SRB",
+        "rating": 2657,
+        "born": 1995,
+        "expected_rating": 2654.7,
+        "expected_rank": 43
+      },
+      {
+        "rank": 43,
+        "fide_id": "24125890",
+        "name": "Oparin, Grigoriy",
+        "federation": "USA",
+        "rating": 2655,
+        "born": 1997,
+        "expected_rating": 2655.0,
+        "expected_rank": 42
+      },
+      {
+        "rank": 44,
+        "fide_id": "14120836",
+        "name": "Bortnyk, Mykola",
+        "federation": "UKR",
+        "rating": 2650,
+        "born": 1994,
+        "expected_rating": 2650.0,
+        "expected_rank": 45
+      },
+      {
+        "rank": 45,
+        "fide_id": "1226380",
+        "name": "Deac, Bogdan-Daniel",
+        "federation": "ROU",
+        "rating": 2650,
+        "born": 2001,
+        "expected_rating": 2650.9,
+        "expected_rank": 44
+      },
+      {
+        "rank": 46,
+        "fide_id": "8602883",
+        "name": "Wang, Hao",
+        "federation": "CHN",
+        "rating": 2649,
+        "born": 1989,
+        "expected_rating": 2649.0,
+        "expected_rank": 46
+      },
+      {
+        "rank": 47,
+        "fide_id": "13401653",
+        "name": "Mamedov, Rauf",
+        "federation": "AZE",
+        "rating": 2648,
+        "born": 1988,
+        "expected_rating": 2648.0,
+        "expected_rank": 48
+      },
+      {
+        "rank": 48,
+        "fide_id": "14105730",
+        "name": "Korobov, Anton",
+        "federation": "UKR",
+        "rating": 2647,
+        "born": 1985,
+        "expected_rating": 2647.0,
+        "expected_rank": 49
+      },
+      {
+        "rank": 49,
+        "fide_id": "13300032",
+        "name": "Akopian, Vladimir",
+        "federation": "USA",
+        "rating": 2645,
+        "born": 1971,
+        "expected_rating": 2645.0,
+        "expected_rank": 50
+      },
+      {
+        "rank": 50,
+        "fide_id": "24175439",
+        "name": "Esipenko, Andrey",
+        "federation": "RUS",
+        "rating": 2645,
+        "born": 2002,
+        "expected_rating": 2648.2,
+        "expected_rank": 47
+      },
+      {
+        "rank": 51,
+        "fide_id": "2000024",
+        "name": "Kamsky, Gata",
+        "federation": "FRA",
+        "rating": 2645,
+        "born": 1974,
+        "expected_rating": 2638.6,
+        "expected_rank": 53
+      },
+      {
+        "rank": 52,
+        "fide_id": "13515110",
+        "name": "Lazavik, Denis",
+        "federation": "BLR",
+        "rating": 2644,
+        "born": 2006,
+        "expected_rating": 2644.0,
+        "expected_rank": 51
+      },
+      {
+        "rank": 53,
+        "fide_id": "2293307",
+        "name": "Santos Latasa, Jaime",
+        "federation": "ESP",
+        "rating": 2641,
+        "born": 1996,
+        "expected_rating": 2641.0,
+        "expected_rank": 52
+      },
+      {
+        "rank": 54,
+        "fide_id": "12539929",
+        "name": "Maghsoodloo, Parham",
+        "federation": "IRI",
+        "rating": 2638,
+        "born": 2000,
+        "expected_rating": 2638.0,
+        "expected_rank": 54
+      },
+      {
+        "rank": 55,
+        "fide_id": "642908",
+        "name": "Moussard, Jules",
+        "federation": "FRA",
+        "rating": 2637,
+        "born": 1995,
+        "expected_rating": 2637.0,
+        "expected_rank": 55
+      },
+      {
+        "rank": 56,
+        "fide_id": "24116068",
+        "name": "Giri, Anish",
+        "federation": "NED",
+        "rating": 2636,
+        "born": 1994,
+        "expected_rating": 2636.7,
+        "expected_rank": 56
+      },
+      {
+        "rank": 57,
+        "fide_id": "3901211",
+        "name": "Iturrizaga Bonelli, Eduardo",
+        "federation": "ESP",
+        "rating": 2633,
+        "born": 1989,
+        "expected_rating": 2633.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 58,
+        "fide_id": "1510045",
+        "name": "Tari, Aryan",
+        "federation": "NOR",
+        "rating": 2633,
+        "born": 1999,
+        "expected_rating": 2633.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 59,
+        "fide_id": "5058422",
+        "name": "Narayanan S L",
+        "federation": "IND",
+        "rating": 2630,
+        "born": 1998,
+        "expected_rating": 2630.0,
+        "expected_rank": 59
+      },
+      {
+        "rank": 60,
+        "fide_id": "14101025",
+        "name": "Onischuk, Alexander",
+        "federation": "USA",
+        "rating": 2629,
+        "born": 1975,
+        "expected_rating": 2629.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 61,
+        "fide_id": "12940690",
+        "name": "Keymer, Vincent",
+        "federation": "GER",
+        "rating": 2628,
+        "born": 2004,
+        "expected_rating": 2628.0,
+        "expected_rank": 61
+      },
+      {
+        "rank": 62,
+        "fide_id": "309095",
+        "name": "Navara, David",
+        "federation": "CZE",
+        "rating": 2628,
+        "born": 1985,
+        "expected_rating": 2628.0,
+        "expected_rank": 61
+      },
+      {
+        "rank": 63,
+        "fide_id": "2023970",
+        "name": "Robson, Ray",
+        "federation": "USA",
+        "rating": 2622,
+        "born": 1994,
+        "expected_rating": 2622.0,
+        "expected_rank": 63
+      },
+      {
+        "rank": 64,
+        "fide_id": "14100010",
+        "name": "Ivanchuk, Vasyl",
+        "federation": "UKR",
+        "rating": 2621,
+        "born": 1969,
+        "expected_rating": 2621.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 65,
+        "fide_id": "117927",
+        "name": "Perez Ponsa, Federico",
+        "federation": "ARG",
+        "rating": 2621,
+        "born": 1993,
+        "expected_rating": 2621.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 66,
+        "fide_id": "4135539",
+        "name": "Alekseenko, Kirill",
+        "federation": "AUT",
+        "rating": 2620,
+        "born": 1997,
+        "expected_rating": 2620.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 67,
+        "fide_id": "5007003",
+        "name": "Harikrishna, Pentala",
+        "federation": "IND",
+        "rating": 2620,
+        "born": 1986,
+        "expected_rating": 2620.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 68,
+        "fide_id": "12401153",
+        "name": "Le, Tuan Minh",
+        "federation": "VIE",
+        "rating": 2620,
+        "born": 1996,
+        "expected_rating": 2620.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 69,
+        "fide_id": "310204",
+        "name": "Movsesian, Sergei",
+        "federation": "ARM",
+        "rating": 2620,
+        "born": 1978,
+        "expected_rating": 2620.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 70,
+        "fide_id": "4657101",
+        "name": "Svane, Rasmus",
+        "federation": "GER",
+        "rating": 2620,
+        "born": 1997,
+        "expected_rating": 2620.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 71,
+        "fide_id": "13301004",
+        "name": "Grigoryan, Karen H.",
+        "federation": "ARM",
+        "rating": 2619,
+        "born": 1995,
+        "expected_rating": 2619.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 72,
+        "fide_id": "14109603",
+        "name": "Karjakin, Sergey",
+        "federation": "RUS",
+        "rating": 2618,
+        "born": 1990,
+        "expected_rating": 2618.0,
+        "expected_rank": 72
+      },
+      {
+        "rank": 73,
+        "fide_id": "4180887",
+        "name": "Bocharov, Ivan",
+        "federation": "RUS",
+        "rating": 2617,
+        "born": 1990,
+        "expected_rating": 2617.0,
+        "expected_rank": 75
+      },
+      {
+        "rank": 74,
+        "fide_id": "409561",
+        "name": "Maroroa Jones, Gawain C B",
+        "federation": "ENG",
+        "rating": 2616,
+        "born": 1987,
+        "expected_rating": 2615.7,
+        "expected_rank": 77
+      },
+      {
+        "rank": 75,
+        "fide_id": "738590",
+        "name": "Rapport, Richard",
+        "federation": "HUN",
+        "rating": 2616,
+        "born": 1996,
+        "expected_rating": 2616.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 76,
+        "fide_id": "4194985",
+        "name": "Paravyan, David",
+        "federation": "FID",
+        "rating": 2614,
+        "born": 1998,
+        "expected_rating": 2617.2,
+        "expected_rank": 74
+      },
+      {
+        "rank": 77,
+        "fide_id": "4168003",
+        "name": "Matlakov, Maxim",
+        "federation": "RUS",
+        "rating": 2614,
+        "born": 1991,
+        "expected_rating": 2609.8,
+        "expected_rank": 84
+      },
+      {
+        "rank": 78,
+        "fide_id": "14103320",
+        "name": "Ponomariov, Ruslan",
+        "federation": "UKR",
+        "rating": 2614,
+        "born": 1983,
+        "expected_rating": 2607.5,
+        "expected_rank": 87
+      },
+      {
+        "rank": 79,
+        "fide_id": "10601619",
+        "name": "Adly, Ahmed",
+        "federation": "EGY",
+        "rating": 2613,
+        "born": 1987,
+        "expected_rating": 2613.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 80,
+        "fide_id": "13301527",
+        "name": "Gharamian, Tigran",
+        "federation": "FRA",
+        "rating": 2613,
+        "born": 1984,
+        "expected_rating": 2613.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 81,
+        "fide_id": "13401319",
+        "name": "Mamedyarov, Shakhriyar",
+        "federation": "AZE",
+        "rating": 2612,
+        "born": 1985,
+        "expected_rating": 2612.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 82,
+        "fide_id": "12521213",
+        "name": "Tabatabaei, M. Amin",
+        "federation": "IRI",
+        "rating": 2611,
+        "born": 2001,
+        "expected_rating": 2611.0,
+        "expected_rank": 81
+      },
+      {
+        "rank": 83,
+        "fide_id": "1188062",
+        "name": "Gumularz, Szymon",
+        "federation": "POL",
+        "rating": 2611,
+        "born": 2001,
+        "expected_rating": 2611.0,
+        "expected_rank": 81
+      },
+      {
+        "rank": 84,
+        "fide_id": "16207378",
+        "name": "Koelle, Tobias",
+        "federation": "GER",
+        "rating": 2610,
+        "born": 2004,
+        "expected_rating": 2598.5,
+        "expected_rank": 98
+      },
+      {
+        "rank": 85,
+        "fide_id": "13601520",
+        "name": "Jobava, Baadur",
+        "federation": "GEO",
+        "rating": 2610,
+        "born": 1983,
+        "expected_rating": 2617.6,
+        "expected_rank": 73
+      },
+      {
+        "rank": 86,
+        "fide_id": "14117908",
+        "name": "Kovalenko, Igor",
+        "federation": "UKR",
+        "rating": 2610,
+        "born": 1988,
+        "expected_rating": 2610.0,
+        "expected_rank": 83
+      },
+      {
+        "rank": 87,
+        "fide_id": "24651516",
+        "name": "Bluebaum, Matthias",
+        "federation": "GER",
+        "rating": 2608,
+        "born": 1997,
+        "expected_rating": 2608.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 88,
+        "fide_id": "9301348",
+        "name": "Salem, A.R. Saleh",
+        "federation": "UAE",
+        "rating": 2608,
+        "born": 1993,
+        "expected_rating": 2608.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 89,
+        "fide_id": "3800024",
+        "name": "Granda Zuniga, Julio E",
+        "federation": "PER",
+        "rating": 2606,
+        "born": 1967,
+        "expected_rating": 2606.0,
+        "expected_rank": 89
+      },
+      {
+        "rank": 90,
+        "fide_id": "509825",
+        "name": "Keinanen, Toivo",
+        "federation": "FIN",
+        "rating": 2604,
+        "born": 2002,
+        "expected_rating": 2607.0,
+        "expected_rank": 88
+      },
+      {
+        "rank": 91,
+        "fide_id": "3700488",
+        "name": "Bachmann, Axel",
+        "federation": "PAR",
+        "rating": 2604,
+        "born": 1989,
+        "expected_rating": 2604.0,
+        "expected_rank": 91
+      },
+      {
+        "rank": 92,
+        "fide_id": "3503240",
+        "name": "Dominguez Perez, Leinier",
+        "federation": "USA",
+        "rating": 2604,
+        "born": 1983,
+        "expected_rating": 2604.0,
+        "expected_rank": 91
+      },
+      {
+        "rank": 93,
+        "fide_id": "3208923",
+        "name": "Smirnov, Anton",
+        "federation": "AUS",
+        "rating": 2604,
+        "born": 2001,
+        "expected_rating": 2604.0,
+        "expected_rank": 91
+      },
+      {
+        "rank": 94,
+        "fide_id": "13402129",
+        "name": "Safarli, Eltaj",
+        "federation": "AZE",
+        "rating": 2603,
+        "born": 1992,
+        "expected_rating": 2603.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 95,
+        "fide_id": "5084423",
+        "name": "Aryan Chopra",
+        "federation": "IND",
+        "rating": 2603,
+        "born": 2001,
+        "expected_rating": 2603.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 96,
+        "fide_id": "1017063",
+        "name": "Bok, Benjamin",
+        "federation": "NED",
+        "rating": 2599,
+        "born": 1995,
+        "expected_rating": 2599.0,
+        "expected_rank": 96
+      },
+      {
+        "rank": 97,
+        "fide_id": "44507356",
+        "name": "Gurel, Ediz",
+        "federation": "TUR",
+        "rating": 2599,
+        "born": 2008,
+        "expected_rating": 2599.0,
+        "expected_rank": 96
+      },
+      {
+        "rank": 98,
+        "fide_id": "2308649",
+        "name": "Stefansson, Vignir Vatnar",
+        "federation": "ISL",
+        "rating": 2598,
+        "born": 2003,
+        "expected_rating": 2582.3,
+        "expected_rank": 120
+      },
+      {
+        "rank": 99,
+        "fide_id": "30909694",
+        "name": "Yoo, Christopher Woojin",
+        "federation": "USA",
+        "rating": 2598,
+        "born": 2006,
+        "expected_rating": 2590.6,
+        "expected_rank": 110
+      },
+      {
+        "rank": 100,
+        "fide_id": "719978",
+        "name": "Erdos, Viktor",
+        "federation": "HUN",
+        "rating": 2598,
+        "born": 1987,
+        "expected_rating": 2605.0,
+        "expected_rank": 90
+      }
+    ]
+  },
+  {
+    "discipline": "standard",
+    "category": "women",
+    "period": "2026-10-01",
+    "checked_at": "2026-10-29T14:30:29.655145+00:00",
+    "source_url": "https://ratings.fide.com/top_lists.phtml?list=women&expected=show",
+    "players": [
+      {
+        "rank": 1,
+        "fide_id": "8602980",
+        "name": "Hou, Yifan",
+        "federation": "CHN",
+        "rating": 2596,
+        "born": 1994,
+        "expected_rating": 2596.0,
+        "expected_rank": 1
+      },
+      {
+        "rank": 2,
+        "fide_id": "8608059",
+        "name": "Zhu, Jiner",
+        "federation": "CHN",
+        "rating": 2559,
+        "born": 2002,
+        "expected_rating": 2559.0,
+        "expected_rank": 2
+      },
+      {
+        "rank": 3,
+        "fide_id": "8603006",
+        "name": "Ju, Wenjun",
+        "federation": "CHN",
+        "rating": 2553,
+        "born": 1991,
+        "expected_rating": 2553.0,
+        "expected_rank": 3
+      },
+      {
+        "rank": 4,
+        "fide_id": "8605114",
+        "name": "Lei, Tingjie",
+        "federation": "CHN",
+        "rating": 2552,
+        "born": 1997,
+        "expected_rating": 2552.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 5,
+        "fide_id": "4147103",
+        "name": "Goryachkina, Aleksandra",
+        "federation": "FID",
+        "rating": 2536,
+        "born": 1998,
+        "expected_rating": 2536.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 6,
+        "fide_id": "8603642",
+        "name": "Tan, Zhongyi",
+        "federation": "CHN",
+        "rating": 2536,
+        "born": 1991,
+        "expected_rating": 2536.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 7,
+        "fide_id": "13708694",
+        "name": "Assaubayeva, Bibisara",
+        "federation": "KAZ",
+        "rating": 2532,
+        "born": 2004,
+        "expected_rating": 2532.0,
+        "expected_rank": 7
+      },
+      {
+        "rank": 8,
+        "fide_id": "14111330",
+        "name": "Muzychuk, Anna",
+        "federation": "UKR",
+        "rating": 2524,
+        "born": 1990,
+        "expected_rating": 2524.0,
+        "expected_rank": 8
+      },
+      {
+        "rank": 9,
+        "fide_id": "5008123",
+        "name": "Koneru, Humpy",
+        "federation": "IND",
+        "rating": 2518,
+        "born": 1987,
+        "expected_rating": 2518.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 10,
+        "fide_id": "24171760",
+        "name": "Shuvalova, Polina",
+        "federation": "FID",
+        "rating": 2509,
+        "born": 2001,
+        "expected_rating": 2509.0,
+        "expected_rank": 10
+      },
+      {
+        "rank": 11,
+        "fide_id": "14109336",
+        "name": "Lagno, Kateryna",
+        "federation": "RUS",
+        "rating": 2506,
+        "born": 1989,
+        "expected_rating": 2506.0,
+        "expected_rank": 11
+      },
+      {
+        "rank": 12,
+        "fide_id": "35006916",
+        "name": "Divya Deshmukh",
+        "federation": "IND",
+        "rating": 2488,
+        "born": 2005,
+        "expected_rating": 2488.0,
+        "expected_rank": 12
+      },
+      {
+        "rank": 13,
+        "fide_id": "2090732",
+        "name": "Yip, Carissa",
+        "federation": "USA",
+        "rating": 2484,
+        "born": 2003,
+        "expected_rating": 2484.0,
+        "expected_rank": 13
+      },
+      {
+        "rank": 14,
+        "fide_id": "4128125",
+        "name": "Kosteniuk, Alexandra",
+        "federation": "SUI",
+        "rating": 2481,
+        "born": 1984,
+        "expected_rating": 2477.7,
+        "expected_rank": 14
+      },
+      {
+        "rank": 15,
+        "fide_id": "4198026",
+        "name": "Kashlinskaya, Alina",
+        "federation": "POL",
+        "rating": 2474,
+        "born": 1993,
+        "expected_rating": 2474.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 16,
+        "fide_id": "13601903",
+        "name": "Dzagnidze, Nana",
+        "federation": "GEO",
+        "rating": 2467,
+        "born": 1987,
+        "expected_rating": 2467.0,
+        "expected_rank": 16
+      },
+      {
+        "rank": 17,
+        "fide_id": "30941822",
+        "name": "Lee, Alice",
+        "federation": "USA",
+        "rating": 2467,
+        "born": 2009,
+        "expected_rating": 2467.0,
+        "expected_rank": 16
+      },
+      {
+        "rank": 18,
+        "fide_id": "8614300",
+        "name": "Song, Yuxin",
+        "federation": "CHN",
+        "rating": 2465,
+        "born": 2005,
+        "expected_rating": 2465.0,
+        "expected_rank": 18
+      },
+      {
+        "rank": 19,
+        "fide_id": "14114550",
+        "name": "Muzychuk, Mariya",
+        "federation": "UKR",
+        "rating": 2463,
+        "born": 1992,
+        "expected_rating": 2463.0,
+        "expected_rank": 19
+      },
+      {
+        "rank": 20,
+        "fide_id": "14198339",
+        "name": "Hnatyshyn, Anastasiia",
+        "federation": "UKR",
+        "rating": 2462,
+        "born": 2010,
+        "expected_rating": 2462.0,
+        "expected_rank": 20
+      },
+      {
+        "rank": 21,
+        "fide_id": "13729390",
+        "name": "Nurman, Alua",
+        "federation": "KAZ",
+        "rating": 2460,
+        "born": 2007,
+        "expected_rating": 2460.0,
+        "expected_rank": 21
+      },
+      {
+        "rank": 22,
+        "fide_id": "13602993",
+        "name": "Batsiashvili, Nino",
+        "federation": "GEO",
+        "rating": 2459,
+        "born": 1987,
+        "expected_rating": 2454.4,
+        "expected_rank": 22
+      },
+      {
+        "rank": 23,
+        "fide_id": "5015197",
+        "name": "Dronavalli, Harika",
+        "federation": "IND",
+        "rating": 2453,
+        "born": 1991,
+        "expected_rating": 2444.3,
+        "expected_rank": 26
+      },
+      {
+        "rank": 24,
+        "fide_id": "5091756",
+        "name": "Vaishali, Rameshbabu",
+        "federation": "IND",
+        "rating": 2452,
+        "born": 2001,
+        "expected_rating": 2452.0,
+        "expected_rank": 24
+      },
+      {
+        "rank": 25,
+        "fide_id": "4264312",
+        "name": "Tsolakidou, Stavroula",
+        "federation": "GRE",
+        "rating": 2451,
+        "born": 2000,
+        "expected_rating": 2452.7,
+        "expected_rank": 23
+      },
+      {
+        "rank": 26,
+        "fide_id": "14210444",
+        "name": "Khamdamova, Afruza",
+        "federation": "UZB",
+        "rating": 2447,
+        "born": 2009,
+        "expected_rating": 2447.0,
+        "expected_rank": 25
+      },
+      {
+        "rank": 27,
+        "fide_id": "8601283",
+        "name": "Zhao, Xue",
+        "federation": "CHN",
+        "rating": 2439,
+        "born": 1985,
+        "expected_rating": 2439.0,
+        "expected_rank": 27
+      },
+      {
+        "rank": 28,
+        "fide_id": "13602640",
+        "name": "Khotenashvili, Bella",
+        "federation": "GEO",
+        "rating": 2437,
+        "born": 1988,
+        "expected_rating": 2437.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 29,
+        "fide_id": "33389454",
+        "name": "Modipalli Deekshitha",
+        "federation": "IND",
+        "rating": 2436,
+        "born": 2012,
+        "expected_rating": 2395.2,
+        "expected_rank": 53
+      },
+      {
+        "rank": 30,
+        "fide_id": "54180058",
+        "name": "Shukhman, Anna",
+        "federation": "FID",
+        "rating": 2434,
+        "born": 2009,
+        "expected_rating": 2420.7,
+        "expected_rank": 33
+      },
+      {
+        "rank": 31,
+        "fide_id": "2915138",
+        "name": "Salimova, Nurgyul",
+        "federation": "BUL",
+        "rating": 2429,
+        "born": 2003,
+        "expected_rating": 2429.0,
+        "expected_rank": 30
+      },
+      {
+        "rank": 32,
+        "fide_id": "13310828",
+        "name": "Mkrtchyan, Mariam",
+        "federation": "ARM",
+        "rating": 2421,
+        "born": 2004,
+        "expected_rating": 2421.0,
+        "expected_rank": 32
+      },
+      {
+        "rank": 33,
+        "fide_id": "34127035",
+        "name": "Garifullina, Leya",
+        "federation": "FID",
+        "rating": 2418,
+        "born": 2004,
+        "expected_rating": 2432.2,
+        "expected_rank": 29
+      },
+      {
+        "rank": 34,
+        "fide_id": "14101602",
+        "name": "Osmak, Yuliia",
+        "federation": "UKR",
+        "rating": 2418,
+        "born": 1998,
+        "expected_rating": 2418.0,
+        "expected_rank": 34
+      },
+      {
+        "rank": 35,
+        "fide_id": "4500512",
+        "name": "Narva, Mai",
+        "federation": "EST",
+        "rating": 2417,
+        "born": 1999,
+        "expected_rating": 2417.0,
+        "expected_rank": 35
+      },
+      {
+        "rank": 36,
+        "fide_id": "13601458",
+        "name": "Javakhishvili, Lela",
+        "federation": "GEO",
+        "rating": 2415,
+        "born": 1984,
+        "expected_rating": 2394.2,
+        "expected_rank": 55
+      },
+      {
+        "rank": 37,
+        "fide_id": "12512214",
+        "name": "Khademalsharieh, Sarasadat",
+        "federation": "ESP",
+        "rating": 2414,
+        "born": 1997,
+        "expected_rating": 2414.0,
+        "expected_rank": 36
+      },
+      {
+        "rank": 38,
+        "fide_id": "13509926",
+        "name": "Badelka, Olga",
+        "federation": "AUT",
+        "rating": 2408,
+        "born": 2002,
+        "expected_rating": 2411.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 39,
+        "fide_id": "1154613",
+        "name": "Kiolbasa, Oliwia",
+        "federation": "POL",
+        "rating": 2405,
+        "born": 2000,
+        "expected_rating": 2405.0,
+        "expected_rank": 41
+      },
+      {
+        "rank": 40,
+        "fide_id": "35061887",
+        "name": "Savitha Shri B",
+        "federation": "IND",
+        "rating": 2405,
+        "born": 2007,
+        "expected_rating": 2405.0,
+        "expected_rank": 41
+      },
+      {
+        "rank": 41,
+        "fide_id": "932400",
+        "name": "Injac, Teodora",
+        "federation": "SRB",
+        "rating": 2405,
+        "born": 2000,
+        "expected_rating": 2399.6,
+        "expected_rank": 49
+      },
+      {
+        "rank": 42,
+        "fide_id": "2012782",
+        "name": "Krush, Irina",
+        "federation": "USA",
+        "rating": 2404,
+        "born": 1983,
+        "expected_rating": 2404.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 43,
+        "fide_id": "4641833",
+        "name": "Paehtz, Elisabeth",
+        "federation": "GER",
+        "rating": 2404,
+        "born": 1985,
+        "expected_rating": 2404.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 44,
+        "fide_id": "14110911",
+        "name": "Ushenina, Anna",
+        "federation": "UKR",
+        "rating": 2403,
+        "born": 1985,
+        "expected_rating": 2402.1,
+        "expected_rank": 45
+      },
+      {
+        "rank": 45,
+        "fide_id": "617822",
+        "name": "Sebag, Marie",
+        "federation": "FRA",
+        "rating": 2402,
+        "born": 1986,
+        "expected_rating": 2402.0,
+        "expected_rank": 46
+      },
+      {
+        "rank": 46,
+        "fide_id": "25050389",
+        "name": "Vantika Agrawal",
+        "federation": "IND",
+        "rating": 2402,
+        "born": 2002,
+        "expected_rating": 2398.7,
+        "expected_rank": 50
+      },
+      {
+        "rank": 47,
+        "fide_id": "1058401",
+        "name": "Roebers, Eline",
+        "federation": "NED",
+        "rating": 2401,
+        "born": 2006,
+        "expected_rating": 2413.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 48,
+        "fide_id": "33323500",
+        "name": "Kalyani Sirin",
+        "federation": "IND",
+        "rating": 2401,
+        "born": 2010,
+        "expected_rating": 2385.6,
+        "expected_rank": 60
+      },
+      {
+        "rank": 49,
+        "fide_id": "2902257",
+        "name": "Stefanova, Antoaneta",
+        "federation": "BUL",
+        "rating": 2401,
+        "born": 1979,
+        "expected_rating": 2401.0,
+        "expected_rank": 47
+      },
+      {
+        "rank": 50,
+        "fide_id": "8618020",
+        "name": "Lu, Miaoyi",
+        "federation": "CHN",
+        "rating": 2400,
+        "born": 2010,
+        "expected_rating": 2410.5,
+        "expected_rank": 39
+      },
+      {
+        "rank": 51,
+        "fide_id": "13712802",
+        "name": "Kamalidenova, Meruert",
+        "federation": "KAZ",
+        "rating": 2400,
+        "born": 2005,
+        "expected_rating": 2400.0,
+        "expected_rank": 48
+      },
+      {
+        "rank": 52,
+        "fide_id": "4902831",
+        "name": "Mungunzul, Bat-Erdene",
+        "federation": "MGL",
+        "rating": 2398,
+        "born": 2005,
+        "expected_rating": 2398.0,
+        "expected_rank": 51
+      },
+      {
+        "rank": 53,
+        "fide_id": "8602972",
+        "name": "Ding, Yixin",
+        "federation": "CHN",
+        "rating": 2398,
+        "born": 1991,
+        "expected_rating": 2398.0,
+        "expected_rank": 51
+      },
+      {
+        "rank": 54,
+        "fide_id": "13403052",
+        "name": "Fataliyeva, Ulviyya",
+        "federation": "AZE",
+        "rating": 2395,
+        "born": 1996,
+        "expected_rating": 2395.0,
+        "expected_rank": 54
+      },
+      {
+        "rank": 55,
+        "fide_id": "33399506",
+        "name": "Pratitee Bordoloi",
+        "federation": "IND",
+        "rating": 2393,
+        "born": 2013,
+        "expected_rating": 2393.0,
+        "expected_rank": 56
+      },
+      {
+        "rank": 56,
+        "fide_id": "13413015",
+        "name": "Beydullayeva, Govhar",
+        "federation": "AZE",
+        "rating": 2392,
+        "born": 2003,
+        "expected_rating": 2392.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 57,
+        "fide_id": "24157570",
+        "name": "Wagner, Dinara",
+        "federation": "GER",
+        "rating": 2392,
+        "born": 1999,
+        "expected_rating": 2392.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 58,
+        "fide_id": "13300210",
+        "name": "Danielian, Elina",
+        "federation": "ARM",
+        "rating": 2385,
+        "born": 1978,
+        "expected_rating": 2385.0,
+        "expected_rank": 61
+      },
+      {
+        "rank": 59,
+        "fide_id": "12802859",
+        "name": "Daulyte-Cornette, Deimante",
+        "federation": "FRA",
+        "rating": 2385,
+        "born": 1989,
+        "expected_rating": 2386.9,
+        "expected_rank": 59
+      },
+      {
+        "rank": 60,
+        "fide_id": "13719688",
+        "name": "Balabayeva, Xeniya",
+        "federation": "KAZ",
+        "rating": 2384,
+        "born": 2005,
+        "expected_rating": 2406.0,
+        "expected_rank": 40
+      },
+      {
+        "rank": 61,
+        "fide_id": "13730169",
+        "name": "Kaliakhmet, Elnaz",
+        "federation": "KAZ",
+        "rating": 2383,
+        "born": 2010,
+        "expected_rating": 2383.0,
+        "expected_rank": 62
+      },
+      {
+        "rank": 62,
+        "fide_id": "8603162",
+        "name": "Shen, Yang",
+        "federation": "CHN",
+        "rating": 2383,
+        "born": 1989,
+        "expected_rating": 2383.0,
+        "expected_rank": 62
+      },
+      {
+        "rank": 63,
+        "fide_id": "497592",
+        "name": "Sivanandan, Bodhana",
+        "federation": "ENG",
+        "rating": 2382,
+        "born": 2015,
+        "expected_rating": 2382.0,
+        "expected_rank": 64
+      },
+      {
+        "rank": 64,
+        "fide_id": "24174041",
+        "name": "Maltsevskaya, Aleksandra",
+        "federation": "POL",
+        "rating": 2382,
+        "born": 2002,
+        "expected_rating": 2380.4,
+        "expected_rank": 65
+      },
+      {
+        "rank": 65,
+        "fide_id": "1700030",
+        "name": "Cramling, Pia",
+        "federation": "SWE",
+        "rating": 2380,
+        "born": 1963,
+        "expected_rating": 2377.7,
+        "expected_rank": 69
+      },
+      {
+        "rank": 66,
+        "fide_id": "30929849",
+        "name": "Li, Rachael",
+        "federation": "USA",
+        "rating": 2380,
+        "born": 2010,
+        "expected_rating": 2380.0,
+        "expected_rank": 66
+      },
+      {
+        "rank": 67,
+        "fide_id": "4195752",
+        "name": "Girya, Olga",
+        "federation": "RUS",
+        "rating": 2380,
+        "born": 1991,
+        "expected_rating": 2365.0,
+        "expected_rank": 82
+      },
+      {
+        "rank": 68,
+        "fide_id": "42529271",
+        "name": "Mohammadi, Melika",
+        "federation": "IRI",
+        "rating": 2378,
+        "born": 2010,
+        "expected_rating": 2378.0,
+        "expected_rank": 67
+      },
+      {
+        "rank": 69,
+        "fide_id": "2924056",
+        "name": "Toncheva, Nadya",
+        "federation": "BUL",
+        "rating": 2378,
+        "born": 2005,
+        "expected_rating": 2370.9,
+        "expected_rank": 75
+      },
+      {
+        "rank": 70,
+        "fide_id": "1131044",
+        "name": "Kulon, Klaudia",
+        "federation": "POL",
+        "rating": 2378,
+        "born": 1992,
+        "expected_rating": 2378.0,
+        "expected_rank": 67
+      },
+      {
+        "rank": 71,
+        "fide_id": "8606161",
+        "name": "Xiao, Yiyi",
+        "federation": "CHN",
+        "rating": 2376,
+        "born": 1996,
+        "expected_rating": 2376.0,
+        "expected_rank": 70
+      },
+      {
+        "rank": 72,
+        "fide_id": "13900145",
+        "name": "Skripchenko, Almira",
+        "federation": "FRA",
+        "rating": 2375,
+        "born": 1976,
+        "expected_rating": 2375.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 73,
+        "fide_id": "8604002",
+        "name": "Guo, Qi",
+        "federation": "CHN",
+        "rating": 2375,
+        "born": 1995,
+        "expected_rating": 2375.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 74,
+        "fide_id": "14123622",
+        "name": "Buksa, Nataliya",
+        "federation": "UKR",
+        "rating": 2374,
+        "born": 1996,
+        "expected_rating": 2367.5,
+        "expected_rank": 80
+      },
+      {
+        "rank": 75,
+        "fide_id": "4166299",
+        "name": "Ambartsumova, Karina",
+        "federation": "RUS",
+        "rating": 2372,
+        "born": 1989,
+        "expected_rating": 2372.0,
+        "expected_rank": 74
+      },
+      {
+        "rank": 76,
+        "fide_id": "13300601",
+        "name": "Mkrtchian, Lilit",
+        "federation": "ARM",
+        "rating": 2368,
+        "born": 1982,
+        "expected_rating": 2368.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 77,
+        "fide_id": "4129725",
+        "name": "Galliamova, Alisa",
+        "federation": "RUS",
+        "rating": 2368,
+        "born": 1972,
+        "expected_rating": 2368.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 78,
+        "fide_id": "8602689",
+        "name": "Huang, Qian",
+        "federation": "CHN",
+        "rating": 2366,
+        "born": 1986,
+        "expected_rating": 2366.0,
+        "expected_rank": 81
+      },
+      {
+        "rank": 79,
+        "fide_id": "13903063",
+        "name": "Bulmaga, Irina",
+        "federation": "ROU",
+        "rating": 2365,
+        "born": 1993,
+        "expected_rating": 2369.4,
+        "expected_rank": 76
+      },
+      {
+        "rank": 80,
+        "fide_id": "12528897",
+        "name": "Alinasab, Mobina",
+        "federation": "IRI",
+        "rating": 2364,
+        "born": 2000,
+        "expected_rating": 2364.0,
+        "expected_rank": 83
+      },
+      {
+        "rank": 81,
+        "fide_id": "25073230",
+        "name": "Rakshitta Ravi",
+        "federation": "IND",
+        "rating": 2364,
+        "born": 2005,
+        "expected_rating": 2373.4,
+        "expected_rank": 73
+      },
+      {
+        "rank": 82,
+        "fide_id": "13604040",
+        "name": "Arabidze, Meri",
+        "federation": "GEO",
+        "rating": 2363,
+        "born": 1994,
+        "expected_rating": 2363.0,
+        "expected_rank": 84
+      },
+      {
+        "rank": 83,
+        "fide_id": "13406396",
+        "name": "Balajayeva, Khanim",
+        "federation": "AZE",
+        "rating": 2357,
+        "born": 2001,
+        "expected_rating": 2357.0,
+        "expected_rank": 85
+      },
+      {
+        "rank": 84,
+        "fide_id": "2922029",
+        "name": "Krasteva, Beloslava",
+        "federation": "BUL",
+        "rating": 2356,
+        "born": 2004,
+        "expected_rating": 2428.2,
+        "expected_rank": 31
+      },
+      {
+        "rank": 85,
+        "fide_id": "13712799",
+        "name": "Kairbekova, Amina",
+        "federation": "KAZ",
+        "rating": 2355,
+        "born": 2006,
+        "expected_rating": 2355.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 86,
+        "fide_id": "4181751",
+        "name": "Bodnaruk, Anastasia",
+        "federation": "RUS",
+        "rating": 2354,
+        "born": 1992,
+        "expected_rating": 2368.6,
+        "expected_rank": 77
+      },
+      {
+        "rank": 87,
+        "fide_id": "13725831",
+        "name": "Kurmangaliyeva, Liya",
+        "federation": "KAZ",
+        "rating": 2354,
+        "born": 2005,
+        "expected_rating": 2344.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 88,
+        "fide_id": "2078341",
+        "name": "Yu, Jennifer",
+        "federation": "USA",
+        "rating": 2354,
+        "born": 2002,
+        "expected_rating": 2354.0,
+        "expected_rank": 88
+      },
+      {
+        "rank": 89,
+        "fide_id": "13301918",
+        "name": "Abrahamyan, Tatev",
+        "federation": "USA",
+        "rating": 2353,
+        "born": 1988,
+        "expected_rating": 2353.0,
+        "expected_rank": 89
+      },
+      {
+        "rank": 90,
+        "fide_id": "4130189",
+        "name": "Atalik, Ekaterina",
+        "federation": "TUR",
+        "rating": 2350,
+        "born": 1982,
+        "expected_rating": 2355.3,
+        "expected_rank": 86
+      },
+      {
+        "rank": 91,
+        "fide_id": "14203626",
+        "name": "Tokhirjonova, Gulrukhbegim",
+        "federation": "UZB",
+        "rating": 2349,
+        "born": 1999,
+        "expected_rating": 2349.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 92,
+        "fide_id": "623725",
+        "name": "Milliet, Sophie",
+        "federation": "FRA",
+        "rating": 2348,
+        "born": 1983,
+        "expected_rating": 2340.5,
+        "expected_rank": 100
+      },
+      {
+        "rank": 93,
+        "fide_id": "13403729",
+        "name": "Mammadzada, Gunay",
+        "federation": "AZE",
+        "rating": 2348,
+        "born": 2000,
+        "expected_rating": 2348.0,
+        "expected_rank": 91
+      },
+      {
+        "rank": 94,
+        "fide_id": "3801934",
+        "name": "Cori T., Deysi",
+        "federation": "PER",
+        "rating": 2346,
+        "born": 1993,
+        "expected_rating": 2346.0,
+        "expected_rank": 92
+      },
+      {
+        "rank": 95,
+        "fide_id": "639370",
+        "name": "Guichard, Pauline",
+        "federation": "FRA",
+        "rating": 2345,
+        "born": 1988,
+        "expected_rating": 2345.0,
+        "expected_rank": 93
+      },
+      {
+        "rank": 96,
+        "fide_id": "2810964",
+        "name": "Efroimski, Marsel",
+        "federation": "ISR",
+        "rating": 2344,
+        "born": 1995,
+        "expected_rating": 2344.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 97,
+        "fide_id": "709751",
+        "name": "Gara, Anita",
+        "federation": "HUN",
+        "rating": 2344,
+        "born": 1983,
+        "expected_rating": 2344.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 98,
+        "fide_id": "12505951",
+        "name": "Hejazipour, Mitra",
+        "federation": "FRA",
+        "rating": 2344,
+        "born": 1993,
+        "expected_rating": 2344.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 99,
+        "fide_id": "5029295",
+        "name": "Padmini, Rout",
+        "federation": "IND",
+        "rating": 2344,
+        "born": 1994,
+        "expected_rating": 2344.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 100,
+        "fide_id": "12401226",
+        "name": "Pham, Le Thao Nguyen",
+        "federation": "VIE",
+        "rating": 2342,
+        "born": 1987,
+        "expected_rating": 2342.0,
+        "expected_rank": 99
+      }
+    ]
+  },
+  {
+    "discipline": "rapid",
+    "category": "women",
+    "period": "2026-10-01",
+    "checked_at": "2026-10-29T14:30:30.502140+00:00",
+    "source_url": "https://ratings.fide.com/top_lists.phtml?list=women_rapid&expected=show",
+    "players": [
+      {
+        "rank": 1,
+        "fide_id": "8602980",
+        "name": "Hou, Yifan",
+        "federation": "CHN",
+        "rating": 2529,
+        "born": 1994,
+        "expected_rating": 2529.0,
+        "expected_rank": 1
+      },
+      {
+        "rank": 2,
+        "fide_id": "8603642",
+        "name": "Tan, Zhongyi",
+        "federation": "CHN",
+        "rating": 2502,
+        "born": 1991,
+        "expected_rating": 2502.0,
+        "expected_rank": 2
+      },
+      {
+        "rank": 3,
+        "fide_id": "4147103",
+        "name": "Goryachkina, Aleksandra",
+        "federation": "FID",
+        "rating": 2492,
+        "born": 1998,
+        "expected_rating": 2492.0,
+        "expected_rank": 3
+      },
+      {
+        "rank": 4,
+        "fide_id": "8603006",
+        "name": "Ju, Wenjun",
+        "federation": "CHN",
+        "rating": 2488,
+        "born": 1991,
+        "expected_rating": 2488.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 5,
+        "fide_id": "8605114",
+        "name": "Lei, Tingjie",
+        "federation": "CHN",
+        "rating": 2488,
+        "born": 1997,
+        "expected_rating": 2488.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 6,
+        "fide_id": "8608059",
+        "name": "Zhu, Jiner",
+        "federation": "CHN",
+        "rating": 2444,
+        "born": 2002,
+        "expected_rating": 2444.0,
+        "expected_rank": 6
+      },
+      {
+        "rank": 7,
+        "fide_id": "13708694",
+        "name": "Assaubayeva, Bibisara",
+        "federation": "KAZ",
+        "rating": 2441,
+        "born": 2004,
+        "expected_rating": 2441.0,
+        "expected_rank": 7
+      },
+      {
+        "rank": 8,
+        "fide_id": "5015197",
+        "name": "Dronavalli, Harika",
+        "federation": "IND",
+        "rating": 2438,
+        "born": 1991,
+        "expected_rating": 2429.3,
+        "expected_rank": 9
+      },
+      {
+        "rank": 9,
+        "fide_id": "5008123",
+        "name": "Koneru, Humpy",
+        "federation": "IND",
+        "rating": 2431,
+        "born": 1987,
+        "expected_rating": 2431.0,
+        "expected_rank": 8
+      },
+      {
+        "rank": 10,
+        "fide_id": "4128125",
+        "name": "Kosteniuk, Alexandra",
+        "federation": "SUI",
+        "rating": 2431,
+        "born": 1984,
+        "expected_rating": 2427.7,
+        "expected_rank": 11
+      },
+      {
+        "rank": 11,
+        "fide_id": "8604002",
+        "name": "Guo, Qi",
+        "federation": "CHN",
+        "rating": 2428,
+        "born": 1995,
+        "expected_rating": 2428.0,
+        "expected_rank": 10
+      },
+      {
+        "rank": 12,
+        "fide_id": "24171760",
+        "name": "Shuvalova, Polina",
+        "federation": "FID",
+        "rating": 2423,
+        "born": 2001,
+        "expected_rating": 2423.0,
+        "expected_rank": 12
+      },
+      {
+        "rank": 13,
+        "fide_id": "14109336",
+        "name": "Lagno, Kateryna",
+        "federation": "RUS",
+        "rating": 2422,
+        "born": 1989,
+        "expected_rating": 2422.0,
+        "expected_rank": 13
+      },
+      {
+        "rank": 14,
+        "fide_id": "4264312",
+        "name": "Tsolakidou, Stavroula",
+        "federation": "GRE",
+        "rating": 2419,
+        "born": 2000,
+        "expected_rating": 2420.7,
+        "expected_rank": 14
+      },
+      {
+        "rank": 15,
+        "fide_id": "14114550",
+        "name": "Muzychuk, Mariya",
+        "federation": "UKR",
+        "rating": 2419,
+        "born": 1992,
+        "expected_rating": 2419.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 16,
+        "fide_id": "8601283",
+        "name": "Zhao, Xue",
+        "federation": "CHN",
+        "rating": 2411,
+        "born": 1985,
+        "expected_rating": 2411.0,
+        "expected_rank": 16
+      },
+      {
+        "rank": 17,
+        "fide_id": "30941822",
+        "name": "Lee, Alice",
+        "federation": "USA",
+        "rating": 2410,
+        "born": 2009,
+        "expected_rating": 2410.0,
+        "expected_rank": 17
+      },
+      {
+        "rank": 18,
+        "fide_id": "13602993",
+        "name": "Batsiashvili, Nino",
+        "federation": "GEO",
+        "rating": 2409,
+        "born": 1987,
+        "expected_rating": 2404.4,
+        "expected_rank": 18
+      },
+      {
+        "rank": 19,
+        "fide_id": "4641833",
+        "name": "Paehtz, Elisabeth",
+        "federation": "GER",
+        "rating": 2403,
+        "born": 1985,
+        "expected_rating": 2403.0,
+        "expected_rank": 19
+      },
+      {
+        "rank": 20,
+        "fide_id": "35006916",
+        "name": "Divya Deshmukh",
+        "federation": "IND",
+        "rating": 2400,
+        "born": 2005,
+        "expected_rating": 2400.0,
+        "expected_rank": 20
+      },
+      {
+        "rank": 21,
+        "fide_id": "14111330",
+        "name": "Muzychuk, Anna",
+        "federation": "UKR",
+        "rating": 2399,
+        "born": 1990,
+        "expected_rating": 2399.0,
+        "expected_rank": 21
+      },
+      {
+        "rank": 22,
+        "fide_id": "5091756",
+        "name": "Vaishali, Rameshbabu",
+        "federation": "IND",
+        "rating": 2396,
+        "born": 2001,
+        "expected_rating": 2396.0,
+        "expected_rank": 22
+      },
+      {
+        "rank": 23,
+        "fide_id": "13601903",
+        "name": "Dzagnidze, Nana",
+        "federation": "GEO",
+        "rating": 2391,
+        "born": 1987,
+        "expected_rating": 2391.0,
+        "expected_rank": 23
+      },
+      {
+        "rank": 24,
+        "fide_id": "617822",
+        "name": "Sebag, Marie",
+        "federation": "FRA",
+        "rating": 2386,
+        "born": 1986,
+        "expected_rating": 2386.0,
+        "expected_rank": 24
+      },
+      {
+        "rank": 25,
+        "fide_id": "13712802",
+        "name": "Kamalidenova, Meruert",
+        "federation": "KAZ",
+        "rating": 2381,
+        "born": 2005,
+        "expected_rating": 2381.0,
+        "expected_rank": 25
+      },
+      {
+        "rank": 26,
+        "fide_id": "14101602",
+        "name": "Osmak, Yuliia",
+        "federation": "UKR",
+        "rating": 2381,
+        "born": 1998,
+        "expected_rating": 2381.0,
+        "expected_rank": 25
+      },
+      {
+        "rank": 27,
+        "fide_id": "2902257",
+        "name": "Stefanova, Antoaneta",
+        "federation": "BUL",
+        "rating": 2379,
+        "born": 1979,
+        "expected_rating": 2379.0,
+        "expected_rank": 27
+      },
+      {
+        "rank": 28,
+        "fide_id": "932400",
+        "name": "Injac, Teodora",
+        "federation": "SRB",
+        "rating": 2366,
+        "born": 2000,
+        "expected_rating": 2360.6,
+        "expected_rank": 30
+      },
+      {
+        "rank": 29,
+        "fide_id": "1058401",
+        "name": "Roebers, Eline",
+        "federation": "NED",
+        "rating": 2366,
+        "born": 2006,
+        "expected_rating": 2378.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 30,
+        "fide_id": "14110911",
+        "name": "Ushenina, Anna",
+        "federation": "UKR",
+        "rating": 2363,
+        "born": 1985,
+        "expected_rating": 2362.1,
+        "expected_rank": 29
+      },
+      {
+        "rank": 31,
+        "fide_id": "4500512",
+        "name": "Narva, Mai",
+        "federation": "EST",
+        "rating": 2360,
+        "born": 1999,
+        "expected_rating": 2360.0,
+        "expected_rank": 31
+      },
+      {
+        "rank": 32,
+        "fide_id": "24174041",
+        "name": "Maltsevskaya, Aleksandra",
+        "federation": "POL",
+        "rating": 2359,
+        "born": 2002,
+        "expected_rating": 2357.4,
+        "expected_rank": 34
+      },
+      {
+        "rank": 33,
+        "fide_id": "30929849",
+        "name": "Li, Rachael",
+        "federation": "USA",
+        "rating": 2359,
+        "born": 2010,
+        "expected_rating": 2359.0,
+        "expected_rank": 33
+      },
+      {
+        "rank": 34,
+        "fide_id": "12802859",
+        "name": "Daulyte-Cornette, Deimante",
+        "federation": "FRA",
+        "rating": 2355,
+        "born": 1989,
+        "expected_rating": 2356.9,
+        "expected_rank": 35
+      },
+      {
+        "rank": 35,
+        "fide_id": "4130189",
+        "name": "Atalik, Ekaterina",
+        "federation": "TUR",
+        "rating": 2354,
+        "born": 1982,
+        "expected_rating": 2359.3,
+        "expected_rank": 32
+      },
+      {
+        "rank": 36,
+        "fide_id": "8614300",
+        "name": "Song, Yuxin",
+        "federation": "CHN",
+        "rating": 2354,
+        "born": 2005,
+        "expected_rating": 2354.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 37,
+        "fide_id": "4198026",
+        "name": "Kashlinskaya, Alina",
+        "federation": "POL",
+        "rating": 2353,
+        "born": 1993,
+        "expected_rating": 2353.0,
+        "expected_rank": 38
+      },
+      {
+        "rank": 38,
+        "fide_id": "4902831",
+        "name": "Mungunzul, Bat-Erdene",
+        "federation": "MGL",
+        "rating": 2352,
+        "born": 2005,
+        "expected_rating": 2352.0,
+        "expected_rank": 39
+      },
+      {
+        "rank": 39,
+        "fide_id": "13903063",
+        "name": "Bulmaga, Irina",
+        "federation": "ROU",
+        "rating": 2351,
+        "born": 1993,
+        "expected_rating": 2355.4,
+        "expected_rank": 36
+      },
+      {
+        "rank": 40,
+        "fide_id": "13604040",
+        "name": "Arabidze, Meri",
+        "federation": "GEO",
+        "rating": 2351,
+        "born": 1994,
+        "expected_rating": 2351.0,
+        "expected_rank": 40
+      },
+      {
+        "rank": 41,
+        "fide_id": "35061887",
+        "name": "Savitha Shri B",
+        "federation": "IND",
+        "rating": 2350,
+        "born": 2007,
+        "expected_rating": 2350.0,
+        "expected_rank": 41
+      },
+      {
+        "rank": 42,
+        "fide_id": "7101937",
+        "name": "Sukandar, Irine Kharisma",
+        "federation": "INA",
+        "rating": 2348,
+        "born": 1992,
+        "expected_rating": 2348.0,
+        "expected_rank": 42
+      },
+      {
+        "rank": 43,
+        "fide_id": "2090732",
+        "name": "Yip, Carissa",
+        "federation": "USA",
+        "rating": 2347,
+        "born": 2003,
+        "expected_rating": 2347.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 44,
+        "fide_id": "12512214",
+        "name": "Khademalsharieh, Sarasadat",
+        "federation": "ESP",
+        "rating": 2346,
+        "born": 1997,
+        "expected_rating": 2346.0,
+        "expected_rank": 44
+      },
+      {
+        "rank": 45,
+        "fide_id": "13602640",
+        "name": "Khotenashvili, Bella",
+        "federation": "GEO",
+        "rating": 2345,
+        "born": 1988,
+        "expected_rating": 2345.0,
+        "expected_rank": 45
+      },
+      {
+        "rank": 46,
+        "fide_id": "24157570",
+        "name": "Wagner, Dinara",
+        "federation": "GER",
+        "rating": 2344,
+        "born": 1999,
+        "expected_rating": 2344.0,
+        "expected_rank": 46
+      },
+      {
+        "rank": 47,
+        "fide_id": "2012782",
+        "name": "Krush, Irina",
+        "federation": "USA",
+        "rating": 2343,
+        "born": 1983,
+        "expected_rating": 2343.0,
+        "expected_rank": 47
+      },
+      {
+        "rank": 48,
+        "fide_id": "1700030",
+        "name": "Cramling, Pia",
+        "federation": "SWE",
+        "rating": 2340,
+        "born": 1963,
+        "expected_rating": 2337.7,
+        "expected_rank": 50
+      },
+      {
+        "rank": 49,
+        "fide_id": "8600201",
+        "name": "Zhai, Mo",
+        "federation": "CHN",
+        "rating": 2338,
+        "born": 1996,
+        "expected_rating": 2338.0,
+        "expected_rank": 49
+      },
+      {
+        "rank": 50,
+        "fide_id": "13729390",
+        "name": "Nurman, Alua",
+        "federation": "KAZ",
+        "rating": 2332,
+        "born": 2007,
+        "expected_rating": 2332.0,
+        "expected_rank": 52
+      },
+      {
+        "rank": 51,
+        "fide_id": "13601458",
+        "name": "Javakhishvili, Lela",
+        "federation": "GEO",
+        "rating": 2330,
+        "born": 1984,
+        "expected_rating": 2309.2,
+        "expected_rank": 62
+      },
+      {
+        "rank": 52,
+        "fide_id": "8618020",
+        "name": "Lu, Miaoyi",
+        "federation": "CHN",
+        "rating": 2330,
+        "born": 2010,
+        "expected_rating": 2340.5,
+        "expected_rank": 48
+      },
+      {
+        "rank": 53,
+        "fide_id": "4901878",
+        "name": "Munkhzul, Turmunkh",
+        "federation": "MGL",
+        "rating": 2329,
+        "born": 2002,
+        "expected_rating": 2329.0,
+        "expected_rank": 54
+      },
+      {
+        "rank": 54,
+        "fide_id": "14609215",
+        "name": "Unuk, Laura",
+        "federation": "SLO",
+        "rating": 2328,
+        "born": 1999,
+        "expected_rating": 2335.4,
+        "expected_rank": 51
+      },
+      {
+        "rank": 55,
+        "fide_id": "14210444",
+        "name": "Khamdamova, Afruza",
+        "federation": "UZB",
+        "rating": 2322,
+        "born": 2009,
+        "expected_rating": 2322.0,
+        "expected_rank": 55
+      },
+      {
+        "rank": 56,
+        "fide_id": "54180058",
+        "name": "Shukhman, Anna",
+        "federation": "FID",
+        "rating": 2322,
+        "born": 2009,
+        "expected_rating": 2308.7,
+        "expected_rank": 64
+      },
+      {
+        "rank": 57,
+        "fide_id": "8608466",
+        "name": "Ni, Shiqun",
+        "federation": "CHN",
+        "rating": 2321,
+        "born": 1997,
+        "expected_rating": 2321.0,
+        "expected_rank": 56
+      },
+      {
+        "rank": 58,
+        "fide_id": "2915138",
+        "name": "Salimova, Nurgyul",
+        "federation": "BUL",
+        "rating": 2321,
+        "born": 2003,
+        "expected_rating": 2321.0,
+        "expected_rank": 56
+      },
+      {
+        "rank": 59,
+        "fide_id": "25050389",
+        "name": "Vantika Agrawal",
+        "federation": "IND",
+        "rating": 2318,
+        "born": 2002,
+        "expected_rating": 2314.7,
+        "expected_rank": 58
+      },
+      {
+        "rank": 60,
+        "fide_id": "34127035",
+        "name": "Garifullina, Leya",
+        "federation": "FID",
+        "rating": 2315,
+        "born": 2004,
+        "expected_rating": 2329.2,
+        "expected_rank": 53
+      },
+      {
+        "rank": 61,
+        "fide_id": "4167570",
+        "name": "Gunina, Valentina",
+        "federation": "FID",
+        "rating": 2312,
+        "born": 1989,
+        "expected_rating": 2290.0,
+        "expected_rank": 75
+      },
+      {
+        "rank": 62,
+        "fide_id": "13308130",
+        "name": "Sargsyan, Anna M.",
+        "federation": "USA",
+        "rating": 2312,
+        "born": 2001,
+        "expected_rating": 2312.0,
+        "expected_rank": 59
+      },
+      {
+        "rank": 63,
+        "fide_id": "14608391",
+        "name": "Janzelj, Lara",
+        "federation": "SLO",
+        "rating": 2309,
+        "born": 1997,
+        "expected_rating": 2309.0,
+        "expected_rank": 63
+      },
+      {
+        "rank": 64,
+        "fide_id": "623725",
+        "name": "Milliet, Sophie",
+        "federation": "FRA",
+        "rating": 2308,
+        "born": 1983,
+        "expected_rating": 2300.5,
+        "expected_rank": 67
+      },
+      {
+        "rank": 65,
+        "fide_id": "12401226",
+        "name": "Pham, Le Thao Nguyen",
+        "federation": "VIE",
+        "rating": 2308,
+        "born": 1987,
+        "expected_rating": 2308.0,
+        "expected_rank": 65
+      },
+      {
+        "rank": 66,
+        "fide_id": "14101181",
+        "name": "Gaponenko, Inna",
+        "federation": "UKR",
+        "rating": 2305,
+        "born": 1976,
+        "expected_rating": 2311.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 67,
+        "fide_id": "2924056",
+        "name": "Toncheva, Nadya",
+        "federation": "BUL",
+        "rating": 2302,
+        "born": 2005,
+        "expected_rating": 2294.9,
+        "expected_rank": 74
+      },
+      {
+        "rank": 68,
+        "fide_id": "13301918",
+        "name": "Abrahamyan, Tatev",
+        "federation": "USA",
+        "rating": 2299,
+        "born": 1988,
+        "expected_rating": 2299.0,
+        "expected_rank": 69
+      },
+      {
+        "rank": 69,
+        "fide_id": "13300601",
+        "name": "Mkrtchian, Lilit",
+        "federation": "ARM",
+        "rating": 2299,
+        "born": 1982,
+        "expected_rating": 2299.0,
+        "expected_rank": 69
+      },
+      {
+        "rank": 70,
+        "fide_id": "13300210",
+        "name": "Danielian, Elina",
+        "federation": "ARM",
+        "rating": 2298,
+        "born": 1978,
+        "expected_rating": 2298.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 71,
+        "fide_id": "1118080",
+        "name": "Worek, Joanna",
+        "federation": "CZE",
+        "rating": 2298,
+        "born": 1986,
+        "expected_rating": 2298.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 72,
+        "fide_id": "2029618",
+        "name": "Lee, Megan",
+        "federation": "USA",
+        "rating": 2296,
+        "born": 1996,
+        "expected_rating": 2296.0,
+        "expected_rank": 73
+      },
+      {
+        "rank": 73,
+        "fide_id": "13719688",
+        "name": "Balabayeva, Xeniya",
+        "federation": "KAZ",
+        "rating": 2289,
+        "born": 2005,
+        "expected_rating": 2311.0,
+        "expected_rank": 60
+      },
+      {
+        "rank": 74,
+        "fide_id": "4181751",
+        "name": "Bodnaruk, Anastasia",
+        "federation": "RUS",
+        "rating": 2289,
+        "born": 1992,
+        "expected_rating": 2303.6,
+        "expected_rank": 66
+      },
+      {
+        "rank": 75,
+        "fide_id": "8620946",
+        "name": "Chen, Yining",
+        "federation": "CHN",
+        "rating": 2287,
+        "born": 2009,
+        "expected_rating": 2287.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 76,
+        "fide_id": "13403729",
+        "name": "Mammadzada, Gunay",
+        "federation": "AZE",
+        "rating": 2287,
+        "born": 2000,
+        "expected_rating": 2287.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 77,
+        "fide_id": "13601377",
+        "name": "Matnadze Bujiashvili, Ann",
+        "federation": "ESP",
+        "rating": 2287,
+        "born": 1983,
+        "expected_rating": 2287.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 78,
+        "fide_id": "14210363",
+        "name": "Omonova, Umida",
+        "federation": "UZB",
+        "rating": 2285,
+        "born": 2006,
+        "expected_rating": 2285.0,
+        "expected_rank": 79
+      },
+      {
+        "rank": 79,
+        "fide_id": "4239873",
+        "name": "Avramidou, Anastasia",
+        "federation": "GRE",
+        "rating": 2284,
+        "born": 2000,
+        "expected_rating": 2273.6,
+        "expected_rank": 93
+      },
+      {
+        "rank": 80,
+        "fide_id": "1708830",
+        "name": "Agrest, Inna",
+        "federation": "SWE",
+        "rating": 2284,
+        "born": 1991,
+        "expected_rating": 2284.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 81,
+        "fide_id": "4900758",
+        "name": "Munguntuul, Batkhuyag",
+        "federation": "MGL",
+        "rating": 2282,
+        "born": 1987,
+        "expected_rating": 2282.0,
+        "expected_rank": 81
+      },
+      {
+        "rank": 82,
+        "fide_id": "1106619",
+        "name": "Socko, Monika",
+        "federation": "POL",
+        "rating": 2281,
+        "born": 1978,
+        "expected_rating": 2281.0,
+        "expected_rank": 82
+      },
+      {
+        "rank": 83,
+        "fide_id": "2802015",
+        "name": "Klinova, Masha",
+        "federation": "ISR",
+        "rating": 2281,
+        "born": 1968,
+        "expected_rating": 2281.0,
+        "expected_rank": 82
+      },
+      {
+        "rank": 84,
+        "fide_id": "954810",
+        "name": "Srdanovic, Jovana",
+        "federation": "SRB",
+        "rating": 2281,
+        "born": 2003,
+        "expected_rating": 2263.6,
+        "expected_rank": 105
+      },
+      {
+        "rank": 85,
+        "fide_id": "13403508",
+        "name": "Mammadova, Gulnar",
+        "federation": "AZE",
+        "rating": 2280,
+        "born": 1991,
+        "expected_rating": 2280.0,
+        "expected_rank": 84
+      },
+      {
+        "rank": 86,
+        "fide_id": "1150677",
+        "name": "Sliwicka, Alicja",
+        "federation": "POL",
+        "rating": 2280,
+        "born": 2001,
+        "expected_rating": 2280.0,
+        "expected_rank": 84
+      },
+      {
+        "rank": 87,
+        "fide_id": "4147855",
+        "name": "Pogonina, Natalija",
+        "federation": "RUS",
+        "rating": 2279,
+        "born": 1985,
+        "expected_rating": 2279.0,
+        "expected_rank": 86
+      },
+      {
+        "rank": 88,
+        "fide_id": "3801934",
+        "name": "Cori T., Deysi",
+        "federation": "PER",
+        "rating": 2278,
+        "born": 1993,
+        "expected_rating": 2278.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 89,
+        "fide_id": "42529271",
+        "name": "Mohammadi, Melika",
+        "federation": "IRI",
+        "rating": 2277,
+        "born": 2010,
+        "expected_rating": 2277.0,
+        "expected_rank": 89
+      },
+      {
+        "rank": 90,
+        "fide_id": "1154613",
+        "name": "Kiolbasa, Oliwia",
+        "federation": "POL",
+        "rating": 2275,
+        "born": 2000,
+        "expected_rating": 2275.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 91,
+        "fide_id": "45100446",
+        "name": "Schippke, Manon",
+        "federation": "FRA",
+        "rating": 2275,
+        "born": 2007,
+        "expected_rating": 2300.4,
+        "expected_rank": 68
+      },
+      {
+        "rank": 92,
+        "fide_id": "14203626",
+        "name": "Tokhirjonova, Gulrukhbegim",
+        "federation": "UZB",
+        "rating": 2275,
+        "born": 1999,
+        "expected_rating": 2275.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 93,
+        "fide_id": "13730169",
+        "name": "Kaliakhmet, Elnaz",
+        "federation": "KAZ",
+        "rating": 2274,
+        "born": 2010,
+        "expected_rating": 2274.0,
+        "expected_rank": 92
+      },
+      {
+        "rank": 94,
+        "fide_id": "405094",
+        "name": "Houska, Jovanka",
+        "federation": "ENG",
+        "rating": 2273,
+        "born": 1980,
+        "expected_rating": 2273.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 95,
+        "fide_id": "14101572",
+        "name": "Zatonskih, Anna",
+        "federation": "USA",
+        "rating": 2273,
+        "born": 1978,
+        "expected_rating": 2273.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 96,
+        "fide_id": "12956830",
+        "name": "Schulze, Lara",
+        "federation": "GER",
+        "rating": 2270,
+        "born": 2002,
+        "expected_rating": 2270.6,
+        "expected_rank": 97
+      },
+      {
+        "rank": 97,
+        "fide_id": "8615250",
+        "name": "Yan, Tianqi",
+        "federation": "CHN",
+        "rating": 2270,
+        "born": 2002,
+        "expected_rating": 2265.8,
+        "expected_rank": 103
+      },
+      {
+        "rank": 98,
+        "fide_id": "4132190",
+        "name": "Zimina, Olga",
+        "federation": "ITA",
+        "rating": 2270,
+        "born": 1982,
+        "expected_rating": 2270.0,
+        "expected_rank": 98
+      },
+      {
+        "rank": 99,
+        "fide_id": "13701037",
+        "name": "Sergeyeva, Mariya",
+        "federation": "KAZ",
+        "rating": 2269,
+        "born": 1983,
+        "expected_rating": 2269.0,
+        "expected_rank": 100
+      },
+      {
+        "rank": 100,
+        "fide_id": "2078341",
+        "name": "Yu, Jennifer",
+        "federation": "USA",
+        "rating": 2269,
+        "born": 2002,
+        "expected_rating": 2269.0,
+        "expected_rank": 100
+      }
+    ]
+  },
+  {
+    "discipline": "blitz",
+    "category": "women",
+    "period": "2026-10-01",
+    "checked_at": "2026-10-29T14:30:31.254143+00:00",
+    "source_url": "https://ratings.fide.com/top_lists.phtml?list=women_blitz&expected=show",
+    "players": [
+      {
+        "rank": 1,
+        "fide_id": "8602980",
+        "name": "Hou, Yifan",
+        "federation": "CHN",
+        "rating": 2521,
+        "born": 1994,
+        "expected_rating": 2521.0,
+        "expected_rank": 1
+      },
+      {
+        "rank": 2,
+        "fide_id": "4147103",
+        "name": "Goryachkina, Aleksandra",
+        "federation": "FID",
+        "rating": 2469,
+        "born": 1998,
+        "expected_rating": 2469.0,
+        "expected_rank": 2
+      },
+      {
+        "rank": 3,
+        "fide_id": "14109336",
+        "name": "Lagno, Kateryna",
+        "federation": "RUS",
+        "rating": 2447,
+        "born": 1989,
+        "expected_rating": 2447.0,
+        "expected_rank": 3
+      },
+      {
+        "rank": 4,
+        "fide_id": "8603006",
+        "name": "Ju, Wenjun",
+        "federation": "CHN",
+        "rating": 2445,
+        "born": 1991,
+        "expected_rating": 2445.0,
+        "expected_rank": 4
+      },
+      {
+        "rank": 5,
+        "fide_id": "8605114",
+        "name": "Lei, Tingjie",
+        "federation": "CHN",
+        "rating": 2430,
+        "born": 1997,
+        "expected_rating": 2430.0,
+        "expected_rank": 6
+      },
+      {
+        "rank": 6,
+        "fide_id": "14111330",
+        "name": "Muzychuk, Anna",
+        "federation": "UKR",
+        "rating": 2430,
+        "born": 1990,
+        "expected_rating": 2430.0,
+        "expected_rank": 6
+      },
+      {
+        "rank": 7,
+        "fide_id": "1058401",
+        "name": "Roebers, Eline",
+        "federation": "NED",
+        "rating": 2428,
+        "born": 2006,
+        "expected_rating": 2440.0,
+        "expected_rank": 5
+      },
+      {
+        "rank": 8,
+        "fide_id": "13708694",
+        "name": "Assaubayeva, Bibisara",
+        "federation": "KAZ",
+        "rating": 2424,
+        "born": 2004,
+        "expected_rating": 2424.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 9,
+        "fide_id": "8603642",
+        "name": "Tan, Zhongyi",
+        "federation": "CHN",
+        "rating": 2424,
+        "born": 1991,
+        "expected_rating": 2424.0,
+        "expected_rank": 9
+      },
+      {
+        "rank": 10,
+        "fide_id": "4128125",
+        "name": "Kosteniuk, Alexandra",
+        "federation": "SUI",
+        "rating": 2422,
+        "born": 1984,
+        "expected_rating": 2418.7,
+        "expected_rank": 12
+      },
+      {
+        "rank": 11,
+        "fide_id": "4264312",
+        "name": "Tsolakidou, Stavroula",
+        "federation": "GRE",
+        "rating": 2421,
+        "born": 2000,
+        "expected_rating": 2422.7,
+        "expected_rank": 11
+      },
+      {
+        "rank": 12,
+        "fide_id": "2915138",
+        "name": "Salimova, Nurgyul",
+        "federation": "BUL",
+        "rating": 2414,
+        "born": 2003,
+        "expected_rating": 2414.0,
+        "expected_rank": 13
+      },
+      {
+        "rank": 13,
+        "fide_id": "34127035",
+        "name": "Garifullina, Leya",
+        "federation": "FID",
+        "rating": 2414,
+        "born": 2004,
+        "expected_rating": 2428.2,
+        "expected_rank": 8
+      },
+      {
+        "rank": 14,
+        "fide_id": "8614300",
+        "name": "Song, Yuxin",
+        "federation": "CHN",
+        "rating": 2407,
+        "born": 2005,
+        "expected_rating": 2407.0,
+        "expected_rank": 14
+      },
+      {
+        "rank": 15,
+        "fide_id": "30941822",
+        "name": "Lee, Alice",
+        "federation": "USA",
+        "rating": 2406,
+        "born": 2009,
+        "expected_rating": 2406.0,
+        "expected_rank": 15
+      },
+      {
+        "rank": 16,
+        "fide_id": "14210363",
+        "name": "Omonova, Umida",
+        "federation": "UZB",
+        "rating": 2398,
+        "born": 2006,
+        "expected_rating": 2398.0,
+        "expected_rank": 16
+      },
+      {
+        "rank": 17,
+        "fide_id": "8608059",
+        "name": "Zhu, Jiner",
+        "federation": "CHN",
+        "rating": 2397,
+        "born": 2002,
+        "expected_rating": 2397.0,
+        "expected_rank": 17
+      },
+      {
+        "rank": 18,
+        "fide_id": "5008123",
+        "name": "Koneru, Humpy",
+        "federation": "IND",
+        "rating": 2386,
+        "born": 1987,
+        "expected_rating": 2386.0,
+        "expected_rank": 18
+      },
+      {
+        "rank": 19,
+        "fide_id": "24171760",
+        "name": "Shuvalova, Polina",
+        "federation": "FID",
+        "rating": 2382,
+        "born": 2001,
+        "expected_rating": 2382.0,
+        "expected_rank": 19
+      },
+      {
+        "rank": 20,
+        "fide_id": "24174041",
+        "name": "Maltsevskaya, Aleksandra",
+        "federation": "POL",
+        "rating": 2375,
+        "born": 2002,
+        "expected_rating": 2373.4,
+        "expected_rank": 20
+      },
+      {
+        "rank": 21,
+        "fide_id": "14114550",
+        "name": "Muzychuk, Mariya",
+        "federation": "UKR",
+        "rating": 2372,
+        "born": 1992,
+        "expected_rating": 2372.0,
+        "expected_rank": 21
+      },
+      {
+        "rank": 22,
+        "fide_id": "4641833",
+        "name": "Paehtz, Elisabeth",
+        "federation": "GER",
+        "rating": 2371,
+        "born": 1985,
+        "expected_rating": 2371.0,
+        "expected_rank": 22
+      },
+      {
+        "rank": 23,
+        "fide_id": "2902257",
+        "name": "Stefanova, Antoaneta",
+        "federation": "BUL",
+        "rating": 2370,
+        "born": 1979,
+        "expected_rating": 2370.0,
+        "expected_rank": 23
+      },
+      {
+        "rank": 24,
+        "fide_id": "13300210",
+        "name": "Danielian, Elina",
+        "federation": "ARM",
+        "rating": 2366,
+        "born": 1978,
+        "expected_rating": 2366.0,
+        "expected_rank": 24
+      },
+      {
+        "rank": 25,
+        "fide_id": "54180058",
+        "name": "Shukhman, Anna",
+        "federation": "FID",
+        "rating": 2366,
+        "born": 2009,
+        "expected_rating": 2352.7,
+        "expected_rank": 31
+      },
+      {
+        "rank": 26,
+        "fide_id": "14110911",
+        "name": "Ushenina, Anna",
+        "federation": "UKR",
+        "rating": 2360,
+        "born": 1985,
+        "expected_rating": 2359.1,
+        "expected_rank": 25
+      },
+      {
+        "rank": 27,
+        "fide_id": "4500512",
+        "name": "Narva, Mai",
+        "federation": "EST",
+        "rating": 2358,
+        "born": 1999,
+        "expected_rating": 2358.0,
+        "expected_rank": 27
+      },
+      {
+        "rank": 28,
+        "fide_id": "30973007",
+        "name": "Paragua, Megan Althea",
+        "federation": "USA",
+        "rating": 2357,
+        "born": 2012,
+        "expected_rating": 2357.0,
+        "expected_rank": 28
+      },
+      {
+        "rank": 29,
+        "fide_id": "5015197",
+        "name": "Dronavalli, Harika",
+        "federation": "IND",
+        "rating": 2355,
+        "born": 1991,
+        "expected_rating": 2346.3,
+        "expected_rank": 35
+      },
+      {
+        "rank": 30,
+        "fide_id": "4902831",
+        "name": "Mungunzul, Bat-Erdene",
+        "federation": "MGL",
+        "rating": 2353,
+        "born": 2005,
+        "expected_rating": 2353.0,
+        "expected_rank": 29
+      },
+      {
+        "rank": 31,
+        "fide_id": "13604040",
+        "name": "Arabidze, Meri",
+        "federation": "GEO",
+        "rating": 2352,
+        "born": 1994,
+        "expected_rating": 2352.0,
+        "expected_rank": 32
+      },
+      {
+        "rank": 32,
+        "fide_id": "932400",
+        "name": "Injac, Teodora",
+        "federation": "SRB",
+        "rating": 2349,
+        "born": 2000,
+        "expected_rating": 2343.6,
+        "expected_rank": 40
+      },
+      {
+        "rank": 33,
+        "fide_id": "4198026",
+        "name": "Kashlinskaya, Alina",
+        "federation": "POL",
+        "rating": 2348,
+        "born": 1993,
+        "expected_rating": 2348.0,
+        "expected_rank": 33
+      },
+      {
+        "rank": 34,
+        "fide_id": "13601377",
+        "name": "Matnadze Bujiashvili, Ann",
+        "federation": "ESP",
+        "rating": 2347,
+        "born": 1983,
+        "expected_rating": 2347.0,
+        "expected_rank": 34
+      },
+      {
+        "rank": 35,
+        "fide_id": "14101602",
+        "name": "Osmak, Yuliia",
+        "federation": "UKR",
+        "rating": 2346,
+        "born": 1998,
+        "expected_rating": 2346.0,
+        "expected_rank": 36
+      },
+      {
+        "rank": 36,
+        "fide_id": "35006916",
+        "name": "Divya Deshmukh",
+        "federation": "IND",
+        "rating": 2345,
+        "born": 2005,
+        "expected_rating": 2345.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 37,
+        "fide_id": "5091756",
+        "name": "Vaishali, Rameshbabu",
+        "federation": "IND",
+        "rating": 2345,
+        "born": 2001,
+        "expected_rating": 2345.0,
+        "expected_rank": 37
+      },
+      {
+        "rank": 38,
+        "fide_id": "497592",
+        "name": "Sivanandan, Bodhana",
+        "federation": "ENG",
+        "rating": 2344,
+        "born": 2015,
+        "expected_rating": 2344.0,
+        "expected_rank": 39
+      },
+      {
+        "rank": 39,
+        "fide_id": "14126869",
+        "name": "Potapova, Margarita",
+        "federation": "FID",
+        "rating": 2343,
+        "born": 2000,
+        "expected_rating": 2353.0,
+        "expected_rank": 29
+      },
+      {
+        "rank": 40,
+        "fide_id": "8604002",
+        "name": "Guo, Qi",
+        "federation": "CHN",
+        "rating": 2342,
+        "born": 1995,
+        "expected_rating": 2342.0,
+        "expected_rank": 41
+      },
+      {
+        "rank": 41,
+        "fide_id": "42529271",
+        "name": "Mohammadi, Melika",
+        "federation": "IRI",
+        "rating": 2336,
+        "born": 2010,
+        "expected_rating": 2336.0,
+        "expected_rank": 42
+      },
+      {
+        "rank": 42,
+        "fide_id": "12512214",
+        "name": "Khademalsharieh, Sarasadat",
+        "federation": "ESP",
+        "rating": 2332,
+        "born": 1997,
+        "expected_rating": 2332.0,
+        "expected_rank": 43
+      },
+      {
+        "rank": 43,
+        "fide_id": "25050389",
+        "name": "Vantika Agrawal",
+        "federation": "IND",
+        "rating": 2330,
+        "born": 2002,
+        "expected_rating": 2326.7,
+        "expected_rank": 46
+      },
+      {
+        "rank": 44,
+        "fide_id": "24157570",
+        "name": "Wagner, Dinara",
+        "federation": "GER",
+        "rating": 2328,
+        "born": 1999,
+        "expected_rating": 2328.0,
+        "expected_rank": 45
+      },
+      {
+        "rank": 45,
+        "fide_id": "4901878",
+        "name": "Munkhzul, Turmunkh",
+        "federation": "MGL",
+        "rating": 2318,
+        "born": 2002,
+        "expected_rating": 2318.0,
+        "expected_rank": 48
+      },
+      {
+        "rank": 46,
+        "fide_id": "13602640",
+        "name": "Khotenashvili, Bella",
+        "federation": "GEO",
+        "rating": 2316,
+        "born": 1988,
+        "expected_rating": 2316.0,
+        "expected_rank": 49
+      },
+      {
+        "rank": 47,
+        "fide_id": "13601903",
+        "name": "Dzagnidze, Nana",
+        "federation": "GEO",
+        "rating": 2316,
+        "born": 1987,
+        "expected_rating": 2316.0,
+        "expected_rank": 49
+      },
+      {
+        "rank": 48,
+        "fide_id": "13600656",
+        "name": "Lomineishvili, Maia",
+        "federation": "GEO",
+        "rating": 2316,
+        "born": 1977,
+        "expected_rating": 2316.0,
+        "expected_rank": 49
+      },
+      {
+        "rank": 49,
+        "fide_id": "25165518",
+        "name": "Charvi A",
+        "federation": "IND",
+        "rating": 2315,
+        "born": 2014,
+        "expected_rating": 2288.8,
+        "expected_rank": 66
+      },
+      {
+        "rank": 50,
+        "fide_id": "13729390",
+        "name": "Nurman, Alua",
+        "federation": "KAZ",
+        "rating": 2309,
+        "born": 2007,
+        "expected_rating": 2309.0,
+        "expected_rank": 52
+      },
+      {
+        "rank": 51,
+        "fide_id": "1131044",
+        "name": "Kulon, Klaudia",
+        "federation": "POL",
+        "rating": 2307,
+        "born": 1992,
+        "expected_rating": 2307.0,
+        "expected_rank": 53
+      },
+      {
+        "rank": 52,
+        "fide_id": "14102145",
+        "name": "Melamed, Tatjana",
+        "federation": "GER",
+        "rating": 2307,
+        "born": 1974,
+        "expected_rating": 2307.0,
+        "expected_rank": 53
+      },
+      {
+        "rank": 53,
+        "fide_id": "24173770",
+        "name": "Goltseva, Ekaterina",
+        "federation": "RUS",
+        "rating": 2305,
+        "born": 2002,
+        "expected_rating": 2359.0,
+        "expected_rank": 26
+      },
+      {
+        "rank": 54,
+        "fide_id": "160911",
+        "name": "Francisco Guecamburu, Candela Be",
+        "federation": "ARG",
+        "rating": 2304,
+        "born": 2006,
+        "expected_rating": 2304.0,
+        "expected_rank": 55
+      },
+      {
+        "rank": 55,
+        "fide_id": "14123622",
+        "name": "Buksa, Nataliya",
+        "federation": "UKR",
+        "rating": 2303,
+        "born": 1996,
+        "expected_rating": 2296.5,
+        "expected_rank": 58
+      },
+      {
+        "rank": 56,
+        "fide_id": "14117258",
+        "name": "Babiy, Olga",
+        "federation": "GER",
+        "rating": 2302,
+        "born": 1989,
+        "expected_rating": 2302.0,
+        "expected_rank": 56
+      },
+      {
+        "rank": 57,
+        "fide_id": "2090732",
+        "name": "Yip, Carissa",
+        "federation": "USA",
+        "rating": 2300,
+        "born": 2003,
+        "expected_rating": 2300.0,
+        "expected_rank": 57
+      },
+      {
+        "rank": 58,
+        "fide_id": "34212507",
+        "name": "Satanovskaia, Evgeniia",
+        "federation": "RUS",
+        "rating": 2296,
+        "born": 2009,
+        "expected_rating": 2296.0,
+        "expected_rank": 59
+      },
+      {
+        "rank": 59,
+        "fide_id": "8627215",
+        "name": "Jiang, Tianyu",
+        "federation": "CHN",
+        "rating": 2296,
+        "born": 2010,
+        "expected_rating": 2296.0,
+        "expected_rank": 59
+      },
+      {
+        "rank": 60,
+        "fide_id": "45100446",
+        "name": "Schippke, Manon",
+        "federation": "FRA",
+        "rating": 2296,
+        "born": 2007,
+        "expected_rating": 2321.4,
+        "expected_rank": 47
+      },
+      {
+        "rank": 61,
+        "fide_id": "13602993",
+        "name": "Batsiashvili, Nino",
+        "federation": "GEO",
+        "rating": 2295,
+        "born": 1987,
+        "expected_rating": 2290.4,
+        "expected_rank": 64
+      },
+      {
+        "rank": 62,
+        "fide_id": "13509926",
+        "name": "Badelka, Olga",
+        "federation": "AUT",
+        "rating": 2292,
+        "born": 2002,
+        "expected_rating": 2295.0,
+        "expected_rank": 61
+      },
+      {
+        "rank": 63,
+        "fide_id": "7101937",
+        "name": "Sukandar, Irine Kharisma",
+        "federation": "INA",
+        "rating": 2292,
+        "born": 1992,
+        "expected_rating": 2292.0,
+        "expected_rank": 63
+      },
+      {
+        "rank": 64,
+        "fide_id": "13903063",
+        "name": "Bulmaga, Irina",
+        "federation": "ROU",
+        "rating": 2290,
+        "born": 1993,
+        "expected_rating": 2294.4,
+        "expected_rank": 62
+      },
+      {
+        "rank": 65,
+        "fide_id": "24605611",
+        "name": "Fuchs, Judith",
+        "federation": "GER",
+        "rating": 2290,
+        "born": 1990,
+        "expected_rating": 2290.0,
+        "expected_rank": 65
+      },
+      {
+        "rank": 66,
+        "fide_id": "55724353",
+        "name": "Yunker, Alisa Genrietta",
+        "federation": "FID",
+        "rating": 2285,
+        "born": 2014,
+        "expected_rating": 2331.8,
+        "expected_rank": 44
+      },
+      {
+        "rank": 67,
+        "fide_id": "14210444",
+        "name": "Khamdamova, Afruza",
+        "federation": "UZB",
+        "rating": 2282,
+        "born": 2009,
+        "expected_rating": 2282.0,
+        "expected_rank": 67
+      },
+      {
+        "rank": 68,
+        "fide_id": "8600201",
+        "name": "Zhai, Mo",
+        "federation": "CHN",
+        "rating": 2281,
+        "born": 1996,
+        "expected_rating": 2281.0,
+        "expected_rank": 68
+      },
+      {
+        "rank": 69,
+        "fide_id": "14101572",
+        "name": "Zatonskih, Anna",
+        "federation": "USA",
+        "rating": 2280,
+        "born": 1978,
+        "expected_rating": 2280.0,
+        "expected_rank": 69
+      },
+      {
+        "rank": 70,
+        "fide_id": "4900758",
+        "name": "Munguntuul, Batkhuyag",
+        "federation": "MGL",
+        "rating": 2277,
+        "born": 1987,
+        "expected_rating": 2277.0,
+        "expected_rank": 70
+      },
+      {
+        "rank": 71,
+        "fide_id": "4167570",
+        "name": "Gunina, Valentina",
+        "federation": "FID",
+        "rating": 2276,
+        "born": 1989,
+        "expected_rating": 2254.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 72,
+        "fide_id": "146803",
+        "name": "Campos, Maria Jose",
+        "federation": "ARG",
+        "rating": 2274,
+        "born": 1999,
+        "expected_rating": 2274.0,
+        "expected_rank": 71
+      },
+      {
+        "rank": 73,
+        "fide_id": "30929849",
+        "name": "Li, Rachael",
+        "federation": "USA",
+        "rating": 2272,
+        "born": 2010,
+        "expected_rating": 2272.0,
+        "expected_rank": 72
+      },
+      {
+        "rank": 74,
+        "fide_id": "13308130",
+        "name": "Sargsyan, Anna M.",
+        "federation": "USA",
+        "rating": 2270,
+        "born": 2001,
+        "expected_rating": 2270.0,
+        "expected_rank": 73
+      },
+      {
+        "rank": 75,
+        "fide_id": "1150677",
+        "name": "Sliwicka, Alicja",
+        "federation": "POL",
+        "rating": 2268,
+        "born": 2001,
+        "expected_rating": 2268.0,
+        "expected_rank": 75
+      },
+      {
+        "rank": 76,
+        "fide_id": "3801934",
+        "name": "Cori T., Deysi",
+        "federation": "PER",
+        "rating": 2267,
+        "born": 1993,
+        "expected_rating": 2267.0,
+        "expected_rank": 76
+      },
+      {
+        "rank": 77,
+        "fide_id": "601632",
+        "name": "Haussernot, Cecile",
+        "federation": "FRA",
+        "rating": 2264,
+        "born": 1998,
+        "expected_rating": 2264.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 78,
+        "fide_id": "13403729",
+        "name": "Mammadzada, Gunay",
+        "federation": "AZE",
+        "rating": 2264,
+        "born": 2000,
+        "expected_rating": 2264.0,
+        "expected_rank": 78
+      },
+      {
+        "rank": 79,
+        "fide_id": "14159899",
+        "name": "Hrebenshchykova, Yelyzaveta",
+        "federation": "UKR",
+        "rating": 2263,
+        "born": 2005,
+        "expected_rating": 2263.0,
+        "expected_rank": 80
+      },
+      {
+        "rank": 80,
+        "fide_id": "13601458",
+        "name": "Javakhishvili, Lela",
+        "federation": "GEO",
+        "rating": 2260,
+        "born": 1984,
+        "expected_rating": 2239.2,
+        "expected_rank": 102
+      },
+      {
+        "rank": 81,
+        "fide_id": "12900460",
+        "name": "Safarli, Josefine",
+        "federation": "GER",
+        "rating": 2260,
+        "born": 1998,
+        "expected_rating": 2260.0,
+        "expected_rank": 83
+      },
+      {
+        "rank": 82,
+        "fide_id": "13403508",
+        "name": "Mammadova, Gulnar",
+        "federation": "AZE",
+        "rating": 2259,
+        "born": 1991,
+        "expected_rating": 2259.0,
+        "expected_rank": 84
+      },
+      {
+        "rank": 83,
+        "fide_id": "13300601",
+        "name": "Mkrtchian, Lilit",
+        "federation": "ARM",
+        "rating": 2259,
+        "born": 1982,
+        "expected_rating": 2259.0,
+        "expected_rank": 84
+      },
+      {
+        "rank": 84,
+        "fide_id": "5212499",
+        "name": "Frayna, Janelle Mae",
+        "federation": "PHI",
+        "rating": 2258,
+        "born": 1996,
+        "expected_rating": 2258.0,
+        "expected_rank": 86
+      },
+      {
+        "rank": 85,
+        "fide_id": "14609215",
+        "name": "Unuk, Laura",
+        "federation": "SLO",
+        "rating": 2254,
+        "born": 1999,
+        "expected_rating": 2261.4,
+        "expected_rank": 81
+      },
+      {
+        "rank": 86,
+        "fide_id": "1708830",
+        "name": "Agrest, Inna",
+        "federation": "SWE",
+        "rating": 2254,
+        "born": 1991,
+        "expected_rating": 2254.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 87,
+        "fide_id": "14100126",
+        "name": "Shvayger, Yuliya",
+        "federation": "ISR",
+        "rating": 2254,
+        "born": 1994,
+        "expected_rating": 2254.0,
+        "expected_rank": 87
+      },
+      {
+        "rank": 88,
+        "fide_id": "3507700",
+        "name": "Miranda Llanes, Yerisbel",
+        "federation": "CUB",
+        "rating": 2252,
+        "born": 1987,
+        "expected_rating": 2252.0,
+        "expected_rank": 90
+      },
+      {
+        "rank": 89,
+        "fide_id": "4181751",
+        "name": "Bodnaruk, Anastasia",
+        "federation": "RUS",
+        "rating": 2251,
+        "born": 1992,
+        "expected_rating": 2265.6,
+        "expected_rank": 77
+      },
+      {
+        "rank": 90,
+        "fide_id": "4239873",
+        "name": "Avramidou, Anastasia",
+        "federation": "GRE",
+        "rating": 2249,
+        "born": 2000,
+        "expected_rating": 2238.6,
+        "expected_rank": 105
+      },
+      {
+        "rank": 91,
+        "fide_id": "1700030",
+        "name": "Cramling, Pia",
+        "federation": "SWE",
+        "rating": 2249,
+        "born": 1963,
+        "expected_rating": 2246.7,
+        "expected_rank": 93
+      },
+      {
+        "rank": 92,
+        "fide_id": "14198339",
+        "name": "Hnatyshyn, Anastasiia",
+        "federation": "UKR",
+        "rating": 2249,
+        "born": 2010,
+        "expected_rating": 2249.0,
+        "expected_rank": 91
+      },
+      {
+        "rank": 93,
+        "fide_id": "2908689",
+        "name": "Nikolova, Adriana",
+        "federation": "BUL",
+        "rating": 2248,
+        "born": 1988,
+        "expected_rating": 2269.6,
+        "expected_rank": 74
+      },
+      {
+        "rank": 94,
+        "fide_id": "1209477",
+        "name": "Ciobanu, Camelia-Adriana",
+        "federation": "ITA",
+        "rating": 2248,
+        "born": 1985,
+        "expected_rating": 2248.0,
+        "expected_rank": 92
+      },
+      {
+        "rank": 95,
+        "fide_id": "4900782",
+        "name": "Nomin-Erdene, Davaademberel",
+        "federation": "HUN",
+        "rating": 2246,
+        "born": 2000,
+        "expected_rating": 2239.5,
+        "expected_rank": 101
+      },
+      {
+        "rank": 96,
+        "fide_id": "4904311",
+        "name": "Bayasgalan, Khishigbaatar",
+        "federation": "MGL",
+        "rating": 2245,
+        "born": 2007,
+        "expected_rating": 2245.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 97,
+        "fide_id": "8608466",
+        "name": "Ni, Shiqun",
+        "federation": "CHN",
+        "rating": 2245,
+        "born": 1997,
+        "expected_rating": 2245.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 98,
+        "fide_id": "11601876",
+        "name": "Rogule, Laura",
+        "federation": "LAT",
+        "rating": 2245,
+        "born": 1988,
+        "expected_rating": 2245.0,
+        "expected_rank": 94
+      },
+      {
+        "rank": 99,
+        "fide_id": "34219366",
+        "name": "Kleymenova, Valeria",
+        "federation": "FID",
+        "rating": 2244,
+        "born": 2008,
+        "expected_rating": 2244.0,
+        "expected_rank": 97
+      },
+      {
+        "rank": 100,
+        "fide_id": "3520420",
+        "name": "Obregon Garcia, Roxangel",
+        "federation": "CUB",
+        "rating": 2242,
+        "born": 2003,
+        "expected_rating": 2242.0,
+        "expected_rank": 98
+      }
+    ]
+  }
+]

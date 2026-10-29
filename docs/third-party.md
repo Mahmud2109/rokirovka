@@ -6,6 +6,6 @@
 - React: MIT; MUI: MIT; react-chessboard: MIT; chess.js: BSD-2-Clause; Lucide: ISC. Installed frontend versions are pinned in package-lock.json.
 - Manrope and DM Sans: SIL Open Font License, included through the font packages; source font license files ship with those packages.
 - Lichess puzzle export: CC0-1.0, https://database.lichess.org/. Each imported puzzle retains its game source URL. Curated database manifests and snapshots are under content/.
-- FIDE ratings and tournament results: factual data from linked official profiles and reports. Monthly periods and sources are retained. No player photographs or commercial book covers are copied.
+- FIDE ratings and tournament results: factual data from linked official profiles and reports. Monthly periods, provisional expected values and retrieval times are retained. Six unmodified player photographs are sourced from the official FIDE profiles, with source credit on the player pages and in `content/player-profiles.json`; photograph copyright remains with the respective owners. These photographs have no asserted CC0 license. Commercial book covers are not reproduced.
 
-Original lesson text, composed exercises, descriptions, SVG motifs and cover interpretations are authored for this project. Publisher and video links open the official external sources. Follow each dependency's license when distributing the application or its binaries.
+Original lesson text, composed exercises, descriptions and SVG motifs are authored for this project. Publisher and video links open the official external sources. Follow each dependency's license when distributing the application or its binaries.

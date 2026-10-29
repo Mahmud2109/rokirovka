@@ -46,6 +46,7 @@ urlpatterns = [
     path("api/pgn/import/", play.import_pgn),
     path("api/matchmaking/", play.matchmaking),
     path("api/uzbekistan/", archive.overview),
+    path("api/ratings/", archive.world_ratings),
     path("api/uzbekistan/players/<slug:slug>/", archive.player_detail),
     path("api/uzbekistan/events/<slug:slug>/", archive.event_detail),
     path("api/uzbekistan/games/<slug:slug>/", archive.master_game),

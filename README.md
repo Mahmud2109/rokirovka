@@ -43,7 +43,8 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 - 14 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 12 yurishma-yurish doska misoli, 14 tekshiruv savoli, mundarija va shaxsiy saqlash. Misolni joriy pozitsiyasidan tahlilga ochish mumkin.
 - 7 kitob, 2 video va 3 bepul interaktiv manba; har bir kitob uchun o‘qish topshirig‘i va mos o‘zbekcha qo‘llanma. Kutubxonada muallif, til, daraja va rasmiy manba ko‘rsatilgan.
 - Tugallanmagan shaxsiy mashqni profildan davom ettirish, mashq tarixidan haqiqiy natijani ochish va puzzle yechimini tahlil doskasida sinash. Storm taymeri davom etadi; muddati tugagan mashqlar davom ettirishga taklif qilinmaydi.
-- O‘zbek shaxmatchilari, davri ko‘rsatilgan rasmiy FIDE reytinglari, mavsumlar, manbali natijalar va partiyalar.
+- Olti O‘zbekiston shaxmatchisining rasmiy portretlari, manbali tarjimai holi va natijalari, tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
+- `/ratings` — ochiq va ayollar FIDE Top 100 ro‘yxatlari; klassik, rapid va blits, ism/FIDE ID/federatsiya qidiruvi va sahifalash. Rasmiy oylik reyting hamda FIDE’ning kutilayotgan qiymatlari alohida ko‘rsatiladi; manba 15 daqiqada qayta tekshiriladi.
 - Alohida `/login` va `/register`, mehmon progressini akkauntga ko‘chirish, xavfsiz qaytish manzili; mobil/desktop, yorug‘/qorong‘i ko‘rinish, klaviatura boshqaruvi va Ctrl K qidiruvi.
 
 ## Kontentni yangilash
@@ -52,13 +53,14 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 cd backend
 .venv/Scripts/python.exe manage.py import_lichess --limit 1800
 .venv/Scripts/python.exe manage.py sync_fide
+.venv/Scripts/python.exe manage.py sync_world_ratings --export
 .venv/Scripts/python.exe manage.py export_content
 .venv/Scripts/python.exe manage.py seed_academy
 .venv/Scripts/python.exe manage.py seed_archive
 .venv/Scripts/python.exe manage.py createsuperuser
 ```
 
-Import va seed idempotent; foydalanuvchi urinishlari o‘chirilmaydi. Yangi checkout `content/puzzles.json` va `content/fide-ratings.json` orqali tayyor saralovni internet so‘rovisiz seed qiladi. Lichess importer butun arxivni yuklamaydi: zstd oqimidan cheklangan saralov olinadi. FIDE importer faqat rasmiy oylik qiymatlarni o‘qiydi. Yangilangandan keyin `export_content` faqat ommaviy kontentni snapshotga yozadi. [Manba va aniqlik izohlari](content/README.md), [uchinchi tomon komponentlari](docs/third-party.md).
+Import va seed idempotent; foydalanuvchi urinishlari o‘chirilmaydi. Yangi checkout `content/puzzles.json` va `content/fide-ratings.json` orqali tayyor saralovni internet so‘rovisiz seed qiladi. Lichess importer butun arxivni yuklamaydi: zstd oqimidan cheklangan saralov olinadi. FIDE importer faqat rasmiy oylik qiymatlarni o‘qiydi. Yangilangandan keyin `export_content` faqat ommaviy kontentni snapshotga yozadi. [Manba va aniqlik izohlari](content/README.md), [uchinchi tomon komponentlari](docs/third-party.md), [profil, reyting va dizayn tekshiruvi](docs/archive-ratings-design-review.md).
 
 Admin: `/admin/`. Standart administrator yoki parol yuborilmaydi. Tahririyat foydalanuvchisini `createsuperuser` bilan yarating.
 

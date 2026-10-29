@@ -1,19 +1,20 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router";
+import { Button } from "@mui/material";
 import { useResource } from "../../shared/useResource";
-import { Loading, ErrorMessage, SectionTitle, Pill } from "../../shared/ui";
+import { Loading, ErrorMessage, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { MasterGameRow, dateLabel } from "./UzbekistanPage";
 import type { PlayerDetail } from "./types";
-import { DataTable } from "../../shared/DataTable";
 import { usePageTitle } from "../../shared/usePageTitle";
-
-type Discipline = "standard" | "rapid" | "blitz";
-const disciplines: { key: Discipline; title: string; icon: string }[] = [
-  { key: "standard", title: "Klassik", icon: "Clock3" },
-  { key: "rapid", title: "Rapid", icon: "Zap" },
-  { key: "blitz", title: "Blits", icon: "Flame" },
-];
+import {
+  disciplines,
+  ratingNumber,
+  ratingPeriod,
+  type Discipline,
+} from "./ratings";
+import { PlayerPhoto } from "./PlayerPhoto";
+import { PlayerHistory } from "./PlayerHistory";
 
 export default function PlayerPage() {
   const { slug } = useParams();
@@ -33,214 +34,240 @@ export default function PlayerPage() {
         onRetry={reload}
       />
     );
-  const values = player.history.filter((r) => r[discipline] !== null);
-  const min =
-    Math.floor((Math.min(...values.map((r) => r[discipline]!)) - 15) / 10) * 10;
-  const max =
-    Math.ceil((Math.max(...values.map((r) => r[discipline]!)) + 15) / 10) * 10;
-  const points = values
-    .map(
-      (r, i) =>
-        `${30 + (i / Math.max(1, values.length - 1)) * 740},${175 - ((r[discipline]! - min) / (max - min)) * 140}`,
-    )
-    .join(" ");
+  const details = player.details || {};
+  const lichessAccount = details.accounts?.some(
+    (account) => account.platform === "Lichess",
+  );
   return (
     <>
       <Link to="/uzbekistan" className="back-link">
-        <Icon name="ChevronLeft" size={16} />
-        O‘zbekiston shaxmati
+        <Icon name="ChevronLeft" size={16} /> O‘zbekiston shaxmati
       </Link>
-      <section className="player-profile-hero">
-        <div className="profile-initials" aria-hidden="true">
-          <span>
-            {player.name
-              .split(" ")
-              .map((n) => n[0])
-              .join("")}
+      <section className="player-profile">
+        <figure className="player-portrait">
+          <PlayerPhoto name={player.name} photo={details.photo} priority />
+          {details.photo && (
+            <figcaption>
+              <a
+                href={details.photo.source_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Foto: {details.photo.credit}{" "}
+                <Icon name="ExternalLink" size={11} />
+              </a>
+            </figcaption>
+          )}
+        </figure>
+        <div className="player-biography">
+          <span className="player-kicker">
+            <b>{player.title}</b> O‘zbekiston · UZB
           </span>
-        </div>
-        <div>
-          <Pill>{player.title} · O‘zbekiston</Pill>
           <h1>{player.name}</h1>
-          <p>{player.bio}</p>
-          <a
-            href={player.fide_url}
-            target="_blank"
-            rel="noreferrer"
-            className="text-link"
-          >
-            FIDE profili · {player.fide_id}
-            <Icon name="ExternalLink" size={14} />
-          </a>
+          <p>{details.intro || player.bio}</p>
+          <dl className="player-facts">
+            <div>
+              <dt>Tug‘ilgan yil</dt>
+              <dd>{player.born}</dd>
+            </div>
+            <div>
+              <dt>FIDE ID</dt>
+              <dd>
+                <a href={player.fide_url} target="_blank" rel="noreferrer">
+                  {player.fide_id}
+                  <Icon name="ArrowUpRight" size={13} />
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Xalqaro ism</dt>
+              <dd>{details.official_name || player.name}</dd>
+            </div>
+          </dl>
+          <div className="profile-actions">
+            <Button
+              component="a"
+              href={player.fide_url}
+              target="_blank"
+              rel="noreferrer"
+              variant="outlined"
+            >
+              FIDE profili <Icon name="ExternalLink" size={14} />
+            </Button>
+            <Button
+              component={Link}
+              to={`/ratings?federation=UZB&q=${player.fide_id}${player.title.startsWith("W") ? "&category=women" : ""}`}
+            >
+              Jahon reytingida ko‘rish <Icon name="ArrowRight" size={15} />
+            </Button>
+          </div>
         </div>
       </section>
-      <div className="rating-cards">
-        {disciplines.map(({ key, title, icon }) => (
-          <button
-            className="stat-card rating-choice"
-            key={key}
-            type="button"
-            aria-pressed={discipline === key}
-            aria-label={title + " reyting tarixini ko‘rish"}
-            onClick={() => setDiscipline(key)}
-            disabled={!player.history.some((row) => row[key] !== null)}
-          >
+      <div className="player-detail-layout">
+        <div className="player-detail-main">
+          <div className="profile-ratings-label">
+            <h2>FIDE reytinglari</h2>
             <span>
-              <Icon name={icon} />
-              {title}
-            </span>
-            <strong>{player.rating?.[key] || "—"}</strong>
-            <small>
               {player.rating
-                ? `${player.rating.period.slice(0, 7)} · Rasmiy oylik reyting`
-                : "Rasmiy ma’lumot kiritilmoqda"}
-            </small>
-          </button>
-        ))}
-      </div>
-      {values.length > 0 && (
-        <section className="panel rating-history-panel">
-          <div className="rating-chart-heading">
-            <SectionTitle title="Reyting yo‘li" />
-            <Pill>
-              {disciplines.find((item) => item.key === discipline)?.title}
-            </Pill>
+                ? ratingPeriod(player.rating.period)
+                : "Oylik ro‘yxat"}
+            </span>
           </div>
-          <div className="rating-chart">
-            <div className="rating-chart-plot">
-              <div className="rating-axis">
-                {[0, 1, 2].map((index) => (
-                  <span
-                    key={index}
-                    style={{ top: ((35 + index * 70) / 190) * 100 + "%" }}
+          <div className="profile-rating-tabs">
+            {disciplines.map((d) => (
+              <button
+                type="button"
+                key={d.key}
+                aria-pressed={discipline === d.key}
+                aria-label={d.title + " reyting tarixini ko‘rish"}
+                onClick={() => setDiscipline(d.key)}
+                disabled={!player.history.some((row) => row[d.key] !== null)}
+              >
+                <span>{d.title}</span>
+                <strong>{ratingNumber(player.rating?.[d.key])}</strong>
+                <small>Rasmiy oylik</small>
+              </button>
+            ))}
+          </div>
+          <PlayerHistory player={player} discipline={discipline} />
+          {(details.highlights?.length || 0) > 0 && (
+            <section className="profile-highlights">
+              <SectionTitle title="Muhim natijalar" />
+              <ol>
+                {details.highlights!.map((item, i) => (
+                  <li key={i}>
+                    <span>{item.year}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                      <div>
+                        {item.event_slug && (
+                          <Link to={`/uzbekistan/events/${item.event_slug}`}>
+                            Arxivda ko‘rish <Icon name="ArrowRight" size={13} />
+                          </Link>
+                        )}
+                        <a
+                          href={item.source_url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Manba <Icon name="ExternalLink" size={12} />
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {player.results.length > 0 && (
+            <section className="home-section">
+              <SectionTitle title="Arxivdagi individual natijalar" />
+              <div className="profile-result-list">
+                {player.results.map((r) => (
+                  <Link
+                    className="profile-result"
+                    key={`${r.event_slug}-${r.category}`}
+                    to={`/uzbekistan/events/${r.event_slug}`}
                   >
-                    {Math.round(max - (index * (max - min)) / 2)}
-                  </span>
+                    <div>
+                      <strong>{r.event}</strong>
+                      <small>
+                        {dateLabel(r.date)} · {r.category}
+                      </small>
+                    </div>
+                    <span>
+                      {r.award ||
+                        (r.rank ? `${r.rank}-o‘rin` : r.score || "Natija")}
+                      <Icon name="ChevronRight" size={15} />
+                    </span>
+                  </Link>
                 ))}
               </div>
-              <svg
-                viewBox="0 0 800 190"
-                preserveAspectRatio="none"
-                role="img"
-                aria-label={`${values[0].period} dan ${values.at(-1)?.period} gacha ${discipline} reyting tarixi`}
-              >
-                <path
-                  d="M30 35H770M30 105H770M30 175H770"
-                  fill="none"
-                  stroke="var(--line)"
-                  strokeDasharray="4 5"
-                />
-                <polyline
-                  points={points}
-                  fill="none"
-                  stroke="var(--green)"
-                  strokeWidth="2.5"
-                  vectorEffect="non-scaling-stroke"
-                  strokeLinejoin="round"
-                />
-                {values.map((r, i) => (
-                  <circle
-                    key={r.period}
-                    cx={30 + (i / Math.max(1, values.length - 1)) * 740}
-                    cy={175 - ((r[discipline]! - min) / (max - min)) * 140}
-                    r={3.2}
-                    fill="var(--green)"
-                  >
-                    <title>
-                      {r.period}: {r[discipline]}
-                    </title>
-                  </circle>
+            </section>
+          )}
+          {player.games.length > 0 && (
+            <section className="home-section">
+              <SectionTitle title="Doska ustida o‘rganing" />
+              <div className="panel">
+                {player.games.map((g) => (
+                  <MasterGameRow key={g.slug} game={g} />
                 ))}
-              </svg>
-            </div>
-            <div className="rating-chart-dates">
-              <span>{values[0].period.slice(0, 7)}</span>
-              <span>{values.at(-1)?.period.slice(0, 7)}</span>
-            </div>
-          </div>
-          <details className="rating-details">
-            <summary>Oylik qiymatlarni jadvalda ko‘rish</summary>
-            <DataTable
-              label={player.name + " oylik FIDE reytinglari"}
-              panel={false}
-            >
-              <table>
-                <thead>
-                  <tr>
-                    <th>Davr</th>
-                    <th>Standard</th>
-                    <th>Rapid</th>
-                    <th>Blitz</th>
-                    <th>Manba</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {player.history
-                    .slice()
-                    .reverse()
-                    .map((r) => (
-                      <tr key={r.period}>
-                        <td>{r.period.slice(0, 7)}</td>
-                        <td>{r.standard || "—"}</td>
-                        <td>{r.rapid || "—"}</td>
-                        <td>{r.blitz || "—"}</td>
-                        <td>
-                          <a
-                            href={r.source_url}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            FIDE ↗
-                          </a>
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </DataTable>
-          </details>
-        </section>
-      )}
-      <section className="home-section">
-        <SectionTitle title="Turnir natijalari" />
-        {player.results.length ? (
-          <div className="panel">
-            {player.results.map((r) => (
-              <Link
-                className="simple-row"
-                key={r.event_slug}
-                to={`/uzbekistan/events/${r.event_slug}`}
+              </div>
+            </section>
+          )}
+        </div>
+        <aside className="player-links-sidebar">
+          <section className="panel player-accounts">
+            <h2>Onlayn profillar</h2>
+            <p>Shaxmatchining partiyalari va ochiq akkauntlari.</p>
+            {details.accounts?.map((account) => (
+              <a
+                key={account.platform}
+                className="player-account"
+                href={account.url}
+                target="_blank"
+                rel="noreferrer"
               >
-                <Icon name="Trophy" />
-                <span>
-                  {r.event}
-                  <small>
-                    {dateLabel(r.date)} · {r.category}
-                  </small>
+                <span className="account-platform-mark">
+                  {account.platform === "Lichess" ? "♞" : "♟"}
                 </span>
-                <Pill>{r.award || `${r.rank}-o‘rin`}</Pill>
-                <Icon name="ArrowUpRight" size={16} />
-              </Link>
+                <span>
+                  <strong>{account.platform}</strong>
+                  <small>@{account.username}</small>
+                </span>
+                <Icon name="ArrowUpRight" size={15} />
+              </a>
             ))}
-          </div>
-        ) : (
-          <p className="muted">
-            Ushbu profil uchun tanlangan individual natijalar hali arxivga
-            kiritilmagan. Barcha rasmiy turnirlarni FIDE profilida ko‘rish
-            mumkin.
-          </p>
-        )}
-      </section>
-      {player.games.length > 0 && (
-        <section className="home-section">
-          <SectionTitle title="Partiyalarni qayta ko‘ring" />
-          <div className="panel">
-            {player.games.map((g) => (
-              <MasterGameRow key={g.slug} game={g} />
-            ))}
-          </div>
-        </section>
-      )}
+            {details.lichess_fide_url && (
+              <a
+                className="player-account"
+                href={details.lichess_fide_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="account-platform-mark">♞</span>
+                <span>
+                  <strong>Lichess</strong>
+                  <small>FIDE kartasi va turnir partiyalari</small>
+                </span>
+                <Icon name="ArrowUpRight" size={15} />
+              </a>
+            )}
+            {!lichessAccount && (
+              <p className="account-note">
+                Lichess havolasi turnir profiliga olib boradi. Shaxsiy o‘yin
+                akkaunti tasdiqlanmagan.
+              </p>
+            )}
+            <details className="profile-link-sources">
+              <summary>Havolalar manbasi</summary>
+              {details.accounts?.map((account) => (
+                <a
+                  key={account.platform}
+                  href={account.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {account.platform} · {account.checked_on}
+                  <Icon name="ExternalLink" size={12} />
+                </a>
+              ))}
+            </details>
+          </section>
+          <section className="profile-learning-note">
+            <Icon name="BookOpen" size={21} />
+            <h2>Partiyani tahlil qiling</h2>
+            <p>
+              PGN faylini tahlil doskasida oching. Avval o‘zingiz davom toping,
+              keyin Stockfish variantlari bilan solishtiring.
+            </p>
+            <Link to="/analysis" className="text-link">
+              Tahlil doskasini ochish <Icon name="ArrowRight" size={15} />
+            </Link>
+          </section>
+        </aside>
+      </div>
     </>
   );
 }

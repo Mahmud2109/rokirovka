@@ -22,6 +22,7 @@ const Tournaments = lazy(() => import("../modules/play/TournamentsPage"));
 const Game = lazy(() => import("../modules/play/GamePage"));
 const Analysis = lazy(() => import("../modules/play/AnalysisPage"));
 const Uzbekistan = lazy(() => import("../modules/archive/UzbekistanPage"));
+const Ratings = lazy(() => import("../modules/archive/RatingsPage"));
 const Player = lazy(() => import("../modules/archive/PlayerPage"));
 const Event = lazy(() => import("../modules/archive/EventPage"));
 const Auth = lazy(() => import("../modules/auth/AuthPage"));
@@ -31,8 +32,8 @@ function MissingPage() {
   return (
     <div className="missing-page">
       <span className="missing-code">404</span>
-      <h1>Bu yo‘l hali ochilmagan.</h1>
-      <p>Kerakli sahifani bosh sahifadan topishingiz mumkin.</p>
+      <h1>Sahifa topilmadi</h1>
+      <p>Manzil o‘zgargan yoki noto‘g‘ri kiritilgan bo‘lishi mumkin.</p>
       <Button component={Link} to="/" variant="contained">
         Bosh sahifaga qaytish
         <Icon name="ArrowRight" size={18} />
@@ -75,6 +76,7 @@ export default function App() {
                   <Route path="play/:id" element={<Game />} />
                   <Route path="analysis" element={<Analysis />} />
                   <Route path="uzbekistan" element={<Uzbekistan />} />
+                  <Route path="ratings" element={<Ratings />} />
                   <Route path="uzbekistan/players/:slug" element={<Player />} />
                   <Route path="uzbekistan/events/:slug" element={<Event />} />
                   <Route path="*" element={<MissingPage />} />

@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router";
-import { Button } from "@mui/material";
+import { Button, MenuItem, TextField } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
@@ -13,6 +13,14 @@ import {
 } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import type { Archive, MasterGame, Player } from "./types";
+import { PlayerPhoto } from "./PlayerPhoto";
+import {
+  disciplines,
+  ratingNumber,
+  ratingPeriod,
+  sortPlayers,
+  validDiscipline,
+} from "./ratings";
 
 const months = [
   "yanvar",
@@ -35,21 +43,19 @@ export function dateLabel(value: string) {
 export function PlayerCard({ player }: { player: Player }) {
   return (
     <Link to={`/uzbekistan/players/${player.slug}`} className="player-entry">
-      <span className="player-entry-initials" aria-hidden="true">
-        {player.name
-          .split(" ")
-          .map((n) => n[0])
-          .join("")}
-      </span>
+      <PlayerPhoto name={player.name} photo={player.details?.photo} />
       <div className="player-entry-info">
-        <span>{player.title} · O‘zbekiston</span>
+        <span>
+          <b>{player.title}</b> · {player.born}
+        </span>
         <h3>{player.name}</h3>
-        <div>
-          <strong>{player.rating?.standard || "—"}</strong>
-          <small>
-            Klassik
-            {player.rating && ` · ${player.rating.period.slice(0, 7)}`}
-          </small>
+        <div className="player-card-ratings">
+          {disciplines.map((d) => (
+            <div key={d.key}>
+              <small>{d.title}</small>
+              <strong>{ratingNumber(player.rating?.[d.key])}</strong>
+            </div>
+          ))}
         </div>
       </div>
       <Icon name="ArrowUpRight" size={16} />
@@ -82,9 +88,28 @@ export default function UzbekistanPage() {
     ? requested
     : "all";
   const query = params.get("q") || "";
-  const players = data?.players.filter((player) =>
-    searchText(player.name).includes(searchText(query)),
-  );
+  const discipline = validDiscipline(params.get("discipline"));
+  const sort = params.get("sort") === "name" ? "name" : "rating";
+  const players =
+    data &&
+    sortPlayers(
+      data.players.filter((player) =>
+        searchText(
+          `${player.name} ${player.details?.official_name || ""} ${player.fide_id}`,
+        ).includes(searchText(query)),
+      ),
+      discipline,
+      sort,
+    );
+  const setFilter = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    next.set(key, value);
+    setParams(next);
+  };
+  const period = data?.players
+    .flatMap((player) => (player.rating ? [player.rating.period] : []))
+    .sort()
+    .at(-1);
   const setYear = (value: string) => {
     const next = new URLSearchParams(params);
     if (value === "all") next.delete("season");
@@ -94,17 +119,33 @@ export default function UzbekistanPage() {
   return (
     <>
       <PageIntro
-        eyebrow="ARXIV"
-        title="O‘zbekiston shaxmati."
-        description="Shaxmatchilar, FIDE reytinglari va tanlangan musobaqalar natijalari."
+        eyebrow="O‘ZBEKISTON"
+        title="O‘zbekiston shaxmati"
+        description="Grossmeysterlar, reytinglar va terma jamoa natijalari. Shaxmatchini yaqindan taning, partiyalarini doskada o‘rganing."
+        action={
+          <Button
+            component={Link}
+            to="/ratings?federation=UZB"
+            variant="outlined"
+          >
+            <Icon name="BarChart3" size={17} /> Jahon reytingi
+          </Button>
+        }
       />
+      <nav className="archive-section-nav" aria-label="O‘zbekiston bo‘limlari">
+        <a href="#players">
+          Shaxmatchilar <span>{data?.players.length || "—"}</span>
+        </a>
+        <a href="#seasons">
+          Mavsumlar <span>{data?.seasons.length || "—"}</span>
+        </a>
+        <a href="#master-games">Partiyalar</a>
+        {period && <small>FIDE · {ratingPeriod(period)}</small>}
+      </nav>
       <ErrorMessage message={error} onRetry={reload} />
       {loading && <Loading />}
-      <div className="archive-players-heading">
-        <SectionTitle
-          eyebrow="O‘ZBEKISTON VAKILLARI"
-          title="O‘zimizning shaxmatchilar"
-        />
+      <div className="archive-players-heading" id="players">
+        <SectionTitle title="Shaxmatchilar" />
         <SearchField
           label="Shaxmatchini topish"
           value={query}
@@ -115,6 +156,36 @@ export default function UzbekistanPage() {
             setParams(next, { replace: true });
           }}
         />
+      </div>
+      <div className="archive-player-toolbar">
+        <div
+          className="segmented-control"
+          aria-label="Shaxmatchilarni reyting bo‘yicha saralash"
+        >
+          {disciplines.map((d) => (
+            <button
+              type="button"
+              key={d.key}
+              aria-pressed={discipline === d.key}
+              onClick={() => setFilter("discipline", d.key)}
+            >
+              {d.title}
+            </button>
+          ))}
+        </div>
+        <TextField
+          select
+          label="Tartib"
+          size="small"
+          value={sort}
+          onChange={(e) => setFilter("sort", e.target.value)}
+        >
+          <MenuItem value="rating">Reyting bo‘yicha</MenuItem>
+          <MenuItem value="name">Ism bo‘yicha</MenuItem>
+        </TextField>
+        <span role="status">
+          {players?.length ?? 0} profil · tanlangan ro‘yxat
+        </span>
       </div>
       <div className="players-grid">
         {players?.map((player) => (
@@ -133,8 +204,8 @@ export default function UzbekistanPage() {
           action="Qidiruvni tozalash"
         />
       )}
-      <section className="home-section">
-        <SectionTitle eyebrow="TURNIRLAR TAQVIMI" title="Mavsumlar arxivi." />
+      <section className="home-section" id="seasons">
+        <SectionTitle title="Mavsumlar va natijalar" />
         <div className="filter-row">
           <Button
             variant={year === "all" ? "contained" : "text"}
@@ -199,10 +270,6 @@ export default function UzbekistanPage() {
                     <div className="event-copy">
                       <div>
                         <Pill>{event.kind}</Pill>
-                        <span className="verified-label">
-                          <Icon name="CheckCircle2" size={13} />
-                          Manba tekshirilgan
-                        </span>
                       </div>
                       <h3>{event.title}</h3>
                       <p>{event.summary}</p>
@@ -218,12 +285,9 @@ export default function UzbekistanPage() {
             </div>
           ))}
       </section>
-      {data?.games.length !== 0 && (
-        <section className="home-section">
-          <SectionTitle
-            eyebrow="DOSKADA QAYTA KO‘RING"
-            title="Partiyalarni qayta ko‘ring."
-          />
+      {(data?.games.length || 0) > 0 && (
+        <section className="home-section" id="master-games">
+          <SectionTitle title="Partiyalarni qayta ko‘ring" />
           <div className="panel">
             {data?.games.map((game) => (
               <MasterGameRow key={game.slug} game={game} />
@@ -234,9 +298,9 @@ export default function UzbekistanPage() {
       <div className="info-callout">
         <Icon name="Shield" />
         <p>
-          Bu tanlangan musobaqalar arxivi. Reytinglar FIDE’ning ko‘rsatilgan
-          oylik ro‘yxatiga tegishli; joriy turnirning taxminiy reytingi bilan
-          aralashtirilmaydi.
+          Portretlar va oylik reytinglar FIDE profillaridan olingan. Bu
+          tanlangan musobaqalar arxivi; har bir natijaning manbasi turnir
+          sahifasida berilgan.
         </p>
         <a
           href="https://ratings.fide.com/download_lists.phtml"

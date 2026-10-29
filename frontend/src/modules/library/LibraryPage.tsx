@@ -315,8 +315,8 @@ export default function LibraryPage() {
       <div className="library-source-note">
         <Icon name="CircleHelp" size={16} />
         <p>
-          Kitoblar rasmiy manbalarda ochiladi. Muqovalar — Rokirovka uchun
-          yaratilgan talqin. Qo‘llanmalar original o‘zbekcha matnlardir.
+          Kitoblar va videolar rasmiy manbalarda ochiladi. Qo‘llanmalar
+          Rokirovka tahririyati tomonidan o‘zbekcha yozilgan.
         </p>
       </div>
     </>

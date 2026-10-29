@@ -1,0 +1,375 @@
+/* Shared scale, informed by KEPScience's compact shell and content surfaces. */
+:root {
+  --panel-radius: 16px;
+  --control-radius: 10px;
+  --panel-shadow: 0 2px 6px #25372d03, 0 8px 24px #25372d04;
+}
+body {
+  font-size: 15px;
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.035em;
+}
+.main-container {
+  padding-top: 36px;
+}
+.page-intro {
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 32px;
+  gap: 24px;
+}
+.page-intro .eyebrow {
+  display: none;
+}
+.page-intro h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.page-intro p {
+  margin-top: 12px;
+  max-width: 660px;
+  line-height: 1.75;
+}
+.section-title .overline {
+  display: none;
+}
+.section-title h2 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.overline {
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+.home-section {
+  margin-top: 44px;
+}
+.panel {
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+.panel h2 {
+  font-size: 21px;
+}
+.site-header {
+  top: 12px;
+  margin: 12px auto 0;
+  width: min(1344px, calc(100% - 48px));
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: none;
+}
+.header-inner {
+  width: calc(100% - 32px);
+  gap: 20px;
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -0.055em;
+}
+.desktop-nav {
+  gap: 2px;
+}
+.desktop-nav > a {
+  padding: 10px 11px;
+  font-size: 13px;
+}
+.desktop-nav > a > svg {
+  display: none;
+}
+.desktop-nav a.active {
+  background: var(--subtle);
+  color: var(--green);
+}
+.header-actions .MuiButton-root {
+  min-height: 38px;
+}
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--subtle);
+  width: fit-content;
+}
+.segmented-control > button {
+  min-height: 35px;
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.segmented-control > button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #15281b0c;
+}
+.segmented-control > button:hover {
+  color: var(--ink);
+}
+.positive {
+  color: var(--green);
+}
+.negative {
+  color: var(--loss);
+}
+.rank-1 {
+  background: #efe4b7;
+  color: #745719;
+}
+.rank-2 {
+  background: #dfe6eb;
+  color: #4d626f;
+}
+.rank-3 {
+  background: #ebd1bd;
+  color: #805339;
+}
+html[data-theme="dark"] .rank-1 {
+  background: #403923;
+  color: #e5ce83;
+}
+html[data-theme="dark"] .rank-2 {
+  background: #2f3c44;
+  color: #bdd1d9;
+}
+html[data-theme="dark"] .rank-3 {
+  background: #423027;
+  color: #dfbba1;
+}
+.home-hero {
+  padding: 48px 20px 40px;
+  gap: 70px;
+}
+.hero-copy h1 {
+  font-size: clamp(40px, 4.3vw, 61px);
+  line-height: 1.13;
+  letter-spacing: -0.055em;
+  max-width: 570px;
+  margin: 22px 0;
+}
+.hero-copy > p {
+  max-width: 480px;
+}
+.hero-kicker {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.home-stats {
+  border-radius: var(--panel-radius);
+}
+.home-section .section-title {
+  margin-bottom: 24px;
+}
+.stage-preview-card,
+.training-card,
+.resource-card,
+.educational-game,
+.guide-card {
+  box-shadow: var(--panel-shadow);
+  border-radius: var(--panel-radius);
+}
+.stage-preview-card:hover,
+.training-card:hover,
+.resource-card:hover,
+.educational-game:hover,
+.guide-card:hover {
+  transform: none;
+}
+.curriculum-sidebar {
+  border-radius: var(--panel-radius);
+}
+.course-progress {
+  background: var(--surface);
+}
+.stage-card {
+  border-radius: var(--panel-radius);
+}
+.lesson-reader h2,
+.guide-prose h2 {
+  letter-spacing: -0.025em;
+}
+.lesson-prose,
+.guide-prose {
+  max-width: 760px;
+}
+.resource-info h3 {
+  font-size: 21px;
+  line-height: 1.45;
+}
+.resource-author {
+  margin-top: 6px;
+}
+.resource-meta {
+  letter-spacing: 0.01em;
+}
+.library-start {
+  border-radius: var(--panel-radius);
+}
+.educational-art {
+  height: 164px;
+  border-radius: 0;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--line);
+  padding: 24px;
+}
+.educational-art > .mini-board {
+  width: 128px;
+  height: 128px;
+  top: 18px;
+  right: 24px;
+  transform: none;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.educational-symbol {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--green);
+  border-radius: 10px;
+}
+.educational-game h2 {
+  font-size: 21px;
+}
+.analysis-sidebar > .panel,
+.training-sidebar > .panel {
+  box-shadow: none;
+}
+.analysis-keyboard {
+  font-size: 12px;
+}
+.event-card {
+  border-radius: var(--panel-radius);
+  padding: 24px;
+}
+.event-facts {
+  background: var(--surface);
+  border-radius: var(--panel-radius);
+}
+.site-footer {
+  margin-top: 8px;
+  background: var(--subtle);
+}
+.footer-top {
+  padding-top: 40px;
+  padding-bottom: 34px;
+  gap: 32px;
+}
+.footer-brand p {
+  max-width: 230px;
+  font-size: 13px;
+}
+.footer-column h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.footer-column a {
+  font-size: 13px;
+}
+.footer-bottom {
+  font-size: 11px;
+}
+@media (max-width: 1100px) {
+  .home-hero {
+    gap: 36px;
+    padding-inline: 0;
+  }
+  .header-inner {
+    gap: 12px;
+  }
+}
+@media (max-width: 768px) {
+  .site-header {
+    top: 8px;
+    margin-top: 8px;
+    width: calc(100% - 24px);
+    height: 60px;
+    border-radius: 13px;
+  }
+  .header-inner {
+    width: calc(100% - 24px);
+  }
+  .main-container {
+    padding-top: 28px;
+  }
+  .page-intro {
+    margin-bottom: 26px;
+    gap: 18px;
+  }
+  .page-intro p {
+    font-size: 14px;
+  }
+  .section-title h2 {
+    font-size: 23px;
+  }
+  .home-hero {
+    padding-block: 30px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(37px, 6vw, 52px);
+    max-width: 520px;
+  }
+  .home-section {
+    margin-top: 36px;
+  }
+  .segmented-control > button {
+    padding-inline: 12px;
+  }
+  .footer-top {
+    padding-block: 30px;
+    gap: 26px;
+  }
+}
+@media (max-width: 420px) {
+  .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .brand-mark {
+    width: 22px;
+  }
+  .brand svg {
+    width: 21px;
+  }
+  .header-inner {
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 1px;
+  }
+  .header-actions .MuiIconButton-root {
+    width: 32px;
+    height: 36px;
+  }
+  .segmented-control > button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .header-actions .header-login {
+    margin: 0;
+    padding: 7px 6px !important;
+    gap: 0;
+  }
+}
