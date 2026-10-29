@@ -1,0 +1,458 @@
+.main-container.play-main {
+  width: min(1180px, calc(100% - 48px));
+  max-width: 1180px;
+  min-height: 100dvh;
+  padding: 12px 0 24px;
+}
+.focus-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  max-width: 1080px;
+  margin: 0 auto 18px;
+}
+.focus-header h1 {
+  font: 600 17px/1.4 var(--font-ui);
+  letter-spacing: -0.025em;
+}
+.focus-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.focus-header-actions > .MuiButton-root {
+  font-size: 12px;
+}
+.focus-round-count {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.focus-layout {
+  --board-size: min(640px, max(280px, calc(100dvh - 144px)));
+  display: grid;
+  grid-template-columns: minmax(0, var(--board-size)) minmax(260px, 300px);
+  gap: 28px;
+  justify-content: center;
+  align-items: start;
+  margin-inline: auto;
+}
+.focus-layout > * {
+  min-width: 0;
+}
+.focus-board-meta.board-players {
+  min-height: 26px;
+  margin: 0 0 12px;
+  padding: 0;
+  gap: 12px;
+  font-size: 13px;
+}
+.focus-board-meta .puzzle-position {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.focus-mobile-clock {
+  display: none;
+}
+.focus-board-hint {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  padding-top: 10px;
+}
+.focus-board-hint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.MuiPaper-root.focus-panel {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow-panel);
+  margin: 38px 0 0;
+  padding: 23px;
+}
+.focus-primary-stat {
+  text-align: center;
+  padding: 2px 0 20px;
+}
+.focus-primary-stat > span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.focus-primary-stat > strong {
+  display: block;
+  font: 550 52px/1.2 var(--font-ui);
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+}
+.focus-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  padding-block: 16px;
+  background: var(--subtle);
+  border-radius: 10px;
+}
+.focus-stats strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.focus-stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.focus-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding-block: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.focus-feedback.is-correct {
+  color: var(--green);
+}
+.focus-feedback.is-wrong {
+  color: var(--ink);
+}
+.focus-feedback.is-wrong > svg {
+  color: #c26b51;
+}
+.puzzle-skip.MuiButton-root {
+  color: var(--muted);
+  font-size: 13px;
+}
+.puzzle-skip small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.auto-next-setting.MuiFormControlLabel-root {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 0;
+  gap: 5px;
+}
+.auto-next-setting .MuiFormControlLabel-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.focus-note {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.puzzle-controls > .focus-note {
+  margin-top: 12px;
+  text-align: center;
+}
+.focus-solution {
+  margin-top: 12px;
+}
+.focus-solution .MuiButton-root {
+  font-size: 12px;
+}
+.focus-solution .solution {
+  margin: 0;
+  padding-top: 10px;
+  border: 0;
+}
+.focus-solution .solution p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.focus-result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+.focus-result-actions > svg {
+  align-self: center;
+  color: var(--green);
+}
+.focus-result-actions h2 {
+  font-size: 25px;
+}
+.focus-result-actions p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.game-focus-layout {
+  --board-size: min(620px, max(280px, calc(100dvh - 238px)));
+}
+.game-focus-layout .player-bar {
+  min-height: 60px;
+  padding-block: 10px;
+}
+.game-focus-layout .player-bar small {
+  font-size: 11px;
+}
+.MuiPaper-root.game-sidebar.focus-panel {
+  margin-top: 10px;
+}
+.game-sidebar .game-status {
+  border: 0;
+  padding-bottom: 0;
+  min-height: 28px;
+}
+.focus-move-list {
+  max-height: min(38dvh, 280px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin-top: 18px;
+}
+.game-sidebar .game-actions {
+  padding-top: 12px;
+  margin-top: 14px;
+  border-top: 0;
+}
+.game-sidebar .move-pair > button.Mui-disabled {
+  color: var(--ink);
+}
+.drill-prompt {
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.6;
+}
+.drill-controls .drill-choices {
+  margin: 0 0 12px;
+}
+.drill-controls .drill-choices > .MuiButton-root {
+  min-height: 44px;
+  background: var(--subtle);
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+}
+.drill-controls .drill-choices > .MuiButton-root:hover {
+  background: color-mix(in srgb, var(--green) 12%, var(--subtle));
+}
+.drill-controls .drill-choices > .MuiButton-root.Mui-disabled {
+  color: var(--muted);
+}
+.drill-controls .target-square {
+  padding: 6px 0 18px;
+  font-size: 48px;
+}
+.drill-focus-layout.is-finished {
+  grid-template-columns: minmax(0, 420px);
+}
+.drill-focus-layout.is-finished .focus-primary-stat {
+  display: block;
+}
+.drill-focus-layout.is-finished .focus-primary-stat > strong {
+  font-size: 52px;
+}
+.MuiAccordion-root.focus-help {
+  background: transparent;
+  box-shadow: none;
+  margin: 8px 0 0;
+}
+.focus-help::before {
+  display: none;
+}
+.focus-help .MuiAccordionSummary-root {
+  padding: 0;
+  min-height: 36px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.focus-help .MuiAccordionDetails-root {
+  padding: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.focus-standings {
+  margin-top: 20px;
+}
+.focus-standings > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 12px;
+}
+.focus-standings > div > span {
+  color: var(--muted);
+  width: 16px;
+}
+.focus-standings strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 450;
+}
+.focus-standings b {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.focus-standings .own strong {
+  color: var(--green);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .main-container.play-main {
+    width: calc(100% - 32px);
+    padding-top: 6px;
+  }
+  .focus-header {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+  .focus-layout {
+    grid-template-columns: minmax(0, 560px);
+    gap: 16px;
+  }
+  .focus-mobile-clock {
+    display: inline-flex;
+    font-size: 21px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .focus-board-meta .puzzle-position {
+    font-size: 11px;
+  }
+  .MuiPaper-root.focus-panel,
+  .MuiPaper-root.game-sidebar.focus-panel {
+    padding: 18px;
+    margin-top: 0;
+    border-radius: 14px;
+  }
+  .puzzle-controls .focus-primary-stat {
+    display: none;
+  }
+  .focus-board-hint {
+    display: none;
+  }
+  .focus-stats {
+    padding-block: 10px;
+  }
+  .focus-stats strong {
+    font-size: 18px;
+  }
+  .focus-stats span {
+    margin-top: 2px;
+  }
+  .focus-feedback {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+  .drill-controls .focus-primary-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 12px;
+  }
+  .drill-controls .focus-primary-stat > strong {
+    font-size: 27px;
+    margin-top: 0;
+  }
+  .drill-controls .drill-choices {
+    margin-top: 4px;
+  }
+  .drill-controls .focus-feedback {
+    justify-content: flex-start;
+  }
+  .focus-move-list {
+    max-height: 180px;
+  }
+}
+@media (max-width: 400px) {
+  .main-container.play-main {
+    width: calc(100% - 24px);
+  }
+  .focus-header h1 {
+    font-size: 15px;
+  }
+  .focus-header-actions {
+    gap: 0;
+  }
+  .focus-header-actions > .MuiButton-root {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .focus-board-meta.board-players {
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .focus-board-meta .puzzle-position {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .puzzle-focus-layout {
+    gap: 10px;
+  }
+  .MuiPaper-root.puzzle-controls {
+    padding: 12px;
+  }
+  .puzzle-controls .focus-stats {
+    padding-block: 8px;
+  }
+  .puzzle-controls .focus-feedback {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+}
+@media (max-height: 500px) and (min-width: 680px) {
+  .focus-layout {
+    --board-size: min(calc(100vw - 356px), max(240px, calc(100dvh - 142px)));
+    grid-template-columns: minmax(0, var(--board-size)) 280px;
+    gap: 20px;
+  }
+  .game-focus-layout {
+    --board-size: min(calc(100vw - 356px), max(200px, calc(100dvh - 160px)));
+  }
+  .game-focus-layout .player-bar {
+    min-height: 40px;
+    padding-block: 4px;
+  }
+  .game-focus-layout .player-bar small {
+    display: none;
+  }
+  .game-focus-layout .player-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .game-focus-layout .game-clock {
+    font-size: 20px;
+    line-height: 1.2;
+    padding: 6px 10px;
+    min-width: 70px;
+  }
+  .puzzle-controls .focus-primary-stat {
+    display: block;
+  }
+  .focus-mobile-clock {
+    display: none;
+  }
+  .focus-primary-stat > strong {
+    font-size: 38px;
+  }
+}

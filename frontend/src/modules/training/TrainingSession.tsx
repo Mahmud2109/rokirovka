@@ -1,0 +1,538 @@
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { Link } from "react-router";
+import {
+  Button,
+  ButtonBase,
+  Collapse,
+  FormControlLabel,
+  Paper,
+  Switch,
+} from "@mui/material";
+import { Chess } from "chess.js";
+import { ErrorMessage, Loading } from "../../shared/ui";
+import { Icon } from "../../shared/Icon";
+import { FocusHeader } from "../../shared/FocusHeader";
+import { useResource } from "../../shared/useResource";
+import { useSession } from "../../app/Session";
+import { api, post } from "../../shared/api";
+import Board from "../../shared/Board";
+import type { Run } from "../../shared/types";
+import { usePageTitle } from "../../shared/usePageTitle";
+import { analysisLink, trainingName } from "../../shared/training";
+import { autoAdvanceDelay } from "./auto-advance";
+
+function readAutoNext() {
+  try {
+    return localStorage.getItem("rokirovka.auto-next") !== "off";
+  } catch {
+    return true;
+  }
+}
+
+export function TrainingSession({
+  id,
+  onRestart,
+  embedded = false,
+  standings,
+}: {
+  id: string;
+  onRestart: (mode: string) => void | Promise<void>;
+  embedded?: boolean;
+  standings?: ReactNode;
+}) {
+  const { data, loading, error, reload } = useResource<Run>(
+    `/training/runs/${id}/`,
+  );
+  const [run, setRun] = useState<Run | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [moveError, setMoveError] = useState("");
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [step, setStep] = useState<number | null>(null);
+  const [autoNext, setAutoNext] = useState(readAutoNext);
+  const [showSolution, setShowSolution] = useState(false);
+  const { refresh } = useSession();
+  const expired = useRef(false);
+  const requestPending = useRef(false);
+  const timed = run?.mode === "storm" || run?.mode === "race";
+  usePageTitle(run ? trainingName(run.mode) : undefined);
+
+  useEffect(() => {
+    setRun(data);
+    setStep(null);
+    setShowSolution(
+      !!data?.solution &&
+        data.correct === false &&
+        data.mode !== "storm" &&
+        data.mode !== "race",
+    );
+    expired.current = false;
+  }, [data]);
+
+  useEffect(() => {
+    if (!run?.expires_at || run.finished) return;
+    const offset = new Date(run.server_now).getTime() - Date.now();
+    const tick = () => {
+      const seconds = Math.max(
+        0,
+        Math.ceil(
+          (new Date(run.expires_at!).getTime() - Date.now() - offset) / 1000,
+        ),
+      );
+      setRemaining(seconds);
+      if (seconds === 0 && !expired.current) {
+        expired.current = true;
+        api<Run>(`/training/runs/${id}/`)
+          .then(setRun)
+          .catch((e) => setMoveError(e.message));
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 250);
+    return () => clearInterval(timer);
+  }, [run?.expires_at, run?.finished, id]);
+
+  useEffect(() => {
+    if (!run?.starts_at || run.puzzle || run.finished) return;
+    const delay = Math.max(
+      0,
+      new Date(run.starts_at).getTime() - new Date(run.server_now).getTime(),
+    );
+    const controller = new AbortController();
+    const timer = window.setTimeout(
+      () =>
+        api<Run>(`/training/runs/${id}/`, { signal: controller.signal })
+          .then(setRun)
+          .catch((e) => {
+            if (!controller.signal.aborted) setMoveError(e.message);
+          }),
+      delay + 80,
+    );
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [run?.starts_at, run?.puzzle, run?.finished, id]);
+
+  const action = useCallback(
+    async (path: string, body: unknown = {}) => {
+      if (requestPending.current) return;
+      requestPending.current = true;
+      setBusy(true);
+      setMoveError("");
+      try {
+        const updated = await post<Run>(`/training/runs/${id}/${path}/`, body);
+        setRun(updated);
+        setStep(null);
+        setShowSolution(
+          updated.puzzle_done &&
+            updated.correct === false &&
+            updated.mode !== "storm" &&
+            updated.mode !== "race",
+        );
+        // Timed runs must not wait on an unrelated profile request per puzzle.
+        if (
+          updated.finished ||
+          (updated.puzzle_done &&
+            updated.mode !== "storm" &&
+            updated.mode !== "race")
+        )
+          await refresh();
+      } catch (e) {
+        setMoveError((e as Error).message);
+      } finally {
+        requestPending.current = false;
+        setBusy(false);
+      }
+    },
+    [id, refresh],
+  );
+
+  const nextDelay = autoAdvanceDelay(run, autoNext, showSolution);
+  const clockExpired = !!run?.expires_at && remaining === 0;
+  useEffect(() => {
+    if (nextDelay === null || busy || moveError || clockExpired) return;
+    const timer = window.setTimeout(() => void action("next"), nextDelay);
+    return () => clearTimeout(timer);
+  }, [nextDelay, run?.position, busy, moveError, clockExpired, action]);
+
+  const stop = async () => {
+    if (requestPending.current) return;
+    requestPending.current = true;
+    setBusy(true);
+    setMoveError("");
+    try {
+      setRun(await api<Run>(`/training/runs/${id}/`, { method: "DELETE" }));
+      await refresh();
+    } catch (e) {
+      setMoveError((e as Error).message);
+    } finally {
+      requestPending.current = false;
+      setBusy(false);
+    }
+  };
+
+  const restart = async () => {
+    if (!run || requestPending.current) return;
+    requestPending.current = true;
+    setBusy(true);
+    setMoveError("");
+    try {
+      await onRestart(run.mode);
+    } catch (e) {
+      setMoveError((e as Error).message);
+    } finally {
+      requestPending.current = false;
+      setBusy(false);
+    }
+  };
+
+  const fallbackHeader = !embedded && (
+    <FocusHeader
+      title="Puzzle mashqi"
+      backTo="/puzzles"
+      backLabel="Barcha mashqlar"
+    />
+  );
+  if (loading || (data && !run))
+    return (
+      <>
+        {fallbackHeader}
+        <Loading count={2} />
+      </>
+    );
+  if (error || !run)
+    return (
+      <>
+        {fallbackHeader}
+        <ErrorMessage message={error || "Mashq topilmadi."} onRetry={reload} />
+      </>
+    );
+
+  let fen = run.puzzle?.fen;
+  if (step !== null && run.solution) {
+    const board = new Chess(run.solution.fen);
+    for (const move of run.solution.moves.slice(0, step))
+      board.move({
+        from: move.slice(0, 2),
+        to: move.slice(2, 4),
+        promotion: move[4],
+      });
+    fen = board.fen();
+  }
+  const seconds =
+    remaining ??
+    (run.expires_at
+      ? Math.max(
+          0,
+          Math.ceil(
+            (new Date(run.expires_at).getTime() -
+              new Date(run.server_now).getTime()) /
+              1000,
+          ),
+        )
+      : 0);
+  const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  const continuing =
+    nextDelay !== null && !moveError && !run.finished && !clockExpired;
+  const waiting = !run.puzzle && !run.finished;
+  const status = run.finished
+    ? "Mashq yakunlandi"
+    : waiting
+      ? "Boshlanishini kuting"
+      : run.puzzle_done
+        ? run.correct === false
+          ? run.mode === "storm"
+            ? "Xato · −10 soniya"
+            : "Bu safar topilmadi"
+          : "To‘g‘ri!"
+        : run.correct
+          ? "Yaxshi, davomni toping"
+          : "Eng kuchli davomni toping";
+
+  return (
+    <>
+      {!embedded && (
+        <FocusHeader
+          title={trainingName(run.mode)}
+          backTo="/puzzles"
+          backLabel="Barcha mashqlar"
+        >
+          {!run.finished && (
+            <Button size="small" color="inherit" onClick={stop} disabled={busy}>
+              Yakunlash
+            </Button>
+          )}
+        </FocusHeader>
+      )}
+      <div className="focus-layout puzzle-focus-layout">
+        <div className="training-board-wrap">
+          <div className="board-players focus-board-meta">
+            <span>
+              <span
+                className={
+                  run.puzzle?.color === "black" ? "black-dot" : "white-dot"
+                }
+              />
+              {run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi
+            </span>
+            <span className="puzzle-position">Vaziyat #{run.position}</span>
+            {run.expires_at && !run.finished && (
+              <span
+                className={
+                  "focus-mobile-clock" + (seconds <= 20 ? " time-low" : "")
+                }
+                role="timer"
+                aria-label="Qolgan vaqt"
+              >
+                {clock}
+              </span>
+            )}
+          </div>
+          {!fen && waiting && (
+            <Paper className="race-countdown">
+              <Icon name="Zap" size={35} />
+              <h2>Poyga boshlanmoqda…</h2>
+              <p>Barcha ishtirokchilar bir vaqtda boshlaydi.</p>
+            </Paper>
+          )}
+          {fen && (
+            <Board
+              fen={fen}
+              lastMove={
+                step !== null ? run.solution?.moves[step - 1] : run.last_move
+              }
+              orientation={run.puzzle?.color}
+              disabled={
+                busy ||
+                run.puzzle_done ||
+                run.finished ||
+                waiting ||
+                clockExpired
+              }
+              onMove={(uci) => action("move", { move: uci })}
+            />
+          )}
+          <div className="focus-board-hint">
+            Donani suring yoki ikki katakni bosing
+          </div>
+        </div>
+        <Paper
+          component="aside"
+          className="focus-panel puzzle-controls"
+          aria-label="Mashq boshqaruvi"
+          aria-busy={busy}
+        >
+          <div className="focus-primary-stat">
+            <span>
+              {run.expires_at && !run.finished
+                ? "Qolgan vaqt"
+                : "Yechilgan puzzle"}
+            </span>
+            <strong
+              role={run.expires_at && !run.finished ? "timer" : undefined}
+              aria-label={
+                run.expires_at && !run.finished ? "Qolgan vaqt" : undefined
+              }
+              className={
+                run.expires_at && !run.finished && seconds <= 20
+                  ? "time-low"
+                  : ""
+              }
+            >
+              {run.expires_at && !run.finished ? clock : run.score}
+            </strong>
+          </div>
+          <div className="focus-stats">
+            <div>
+              <strong>{run.score}</strong>
+              <span>To‘g‘ri</span>
+            </div>
+            <div>
+              <strong>{run.mistakes}</strong>
+              <span>Xato</span>
+            </div>
+            <div>
+              <strong>
+                {run.mode === "practice" ? run.rating : run.combo}
+              </strong>
+              <span>{run.mode === "practice" ? "Reyting" : "Combo"}</span>
+            </div>
+          </div>
+          <div
+            className={
+              "focus-feedback" +
+              (run.puzzle_done
+                ? run.correct === false
+                  ? " is-wrong"
+                  : " is-correct"
+                : "")
+            }
+            role="status"
+          >
+            {run.puzzle_done && (
+              <Icon name={run.correct === false ? "X" : "Check"} size={18} />
+            )}
+            <span>{status}</span>
+          </div>
+          <ErrorMessage message={moveError} onRetry={reload} />
+          {run.finished ? (
+            <div className="focus-result-actions">
+              <Button
+                variant="contained"
+                fullWidth
+                disabled={busy}
+                onClick={restart}
+              >
+                Yana mashq qilish <Icon name="RotateCcw" size={17} />
+              </Button>
+              {run.mistakes > 0 && (
+                <Button component={Link} to="/puzzles?mode=review" fullWidth>
+                  Xatolarni mashq qilish
+                </Button>
+              )}
+              <Button
+                component={Link}
+                to="/dashboard"
+                fullWidth
+                color="inherit"
+              >
+                Natijalarim
+              </Button>
+            </div>
+          ) : run.puzzle_done ? (
+            <div className="focus-next">
+              <Button
+                variant={continuing ? "text" : "contained"}
+                fullWidth
+                disabled={busy || clockExpired}
+                onClick={() => action("next")}
+              >
+                {continuing ? "Keyingisiga o‘tilmoqda…" : "Keyingi puzzle"}
+                <Icon name="ArrowRight" size={17} />
+              </Button>
+            </div>
+          ) : !waiting ? (
+            <Button
+              fullWidth
+              color="inherit"
+              disabled={busy || clockExpired}
+              onClick={() => action("reveal")}
+              className="puzzle-skip"
+            >
+              {timed ? "O‘tkazish" : "Yechimni ochish"}
+              {run.mode === "storm" && <small>−10 s</small>}
+            </Button>
+          ) : null}
+          {(run.mode === "practice" || run.mode === "review") &&
+            !run.finished && (
+              <FormControlLabel
+                className="auto-next-setting"
+                control={
+                  <Switch
+                    size="small"
+                    checked={autoNext}
+                    onChange={(_, checked) => {
+                      setAutoNext(checked);
+                      try {
+                        localStorage.setItem(
+                          "rokirovka.auto-next",
+                          checked ? "on" : "off",
+                        );
+                      } catch {
+                        // The current session still respects the choice without storage.
+                      }
+                    }}
+                  />
+                }
+                label="Avtomatik keyingisi"
+              />
+            )}
+          {!run.finished && !timed && !run.puzzle_done && (
+            <small className="focus-note">
+              Yechimni ochish xato urinish sifatida saqlanadi.
+            </small>
+          )}
+          {run.solution && (!timed || run.finished) && (
+            <div className="focus-solution">
+              <Button
+                fullWidth
+                aria-expanded={showSolution}
+                aria-controls="puzzle-solution"
+                onClick={() => {
+                  setShowSolution((value) => !value);
+                  setStep(null);
+                }}
+              >
+                {showSolution ? "Yechimni yopish" : "Yechimni ko‘rish"}
+                <Icon
+                  name={showSolution ? "ChevronDown" : "BookOpen"}
+                  size={16}
+                />
+              </Button>
+              <Collapse in={showSolution} unmountOnExit>
+                <div id="puzzle-solution" className="solution">
+                  <p>{run.solution.explanation}</p>
+                  <div className="solution-moves">
+                    <ButtonBase
+                      className={step === 0 ? "active" : ""}
+                      onClick={() => setStep(0)}
+                      aria-label="Boshlang‘ich vaziyat"
+                    >
+                      <Icon name="RotateCcw" size={14} />
+                    </ButtonBase>
+                    {run.solution.san.map((move, i) => (
+                      <ButtonBase
+                        key={i}
+                        className={step === i + 1 ? "active" : ""}
+                        aria-pressed={step === i + 1}
+                        onClick={() => setStep(i + 1)}
+                      >
+                        {move}
+                      </ButtonBase>
+                    ))}
+                  </div>
+                  <Button
+                    component={Link}
+                    to={analysisLink(run.solution.fen)}
+                    fullWidth
+                  >
+                    Tahlilda ko‘rish <Icon name="ArrowUpRight" size={15} />
+                  </Button>
+                  {run.solution.source_url && (
+                    <a
+                      className="source-link"
+                      href={run.solution.source_url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Asl partiya · Lichess{" "}
+                      <Icon name="ExternalLink" size={13} />
+                    </a>
+                  )}
+                </div>
+              </Collapse>
+            </div>
+          )}
+          {standings}
+          {embedded && !run.finished && (
+            <Button
+              fullWidth
+              size="small"
+              color="inherit"
+              onClick={stop}
+              disabled={busy}
+            >
+              Poygani yakunlash
+            </Button>
+          )}
+        </Paper>
+      </div>
+    </>
+  );
+}

@@ -52,19 +52,24 @@ export function Layout() {
     /^\/(play\/|analysis|puzzles\/race\/)/.test(location.pathname) ||
     location.search.includes("run=") ||
     location.search.includes("attempt=");
+  const playing =
+    /^\/(play\/[^/]+|puzzles\/race\/[^/]+)$/.test(location.pathname) ||
+    (location.pathname === "/puzzles" && !!params.get("run")) ||
+    (location.pathname === "/games" && !!params.get("attempt"));
   return (
     <>
       <a className="skip-link" href="#main">
         Asosiy kontentga o‘tish
       </a>
-      <SiteHeader onSearch={() => setSearch(true)} />
+      {!playing && <SiteHeader onSearch={() => setSearch(true)} />}
       <main
         id="main"
         tabIndex={-1}
         className={
           "main-container" +
           (location.pathname === "/" ? " home-main" : "") +
-          (focused ? " workspace-main" : "")
+          (focused ? " workspace-main" : "") +
+          (playing ? " play-main" : "")
         }
       >
         {error && <Alert severity="error">Ulanishni tekshiring. {error}</Alert>}

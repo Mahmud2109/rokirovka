@@ -4,8 +4,9 @@ import { Button, Paper } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
+import { FocusHeader } from "../../shared/FocusHeader";
 import { api, post } from "../../shared/api";
-import { TrainingSession } from "./PuzzlesPage";
+import { TrainingSession } from "./TrainingSession";
 import { usePageTitle } from "../../shared/usePageTitle";
 
 interface Room {
@@ -36,7 +37,11 @@ export default function RacePage() {
     const load = () =>
       api<Room>(`/races/${id}/`)
         .then((r) => {
-          if (mounted) setRoom(r);
+          if (mounted) {
+            setRoom(r);
+            setError("");
+            if (r.finished) clearInterval(timer);
+          }
         })
         .catch((e) => {
           if (mounted) setError(e.message);
@@ -68,14 +73,14 @@ export default function RacePage() {
   };
   return (
     <>
-      {room?.starts_at ? (
-        <div className="race-active-heading">
-          <h1>Puzzle poygasi.</h1>
-          <Pill>
-            <Icon name="Users" size={15} />
-            {room.players.length} ishtirokchi
-          </Pill>
-        </div>
+      {id ? (
+        <FocusHeader
+          title="Puzzle poygasi"
+          backTo="/puzzles/race"
+          backLabel="Barcha poygalar"
+        >
+          {room && <Pill>{room.players.length} kishi</Pill>}
+        </FocusHeader>
       ) : (
         <PageIntro
           eyebrow="DO‘STLAR BILAN"
@@ -105,16 +110,6 @@ export default function RacePage() {
       ) : (
         room && (
           <>
-            <div className="race-scoreboard">
-              {room.players.map((p, i) => (
-                <div className={p.id === user?.id ? "own" : ""} key={p.id}>
-                  <span>{i + 1}</span>
-                  <strong title={p.name}>{p.name}</strong>
-                  <b>{p.score}</b>
-                  <small>{p.mistakes} xato</small>
-                </div>
-              ))}
-            </div>
             {!room.starts_at ? (
               <Paper component="div" className="race-lobby panel">
                 <Pill>ISHTIROKCHILAR KUTILMOQDA</Pill>
@@ -123,6 +118,15 @@ export default function RacePage() {
                   Havolani do‘stlaringizga ulashing. Xona egasi poygani hamma
                   uchun bir paytda boshlaydi.
                 </p>
+                <div className="race-scoreboard">
+                  {room.players.map((p, i) => (
+                    <div className={p.id === user?.id ? "own" : ""} key={p.id}>
+                      <span>{i + 1}</span>
+                      <strong title={p.name}>{p.name}</strong>
+                      <b>{p.score}</b>
+                    </div>
+                  ))}
+                </div>
                 <div className="invite-url">{window.location.href}</div>
                 <Button
                   variant="outlined"
@@ -161,9 +165,28 @@ export default function RacePage() {
               </Paper>
             ) : room.run_id ? (
               <TrainingSession
+                key={room.run_id}
                 id={room.run_id}
                 embedded
                 onRestart={() => navigate("/puzzles/race")}
+                standings={
+                  <div className="focus-standings" aria-label="Poyga jadvali">
+                    <span className="focus-note">Poyga jadvali</span>
+                    {room.players.map((p, i) => (
+                      <div
+                        className={p.id === user?.id ? "own" : ""}
+                        key={p.id}
+                      >
+                        <span>{i + 1}</span>
+                        <strong title={p.name}>
+                          {p.name}
+                          {p.id === user?.id ? " · siz" : ""}
+                        </strong>
+                        <b>{p.score}</b>
+                      </div>
+                    ))}
+                  </div>
+                }
               />
             ) : (
               <Paper component="div" className="panel">

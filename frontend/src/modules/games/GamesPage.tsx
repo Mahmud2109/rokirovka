@@ -1,13 +1,21 @@
-import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
-import { Alert, Button, Paper } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router";
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Button,
+  Paper,
+} from "@mui/material";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
-import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Loading } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { MiniBoard } from "../../shared/MiniBoard";
 import { api, post } from "../../shared/api";
+import { FocusHeader } from "../../shared/FocusHeader";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 const games = [
   {
@@ -108,7 +116,20 @@ export default function GamesPage() {
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState(0);
+  const answering = useRef(false);
+  const [previewClock, setPreviewClock] = useState({ until: "", seconds: 0 });
+  const preview = challenge?.preview_until
+    ? previewClock.until === challenge.preview_until
+      ? previewClock.seconds
+      : Math.max(
+          0,
+          Math.ceil(
+            (new Date(challenge.preview_until).getTime() -
+              new Date(challenge.server_now).getTime()) /
+              1000,
+          ),
+        )
+    : 0;
   const id = params.get("attempt");
   const [loadingAttempt, setLoadingAttempt] = useState(!!id);
   useEffect(() => {
@@ -141,8 +162,9 @@ export default function GamesPage() {
     if (!challenge?.preview_until) return;
     const offset = new Date(challenge.server_now).getTime() - Date.now();
     const tick = () =>
-      setPreview(
-        Math.max(
+      setPreviewClock({
+        until: challenge.preview_until!,
+        seconds: Math.max(
           0,
           Math.ceil(
             (new Date(challenge.preview_until!).getTime() -
@@ -151,7 +173,7 @@ export default function GamesPage() {
               1000,
           ),
         ),
-      );
+      });
     tick();
     const timer = window.setInterval(tick, 200);
     return () => clearInterval(timer);
@@ -171,7 +193,8 @@ export default function GamesPage() {
     }
   };
   const answer = async (value: string) => {
-    if (!challenge || busy || challenge.finished) return;
+    if (!challenge || answering.current || challenge.finished) return;
+    answering.current = true;
     setBusy(true);
     setError("");
     try {
@@ -184,36 +207,40 @@ export default function GamesPage() {
     } catch (e) {
       setError((e as Error).message);
     } finally {
+      answering.current = false;
       setBusy(false);
     }
   };
   const current = games.find((g) => g.key === challenge?.kind);
   const memory = challenge?.kind === "memory";
+  usePageTitle(current?.title || "O‘quv o‘yinlari");
   return (
     <>
-      <PageIntro
-        eyebrow="O‘QUV O‘YINLARI"
-        title={current?.title || "O‘quv o‘yinlari"}
-        description={
-          current?.description ||
-          "Diqqat, xotira va tasavvur uchun oltita qisqa doska o‘yini."
-        }
-        action={
-          challenge ? (
-            <Button
-              variant="outlined"
-              onClick={() => {
-                setParams({});
-                setChallenge(null);
-              }}
-            >
-              Barcha o‘yinlar
-            </Button>
-          ) : undefined
-        }
-      />
+      {id ? (
+        <FocusHeader
+          title={current?.title || "O‘quv o‘yini"}
+          backTo="/games"
+          backLabel="Barcha o‘yinlar"
+        >
+          {challenge && (
+            <span className="focus-round-count">
+              {Math.min(challenge.step + 1, challenge.total)} /{" "}
+              {challenge.total}
+            </span>
+          )}
+        </FocusHeader>
+      ) : (
+        <PageIntro
+          eyebrow="O‘QUV O‘YINLARI"
+          title={current?.title || "O‘quv o‘yinlari"}
+          description={
+            current?.description ||
+            "Diqqat, xotira va tasavvur uchun oltita qisqa doska o‘yini."
+          }
+        />
+      )}
       <ErrorMessage
-        message={error || statsError}
+        message={error || (!id ? statsError : "")}
         onRetry={statsError ? reloadStats : undefined}
       />
       {id && loadingAttempt && challenge?.id !== id ? (
@@ -269,74 +296,90 @@ export default function GamesPage() {
           ))}
         </div>
       ) : (
-        <div className="training-layout">
-          <div className="drill-board">
-            <div className="board-players">
-              <span>
-                {memory && preview > 0
-                  ? `${preview} soniya · Doskani eslab qoling`
-                  : challenge.prompt}
-              </span>
+        <div
+          className={
+            "focus-layout drill-focus-layout" +
+            (challenge.finished ? " is-finished" : "")
+          }
+        >
+          {!challenge.finished && (
+            <div className="drill-board">
+              <div
+                className="board-players focus-board-meta drill-prompt"
+                role="status"
+              >
+                <span>
+                  {memory && preview > 0
+                    ? `${preview} soniya · Doskani eslab qoling`
+                    : challenge.prompt}
+                </span>
+              </div>
+              {challenge.fen && (
+                <Board
+                  fen={challenge.fen}
+                  onSquare={
+                    ["coordinates", "knight", "hanging"].includes(
+                      challenge.kind,
+                    )
+                      ? (square) => answer(square)
+                      : undefined
+                  }
+                  onMove={
+                    challenge.kind === "endgame"
+                      ? (move) => answer(move)
+                      : undefined
+                  }
+                  highlighted={challenge.visited || []}
+                  disabled={busy || challenge.finished}
+                  hidePieces={
+                    memory && (preview === 0 || challenge.hide_pieces)
+                  }
+                />
+              )}
             </div>
-            {challenge.fen && (
-              <Board
-                fen={challenge.fen}
-                onSquare={
-                  ["coordinates", "knight", "hanging"].includes(challenge.kind)
-                    ? (square) => answer(square)
-                    : undefined
-                }
-                onMove={
-                  challenge.kind === "endgame"
-                    ? (move) => answer(move)
-                    : undefined
-                }
-                highlighted={challenge.visited || []}
-                disabled={busy || challenge.finished}
-                hidePieces={memory && (preview === 0 || challenge.hide_pieces)}
-              />
-            )}
-          </div>
-          <Paper component="aside" className="panel drill-panel">
-            <Pill>{current?.tag}</Pill>
-            <div className="training-stat-main">
+          )}
+          <Paper component="aside" className="focus-panel drill-controls">
+            <div className="focus-primary-stat">
               <span>{challenge.kind === "knight" ? "YURISHLAR" : "OCHKO"}</span>
               <strong>
                 {challenge.kind === "knight" ? challenge.step : challenge.score}
               </strong>
             </div>
             {challenge.feedback && (
-              <Alert
-                severity={challenge.feedback.correct ? "success" : "info"}
-                sx={{ my: 2 }}
+              <div
+                className={
+                  "focus-feedback" +
+                  (challenge.feedback.correct ? " is-correct" : " is-wrong")
+                }
+                role="status"
               >
+                <Icon
+                  name={challenge.feedback.correct ? "Check" : "X"}
+                  size={17}
+                />
                 {challenge.feedback.message}
-              </Alert>
+              </div>
             )}
             {challenge.finished ? (
-              <div className="run-finished">
+              <div className="focus-result-actions">
                 <Icon name="CheckCircle2" size={30} />
-                <h2>Mashq yakunlandi!</h2>
-                <p>
-                  Natija profilingizda saqlandi. O‘rgangan g‘oyangizni yana bir
-                  bor eslang.
-                </p>
+                <h2>Mashq yakunlandi</h2>
+                <p>Natija saqlandi.</p>
                 <Button
                   variant="contained"
                   fullWidth
+                  disabled={busy}
                   onClick={() => start(challenge.kind)}
                 >
                   Yana mashq qilish
                   <Icon name="RotateCcw" size={16} />
                 </Button>
+                <Button component={Link} to="/games" color="inherit" fullWidth>
+                  Boshqa o‘yinni tanlash
+                </Button>
               </div>
             ) : (
               <>
-                <h3>
-                  {memory && preview > 0
-                    ? "Doskadagi oq donalarga qarang."
-                    : challenge.prompt}
-                </h3>
                 {challenge.target && (
                   <div className="target-square">{challenge.target}</div>
                 )}
@@ -354,34 +397,37 @@ export default function GamesPage() {
                     ))}
                   </div>
                 )}
-                <p className="muted drill-instructions">
-                  {challenge.kind === "knight"
-                    ? "Katakni bosib otni yurgizing. Eng qisqa yo‘l olti yurishdan iborat."
-                    : challenge.kind === "coordinates"
-                      ? "Donalarsiz doskada so‘ralgan katakni bosing."
-                      : challenge.kind === "endgame"
-                        ? "Shoh bilan raqibni cheklang, rux bilan uning maydonini qisqartiring. Patdan ehtiyot bo‘ling."
-                        : memory
-                          ? "Besh soniyadan keyin donalar yashiriladi. So‘ralgan katakdagi oq donani tanlang."
-                          : "Vaziyatni ko‘rib, javobni tanlang."}
-                </p>
-                <span className="overline">
-                  {challenge.step} / {challenge.total}{" "}
-                  {challenge.kind === "knight" || challenge.kind === "endgame"
-                    ? "yurish"
-                    : "savol"}
-                </span>
-                {challenge.source_url && (
-                  <a
-                    className="source-link"
-                    href={challenge.source_url}
-                    target="_blank"
-                    rel="noreferrer"
+                <Accordion className="focus-help" disableGutters>
+                  <AccordionSummary
+                    expandIcon={<Icon name="ChevronDown" size={16} />}
                   >
-                    Asl partiya manbasi
-                    <Icon name="ExternalLink" size={13} />
-                  </a>
-                )}
+                    Qanday o‘ynaladi
+                  </AccordionSummary>
+                  <AccordionDetails>
+                    <p className="muted">
+                      {challenge.kind === "knight"
+                        ? "Katakni bosib otni yurgizing. Eng qisqa yo‘l olti yurishdan iborat."
+                        : challenge.kind === "coordinates"
+                          ? "Donalarsiz doskada so‘ralgan katakni bosing."
+                          : challenge.kind === "endgame"
+                            ? "Shoh bilan raqibni cheklang, rux bilan uning maydonini qisqartiring. Patdan ehtiyot bo‘ling."
+                            : memory
+                              ? "Besh soniyadan keyin donalar yashiriladi. So‘ralgan katakdagi oq donani tanlang."
+                              : "Vaziyatni ko‘rib, javobni tanlang."}
+                    </p>
+                    {challenge.source_url && (
+                      <a
+                        className="source-link"
+                        href={challenge.source_url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Asl partiya manbasi
+                        <Icon name="ExternalLink" size={13} />
+                      </a>
+                    )}
+                  </AccordionDetails>
+                </Accordion>
               </>
             )}
           </Paper>
