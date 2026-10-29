@@ -6,6 +6,7 @@ import { useResource } from "../../shared/useResource";
 import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
+import { MiniBoard } from "../../shared/MiniBoard";
 import { api, post } from "../../shared/api";
 
 const games = [
@@ -62,6 +63,17 @@ const games = [
     tag: "YAKUNLASH SAN’ATI",
   },
 ];
+const previews: Record<string, { fen: string; highlights?: string[] }> = {
+  coordinates: { fen: "8/8/8/8/8/8/8/8", highlights: ["e4", "d5"] },
+  knight: {
+    fen: "8/8/8/8/8/8/8/N7",
+    highlights: ["c2", "e3", "g4", "e5", "f7", "h8"],
+  },
+  memory: { fen: "7k/8/8/8/2B1P3/3P1N2/8/6K1" },
+  hanging: { fen: "7k/8/8/3p4/8/8/8/3RK3", highlights: ["d5"] },
+  guess: { fen: "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R" },
+  endgame: { fen: "7k/8/8/8/8/4K3/8/R7" },
+};
 interface Challenge {
   id: string;
   kind: string;
@@ -158,10 +170,10 @@ export default function GamesPage() {
     <>
       <PageIntro
         eyebrow="O‘YNAB O‘RGANING"
-        title={current?.title || "Doska — kichik bir olam."}
+        title={current?.title || "O‘ynab o‘rganing."}
         description={
           current?.description ||
-          "Xotira, tasavvur, diqqat va hisoblash. Har bir kichik o‘yin shaxmatdagi bir ko‘nikmani o‘stiradi."
+          "Diqqat, xotira va tasavvur uchun oltita qisqa doska o‘yini."
         }
         action={
           challenge ? (
@@ -186,9 +198,10 @@ export default function GamesPage() {
                 className="educational-art"
                 style={{ "--card-accent": game.color } as React.CSSProperties}
               >
-                <Icon name={game.icon} size={48} />
-                <i />
-                <i />
+                <span className="educational-symbol">
+                  <Icon name={game.icon} size={26} />
+                </span>
+                <MiniBoard {...previews[game.key]} />
               </div>
               <div>
                 <span className="overline">{game.tag}</span>
@@ -199,7 +212,8 @@ export default function GamesPage() {
                     {stats?.find((s) => s.kind === game.key)?.played || 0} ta
                     yakunlangan mashq
                   </span>
-                  {stats?.find((s) => s.kind === game.key)?.best !== null && (
+                  {typeof stats?.find((s) => s.kind === game.key)?.best ===
+                    "number" && (
                     <strong>
                       Rekord:{" "}
                       {stats?.find((s) => s.kind === game.key)?.best || 0}

@@ -1,0 +1,587 @@
+.library-total {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.library-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border-radius: 20px;
+  background: var(--hero);
+  padding: 33px 44px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  min-height: 290px;
+}
+.library-feature-copy {
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+.library-feature-copy .overline {
+  font-size: 12px;
+}
+.library-feature h2 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+.library-feature p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 355px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.library-book-scene {
+  position: relative;
+  min-height: 240px;
+  isolation: isolate;
+}
+.library-display-book {
+  position: absolute;
+  width: 168px;
+  height: 225px;
+  padding: 19px 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 2px 8px 8px 2px;
+  box-shadow: 7px 10px 20px #203c2422;
+  transform-origin: bottom;
+  isolation: isolate;
+}
+.library-display-book::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #243e2220;
+}
+.library-display-book > span {
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  margin-bottom: 15px;
+}
+.library-display-book strong {
+  font-size: 25px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-family: "Manrope Variable", sans-serif;
+}
+.library-display-book i {
+  font-size: 78px;
+  line-height: 1;
+  font-family: Georgia, serif;
+  font-style: normal;
+  align-self: center;
+  margin-top: auto;
+}
+.library-display-book small {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  margin-top: 14px;
+}
+.library-display-book.back {
+  background: #b6cdb9;
+  color: #264333;
+  left: 12%;
+  top: 9px;
+  transform: rotate(-12deg);
+  z-index: 1;
+}
+.library-display-book.front {
+  background: #e8d3a5;
+  color: #493f28;
+  left: 45%;
+  top: 35px;
+  transform: rotate(8deg);
+  z-index: 2;
+}
+.library-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  margin: 22px 0 32px;
+}
+.library-tabs {
+  margin: 0;
+  gap: 3px;
+  flex: 1;
+}
+.library-tabs .MuiButton-root {
+  font-size: 12px;
+  padding: 8px 12px;
+  min-height: 38px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.library-toolbar > .MuiTextField-root {
+  width: 245px;
+  flex-shrink: 0;
+}
+.library-section + .library-section {
+  margin-top: 45px;
+}
+.library-section .section-title h2 {
+  font-size: 23px;
+}
+.library-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+.resource-card {
+  display: flex;
+  gap: 22px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  min-width: 0;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.resource-card:hover {
+  border-color: color-mix(in srgb, var(--green) 40%, var(--line));
+  box-shadow: var(--shadow);
+}
+.resource-cover {
+  width: 115px;
+  min-height: 165px;
+  flex-shrink: 0;
+  border-radius: 2px 8px 8px 2px;
+  background: var(--book-color);
+  color: #283c2f;
+  padding: 13px 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--book-color) 70%, #fff);
+  isolation: isolate;
+}
+.resource-cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: #243e2220;
+}
+.resource-cover > span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  max-width: 85px;
+  text-transform: uppercase;
+}
+.resource-cover strong {
+  font-size: 14px;
+  font-family: "Manrope Variable", sans-serif;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin-top: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.resource-cover i {
+  font-family: Georgia, serif;
+  font-size: 58px;
+  line-height: 1;
+  font-style: normal;
+  align-self: center;
+  margin-top: auto;
+}
+.resource-cover > small {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-top: 13px;
+}
+.resource-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.resource-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 29px;
+  margin-top: -4px;
+}
+.resource-meta .pill {
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.resource-meta > span:not(.pill) {
+  font-size: 12px;
+  color: var(--muted);
+}
+.resource-meta .MuiIconButton-root {
+  margin-left: auto;
+  height: 30px;
+  width: 30px;
+  flex-shrink: 0;
+}
+.resource-info h3 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  margin: 6px 0;
+}
+.resource-author {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.resource-info > p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-top: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.resource-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+.resource-bottom > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.resource-bottom > a {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.resource-video .resource-cover,
+.resource-course .resource-cover {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.resource-cover i svg {
+  margin-top: 20px;
+}
+.library-source-note {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 24px;
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.library-source-note > svg {
+  margin-top: 3px;
+}
+.library-source-note > p {
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 800px;
+}
+@media (max-width: 1100px) {
+  .library-toolbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .library-toolbar > .MuiTextField-root {
+    width: 100%;
+    max-width: 420px;
+  }
+  .resource-card {
+    gap: 17px;
+    padding: 18px;
+  }
+  .resource-cover {
+    width: 100px;
+    min-height: 155px;
+  }
+  .resource-info h3 {
+    font-size: 16px;
+  }
+  .resource-meta .pill {
+    font-size: 12px;
+  }
+  .resource-meta > span:not(.pill) {
+    font-size: 12px;
+  }
+  .library-feature {
+    padding: 30px;
+  }
+  .library-display-book.back {
+    left: 4%;
+  }
+  .library-display-book.front {
+    left: 39%;
+  }
+  .library-guides-grid {
+    gap: 15px;
+  }
+  .library-guides-grid .guide-card-copy {
+    padding: 12px 18px 6px;
+  }
+  .library-guides-grid .guide-card h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 800px) {
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+  .library-feature {
+    gap: 25px;
+  }
+  .library-feature h2 {
+    font-size: 32px;
+  }
+  .library-feature p {
+    font-size: 13px;
+  }
+  .library-display-book {
+    width: 135px;
+    height: 200px;
+  }
+  .library-display-book strong {
+    font-size: 21px;
+  }
+  .library-display-book i {
+    font-size: 65px;
+  }
+  .library-display-book.back {
+    left: 1%;
+  }
+  .library-display-book.front {
+    left: 41%;
+    top: 45px;
+  }
+  .library-guides-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .library-guides-grid .guide-card:last-child {
+    display: none;
+  }
+  .resource-meta .pill {
+    font-size: 12px;
+  }
+  .resource-info h3 {
+    font-size: 18px;
+  }
+  .resource-info > p {
+    font-size: 13px;
+  }
+  .resource-cover {
+    width: 115px;
+    min-height: 165px;
+  }
+}
+@media (max-width: 600px) {
+  .library-feature {
+    display: block;
+    padding: 25px;
+    min-height: 0;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+  }
+  .library-feature-copy {
+    max-width: 270px;
+  }
+  .library-feature-copy .overline {
+    max-width: 190px;
+    font-size: 12px;
+  }
+  .library-feature h2 {
+    font-size: 32px;
+    max-width: 180px;
+  }
+  .library-feature p {
+    font-size: 13px;
+    max-width: 200px;
+    position: relative;
+    z-index: 2;
+  }
+  .library-feature .MuiButton-root {
+    font-size: 12px;
+    padding: 11px 14px;
+  }
+  .library-book-scene {
+    position: absolute;
+    right: -20px;
+    top: 5px;
+    bottom: 5px;
+    width: 150px;
+    opacity: 0.35;
+    z-index: 0;
+  }
+  .library-display-book {
+    width: 105px;
+    height: 175px;
+    top: 50px !important;
+  }
+  .library-display-book.back {
+    left: 5px;
+    transform: rotate(-10deg);
+  }
+  .library-display-book.front {
+    left: 38px;
+    top: 85px !important;
+    transform: rotate(9deg);
+  }
+  .library-display-book strong {
+    font-size: 18px;
+  }
+  .library-display-book > span {
+    font-size: 12px;
+  }
+  .library-display-book i {
+    font-size: 60px;
+  }
+  .library-display-book small {
+    font-size: 12px;
+  }
+  .library-total {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  .library-toolbar {
+    margin: 20px 0 26px;
+    gap: 20px;
+  }
+  .library-tabs {
+    gap: 4px;
+  }
+  .library-tabs .MuiButton-root {
+    font-size: 12px;
+    padding: 7px 10px;
+    min-height: 35px;
+  }
+  .library-tabs .MuiButton-root svg {
+    width: 14px;
+  }
+  .library-toolbar > .MuiTextField-root {
+    max-width: none;
+  }
+  .library-guides-grid {
+    grid-template-columns: 1fr;
+  }
+  .library-guides-grid .guide-card:last-child {
+    display: flex;
+  }
+  .library-guides-grid .guide-card h3 {
+    font-size: 21px;
+  }
+  .library-guides-grid .guide-card-copy {
+    padding: 13px 22px 7px;
+  }
+  .library-section .section-title h2 {
+    font-size: 22px;
+  }
+  .resource-card {
+    gap: 16px;
+    padding: 17px 16px;
+  }
+  .resource-cover {
+    width: 93px;
+    min-height: 160px;
+    padding: 13px 10px;
+  }
+  .resource-cover strong {
+    font-size: 12px;
+  }
+  .resource-cover > span {
+    font-size: 12px;
+  }
+  .resource-cover > small {
+    font-size: 12px;
+  }
+  .resource-cover i {
+    font-size: 49px;
+  }
+  .resource-info h3 {
+    font-size: 16px;
+    margin-top: 7px;
+  }
+  .resource-author {
+    font-size: 12px;
+  }
+  .resource-meta {
+    gap: 5px;
+    flex-wrap: wrap;
+    position: relative;
+    padding-right: 22px;
+  }
+  .resource-meta .pill {
+    font-size: 12px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .resource-meta > span:not(.pill) {
+    font-size: 12px;
+  }
+  .resource-meta .MuiIconButton-root {
+    position: absolute;
+    right: -5px;
+    top: -2px;
+    width: 28px;
+    height: 28px;
+  }
+  .resource-info > p {
+    font-size: 12px;
+    margin-top: 9px;
+    -webkit-line-clamp: 4;
+  }
+  .resource-bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .resource-bottom > span {
+    font-size: 12px;
+  }
+  .resource-bottom > a {
+    font-size: 12px;
+  }
+  .library-source-note {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .library-source-note > p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}

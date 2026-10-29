@@ -94,6 +94,16 @@ export default function LessonPage() {
         <Icon name="ChevronLeft" size={16} />
         {lesson.stage_title}
       </Link>
+      <Button
+        className="lesson-board-jump"
+        component="a"
+        href="#lesson-board"
+        variant="outlined"
+        size="small"
+      >
+        <Icon name="Grid2X2" size={16} />
+        Doskadagi mashqqa o‘tish
+      </Button>
       <div className="lesson-layout">
         <article className="lesson-article">
           <div className="eyebrow">
@@ -138,10 +148,51 @@ export default function LessonPage() {
                 <Icon name="ExternalLink" size={14} />
               </a>
             ))}
-            <small>Matn va o‘quv pozitsiyalari Rokirovka uchun tuzilgan.</small>
+            <small>Original o‘zbekcha dars va o‘quv pozitsiyalari.</small>
           </div>
+          <Link
+            className="lesson-reading-link"
+            to={
+              "/guides/" +
+              ({
+                poydevor: "birinchi-hafta",
+                xavfsizlik: "yurishdan-oldin",
+                taktika: "20-daqiqalik-mashgulot",
+                debyut: "debyutni-tushunish",
+                endshpil: "endshpil-hisoblash",
+                amaliyot: "xatodan-rejaga",
+              }[lesson.stage] || "birinchi-hafta")
+            }
+          >
+            <Icon name="Compass" size={22} />
+            <div>
+              <span>Yana bir qarash</span>
+              <strong>Mavzu bo‘yicha amaliy qo‘llanma</strong>
+            </div>
+            <Icon name="ArrowUpRight" size={17} />
+          </Link>
+          <nav className="lesson-pager" aria-label="Darslar orasida o‘tish">
+            {lesson.previous_lesson && (
+              <Link to={"/learn/" + lesson.previous_lesson.slug}>
+                <Icon name="ArrowLeft" size={16} />
+                <span>
+                  <small>Oldingi dars</small>
+                  <strong>{lesson.previous_lesson.title}</strong>
+                </span>
+              </Link>
+            )}
+            {lesson.next_lesson && (
+              <Link to={"/learn/" + lesson.next_lesson.slug}>
+                <span>
+                  <small>Keyingi dars</small>
+                  <strong>{lesson.next_lesson.title}</strong>
+                </span>
+                <Icon name="ArrowRight" size={16} />
+              </Link>
+            )}
+          </nav>
         </article>
-        <aside className="exercise-panel">
+        <aside className="exercise-panel" id="lesson-board">
           <div className="exercise-heading">
             <Pill>
               <Icon name="Target" size={14} />
@@ -250,11 +301,17 @@ export default function LessonPage() {
                   ) : (
                     <Button
                       component={Link}
-                      to="/learn"
+                      to={
+                        lesson.next_lesson
+                          ? "/learn/" + lesson.next_lesson.slug
+                          : "/learn"
+                      }
                       fullWidth
                       variant="contained"
                     >
-                      Yo‘l xaritasiga qaytish
+                      {lesson.next_lesson
+                        ? "Keyingi dars"
+                        : "Yo‘l xaritasiga qaytish"}
                       <Icon name="ArrowRight" size={17} />
                     </Button>
                   )}

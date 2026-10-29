@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Bookmark, GlossaryTerm, Lesson, LessonProgress, Resource, Stage
+from .models import Bookmark, GlossaryTerm, Guide, Lesson, LessonProgress, Resource, Stage
 
 
 @admin.register(Lesson)
@@ -19,6 +19,16 @@ class ResourceAdmin(admin.ModelAdmin):
 
 
 admin.site.register([Stage, GlossaryTerm, LessonProgress, Bookmark])
+
+
+@admin.register(Guide)
+class GuideAdmin(admin.ModelAdmin):
+    list_display = ["title", "category", "minutes", "is_published"]
+    list_filter = ["category", "is_published"]
+    search_fields = ["title", "summary"]
+    prepopulated_fields = {"slug": ("title",)}
+
+
 admin.site.site_header = "Rokirovka tahririyati"
 admin.site.site_title = "Rokirovka Admin"
 admin.site.index_title = "Kontent va platforma boshqaruvi"

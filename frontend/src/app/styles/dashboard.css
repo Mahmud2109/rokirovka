@@ -1,0 +1,815 @@
+.profile-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.profile-rating strong {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+.profile-rating > svg {
+  color: var(--green);
+}
+.profile-rating > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 22px;
+}
+.stat-card > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.stat-card > strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  margin-top: 18px;
+}
+.stat-card > small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.continue-card {
+  background: var(--hero);
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.continue-card h2 {
+  font-size: 27px;
+  margin-top: 19px;
+}
+.continue-card > p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 12px 0 22px;
+  max-width: 430px;
+}
+.continue-card > .MuiButton-root {
+  font-size: 12px;
+}
+.dashboard-course-progress {
+  margin-top: 32px;
+}
+.dashboard-course-progress > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.goal-ring {
+  width: 125px;
+  height: 125px;
+  background: conic-gradient(#a7cd7d var(--goal), var(--subtle) 0);
+  border-radius: 50%;
+  padding: 8px;
+  margin: 0 auto 20px;
+  display: flex;
+}
+.goal-ring > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--surface);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}
+.goal-ring strong {
+  font-size: 35px;
+  letter-spacing: -0.05em;
+}
+.goal-ring span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.activity-panel {
+  margin-bottom: 24px;
+}
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(28, 1fr);
+  gap: 5px;
+}
+.activity-grid > div {
+  background: var(--subtle);
+  border-radius: 4px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.activity-grid > div.active {
+  background: #a4ca79;
+  color: #314129;
+}
+.activity-grid span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.activity-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.activity-caption > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.activity-caption i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: #8db45d;
+  opacity: 0.3;
+  border-radius: 2px;
+}
+.activity-caption i:nth-child(2) {
+  opacity: 0.6;
+}
+.activity-caption i:nth-child(3) {
+  opacity: 1;
+}
+.simple-row {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.simple-row:last-child {
+  border: 0;
+}
+.simple-row > svg {
+  color: var(--green);
+}
+.simple-row > span {
+  flex: 1;
+}
+.simple-row > span > small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+.simple-row > strong {
+  font-size: 12px;
+}
+.profile-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.profile-controls > label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-controls select {
+  padding: 7px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12px;
+}
+.profile-controls .MuiButton-root {
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .stat-card {
+    padding: 18px;
+  }
+  .activity-grid {
+    gap: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .activity-grid {
+    grid-template-columns: repeat(14, 1fr);
+    gap: 6px;
+  }
+  .activity-grid span {
+    font-size: 12px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .stats-grid {
+    gap: 12px;
+  }
+  .stat-card {
+    padding: 17px;
+  }
+  .stat-card > span {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .stat-card > span > svg {
+    width: 17px;
+  }
+  .stat-card > strong {
+    font-size: 29px;
+    margin-top: 14px;
+  }
+  .stat-card > small {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .continue-card {
+    padding: 24px;
+  }
+  .continue-card h2 {
+    font-size: 25px;
+  }
+  .daily-goal-card > .goal-ring {
+    grid-row: 1/4;
+    margin: 0;
+    width: 100px;
+    height: 100px;
+    padding: 6px;
+  }
+  .goal-ring strong {
+    font-size: 27px;
+  }
+  .goal-ring span {
+    font-size: 12px;
+  }
+  .activity-grid {
+    gap: 4px;
+  }
+  .activity-grid span {
+    font-size: 12px;
+  }
+  .activity-caption {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .profile-rating {
+    margin-top: 23px;
+  }
+  .profile-rating strong {
+    font-size: 25px;
+  }
+  .profile-controls {
+    display: block;
+  }
+  .profile-controls .MuiButton-root {
+    margin-top: 17px;
+    padding-left: 0;
+    font-size: 12px;
+  }
+  .profile-controls > label {
+    font-size: 12px;
+  }
+}
+.profile-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.profile-name .MuiInputBase-input {
+  font-size: 12px;
+}
+.profile-name .MuiButton-root {
+  font-size: 12px;
+}
+.profile-controls {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.profile-name .MuiTextField-root {
+  width: 190px;
+}
+@media (max-width: 700px) {
+  .profile-name {
+    margin-bottom: 24px;
+  }
+  .profile-name .MuiTextField-root {
+    width: 100%;
+  }
+  .profile-name .MuiButton-root {
+    margin: 0;
+  }
+}
+.stats-grid {
+  gap: 17px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  padding: 23px;
+  border-radius: 15px;
+}
+.stat-card > span {
+  font-size: 12px;
+  gap: 8px;
+}
+.stat-card > span > svg {
+  width: 18px;
+  height: 18px;
+}
+.stat-card > strong {
+  font-size: 35px;
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+  margin-top: 18px;
+}
+.stat-card > small {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+.profile-rating {
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.profile-rating strong {
+  font-size: 25px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.profile-rating > span {
+  font-size: 12px;
+  max-width: 60px;
+  line-height: 1.5;
+}
+.dashboard-grid {
+  gap: 23px;
+}
+.continue-card {
+  padding: 30px;
+  border-radius: 17px;
+}
+.continue-card .eyebrow {
+  font-size: 12px;
+}
+.continue-card h2 {
+  font-size: 29px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin-top: 15px;
+  line-height: 1.3;
+}
+.continue-card > p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 500px;
+}
+.continue-card > .MuiButton-root {
+  font-size: 13px;
+}
+.dashboard-course-progress {
+  margin-top: 29px;
+}
+.dashboard-course-progress > span {
+  font-size: 12px;
+}
+.daily-goal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.daily-goal-card h3 {
+  font-size: 20px;
+}
+.daily-goal-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 250px;
+  margin: 11px 0;
+}
+.daily-goal-card .MuiButton-root {
+  font-size: 12px;
+}
+.goal-ring {
+  width: 109px;
+  height: 109px;
+  padding: 6px;
+  margin: 0 auto 20px;
+  background: conic-gradient(#a9c77f var(--goal), var(--subtle) 0);
+}
+.goal-ring > div {
+  background: var(--surface);
+}
+.goal-ring strong {
+  font-size: 34px;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+}
+.goal-ring span {
+  font-size: 12px;
+}
+.activity-panel {
+  padding: 25px;
+}
+.activity-panel .section-title {
+  margin-bottom: 21px;
+}
+.activity-panel .section-title h2 {
+  font-size: 23px;
+}
+.activity-grid {
+  gap: 6px;
+}
+.activity-grid > div {
+  border-radius: 5px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+}
+.activity-grid > div.active {
+  border-color: transparent;
+}
+.activity-grid span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.activity-caption {
+  font-size: 12px;
+  gap: 12px;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+.activity-caption i {
+  height: 9px;
+  width: 9px;
+}
+.dashboard-grid .panel .section-title h2 {
+  font-size: 22px;
+}
+.simple-row {
+  padding: 16px 0;
+  font-size: 13px;
+  gap: 12px;
+}
+.simple-row > span > small {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.simple-row .pill {
+  font-size: 12px;
+  max-width: 190px;
+  line-height: 1.5;
+}
+.weak-topics {
+  margin-bottom: 24px;
+}
+.weak-topics .section-title h2 {
+  font-size: 23px;
+}
+.profile-settings {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  margin-top: 8px;
+}
+.profile-settings .section-title h2 {
+  font-size: 22px;
+}
+.profile-settings .section-title {
+  margin-bottom: 24px;
+}
+.profile-controls {
+  border-top: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+.profile-name {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.profile-name .MuiTextField-root {
+  width: 220px;
+}
+.profile-name .MuiInputBase-input {
+  font-size: 13px;
+}
+.profile-name .MuiButton-root {
+  font-size: 12px;
+}
+.profile-controls > label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-controls select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 30px 11px 12px;
+  min-height: 43px;
+  font-size: 12px;
+}
+.profile-controls > .MuiButton-root {
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-settings > .MuiAlert-root {
+  margin-top: 20px;
+}
+@media (max-width: 1000px) {
+  .stats-grid {
+    gap: 13px;
+  }
+  .stat-card {
+    padding: 21px;
+  }
+  .stat-card > span {
+    font-size: 12px;
+  }
+  .stat-card > strong {
+    font-size: 32px;
+  }
+  .stat-card > small {
+    font-size: 12px;
+  }
+  .dashboard-grid {
+    gap: 19px;
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .continue-card {
+    padding: 25px;
+  }
+  .continue-card h2 {
+    font-size: 25px;
+  }
+  .daily-goal-card {
+    padding: 24px;
+  }
+  .activity-grid {
+    gap: 4px;
+  }
+  .activity-grid span {
+    font-size: 12px;
+  }
+  .profile-controls {
+    gap: 21px;
+  }
+}
+@media (max-width: 750px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-card {
+    padding: 22px;
+  }
+  .stat-card > span {
+    font-size: 12px;
+  }
+  .stat-card > strong {
+    font-size: 34px;
+  }
+  .stat-card > small {
+    font-size: 12px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .daily-goal-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 0 20px;
+    text-align: left;
+    padding: 25px;
+    align-items: center;
+  }
+  .goal-ring {
+    grid-column: 1;
+    grid-row: 1/4;
+    width: 94px;
+    height: 94px;
+    margin: 0;
+  }
+  .daily-goal-card h3 {
+    grid-column: 2;
+    align-self: end;
+    font-size: 20px;
+  }
+  .daily-goal-card p {
+    grid-column: 2;
+    font-size: 13px;
+    margin: 7px 0;
+  }
+  .daily-goal-card .MuiButton-root {
+    grid-column: 2;
+    justify-self: start;
+    padding: 3px 0;
+    min-height: 29px;
+    font-size: 12px;
+  }
+  .activity-grid {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .activity-grid span {
+    font-size: 12px;
+  }
+  .activity-caption {
+    font-size: 12px;
+  }
+  .profile-settings {
+    padding: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .stats-grid {
+    gap: 11px;
+  }
+  .stat-card {
+    padding: 19px 16px;
+    border-radius: 13px;
+  }
+  .stat-card > span {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .stat-card > span > svg {
+    width: 15px;
+    height: 15px;
+  }
+  .stat-card > strong {
+    font-size: 31px;
+    margin-top: 16px;
+  }
+  .stat-card > small {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .continue-card {
+    padding: 23px;
+  }
+  .continue-card h2 {
+    font-size: 25px;
+  }
+  .continue-card > p {
+    font-size: 14px;
+  }
+  .continue-card > .MuiButton-root {
+    font-size: 12px;
+  }
+  .daily-goal-card {
+    padding: 22px;
+    grid-template-columns: 85px minmax(0, 1fr);
+    gap: 0 17px;
+  }
+  .goal-ring {
+    height: 83px;
+    width: 83px;
+    padding: 5px;
+  }
+  .goal-ring strong {
+    font-size: 29px;
+  }
+  .goal-ring span {
+    font-size: 12px;
+  }
+  .daily-goal-card h3 {
+    font-size: 18px;
+  }
+  .daily-goal-card p {
+    font-size: 12px;
+  }
+  .activity-panel {
+    padding: 21px 17px;
+  }
+  .activity-panel .section-title h2 {
+    font-size: 21px;
+  }
+  .activity-grid {
+    gap: 4px;
+  }
+  .activity-grid span {
+    font-size: 12px;
+  }
+  .activity-grid > div {
+    border-radius: 4px;
+  }
+  .activity-caption {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .dashboard-grid .panel {
+    padding: 22px;
+  }
+  .dashboard-grid .panel .section-title h2 {
+    font-size: 21px;
+  }
+  .simple-row {
+    font-size: 12px;
+    gap: 11px;
+    padding: 15px 0;
+  }
+  .simple-row > span > small {
+    font-size: 12px;
+  }
+  .simple-row .pill {
+    font-size: 12px;
+    max-width: 120px;
+  }
+  .profile-settings {
+    padding: 22px;
+  }
+  .profile-settings .section-title h2 {
+    font-size: 21px;
+  }
+  .profile-controls {
+    align-items: stretch;
+    gap: 21px;
+  }
+  .profile-name {
+    margin: 0;
+    width: 100%;
+    gap: 9px;
+  }
+  .profile-name .MuiTextField-root {
+    width: auto;
+    min-width: 0;
+    flex: 1;
+  }
+  .profile-name .MuiInputBase-input {
+    font-size: 13px;
+  }
+  .profile-name .MuiButton-root {
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .profile-controls > label {
+    font-size: 12px;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+  .profile-controls > .MuiButton-root {
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  .profile-rating strong {
+    font-size: 24px;
+  }
+  .profile-rating > span {
+    font-size: 12px;
+  }
+  .weak-topics .section-title h2 {
+    font-size: 22px;
+  }
+}

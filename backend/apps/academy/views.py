@@ -1,4 +1,5 @@
 from datetime import timedelta
+from urllib.parse import urlencode
 
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -8,7 +9,8 @@ from rest_framework.response import Response
 
 from common.api import member
 
-from .models import Bookmark, GlossaryTerm, Lesson, LessonProgress, Resource, Stage
+from .models import Bookmark, GlossaryTerm, Guide, Lesson, LessonProgress, Resource, Stage
+from .search import search_fields
 from .services import answer_lesson, review_lesson
 
 
@@ -63,6 +65,8 @@ def curriculum(request):
 @api_view(["GET"])
 def lesson_detail(request, slug):
     lesson = get_object_or_404(Lesson.objects.select_related("stage"), slug=slug, is_published=True)
+    ordered = list(Lesson.objects.filter(is_published=True).select_related("stage"))
+    index = next(i for i, item in enumerate(ordered) if item.pk == lesson.pk)
     p = (
         LessonProgress.objects.filter(user=request.user, lesson=lesson).first()
         if request.user.is_authenticated
@@ -72,6 +76,8 @@ def lesson_detail(request, slug):
         {
             **lesson_summary(lesson),
             "stage_title": lesson.stage.title,
+            "previous_lesson": lesson_summary(ordered[index - 1]) if index else None,
+            "next_lesson": lesson_summary(ordered[index + 1]) if index + 1 < len(ordered) else None,
             "sections": lesson.sections,
             "sources": lesson.sources,
             "exercises": [{k: v for k, v in e.items() if k not in ("moves",)} for e in lesson.exercises],
@@ -142,7 +148,7 @@ def bookmarks(request):
     if request.method == "GET":
         return Response(list(Bookmark.objects.filter(user=user).values("kind", "slug")))
     kind, slug = request.data.get("kind"), request.data.get("slug")
-    model = {"lesson": Lesson, "resource": Resource}.get(kind)
+    model = {"lesson": Lesson, "resource": Resource, "guide": Guide}.get(kind)
     if not model or not model.objects.filter(slug=slug).exists():
         raise ValidationError("Saqlanadigan material topilmadi.")
     obj, created = Bookmark.objects.get_or_create(user=user, kind=kind, slug=slug)
@@ -155,6 +161,48 @@ def bookmarks(request):
 def glossary(request):
     return Response(
         list(GlossaryTerm.objects.order_by("term").values("term", "english", "russian", "description"))
+    )
+
+
+def guide_summary(guide, saved):
+    return {
+        **{
+            field: getattr(guide, field)
+            for field in ("slug", "title", "summary", "category", "icon", "color", "minutes")
+        },
+        "saved": guide.slug in saved,
+    }
+
+
+def saved_guides(user):
+    return (
+        set(Bookmark.objects.filter(user=user, kind="guide").values_list("slug", flat=True))
+        if user.is_authenticated
+        else set()
+    )
+
+
+@api_view(["GET"])
+def guides(request):
+    saved = saved_guides(request.user)
+    return Response([guide_summary(guide, saved) for guide in Guide.objects.filter(is_published=True)])
+
+
+@api_view(["GET"])
+def guide_detail(request, slug):
+    guide = get_object_or_404(Guide, slug=slug, is_published=True)
+    saved = saved_guides(request.user)
+    return Response(
+        {
+            **guide_summary(guide, saved),
+            "sections": guide.sections,
+            "takeaways": guide.takeaways,
+            "links": guide.links,
+            "related": [
+                guide_summary(item, saved)
+                for item in Guide.objects.filter(is_published=True).exclude(pk=guide.pk)[:3]
+            ],
+        }
     )
 
 
@@ -246,21 +294,25 @@ def search(request):
     query = request.query_params.get("q", "").strip()[:100]
     if len(query) < 2:
         return Response([])
-    from django.db.models import Q
-
     from apps.archive.models import Event, Player
 
     results = []
-    for lesson in Lesson.objects.filter(
-        Q(title__icontains=query) | Q(summary__icontains=query), is_published=True
-    )[:12]:
+    for guide in Guide.objects.filter(search_fields(["title", "summary"], query), is_published=True)[:8]:
+        results.append({"title": guide.title, "kind": "Qo‘llanma", "url": f"/guides/{guide.slug}"})
+    for lesson in Lesson.objects.filter(search_fields(["title", "summary"], query), is_published=True)[:12]:
         results.append({"title": lesson.title, "kind": "Dars", "url": f"/learn/{lesson.slug}"})
-    for book in Resource.objects.filter(Q(title__icontains=query) | Q(author__icontains=query))[:8]:
-        results.append({"title": book.title, "kind": "Kutubxona", "url": "/library"})
-    for player in Player.objects.filter(name__icontains=query)[:6]:
+    for book in Resource.objects.filter(search_fields(["title", "author"], query))[:8]:
+        results.append(
+            {
+                "title": book.title,
+                "kind": "Kutubxona",
+                "url": "/library?" + urlencode({"tab": book.kind, "q": book.title}),
+            }
+        )
+    for player in Player.objects.filter(search_fields(["name"], query))[:6]:
         results.append(
             {"title": player.name, "kind": "Shaxmatchi", "url": f"/uzbekistan/players/{player.slug}"}
         )
-    for event in Event.objects.filter(title__icontains=query)[:6]:
+    for event in Event.objects.filter(search_fields(["title"], query))[:6]:
         results.append({"title": event.title, "kind": "Turnir", "url": f"/uzbekistan/events/{event.slug}"})
     return Response(results)

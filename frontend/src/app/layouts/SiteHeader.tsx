@@ -1,0 +1,204 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
+import {
+  Button,
+  Drawer,
+  IconButton,
+  Menu,
+  MenuItem,
+  Tooltip,
+  Snackbar,
+  Alert,
+} from "@mui/material";
+import { Brand } from "../../shared/Brand";
+import { ThemeButton } from "../../shared/ThemeButton";
+import { Icon } from "../../shared/Icon";
+import { authLink } from "../../shared/navigation";
+import { post } from "../../shared/api";
+import { useSession } from "../Session";
+import { exploreNavigation, primaryNavigation } from "../navigation";
+
+export function SiteHeader({ onSearch }: { onSearch: () => void }) {
+  const { user, setUser } = useSession();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [drawer, setDrawer] = useState(false);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [raised, setRaised] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [accountError, setAccountError] = useState("");
+  const next = location.pathname + location.search;
+  useEffect(() => {
+    setDrawer(false);
+    setAnchor(null);
+  }, [location.key]);
+  useEffect(() => {
+    const scroll = () => setRaised(window.scrollY > 12);
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+  const logout = async () => {
+    setBusy(true);
+    try {
+      await post("/auth/logout/");
+      setUser(null);
+      setAnchor(null);
+      navigate("/");
+    } catch (e) {
+      setAccountError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <Snackbar
+        open={!!accountError}
+        autoHideDuration={7000}
+        onClose={() => setAccountError("")}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity="error" onClose={() => setAccountError("")}>
+          {accountError}
+        </Alert>
+      </Snackbar>
+      <header className={"site-header" + (raised ? " is-raised" : "")}>
+        <div className="header-inner">
+          <Brand />
+          <nav className="desktop-nav" aria-label="Asosiy navigatsiya">
+            {primaryNavigation.map((item) => (
+              <NavLink to={item.to} key={item.to}>
+                <Icon name={item.icon} size={17} />
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <Tooltip title="Qidirish · Ctrl K">
+              <IconButton aria-label="Qidirish" onClick={onSearch}>
+                <Icon name="Search" size={19} />
+              </IconButton>
+            </Tooltip>
+            <ThemeButton />
+            <span className="header-action-separator" />
+            {user ? (
+              <Tooltip title="Profil">
+                <Button
+                  className="header-profile"
+                  onClick={(e) => setAnchor(e.currentTarget)}
+                  aria-label="Profil menyusi"
+                  aria-haspopup="menu"
+                  aria-expanded={!!anchor}
+                >
+                  <span className="user-avatar">{user.name.charAt(0)}</span>
+                  <span className="header-profile-name">
+                    {user.is_guest ? "Mehmon" : user.name.split(" ")[0]}
+                  </span>
+                  <Icon name="ChevronDown" size={14} />
+                </Button>
+              </Tooltip>
+            ) : (
+              <Button
+                component={Link}
+                to={authLink("login", next)}
+                variant="contained"
+                className="header-login"
+              >
+                <Icon name="LogIn" size={17} />
+                Kirish
+              </Button>
+            )}
+            <IconButton
+              className="mobile-menu-toggle"
+              aria-label="Menyuni ochish"
+              onClick={() => setDrawer(true)}
+            >
+              <Icon name="Menu" size={22} />
+            </IconButton>
+          </div>
+        </div>
+      </header>
+      <Menu
+        anchorEl={anchor}
+        open={!!anchor}
+        onClose={() => setAnchor(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        slotProps={{ paper: { className: "profile-menu" } }}
+      >
+        <div className="profile-menu-heading">
+          <strong>{user?.name}</strong>
+          <span>{user?.is_guest ? "Mehmon profili" : user?.email}</span>
+        </div>
+        <MenuItem component={Link} to="/dashboard">
+          <Icon name="BarChart3" size={18} />
+          Mening mashg‘ulotim
+        </MenuItem>
+        {user?.is_guest && (
+          <MenuItem component={Link} to={authLink("register", next)}>
+            <Icon name="UserPlus" size={18} />
+            Akkaunt yaratish
+          </MenuItem>
+        )}
+        <MenuItem component={Link} to="/library?tab=saved">
+          <Icon name="Bookmark" size={18} />
+          Saqlanganlar
+        </MenuItem>
+        <MenuItem onClick={logout} disabled={busy}>
+          <Icon name="LogOut" size={18} />
+          Profildan chiqish
+        </MenuItem>
+      </Menu>
+      <Drawer
+        anchor="right"
+        open={drawer}
+        onClose={() => setDrawer(false)}
+        slotProps={{ paper: { className: "mobile-drawer-paper" } }}
+      >
+        <div className="mobile-menu">
+          <div className="mobile-menu-heading">
+            <Brand />
+            <IconButton
+              aria-label="Menyuni yopish"
+              onClick={() => setDrawer(false)}
+            >
+              <Icon name="X" size={21} />
+            </IconButton>
+          </div>
+          <span className="nav-section-label">Shaxmat makoni</span>
+          {primaryNavigation.map((item) => (
+            <NavLink key={item.to} to={item.to}>
+              <span className="mobile-nav-icon">
+                <Icon name={item.icon} size={20} />
+              </span>
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.description}</small>
+              </span>
+              <Icon name="ChevronRight" size={16} />
+            </NavLink>
+          ))}
+          <span className="nav-section-label">Yana kashf eting</span>
+          <div className="mobile-explore">
+            {exploreNavigation.map((item) => (
+              <NavLink key={item.to} to={item.to}>
+                <Icon name={item.icon} size={18} />
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+          <Button
+            component={Link}
+            to="/dashboard"
+            variant="contained"
+            fullWidth
+          >
+            <Icon name="BarChart3" size={18} />
+            Mening mashg‘ulotim
+          </Button>
+        </div>
+      </Drawer>
+    </>
+  );
+}

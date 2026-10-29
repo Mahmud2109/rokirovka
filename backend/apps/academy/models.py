@@ -86,3 +86,24 @@ class GlossaryTerm(models.Model):
     english = models.CharField(max_length=80)
     russian = models.CharField(max_length=80, blank=True)
     description = models.TextField()
+
+
+class Guide(models.Model):
+    slug = models.SlugField(unique=True)
+    title = models.CharField(max_length=200)
+    summary = models.TextField()
+    category = models.CharField(max_length=60)
+    icon = models.CharField(max_length=40, default="Compass")
+    color = models.CharField(max_length=20, default="#d2e7a2")
+    minutes = models.PositiveSmallIntegerField(default=5)
+    sections = models.JSONField(default=list)
+    takeaways = models.JSONField(default=list)
+    links = models.JSONField(default=list)
+    order = models.PositiveSmallIntegerField(default=0)
+    is_published = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "title"]
+
+    def __str__(self):
+        return self.title

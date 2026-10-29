@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button, MenuItem, Select } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import { PageIntro, ErrorMessage, SectionTitle, Pill } from "../../shared/ui";
@@ -7,11 +7,17 @@ import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import { api, post } from "../../shared/api";
 import type { Game } from "./types";
+import { authLink } from "../../shared/navigation";
 
 export default function PlayPage() {
   const { user, ensureUser } = useSession();
   const navigate = useNavigate();
-  const [mode, setMode] = useState("computer");
+  const [params, setParams] = useSearchParams();
+  const mode = ["computer", "friend", "rated", "local"].includes(
+    params.get("mode") || "",
+  )
+    ? params.get("mode")!
+    : "computer";
   const [color, setColor] = useState("white");
   const [level, setLevel] = useState(3);
   const [minutes, setMinutes] = useState(10);
@@ -47,6 +53,10 @@ export default function PlayPage() {
     };
   }, [waiting, minutes, increment, navigate]);
   const start = async () => {
+    if (mode === "rated" && (!user || user.is_guest)) {
+      navigate(authLink("login", "/play?mode=rated"));
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -69,8 +79,8 @@ export default function PlayPage() {
     <>
       <PageIntro
         eyebrow="DOSKA SIZNI KUTYAPTI"
-        title="Endi sizning yurishingiz."
-        description="Bilimingizni partiyada sinang. Kompyuter bilan mashq qiling, do‘stingizni taklif eting yoki onlayn raqib izlang."
+        title="Shaxmat o‘ynash."
+        description="Kompyuter bilan mashq qiling yoki do‘stingizni taklif eting."
         action={
           <Button component={Link} to="/analysis" variant="outlined">
             <Icon name="Focus" size={18} />
@@ -112,9 +122,10 @@ export default function PlayPage() {
           ].map(([key, title, text, icon, bg]) => (
             <button
               className={`play-mode ${mode === key ? "selected" : ""}`}
+              aria-pressed={mode === key}
               key={key}
               onClick={() => {
-                if (!waiting) setMode(key);
+                if (!waiting) setParams({ mode: key });
               }}
             >
               <span style={{ background: bg }}>
@@ -146,12 +157,12 @@ export default function PlayPage() {
           </div>
           <h2>
             {mode === "computer"
-              ? "Munosib raqib, foydali mashq."
+              ? "Kompyuter bilan mashq"
               : mode === "friend"
-                ? "Do‘stlik — doskada ham."
+                ? "Do‘stingizni taklif qiling"
                 : mode === "rated"
-                  ? "Yangi raqib. Yangi tajriba."
-                  : "Bir doska. Ikki fikr."}
+                  ? "Reytingli partiya"
+                  : "Bir qurilmada ikki kishi"}
           </h2>
           {mode === "computer" && (
             <label className="field-label">
@@ -250,8 +261,12 @@ export default function PlayPage() {
                 variant="outlined"
                 fullWidth
                 onClick={async () => {
-                  setWaiting(false);
-                  await api("/matchmaking/", { method: "DELETE" });
+                  try {
+                    await api("/matchmaking/", { method: "DELETE" });
+                    setWaiting(false);
+                  } catch (error) {
+                    setError((error as Error).message);
+                  }
                 }}
               >
                 Qidiruvni to‘xtatish
@@ -270,7 +285,9 @@ export default function PlayPage() {
                 : mode === "friend"
                   ? "Taklif yaratish"
                   : mode === "rated"
-                    ? "Raqib qidirish"
+                    ? !user || user.is_guest
+                      ? "Kirish va raqib topish"
+                      : "Raqib qidirish"
                     : "O‘yinni boshlash"}
               <Icon name="ArrowUpRight" size={18} />
             </Button>
@@ -280,7 +297,7 @@ export default function PlayPage() {
               ? "Darajalar mashq uchun. Ular FIDE yoki onlayn reytingga tenglashtirilmaydi."
               : mode === "local"
                 ? "Bitta qurilmada navbat bilan yuring. Bu rejimda vaqt cheklanmaydi."
-                : "Yurishlar va vaqt server tomonidan boshqariladi."}
+                : "Vaqt nazoratini tanlang va boshlang."}
           </small>
         </section>
       </div>

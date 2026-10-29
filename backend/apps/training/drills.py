@@ -85,7 +85,7 @@ def generate_questions(kind):
             for square in rng.sample(chess.SQUARE_NAMES, 10)
         ]
     if kind == "memory":
-        positions = [
+        positions = ["7k/8/8/8/8/8/4P3/3QK3 w - - 0 1", "7k/8/8/8/2B1P3/3P1N2/8/6K1 w - - 0 1"] + [
             opening(line)
             for line in [
                 "e4 e5 Nf3 Nc6 Bc4 Bc5",
@@ -95,8 +95,8 @@ def generate_questions(kind):
             ]
         ]
         questions = []
-        for _ in range(5):
-            fen = rng.choice(positions)
+        for index in range(5):
+            fen = positions[index] if index < 2 else rng.choice(positions[2:])
             board = chess.Board(fen)
             square = rng.choice([s for s, p in board.piece_map().items() if p.color])
             questions.append(
@@ -114,6 +114,13 @@ def generate_questions(kind):
             "7k/8/8/4p3/8/8/4R3/6K1 w - - 0 1",
             "7k/8/8/8/2p5/8/8/2R1K3 w - - 0 1",
             "7k/8/8/3p4/8/8/8/3RK3 w - - 0 1",
+            "7k/8/7r/8/8/8/8/2B1K3 w - - 0 1",
+            "7k/8/8/8/3q2p1/5N2/8/4K3 w - - 0 1",
+            "7k/8/8/7b/8/8/8/3QK3 w - - 0 1",
+            "7k/3n4/8/8/8/8/3R4/4K3 w - - 0 1",
+            "7k/8/8/4q3/8/8/1B6/4K3 w - - 0 1",
+            "7k/8/4n3/8/3q4/p7/8/2BRK3 w - - 0 1",
+            "8/7k/6r1/3p4/8/8/8/KB1R4 w - - 0 1",
         ]
         questions = []
         for fen in rng.choices(positions, k=6):

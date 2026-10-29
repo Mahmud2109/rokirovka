@@ -1,156 +1,340 @@
 import { useState } from "react";
-import { Alert, Button, IconButton, TextField, Tooltip } from "@mui/material";
+import { Link, useSearchParams } from "react-router";
+import {
+  Button,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Tooltip,
+} from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
-import { PageIntro, ErrorMessage, Loading, Pill, Empty } from "../../shared/ui";
+import {
+  PageIntro,
+  ErrorMessage,
+  Loading,
+  Pill,
+  Empty,
+  SectionTitle,
+} from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { post } from "../../shared/api";
 import type { Resource } from "../../shared/types";
+import type { GuideSummary } from "../guides/types";
+import { GuideCard } from "../guides/GuideCard";
+import { searchText } from "../../shared/text";
 
+const tabs = [
+  { key: "all", title: "Barchasi", icon: "Grid2X2" },
+  { key: "guide", title: "Qo‘llanmalar", icon: "Compass" },
+  { key: "book", title: "Kitoblar", icon: "BookOpen" },
+  { key: "video", title: "Videodarslar", icon: "Play" },
+  { key: "course", title: "Interaktiv", icon: "Focus" },
+  { key: "saved", title: "Saqlanganlar", icon: "Bookmark" },
+];
 export default function LibraryPage() {
-  const [refresh, setRefresh] = useState(0);
+  const { user, ensureUser } = useSession();
+  const [revision, setRevision] = useState(0);
   const { data, loading, error } = useResource<Resource[]>(
     "/resources/",
-    refresh,
+    revision + (user?.id || 0),
   );
-  const { ensureUser } = useSession();
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all");
+  const guides = useResource<GuideSummary[]>(
+    "/guides/",
+    revision + (user?.id || 0),
+  );
+  const [params, setParams] = useSearchParams();
+  const requestedTab = params.get("tab") || "all";
+  const filter = tabs.some((tab) => tab.key === requestedTab)
+    ? requestedTab
+    : "all";
+  const query = params.get("q") || "";
   const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState<string | null>(null);
+  const match = (text: string) => searchText(text).includes(searchText(query));
   const resources = data?.filter(
-    (r) =>
-      (filter !== "saved" || r.saved) &&
-      (filter !== "book" || r.kind === "book") &&
-      (filter !== "video" || r.kind === "video") &&
-      `${r.title} ${r.author} ${r.topics.join(" ")}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
+    (resource) =>
+      (filter === "all" ||
+        (filter === "saved" && resource.saved) ||
+        filter === resource.kind) &&
+      match(
+        resource.title +
+          " " +
+          resource.author +
+          " " +
+          resource.topics.join(" "),
+      ),
   );
-  const save = async (r: Resource) => {
+  const readings = guides.data?.filter(
+    (guide) =>
+      (filter === "all" ||
+        filter === "guide" ||
+        (filter === "saved" && guide.saved)) &&
+      match(guide.title + " " + guide.summary + " " + guide.category),
+  );
+  const setFilter = (tab: string) => {
+    const next = new URLSearchParams(params);
+    if (tab === "all") next.delete("tab");
+    else next.set("tab", tab);
+    setParams(next);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  const save = async (resource: Resource) => {
+    setMessage("");
+    setSaving(resource.slug);
     try {
       await ensureUser();
-      await post("/bookmarks/", { kind: "resource", slug: r.slug });
-      setRefresh((n) => n + 1);
+      await post("/bookmarks/", { kind: "resource", slug: resource.slug });
+      setRevision((value) => value + 1);
     } catch (e) {
       setMessage((e as Error).message);
+    } finally {
+      setSaving(null);
     }
   };
+  const total = (resources?.length || 0) + (readings?.length || 0);
   return (
     <>
       <PageIntro
-        eyebrow="BILIM JAVONI"
-        title="Yaxshi manba. Yangi qarash."
-        description="Qayerdan boshlash, nimani o‘qish va ko‘rishni bilish ham mahorat. Adabiyot va videodarslarni maqsadingizga qarab tanlang."
+        eyebrow="Bilim javoni"
+        title="Shaxmat kutubxonasi."
+        description="O‘zbekcha qo‘llanmalar, sinalgan kitoblar va foydali videodarslar."
+        action={
+          <span className="library-total">
+            <Icon name="Layers" size={18} />
+            {(data?.length || 0) + (guides.data?.length || 0)} material
+          </span>
+        }
       />
-      <div className="catalog-toolbar">
-        <div className="filter-row">
-          <Button
-            variant={filter === "all" ? "contained" : "text"}
-            onClick={() => setFilter("all")}
-          >
-            Barchasi
-          </Button>
-          <Button
-            variant={filter === "book" ? "contained" : "text"}
-            onClick={() => setFilter("book")}
-          >
-            Kitoblar
-          </Button>
-          <Button
-            variant={filter === "video" ? "contained" : "text"}
-            onClick={() => setFilter("video")}
-          >
-            Videodarslar
-          </Button>
-          <Button
-            variant={filter === "saved" ? "contained" : "text"}
-            onClick={() => setFilter("saved")}
-            startIcon={<Icon name="Bookmark" size={16} />}
-          >
-            Saqlanganlar
-          </Button>
+      {filter === "all" && !query && (
+        <div className="library-feature">
+          <div className="library-feature-copy">
+            <span className="overline">Nimadan boshlashni bilmayapsizmi?</span>
+            <h2>
+              Avval odat.
+              <br />
+              Keyin mahorat.
+            </h2>
+            <p>
+              Birinchi haftangiz uchun sodda reja. Har kuni bitta yangi g‘oya,
+              bitta amaliy qadam.
+            </p>
+            <Button
+              component={Link}
+              to="/guides/birinchi-hafta"
+              variant="contained"
+            >
+              7 kunlik rejani ochish
+              <Icon name="ArrowRight" size={17} />
+            </Button>
+          </div>
+          <div className="library-book-scene" aria-hidden="true">
+            <div className="library-display-book back">
+              <span>ILYA MAIZELIS</span>
+              <strong>
+                The Soviet
+                <br />
+                Chess Primer
+              </strong>
+              <i>♜</i>
+              <small>POYDEVOR</small>
+            </div>
+            <div className="library-display-book front">
+              <span>BOBBY FISCHER</span>
+              <strong>
+                Teaches
+                <br />
+                Chess
+              </strong>
+              <i>♞</i>
+              <small>BIRINCHI MOTDAN BOSHLANG</small>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="library-toolbar">
+        <div className="filter-row library-tabs">
+          {tabs.map((tab) => (
+            <Button
+              key={tab.key}
+              variant={filter === tab.key ? "contained" : "text"}
+              onClick={() => setFilter(tab.key)}
+            >
+              <Icon name={tab.icon} size={15} />
+              {tab.title}
+            </Button>
+          ))}
         </div>
         <TextField
           size="small"
           label="Manba yoki muallif"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => {
+            const next = new URLSearchParams(params);
+            if (event.target.value) next.set("q", event.target.value);
+            else next.delete("q");
+            setParams(next, { replace: true });
+          }}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Icon name="Search" size={17} />
+                </InputAdornment>
+              ),
+            },
+          }}
         />
       </div>
-      <ErrorMessage message={error || message} />
-      {loading && <Loading />}
-      <div className="book-grid">
-        {resources?.map((r, i) => (
-          <article className="book-card" key={r.slug}>
-            <a
-              className={`book-cover cover-${i % 3}`}
-              style={{ "--book-color": r.color } as React.CSSProperties}
-              href={r.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${r.title} — rasmiy manba`}
-            >
-              <span className="book-author">{r.author}</span>
-              <strong>{r.title}</strong>
-              <div className="book-cover-art" aria-hidden="true">
-                <span>
-                  {r.kind === "video" ? "▷" : ["♞", "♜", "♝", "♛"][i % 4]}
-                </span>
-                <i />
+      <ErrorMessage message={error || guides.error || message} />
+      {loading || guides.loading ? (
+        <Loading />
+      ) : (
+        <>
+          {!!readings?.length && (
+            <section className="library-section">
+              <SectionTitle
+                title={
+                  filter === "saved"
+                    ? "Saqlangan qo‘llanmalar"
+                    : "O‘zbekcha qo‘llanmalar"
+                }
+                to={filter === "all" ? "/guides" : undefined}
+                label="Barchasini o‘qish"
+              />
+              <div className="library-guides-grid">
+                {(filter === "all" && !query
+                  ? readings.slice(0, 3)
+                  : readings
+                ).map((guide) => (
+                  <GuideCard
+                    guide={guide}
+                    key={guide.slug}
+                    onSaved={() => setRevision((value) => value + 1)}
+                  />
+                ))}
               </div>
-              <span className="book-cover-footer">
-                {r.kind === "video" ? "VIDEO LIBRARY" : "CHESS LIBRARY"}
-                <span>{String(i + 1).padStart(2, "0")}</span>
-              </span>
-            </a>
-            <div className="book-info">
-              <div className="book-tags">
-                <Pill>{r.level}</Pill>
-                <span>{r.language}</span>
-                <Tooltip
+            </section>
+          )}
+          {!!resources?.length && (
+            <section className="library-section">
+              {(filter === "all" || filter === "saved") && (
+                <SectionTitle
                   title={
-                    r.saved
-                      ? "Saqlanganlardan olib tashlash"
-                      : "Kitobni saqlash"
+                    filter === "saved"
+                      ? "Shaxsiy javoningiz"
+                      : "Adabiyot va tashqi manbalar"
                   }
-                >
-                  <IconButton
-                    aria-label={`${r.title} ${r.saved ? "olib tashlash" : "saqlash"}`}
-                    onClick={() => save(r)}
+                />
+              )}
+              <div className="resource-grid">
+                {resources.map((resource, i) => (
+                  <article
+                    className={"resource-card resource-" + resource.kind}
+                    key={resource.slug}
                   >
-                    <Icon name={r.saved ? "Check" : "Bookmark"} size={18} />
-                  </IconButton>
-                </Tooltip>
+                    <a
+                      href={resource.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="resource-cover"
+                      style={
+                        {
+                          "--book-color": resource.color,
+                        } as React.CSSProperties
+                      }
+                      aria-label={resource.title + " — rasmiy manba"}
+                    >
+                      <span>{resource.author.split(",")[0]}</span>
+                      <strong>{resource.title}</strong>
+                      <i aria-hidden="true">
+                        {resource.kind === "video" ? (
+                          <Icon name="Play" size={35} />
+                        ) : resource.kind === "course" ? (
+                          <Icon name="Focus" size={35} />
+                        ) : (
+                          ["♞", "♜", "♝", "♛"][i % 4]
+                        )}
+                      </i>
+                      <small>
+                        {resource.kind === "book"
+                          ? "ROKIROVKA JAVONI"
+                          : resource.kind === "video"
+                            ? "VIDEO"
+                            : "INTERAKTIV"}
+                      </small>
+                    </a>
+                    <div className="resource-info">
+                      <div className="resource-meta">
+                        <Pill>{resource.level}</Pill>
+                        <span>{resource.language}</span>
+                        <Tooltip
+                          title={
+                            resource.saved ? "Saqlanganlardan olish" : "Saqlash"
+                          }
+                        >
+                          <IconButton
+                            aria-label={
+                              resource.title +
+                              (resource.saved ? " olib tashlash" : " saqlash")
+                            }
+                            disabled={saving === resource.slug}
+                            onClick={() => save(resource)}
+                          >
+                            <Icon
+                              name={resource.saved ? "Check" : "Bookmark"}
+                              size={17}
+                            />
+                          </IconButton>
+                        </Tooltip>
+                      </div>
+                      <h3>
+                        <a href={resource.url} target="_blank" rel="noreferrer">
+                          {resource.title}
+                        </a>
+                      </h3>
+                      <span className="resource-author">{resource.author}</span>
+                      <p>{resource.description}</p>
+                      <div className="resource-bottom">
+                        <span>{resource.topics.slice(0, 2).join(" · ")}</span>
+                        <a href={resource.url} target="_blank" rel="noreferrer">
+                          {resource.kind === "book"
+                            ? "Rasmiy manba"
+                            : resource.kind === "video"
+                              ? "Ko‘rish"
+                              : "Boshlash"}
+                          <Icon name="ArrowUpRight" size={14} />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
               </div>
-              <h3>{r.title}</h3>
-              <span className="muted">{r.author}</span>
-              <p>{r.description}</p>
-              <div className="book-bottom">
-                <span>{r.topics.join(" · ")}</span>
-                <a href={r.url} target="_blank" rel="noreferrer">
-                  Rasmiy manba
-                  <Icon name="ArrowUpRight" size={15} />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-      {resources?.length === 0 && (
-        <Empty
-          title="Hozircha manba topilmadi"
-          text={
-            filter === "saved"
-              ? "Kitob yonidagi belgi orqali uni shaxsiy javoningizga saqlang."
-              : "Boshqa nom yoki muallif bilan qidiring."
-          }
-        />
+            </section>
+          )}
+          {total === 0 && !error && !guides.error && (
+            <Empty
+              title={
+                filter === "saved"
+                  ? "Shaxsiy javoningiz hali bo‘sh"
+                  : "Material topilmadi"
+              }
+              text={
+                filter === "saved"
+                  ? "Yoqtirgan kitob yoki qo‘llanma yonidagi belgini bosib saqlang."
+                  : "Boshqa nom yoki muallif bilan qidiring."
+              }
+            />
+          )}
+        </>
       )}
-      <Alert severity="info" sx={{ mt: 4 }}>
-        Kitoblar uchun rasmiy nashriyot sahifalari va qonuniy namunalar
-        berilgan. Muqovalar Rokirovka kutubxonasi uchun yaratilgan vizual
-        talqindir.
-      </Alert>
+      <div className="library-source-note">
+        <Icon name="CircleHelp" size={16} />
+        <p>
+          Kitoblar rasmiy manbalarda ochiladi. Muqovalar — Rokirovka uchun
+          yaratilgan talqin. Qo‘llanmalar original o‘zbekcha matnlardir.
+        </p>
+      </div>
     </>
   );
 }

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { Button, Alert, TextField } from "@mui/material";
 import { useSession } from "../../app/Session";
-import { AuthDialog } from "../../app/AuthDialog";
 import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
@@ -24,7 +23,6 @@ export default function DashboardPage() {
     setUser,
     refresh,
   } = useSession();
-  const [auth, setAuth] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -48,8 +46,8 @@ export default function DashboardPage() {
       <>
         <PageIntro
           eyebrow="SIZNING SHAXMAT YO‘LINGIZ"
-          title="O‘sishingiz shu yerdan boshlanadi."
-          description="Bajarilgan darslar, yechilgan vaziyatlar va keyingi maqsad — hammasi bir joyda."
+          title="Mening mashg‘ulotim."
+          description="Progress va navbatdagi qadamlaringiz, bir joyda."
         />
         <Empty
           title="Birinchi yurishga tayyormisiz?"
@@ -65,10 +63,12 @@ export default function DashboardPage() {
             Mehmon sifatida boshlash
             <Icon name="ArrowUpRight" />
           </Button>
-          <Button onClick={() => setAuth(true)}>Akkauntga kirish</Button>
+          <Button component={Link} to="/login?next=%2Fdashboard">
+            <Icon name="LogIn" size={17} />
+            Akkauntga kirish
+          </Button>
         </div>
         <ErrorMessage message={message} />
-        <AuthDialog open={auth} onClose={() => setAuth(false)} />
       </>
     );
   const stats = [
@@ -125,7 +125,7 @@ export default function DashboardPage() {
       <PageIntro
         eyebrow="MENING MASHG‘ULOTIM"
         title={`Xush kelibsiz, ${user.name}.`}
-        description="Bugungi kichik qadam ertangi o‘yiningizni o‘zgartiradi. Davom etishga tayyormisiz?"
+        description="Bugungi mashqingizni tanlang, kechagi g‘oyani mustahkamlang."
         action={
           <div className="profile-rating">
             <Icon name="Target" />
@@ -138,7 +138,11 @@ export default function DashboardPage() {
         <Alert
           severity="info"
           action={
-            <Button color="inherit" onClick={() => setAuth(true)}>
+            <Button
+              color="inherit"
+              component={Link}
+              to="/register?next=%2Fdashboard"
+            >
               Saqlash
             </Button>
           }
@@ -151,7 +155,7 @@ export default function DashboardPage() {
       <ErrorMessage message={error || message} />
       {loading ? (
         <Loading count={4} />
-      ) : (
+      ) : error ? null : (
         <>
           <div className="stats-grid">
             {stats.map(([icon, title, value, note]) => (
@@ -262,7 +266,7 @@ export default function DashboardPage() {
           <section className="panel activity-panel">
             <SectionTitle
               eyebrow="SO‘NGGI 28 KUN"
-              title="Izchillik natija beradi."
+              title="Mashg‘ulot kunlaringiz"
             />
             <div className="activity-grid">
               {data?.activity.map((d) => (
@@ -281,7 +285,7 @@ export default function DashboardPage() {
               ))}
             </div>
             <div className="activity-caption">
-              <span>Har bir faol kun — bilimni mustahkamlash.</span>
+              <span>Dars, puzzle va yakunlangan o‘yinlar</span>
               <span>
                 Kamroq <i />
                 <i />
@@ -337,80 +341,88 @@ export default function DashboardPage() {
               )}
             </section>
           </div>
-          <div className="profile-controls">
-            <form
-              className="profile-name"
-              onSubmit={async (event) => {
-                event.preventDefault();
-                setProfileSaved(false);
-                setMessage("");
-                try {
-                  await api("/preferences/", {
-                    method: "PATCH",
-                    body: JSON.stringify({ name: displayName }),
-                  });
-                  await refresh();
-                  setDisplayName("");
-                  setProfileSaved(true);
-                } catch (error) {
-                  setMessage((error as Error).message);
-                }
-              }}
-            >
-              <TextField
-                size="small"
-                label="Ko‘rinadigan ism"
-                placeholder={user.name}
-                value={displayName}
-                onChange={(event) => setDisplayName(event.target.value)}
-                inputProps={{ minLength: 2, maxLength: 80 }}
-                required
-              />
-              <Button type="submit" disabled={!displayName.trim()}>
-                Saqlash
-              </Button>
-            </form>
-            <label htmlFor="daily-goal">
-              Kunlik puzzle maqsadi
-              <select
-                id="daily-goal"
-                value={user.daily_goal}
-                onChange={async (e) => {
+          <section className="profile-settings">
+            <SectionTitle title="Profil sozlamalari" />
+            <div className="profile-controls">
+              <form
+                className="profile-name"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  setProfileSaved(false);
+                  setMessage("");
                   try {
                     await api("/preferences/", {
                       method: "PATCH",
-                      body: JSON.stringify({
-                        daily_goal: Number(e.target.value),
-                      }),
+                      body: JSON.stringify({ name: displayName }),
                     });
                     await refresh();
-                  } catch (err) {
-                    setMessage((err as Error).message);
+                    setDisplayName("");
+                    setProfileSaved(true);
+                  } catch (error) {
+                    setMessage((error as Error).message);
                   }
                 }}
               >
-                {[5, 10, 20, 30].map((n) => (
-                  <option key={n} value={n}>
-                    {n} ta puzzle
-                  </option>
-                ))}
-              </select>
-            </label>
-            <Button
-              color="inherit"
-              onClick={async () => {
-                await post("/auth/logout/");
-                setUser(null);
-              }}
-            >
-              Profildan chiqish
-              <Icon name="LogOut" size={16} />
-            </Button>
-          </div>
-          {profileSaved && <Alert severity="success">Ismingiz saqlandi.</Alert>}
+                <TextField
+                  size="small"
+                  label="Ko‘rinadigan ism"
+                  placeholder={user.name}
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                  inputProps={{ minLength: 2, maxLength: 80 }}
+                  required
+                />
+                <Button type="submit" disabled={!displayName.trim()}>
+                  Saqlash
+                </Button>
+              </form>
+              <label htmlFor="daily-goal">
+                Kunlik puzzle maqsadi
+                <select
+                  id="daily-goal"
+                  value={user.daily_goal}
+                  onChange={async (e) => {
+                    try {
+                      await api("/preferences/", {
+                        method: "PATCH",
+                        body: JSON.stringify({
+                          daily_goal: Number(e.target.value),
+                        }),
+                      });
+                      await refresh();
+                    } catch (err) {
+                      setMessage((err as Error).message);
+                    }
+                  }}
+                >
+                  {[5, 10, 20, 30].map((n) => (
+                    <option key={n} value={n}>
+                      {n} ta puzzle
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <Button
+                color="inherit"
+                onClick={async () => {
+                  try {
+                    await post("/auth/logout/");
+                    setUser(null);
+                  } catch (error) {
+                    setMessage((error as Error).message);
+                  }
+                }}
+              >
+                Profildan chiqish
+                <Icon name="LogOut" size={16} />
+              </Button>
+            </div>
+            {profileSaved && (
+              <Alert severity="success">Ismingiz saqlandi.</Alert>
+            )}
+          </section>
         </>
       )}
-      <AuthDialog open={auth} onClose={() => setAuth(false)} />
     </>
   );
 }

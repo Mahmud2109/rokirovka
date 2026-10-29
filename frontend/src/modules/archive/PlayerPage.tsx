@@ -16,8 +16,10 @@ export default function PlayerPage() {
   if (error || !player)
     return <ErrorMessage message={error || "Shaxmatchi topilmadi."} />;
   const values = player.history.filter((r) => r.standard);
-  const min = Math.min(...values.map((r) => r.standard!)) - 15;
-  const max = Math.max(...values.map((r) => r.standard!)) + 15;
+  const min =
+    Math.floor((Math.min(...values.map((r) => r.standard!)) - 15) / 10) * 10;
+  const max =
+    Math.ceil((Math.max(...values.map((r) => r.standard!)) + 15) / 10) * 10;
   const points = values
     .map(
       (r, i) =>
@@ -85,50 +87,56 @@ export default function PlayerPage() {
         <section className="panel rating-history-panel">
           <SectionTitle title="Reyting yo‘li" />
           <div className="rating-chart">
-            <svg
-              viewBox="0 0 800 210"
-              role="img"
-              aria-label={`${values[0].period} dan ${values.at(-1)?.period} gacha standard reyting tarixi`}
-            >
-              <path
-                d="M30 35H770M30 105H770M30 175H770"
-                fill="none"
-                stroke="var(--line)"
-                strokeDasharray="4 5"
-              />
-              <polyline
-                points={points}
-                fill="none"
-                stroke="var(--green)"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              {values.map((r, i) => (
-                <circle
-                  key={r.period}
-                  cx={30 + (i / Math.max(1, values.length - 1)) * 740}
-                  cy={175 - ((r.standard! - min) / (max - min)) * 140}
-                  r={3.2}
-                  fill="var(--green)"
-                >
-                  <title>
-                    {r.period}: {r.standard}
-                  </title>
-                </circle>
-              ))}
-              <text x="30" y="205" fill="var(--muted)" fontSize="11">
-                {values[0].period.slice(0, 7)}
-              </text>
-              <text
-                x="770"
-                y="205"
-                fill="var(--muted)"
-                fontSize="11"
-                textAnchor="end"
+            <div className="rating-chart-plot">
+              <div className="rating-axis">
+                {[0, 1, 2].map((index) => (
+                  <span
+                    key={index}
+                    style={{ top: ((35 + index * 70) / 190) * 100 + "%" }}
+                  >
+                    {Math.round(max - (index * (max - min)) / 2)}
+                  </span>
+                ))}
+              </div>
+              <svg
+                viewBox="0 0 800 190"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={`${values[0].period} dan ${values.at(-1)?.period} gacha standard reyting tarixi`}
               >
-                {values.at(-1)?.period.slice(0, 7)}
-              </text>
-            </svg>
+                <path
+                  d="M30 35H770M30 105H770M30 175H770"
+                  fill="none"
+                  stroke="var(--line)"
+                  strokeDasharray="4 5"
+                />
+                <polyline
+                  points={points}
+                  fill="none"
+                  stroke="var(--green)"
+                  strokeWidth="2.5"
+                  vectorEffect="non-scaling-stroke"
+                  strokeLinejoin="round"
+                />
+                {values.map((r, i) => (
+                  <circle
+                    key={r.period}
+                    cx={30 + (i / Math.max(1, values.length - 1)) * 740}
+                    cy={175 - ((r.standard! - min) / (max - min)) * 140}
+                    r={3.2}
+                    fill="var(--green)"
+                  >
+                    <title>
+                      {r.period}: {r.standard}
+                    </title>
+                  </circle>
+                ))}
+              </svg>
+            </div>
+            <div className="rating-chart-dates">
+              <span>{values[0].period.slice(0, 7)}</span>
+              <span>{values.at(-1)?.period.slice(0, 7)}</span>
+            </div>
           </div>
           <details className="rating-details">
             <summary>Oylik qiymatlarni jadvalda ko‘rish</summary>

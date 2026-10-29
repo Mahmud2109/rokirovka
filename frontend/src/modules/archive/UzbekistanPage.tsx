@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router";
-import { Button } from "@mui/material";
+import { Link, useSearchParams } from "react-router";
+import { Button, InputAdornment, TextField } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
@@ -8,6 +7,7 @@ import {
   ErrorMessage,
   SectionTitle,
   Pill,
+  Empty,
 } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import type { Archive, MasterGame, Player } from "./types";
@@ -82,30 +82,69 @@ export function MasterGameRow({ game }: { game: MasterGame }) {
 
 export default function UzbekistanPage() {
   const { data, loading, error } = useResource<Archive>("/uzbekistan/");
-  const [year, setYear] = useState("all");
+  const [params, setParams] = useSearchParams();
+  const requested = params.get("season") || "all";
+  const year = data?.seasons.some((season) => season.slug === requested)
+    ? requested
+    : "all";
+  const query = params.get("q") || "";
+  const players = data?.players.filter((player) =>
+    player.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
+  );
+  const setYear = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === "all") next.delete("season");
+    else next.set("season", value);
+    setParams(next);
+  };
   return (
     <>
       <PageIntro
         eyebrow="BIZNING SHAXMAT"
-        title="Bir yurtda. Bir doskada. Jahon sahnasida."
-        description="O‘zbek shaxmatchilari, xalqaro turnirlar va esda qolarli partiyalar. Natijadan g‘oyaga, g‘oyadan yangi bilimga."
+        title="O‘zbekiston shaxmati."
+        description="Shaxmatchilar, FIDE reytinglari va tanlangan musobaqalar natijalari."
       />
       <ErrorMessage message={error} />
       {loading && <Loading />}
-      <SectionTitle
-        eyebrow="O‘ZBEKISTON VAKILLARI"
-        title="O‘z yo‘lini ochgan shaxmatchilar"
-      />
+      <div className="archive-players-heading">
+        <SectionTitle
+          eyebrow="O‘ZBEKISTON VAKILLARI"
+          title="O‘zimizning shaxmatchilar"
+        />
+        <TextField
+          size="small"
+          label="Shaxmatchini topish"
+          value={query}
+          onChange={(event) => {
+            const next = new URLSearchParams(params);
+            if (event.target.value) next.set("q", event.target.value);
+            else next.delete("q");
+            setParams(next, { replace: true });
+          }}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Icon name="Search" size={17} />
+                </InputAdornment>
+              ),
+            },
+          }}
+        />
+      </div>
       <div className="players-grid">
-        {data?.players.map((player) => (
+        {players?.map((player) => (
           <PlayerCard key={player.slug} player={player} />
         ))}
       </div>
-      <section className="home-section">
-        <SectionTitle
-          eyebrow="TURNIRLAR TAQVIMI"
-          title="Har mavsumning o‘z hikoyasi bor."
+      {players?.length === 0 && (
+        <Empty
+          title="Shaxmatchi topilmadi"
+          text="Ism yoki familiyaning bir qismini yozib ko‘ring."
         />
+      )}
+      <section className="home-section">
+        <SectionTitle eyebrow="TURNIRLAR TAQVIMI" title="Mavsumlar arxivi." />
         <div className="filter-row">
           <Button
             variant={year === "all" ? "contained" : "text"}
@@ -147,7 +186,22 @@ export default function UzbekistanPage() {
                         ].slice(0, 3)}
                       </strong>
                       <span>
-                        {event.start_date.slice(8)} — {event.end_date.slice(8)}
+                        {event.start_date.slice(5, 7) ===
+                        event.end_date.slice(5, 7)
+                          ? event.start_date.slice(8) +
+                            " — " +
+                            event.end_date.slice(8)
+                          : event.start_date.slice(8) +
+                            " " +
+                            months[
+                              Number(event.start_date.slice(5, 7)) - 1
+                            ].slice(0, 3) +
+                            " — " +
+                            event.end_date.slice(8) +
+                            " " +
+                            months[
+                              Number(event.end_date.slice(5, 7)) - 1
+                            ].slice(0, 3)}
                       </span>
                     </div>
                     <div className="event-copy">
@@ -176,7 +230,7 @@ export default function UzbekistanPage() {
         <section className="home-section">
           <SectionTitle
             eyebrow="DOSKADA QAYTA KO‘RING"
-            title="Natijadan ko‘ra ko‘proq g‘oya."
+            title="Partiyalarni qayta ko‘ring."
           />
           <div className="panel">
             {data?.games.map((game) => (

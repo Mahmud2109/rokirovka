@@ -14,7 +14,7 @@ const modes = [
   {
     key: "practice",
     title: "O‘z darajangizda",
-    subtitle: "O‘ylang. Hisoblang. Yeching.",
+    subtitle: "Reyting va mavzular",
     description:
       "Sizning darajangizga yaqin vaziyatlar. Birinchi mustaqil urinish reytingga ta’sir qiladi.",
     icon: "Target",
@@ -24,7 +24,7 @@ const modes = [
   {
     key: "storm",
     title: "Puzzle Storm",
-    subtitle: "Uch daqiqalik chaqmoq.",
+    subtitle: "Vaqt bilan bellashing",
     description:
       "Vaqtga qarshi o‘ynang. To‘g‘ri yurishlar combo’ni to‘ldiradi; xato 10 soniya vaqt oladi.",
     icon: "Zap",
@@ -34,7 +34,7 @@ const modes = [
   {
     key: "streak",
     title: "Puzzle Streak",
-    subtitle: "Har yurishning ahamiyati bor.",
+    subtitle: "Birinchi xatogacha",
     description:
       "Vaqt cheklanmagan. Birinchi xatogacha iloji boricha ko‘p vaziyatni yeching.",
     icon: "Flame",
@@ -44,7 +44,7 @@ const modes = [
   {
     key: "daily",
     title: "Bugungi puzzle",
-    subtitle: "Bir kun. Bir yangi g‘oya.",
+    subtitle: "Har kun yangi vaziyat",
     description:
       "Bugun hamma uchun bir xil vaziyat. Shoshilmay yeching va yechimni doskada qayta ko‘ring.",
     icon: "Sun",
@@ -54,7 +54,7 @@ const modes = [
   {
     key: "review",
     title: "Xatolardan o‘rganing",
-    subtitle: "Kecha qiyin edi. Bugun tushunarli.",
+    subtitle: "Xato vaziyatlarga qayting",
     description:
       "Oldin xato qilingan vaziyatlarga qayting. G‘oyani mustahkamlang va javobni mustaqil toping.",
     icon: "RotateCcw",
@@ -161,14 +161,19 @@ export function TrainingSession({
     }
     fen = board.fen();
   }
+  const clock = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
   return (
     <>
+      {run.mode !== "race" && <h1 className="sr-only">{modeName(run.mode)}</h1>}
       <div className="training-top">
-        <Link to="/puzzles" className="back-link">
+        <Link
+          to={run.mode === "race" ? "/puzzles/race" : "/puzzles"}
+          className="back-link"
+        >
           <Icon name="ChevronLeft" size={16} />
-          Barcha mashqlar
+          {run.mode === "race" ? "Yangi poyga" : "Barcha mashqlar"}
         </Link>
-        <Pill>{modeName(run.mode)}</Pill>
+        {run.mode !== "race" && <Pill>{modeName(run.mode)}</Pill>}
         <Button
           size="small"
           color="inherit"
@@ -190,6 +195,18 @@ export function TrainingSession({
               {run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi
             </span>
             <span>Vaziyat #{run.position}</span>
+            {run.expires_at && !run.finished && (
+              <span
+                className={
+                  "training-mobile-clock" + (remaining <= 20 ? " time-low" : "")
+                }
+                role="timer"
+                aria-label="Qolgan vaqt"
+              >
+                <Icon name="Clock3" size={15} />
+                {clock}
+              </span>
+            )}
           </div>
           {!fen && run.starts_at && (
             <div className="race-countdown">
@@ -215,7 +232,7 @@ export function TrainingSession({
           <div className="board-foot">
             <span>
               <Icon name="Shield" size={14} />
-              Yurishlar serverda tekshiriladi
+              Donani suring yoki ikki katakni bosing
             </span>
             <span>
               {run.mode === "practice" ? "Reytingli mashq" : "Shaxsiy mashq"}
@@ -235,8 +252,7 @@ export function TrainingSession({
               <>
                 <span>QOLGAN VAQT</span>
                 <strong className={remaining <= 20 ? "time-low" : ""}>
-                  {Math.floor(remaining / 60)}:
-                  {String(remaining % 60).padStart(2, "0")}
+                  {clock}
                 </strong>
               </>
             ) : (
@@ -416,8 +432,8 @@ export default function PuzzlesPage() {
     <>
       <PageIntro
         eyebrow="KUNDALIK MASHG‘ULOT"
-        title="Bir vaziyat. Ming imkoniyat."
-        description="Taktik ko‘rishni o‘stiring, hisoblashni mashq qiling va har bir xatodan yangi g‘oya toping."
+        title="Shaxmat mashqlari."
+        description="Bir vaziyatni puxta hisoblang yoki tezkor rejimda o‘zingizni sinang."
         action={
           <div className="catalog-count">
             <strong>{data?.total.toLocaleString() || "…"}</strong>
@@ -433,6 +449,7 @@ export default function PuzzlesPage() {
             <button
               key={mode.key}
               className={`puzzle-mode-option ${selected === mode.key ? "selected" : ""}`}
+              aria-pressed={selected === mode.key}
               onClick={() => setParams({ mode: mode.key })}
             >
               <span className="mode-icon" style={{ background: mode.color }}>
@@ -508,10 +525,11 @@ export default function PuzzlesPage() {
       </div>
       <div className="info-callout">
         <Icon name="Lightbulb" />
-        <p>
-          Tezlik — alohida mashq. Yangi mavzuni o‘rganayotganda avval vaqt
-          cheklanmagan rejimda g‘oyani tushunib oling.
-        </p>
+        <p>Qisqa va izchil mashq uchun 20 daqiqalik reja.</p>
+        <Link to="/guides/20-daqiqalik-mashgulot">
+          Rejani ochish
+          <Icon name="ArrowUpRight" size={15} />
+        </Link>
       </div>
     </>
   );

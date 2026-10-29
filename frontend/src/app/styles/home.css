@@ -1,0 +1,956 @@
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 85px;
+  align-items: center;
+  min-height: 650px;
+  padding: 62px 48px 52px;
+  position: relative;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.hero-copy h1 {
+  font-size: clamp(49px, 4.7vw, 72px);
+  font-weight: 550;
+  line-height: 1.09;
+  letter-spacing: -0.065em;
+  margin: 25px 0 23px;
+  text-wrap: initial;
+}
+.hero-copy h1 > span {
+  color: var(--green);
+}
+.hero-copy > p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 390px;
+  color: var(--muted);
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 30px 0 22px;
+}
+.hero-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-quiet-link:hover {
+  color: var(--green);
+}
+.hero-art {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  justify-self: center;
+  padding: 0 0 15px;
+  isolation: isolate;
+}
+.hero-art-caption {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 17px;
+}
+.hero-board-shell {
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 18px 55px #1d3f2410;
+  position: relative;
+  z-index: 2;
+}
+.hero-board-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 12px;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-board-title > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.sample-success-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #85a454;
+}
+.hero-board-shell .chessboard {
+  border-radius: 7px;
+  overflow: hidden;
+}
+.hero-board-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 2px 0;
+}
+.hero-board-note > span {
+  font-size: 12px;
+  line-height: 1.55;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  color: var(--muted);
+}
+.hero-board-note > span > svg {
+  color: var(--green);
+}
+.hero-board-note > .MuiIconButton-root {
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.hero-art-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 15px 8px 0;
+}
+.hero-art-footer > a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.hero-line-art {
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+}
+.hero-line-art i {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--line);
+  border-radius: 30%;
+  transform: rotate(15deg);
+}
+.hero-line-art i:nth-child(2) {
+  inset: 25px;
+  transform: rotate(27deg);
+  opacity: 0.5;
+}
+.hero-line-art i:nth-child(3) {
+  inset: -5px;
+  transform: rotate(3deg);
+  opacity: 0.4;
+}
+.home-facts {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 20px;
+  padding: 24px 25px;
+  gap: 35px;
+  justify-content: space-between;
+}
+.home-facts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.home-facts strong {
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.home-facts > div > span {
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 68px;
+  color: var(--muted);
+}
+.home-facts > a {
+  max-width: 160px;
+  font-size: 12px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.6;
+}
+.home-main > .home-section {
+  padding: 0 28px;
+}
+.home-main > .home-section:first-of-type {
+  margin-top: 54px;
+}
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.journey-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 23px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.journey-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
+}
+.journey-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 31px;
+}
+.journey-number {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.journey-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #3a513b;
+}
+.journey-card h3 {
+  font-size: 21px;
+  line-height: 1.35;
+  max-width: 240px;
+}
+.journey-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.journey-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.journey-bottom > span > span {
+  padding: 0 7px;
+}
+.journey-bottom > svg {
+  color: var(--green);
+}
+.journey-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--subtle);
+}
+.journey-progress > span {
+  display: block;
+  height: 100%;
+  background: #a8c77d;
+}
+.home-next-lesson {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  margin-top: 14px;
+  background: var(--subtle);
+  border-radius: 12px;
+}
+.home-next-lesson > span {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-next-lesson strong {
+  font-size: 13px;
+  flex: 1;
+  font-weight: 550;
+}
+.home-next-lesson > span:last-child {
+  color: var(--green);
+}
+.home-training-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-training-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 23px;
+  position: relative;
+  min-height: 270px;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+  isolation: isolate;
+}
+.home-training-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+}
+.home-training-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+  z-index: 2;
+}
+.home-training-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--subtle);
+  color: var(--green);
+}
+.home-training-top > span:nth-child(2) {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+.home-training-top > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.home-training-card h3 {
+  font-size: 24px;
+  margin-top: 43px;
+  letter-spacing: -0.04em;
+  position: relative;
+}
+.home-training-card p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 240px;
+  margin-top: 9px;
+  position: relative;
+}
+.training-card-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  margin-top: 26px;
+}
+.training-card-number {
+  position: absolute;
+  font-size: 100px;
+  right: 5px;
+  top: 42px;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  font-weight: 500;
+  color: var(--line);
+  opacity: 0.35;
+  user-select: none;
+  z-index: -1;
+}
+.home-training-card.storm {
+  background: #294b36;
+  border-color: #294b36;
+  color: #eef3e5;
+}
+.home-training-card.storm .home-training-icon {
+  background: #c6dfa420;
+  color: #d4e8b0;
+}
+.home-training-card.storm h3,
+.home-training-card.storm .training-card-link {
+  color: #eaf2dd;
+}
+.home-training-card.storm p,
+.home-training-card.storm .home-training-top > span:nth-child(2),
+.home-training-card.storm .home-training-top > svg {
+  color: #bdceba;
+}
+.home-training-card.storm .training-card-number {
+  color: #d4e8b0;
+  opacity: 0.07;
+  font-size: 87px;
+  top: 61px;
+  right: 8px;
+}
+.home-training-card.streak {
+  background: var(--subtle);
+}
+.home-race-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 23px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  margin-top: 16px;
+  background: var(--surface);
+}
+.home-race-strip > span {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--subtle);
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+.home-race-strip > div {
+  flex: 1;
+}
+.home-race-strip strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+}
+.home-race-strip > div > span {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  margin-top: 3px;
+}
+.home-race-strip > svg {
+  color: var(--green);
+}
+.home-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-guide-grid .guide-card h3 {
+  font-size: 21px;
+}
+.home-guide-grid .guide-card-art {
+  height: 125px;
+}
+.home-uzbek-section {
+  margin: 60px 28px 0;
+  background: var(--hero);
+  padding: 40px;
+  border-radius: 21px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+.home-uzbek-copy .hero-kicker {
+  font-size: 12px;
+}
+.home-uzbek-copy h2 {
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+.home-uzbek-copy h2 > span {
+  color: var(--green);
+}
+.home-uzbek-copy p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 300px;
+  margin-bottom: 25px;
+}
+.home-players {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 4px 23px 0;
+  min-width: 0;
+}
+.home-players-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-players > a {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-player-avatar {
+  width: 41px;
+  height: 41px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #365039;
+}
+.home-players > a > div:nth-child(2) {
+  flex: 1;
+}
+.home-players > a strong {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+}
+.home-players > a span:not(.home-player-avatar) {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  margin-top: 3px;
+}
+.home-players > a > div:nth-child(3) {
+  text-align: right;
+}
+.home-players > a > div:nth-child(3) > strong {
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+.home-players > a > svg {
+  margin-left: 6px;
+  color: var(--muted);
+}
+.home-players-source {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 14px 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+@media (max-width: 1150px) {
+  .home-hero {
+    padding: 48px 20px;
+    gap: 55px;
+    min-height: 580px;
+  }
+  .hero-copy h1 {
+    font-size: 58px;
+  }
+  .hero-art {
+    max-width: 370px;
+  }
+  .home-facts {
+    gap: 25px;
+    padding: 23px 10px;
+    margin: 0;
+  }
+  .home-facts > a {
+    max-width: 140px;
+  }
+  .home-main > .home-section {
+    padding: 0;
+  }
+  .home-uzbek-section {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 30px;
+    gap: 30px;
+  }
+  .journey-card {
+    padding: 21px;
+  }
+  .journey-card h3 {
+    font-size: 20px;
+  }
+  .home-training-card {
+    padding: 21px;
+  }
+  .home-training-card h3 {
+    font-size: 22px;
+  }
+  .home-facts > div {
+    gap: 7px;
+  }
+  .home-facts strong {
+    font-size: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .home-hero {
+    gap: 30px;
+    padding: 43px 5px;
+    min-height: 520px;
+  }
+  .hero-copy h1 {
+    font-size: 48px;
+  }
+  .hero-copy > p {
+    font-size: 14px;
+  }
+  .hero-art {
+    max-width: 335px;
+  }
+  .hero-buttons {
+    gap: 9px;
+  }
+  .hero-buttons .MuiButton-root {
+    padding: 11px 15px;
+    font-size: 12px;
+  }
+  .home-facts {
+    gap: 20px;
+  }
+  .home-facts > a {
+    display: none;
+  }
+  .home-facts > div {
+    flex: 1;
+  }
+  .home-training-grid,
+  .journey-grid {
+    gap: 14px;
+  }
+  .journey-card {
+    padding: 20px 17px;
+  }
+  .journey-top {
+    margin-bottom: 24px;
+  }
+  .journey-card h3 {
+    font-size: 19px;
+  }
+  .journey-card p {
+    font-size: 12px;
+  }
+  .journey-bottom {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .home-training-card {
+    padding: 20px 17px;
+  }
+  .home-training-top > span:nth-child(2) {
+    font-size: 12px;
+  }
+  .home-training-icon {
+    width: 37px;
+    height: 37px;
+  }
+  .home-training-card h3 {
+    font-size: 22px;
+  }
+  .home-training-card p {
+    font-size: 12px;
+  }
+  .home-guide-grid {
+    gap: 14px;
+  }
+  .home-guide-grid .guide-card-copy {
+    padding: 13px 17px 7px;
+  }
+  .home-guide-grid .guide-card h3 {
+    font-size: 19px;
+  }
+  .home-guide-grid .guide-card p {
+    font-size: 12px;
+  }
+  .home-uzbek-section {
+    gap: 25px;
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  .home-uzbek-copy h2 {
+    font-size: 34px;
+  }
+  .home-players {
+    padding: 2px 17px 0;
+  }
+  .home-players > a {
+    gap: 8px;
+  }
+  .home-players > a > svg {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding: 36px 0 29px;
+    gap: 33px;
+    min-height: 0;
+  }
+  .hero-copy {
+    text-align: left;
+    padding: 0 2px;
+  }
+  .hero-kicker {
+    font-size: 12px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(42px, 10.3vw, 59px);
+    line-height: 1.08;
+    margin: 21px 0;
+  }
+  .hero-copy > p {
+    font-size: 15px;
+    max-width: 360px;
+  }
+  .hero-buttons {
+    margin: 25px 0 18px;
+  }
+  .hero-buttons .MuiButton-root {
+    font-size: 13px;
+    padding: 12px 18px;
+  }
+  .hero-quiet-link {
+    font-size: 12px;
+  }
+  .hero-art {
+    max-width: 380px;
+    width: 100%;
+    padding: 0 9px;
+  }
+  .hero-art-caption {
+    margin-bottom: 13px;
+    font-size: 12px;
+  }
+  .hero-line-art {
+    inset: -10px;
+    opacity: 0.6;
+  }
+  .hero-board-shell {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .hero-board-note > span {
+    font-size: 12px;
+  }
+  .hero-art-footer {
+    font-size: 12px;
+  }
+  .hero-art-footer > a {
+    font-size: 12px;
+  }
+  .home-facts {
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .home-facts > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .home-facts strong {
+    font-size: 24px;
+  }
+  .home-facts > div > span {
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 64px;
+  }
+  .home-main > .home-section:first-of-type {
+    margin-top: 36px;
+  }
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .journey-card {
+    padding: 19px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 15px;
+  }
+  .journey-top {
+    grid-column: 2;
+    grid-row: 1/4;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0;
+  }
+  .journey-number {
+    font-size: 12px;
+  }
+  .journey-icon {
+    width: 41px;
+    height: 41px;
+  }
+  .journey-card h3 {
+    font-size: 20px;
+    max-width: none;
+    grid-column: 1;
+  }
+  .journey-card p {
+    font-size: 12px;
+    margin-top: 7px;
+    grid-column: 1;
+  }
+  .journey-bottom {
+    margin-top: 18px;
+    font-size: 12px;
+    grid-column: 1;
+    justify-content: flex-start;
+    gap: 15px;
+  }
+  .home-next-lesson {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 16px;
+  }
+  .home-next-lesson > span:first-child {
+    grid-column: 1/-1;
+    font-size: 12px;
+  }
+  .home-next-lesson strong {
+    font-size: 12px;
+  }
+  .home-next-lesson > span:last-child {
+    font-size: 12px;
+  }
+  .home-training-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .home-training-card {
+    min-height: 0;
+    padding: 20px 23px;
+  }
+  .home-training-top {
+    gap: 12px;
+  }
+  .home-training-top > span:nth-child(2) {
+    font-size: 12px;
+  }
+  .home-training-card h3 {
+    font-size: 24px;
+    margin-top: 26px;
+  }
+  .home-training-card p {
+    font-size: 13px;
+    max-width: 245px;
+  }
+  .training-card-number {
+    right: 15px;
+    top: 65px;
+    font-size: 90px;
+  }
+  .home-training-card.storm .training-card-number {
+    font-size: 90px;
+    right: 14px;
+    top: 65px;
+  }
+  .training-card-link {
+    font-size: 12px;
+    margin-top: 20px;
+  }
+  .home-race-strip {
+    padding: 17px;
+    gap: 13px;
+  }
+  .home-race-strip strong {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .home-race-strip > span {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+  }
+  .home-race-strip > div > span {
+    font-size: 12px;
+  }
+  .home-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .home-guide-grid .guide-card-art {
+    height: 125px;
+  }
+  .home-guide-grid .guide-card-copy {
+    padding: 13px 22px 5px;
+  }
+  .home-guide-grid .guide-card h3 {
+    font-size: 22px;
+  }
+  .home-guide-grid .guide-card p {
+    font-size: 14px;
+  }
+  .home-uzbek-section {
+    margin-top: 39px;
+    padding: 25px 20px;
+    grid-template-columns: 1fr;
+    gap: 27px;
+    border-radius: 17px;
+  }
+  .home-uzbek-copy h2 {
+    font-size: 36px;
+    margin: 17px 0;
+  }
+  .home-uzbek-copy p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .home-players {
+    padding: 2px 15px 0;
+  }
+  .home-players > a > div:nth-child(2) > strong {
+    font-size: 12px;
+  }
+  .home-players > a > div:nth-child(3) > strong {
+    font-size: 17px;
+  }
+  .home-players-source {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .home-players-heading {
+    font-size: 12px;
+  }
+  .home-player-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+}

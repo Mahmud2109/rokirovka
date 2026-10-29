@@ -1,0 +1,53 @@
+export const primaryNavigation = [
+  {
+    to: "/learn",
+    label: "O‘rganish",
+    icon: "GraduationCap",
+    description: "Darslar va yo‘l xaritasi",
+  },
+  {
+    to: "/puzzles",
+    label: "Mashqlar",
+    icon: "Target",
+    description: "Puzzle, Storm va poyga",
+  },
+  {
+    to: "/play",
+    label: "O‘ynash",
+    icon: "Swords",
+    description: "Kompyuter yoki do‘st bilan",
+  },
+  {
+    to: "/library",
+    label: "Kutubxona",
+    icon: "BookOpen",
+    description: "Kitoblar va qo‘llanmalar",
+  },
+  {
+    to: "/uzbekistan",
+    label: "O‘zbekiston",
+    icon: "Flag",
+    description: "Shaxmatchilar va mavsumlar",
+  },
+];
+export const exploreNavigation = [
+  { to: "/guides", label: "Qo‘llanmalar", icon: "Compass" },
+  { to: "/games", label: "O‘quv o‘yinlari", icon: "Grid2X2" },
+  { to: "/analysis", label: "Tahlil doskasi", icon: "Focus" },
+  { to: "/tournaments", label: "Turnirlar", icon: "Trophy" },
+  { to: "/glossary", label: "Atamalar", icon: "BookOpen" },
+];
+export const pageTitles: Record<string, string> = {
+  "/": "Har yurishda o‘sish",
+  "/learn": "O‘rganish",
+  "/puzzles": "Mashqlar",
+  "/play": "O‘ynash",
+  "/library": "Kutubxona",
+  "/uzbekistan": "O‘zbekiston shaxmati",
+  "/games": "O‘quv o‘yinlari",
+  "/dashboard": "Mening mashg‘ulotim",
+  "/analysis": "Tahlil doskasi",
+  "/tournaments": "Turnirlar",
+  "/glossary": "Atamalar",
+  "/guides": "Qo‘llanmalar",
+};

@@ -39,6 +39,8 @@ export interface Exercise {
   rule: string;
 }
 export interface Lesson extends LessonSummary {
+  next_lesson: LessonSummary | null;
+  previous_lesson: LessonSummary | null;
   stage_title: string;
   sections: { title: string; text: string }[];
   exercises: Exercise[];

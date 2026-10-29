@@ -26,6 +26,8 @@ urlpatterns = [
     path("api/resources/", academy.resources),
     path("api/bookmarks/", academy.bookmarks),
     path("api/glossary/", academy.glossary),
+    path("api/guides/", academy.guides),
+    path("api/guides/<slug:slug>/", academy.guide_detail),
     path("api/dashboard/", academy.dashboard),
     path("api/search/", academy.search),
     path("api/training/", training.catalog),

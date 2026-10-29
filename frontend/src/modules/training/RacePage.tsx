@@ -66,11 +66,21 @@ export default function RacePage() {
   };
   return (
     <>
-      <PageIntro
-        eyebrow="BIR XONA. BIR XIL VAZIYATLAR."
-        title="Do‘stona puzzle poygasi."
-        description="Do‘stlaringizni taklif qiling. Uch daqiqa davomida bir xil vaziyatlarni yeching va natijalarni jonli kuzating."
-      />
+      {room?.starts_at ? (
+        <div className="race-active-heading">
+          <h1>Puzzle poygasi.</h1>
+          <Pill>
+            <Icon name="Users" size={15} />
+            {room.players.length} ishtirokchi
+          </Pill>
+        </div>
+      ) : (
+        <PageIntro
+          eyebrow="BIR XONA. BIR XIL VAZIYATLAR."
+          title="Puzzle poygasi."
+          description="2–8 kishi, bir xil vaziyatlar, uch daqiqa. Do‘stlaringiz bilan birga boshlang."
+        />
+      )}
       <ErrorMessage message={error} />
       {!id ? (
         <div className="race-create panel">

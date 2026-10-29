@@ -122,8 +122,8 @@ export default function AnalysisPage() {
     <>
       <PageIntro
         eyebrow="G‘OYANI TEKSHIRING"
-        title="Doskaga yana bir qarang."
-        description="Partiyani qayta ko‘ring, o‘z variantingizni sinang va Stockfish bilan muhim vaziyatlarni tekshiring."
+        title="Tahlil doskasi."
+        description="Partiyangizni oching, variantlar sinang va Stockfish bilan tekshiring."
       />
       <ErrorMessage message={error} />
       <div className="training-layout">
@@ -178,7 +178,7 @@ export default function AnalysisPage() {
             <div className="engine-heading">
               <Icon name="Sparkles" />
               <strong>Stockfish</strong>
-              <Pill>Mahalliy engine</Pill>
+              <Pill>Pozitsiya tahlili</Pill>
             </div>
             <Button
               variant="contained"

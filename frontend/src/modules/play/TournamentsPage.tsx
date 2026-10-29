@@ -134,11 +134,11 @@ export default function TournamentsPage() {
     <>
       <PageIntro
         eyebrow="BIRGA KUCHAYING"
-        title={tournament?.title || "Har turda yangi tajriba."}
+        title={tournament?.title || "Do‘stona turnirlar."}
         description={
           tournament
             ? `${tournament.rounds} tur · ${tournament.minutes} + ${tournament.increment} · Do‘stona turnir. Ochko, Buchholz va g‘alabalar bo‘yicha tartiblanadi.`
-            : "O‘z turniringizni tashkil qiling yoki boshqalarga qo‘shiling. Juftlash, soatlar va natijalar bir joyda boshqariladi."
+            : "Turnir yarating, do‘stlaringizni taklif qiling, natijalarni kuzating."
         }
         action={
           !id ? (

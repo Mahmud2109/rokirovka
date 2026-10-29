@@ -2,6 +2,8 @@
 
 Completed locally on 2026-10-29. Scope: Uzbek beginner learning, literature, puzzle training/races, human and computer chess, educational games, personal progress, analysis and a sourced Uzbekistan seasons/results archive.
 
+This is the initial delivery record. The subsequent typography, navigation, authentication, content and page redesign is recorded in [design-refresh.md](design-refresh.md), including the updated content and test counts.
+
 ## Delivery gates
 
 | Area | Implemented and verified |

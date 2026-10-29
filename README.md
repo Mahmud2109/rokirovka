@@ -34,15 +34,16 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 
 ## Imkoniyatlar
 
-- 6 bosqichli yo‘l xaritasi; 30 original o‘zbekcha dars va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va atamalar lug‘ati.
+- 6 bosqichli yo‘l xaritasi; 30 original o‘zbekcha dars va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 40 ta atama.
 - Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
 - Stockfish bilan 6 darajada o‘yin, bitta qurilmada o‘yin, do‘stga taklif, reytingli matchmaking; server soatlari, rokirovka, en passant, aylanish, mot va durang.
 - PGN import/eksport, yurishlarni qayta ko‘rish, FEN doskasi va uch variantli engine tahlili.
 - 1–5 turli turnirlar, juftlash, bye, natijalar, Buchholz va g‘alaba bo‘yicha saralash. Turlarni tashkilotchi boshqaradi.
 - Koordinatalar, ot safari, doska xotirasi, himoyasiz dona, haqiqiy grossmeyster yurishi va endshpil missiyasi.
-- 7 kitob va 2 video manbasi, shaxsiy bookmarklar; dars/puzzle statistikasi va kundalik maqsad.
+- 8 original o‘zbekcha qo‘llanma: birinchi hafta, mashg‘ulot rejasi, yurishni tanlash, debyut, tahlil, endshpil, vaqt va turnirga tayyorgarlik. Mundarija, o‘qish jarayoni va shaxsiy saqlash.
+- 7 kitob, 2 video va 3 bepul interaktiv manba; qidiriladigan shaxsiy javon, dars/puzzle statistikasi va kundalik maqsad.
 - O‘zbek shaxmatchilari, davri ko‘rsatilgan rasmiy FIDE reytinglari, mavsumlar, manbali natijalar va partiyalar.
-- Mobil/desktop, yorug‘/qorong‘i ko‘rinish, doskani klaviatura bilan boshqarish va qidiruv.
+- Alohida `/login` va `/register`, mehmon progressini akkauntga ko‘chirish, xavfsiz qaytish manzili; mobil/desktop, yorug‘/qorong‘i ko‘rinish, klaviatura boshqaruvi va Ctrl K qidiruvi.
 
 ## Kontentni yangilash
 
@@ -75,7 +76,7 @@ npm test
 npm run build
 ```
 
-Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Brauzer tekshiruvlari va bosqichlar dalillari [implementation log](docs/implementation.md) da qayd etiladi.
+Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn va uning tekshiruvlari [design refresh](docs/design-refresh.md) da qayd etilgan.
 
 ## Docker va server
 
@@ -95,4 +96,4 @@ Bu repo hozircha hech qanday production domeniga chiqarilmagan. Ushbu kompyuterd
 
 ## Tuzilma
 
-`frontend/src/app` — router/theme/layout/session; `modules` — ta’lim, training, o‘yin, arxiv va dashboard; `shared` — typed API va UI. `backend/apps` — accounts, academy, training, play, archive. `content` — manba manifestlari va canonical ma’lumot. `deploy` — hosting konfiguratsiyasi. Runtime bazalar, tokenlar, engine binary va brauzer artefaktlari Git’ga kiritilmaydi.
+`frontend/src/app` ichida router/session, `layouts` (header va qidiruv), `providers`, `theme` va modullarga ajratilgan `styles` bor. `modules` — auth, ta’lim, qo‘llanmalar, training, o‘yin, arxiv va dashboard; `shared` — typed API, UI va qayta ishlatiladigan doska. `backend/apps` — accounts, academy, training, play, archive. `content` — manba manifestlari va canonical ma’lumot. `deploy` — hosting konfiguratsiyasi. Runtime bazalar, tokenlar, engine binary va brauzer artefaktlari Git’ga kiritilmaydi.

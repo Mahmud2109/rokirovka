@@ -115,11 +115,18 @@ export function Pill({
     </span>
   );
 }
-export function ProgressBar({ value }: { value: number }) {
+export function ProgressBar({
+  value,
+  label = "Bajarilish",
+}: {
+  value: number;
+  label?: string;
+}) {
   return (
     <div
       className="progress-track"
       role="progressbar"
+      aria-label={label}
       aria-valuenow={Math.round(value)}
       aria-valuemin={0}
       aria-valuemax={100}

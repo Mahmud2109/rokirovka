@@ -172,6 +172,9 @@ export default function GamePage() {
   );
   return (
     <>
+      <h1 className="sr-only">
+        {game.white.name} — {game.black.name}: shaxmat partiyasi
+      </h1>
       <div className="training-top">
         <Link
           to={game.tournament ? `/tournaments/${game.tournament}` : "/play"}
@@ -214,7 +217,7 @@ export default function GamePage() {
           <div className="board-foot">
             <span>
               <Icon name="Shield" size={14} />
-              Vaqt va yurishlar serverda tekshiriladi
+              Donani suring yoki ikki katakni bosing
             </span>
             <a href={`/api/games/${id}/pgn/`} download>
               <Icon name="Download" size={13} />
