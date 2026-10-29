@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Button, MenuItem, Select } from "@mui/material";
+import { Button, MenuItem, Select, Paper, ButtonBase } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import {
   Empty,
@@ -83,7 +83,7 @@ export default function LearnPage() {
       ) : error ? null : (
         <div className="curriculum-layout">
           <aside className="curriculum-sidebar">
-            <div className="course-progress">
+            <Paper component="div" className="course-progress">
               <span>
                 <Icon name="GraduationCap" size={18} />
                 Sizning yo‘lingiz
@@ -99,12 +99,12 @@ export default function LearnPage() {
                 value={total ? (completed / total) * 100 : 0}
                 label="Yo‘l xaritasi progressi"
               />
-            </div>
+            </Paper>
             <nav
               className="course-stage-nav"
               aria-label="O‘rganish bosqichlari"
             >
-              <button
+              <ButtonBase
                 className={active === "all" ? "active" : ""}
                 aria-pressed={active === "all"}
                 onClick={() => select("all")}
@@ -112,9 +112,9 @@ export default function LearnPage() {
                 <Icon name="Layers" size={18} />
                 <span>Barcha bosqichlar</span>
                 <small>{data?.length}</small>
-              </button>
+              </ButtonBase>
               {data?.map((stage) => (
-                <button
+                <ButtonBase
                   key={stage.slug}
                   className={active === stage.slug ? "active" : ""}
                   aria-pressed={active === stage.slug}
@@ -126,7 +126,7 @@ export default function LearnPage() {
                     {stage.lessons.filter((lesson) => lesson.completed).length}/
                     {stage.lessons.length}
                   </small>
-                </button>
+                </ButtonBase>
               ))}
             </nav>
             <div className="course-mobile-select">
@@ -173,7 +173,7 @@ export default function LearnPage() {
               </span>
             </div>
             {matchingLessons.length > 0 && (
-              <div className="course-continue">
+              <Paper component="div" className="course-continue">
                 <span className="course-continue-icon">
                   <Icon name={next ? "Play" : "Crown"} size={25} />
                 </span>
@@ -211,7 +211,7 @@ export default function LearnPage() {
                     : "Puzzlelarni ochish"}
                   <Icon name="ArrowRight" size={16} />
                 </Button>
-              </div>
+              </Paper>
             )}
             {matchingLessons.length === 0 && (
               <Empty
@@ -237,12 +237,13 @@ export default function LearnPage() {
                   (lesson) => lesson.completed,
                 ).length;
                 return (
-                  <section
+                  <Paper
+                    component="section"
                     className={"course-section" + (open ? " is-open" : "")}
                     key={stage.slug}
                   >
                     <h2>
-                      <button
+                      <ButtonBase
                         className="course-section-toggle"
                         onClick={() => {
                           setExpanded((value) => ({
@@ -269,7 +270,7 @@ export default function LearnPage() {
                           {done}/{stage.lessons.length}
                         </span>
                         <Icon name="ChevronDown" size={18} />
-                      </button>
+                      </ButtonBase>
                     </h2>
                     <div id={"stage-" + stage.slug} hidden={!open}>
                       <p className="course-section-description">
@@ -336,7 +337,7 @@ export default function LearnPage() {
                         </div>
                       )}
                     </div>
-                  </section>
+                  </Paper>
                 );
               })}
             </div>

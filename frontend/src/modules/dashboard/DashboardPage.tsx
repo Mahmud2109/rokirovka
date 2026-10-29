@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Button, Alert, TextField } from "@mui/material";
+import { Button, Alert, TextField, Paper, MenuItem } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import {
@@ -164,18 +164,18 @@ export default function DashboardPage() {
         <>
           <div className="stats-grid">
             {stats.map(([icon, title, value, note]) => (
-              <div className="stat-card" key={String(title)}>
+              <Paper component="div" className="stat-card" key={String(title)}>
                 <span>
                   <Icon name={String(icon)} />
                   {title}
                 </span>
                 <strong>{value}</strong>
                 <small>{note}</small>
-              </div>
+              </Paper>
             ))}
           </div>
           {data?.continue_training && (
-            <section className="resume-training panel">
+            <Paper component="section" className="resume-training panel">
               <span className="resume-training-icon">
                 <Icon name="Play" size={23} />
               </span>
@@ -197,10 +197,10 @@ export default function DashboardPage() {
                 Mashqni davom ettirish
                 <Icon name="ArrowRight" size={17} />
               </Button>
-            </section>
+            </Paper>
           )}
           <div className="dashboard-grid">
-            <section className="continue-card">
+            <Paper component="section" className="continue-card">
               <div className="eyebrow">
                 <span />
                 NAVBATDAGI QADAM
@@ -244,8 +244,8 @@ export default function DashboardPage() {
                   }
                 />
               </div>
-            </section>
-            <section className="daily-goal-card">
+            </Paper>
+            <Paper component="section" className="daily-goal-card">
               <div
                 className="goal-ring"
                 style={
@@ -269,10 +269,10 @@ export default function DashboardPage() {
                 Mashq qilish
                 <Icon name="ArrowRight" size={16} />
               </Button>
-            </section>
+            </Paper>
           </div>
           {weakTopics.length > 0 && (
-            <section className="panel weak-topics">
+            <Paper component="section" className="panel weak-topics">
               <SectionTitle
                 eyebrow="SO‘NGGI XATOLARINGIZDAN"
                 title="Qayta mashq qilish"
@@ -291,9 +291,9 @@ export default function DashboardPage() {
                   <Icon name="ArrowUpRight" size={16} />
                 </Link>
               ))}
-            </section>
+            </Paper>
           )}
-          <section className="panel activity-panel">
+          <Paper component="section" className="panel activity-panel">
             <SectionTitle
               eyebrow="SO‘NGGI 28 KUN"
               title="Mashg‘ulot kunlaringiz"
@@ -322,9 +322,9 @@ export default function DashboardPage() {
                 <i /> Ko‘proq
               </span>
             </div>
-          </section>
+          </Paper>
           <div className="dashboard-grid">
-            <section className="panel">
+            <Paper component="section" className="panel">
               <SectionTitle title="Takrorlash vaqti keldi" />
               {data?.review_lessons.length ? (
                 data.review_lessons.map((l) => (
@@ -344,8 +344,8 @@ export default function DashboardPage() {
                   ko‘rinadi.
                 </p>
               )}
-            </section>
-            <section className="panel">
+            </Paper>
+            <Paper component="section" className="panel">
               <SectionTitle title="So‘nggi mashqlar" />
               {data?.history.length ? (
                 data.history.slice(0, 5).map((r) => (
@@ -367,7 +367,7 @@ export default function DashboardPage() {
                   Birinchi mashqdan keyin natijalaringiz shu yerda ko‘rinadi.
                 </p>
               )}
-            </section>
+            </Paper>
           </div>
           <section className="profile-settings">
             <SectionTitle title="Profil sozlamalari" />
@@ -404,32 +404,33 @@ export default function DashboardPage() {
                   Saqlash
                 </Button>
               </form>
-              <label htmlFor="daily-goal">
-                Kunlik puzzle maqsadi
-                <select
-                  id="daily-goal"
-                  value={user.daily_goal}
-                  onChange={async (e) => {
-                    try {
-                      await api("/preferences/", {
-                        method: "PATCH",
-                        body: JSON.stringify({
-                          daily_goal: Number(e.target.value),
-                        }),
-                      });
-                      await refresh();
-                    } catch (err) {
-                      setMessage((err as Error).message);
-                    }
-                  }}
-                >
-                  {[5, 10, 20, 30].map((n) => (
-                    <option key={n} value={n}>
-                      {n} ta puzzle
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <TextField
+                select
+                id="daily-goal"
+                label="Kunlik puzzle maqsadi"
+                size="small"
+                fullWidth
+                value={user.daily_goal}
+                onChange={async (e) => {
+                  try {
+                    await api("/preferences/", {
+                      method: "PATCH",
+                      body: JSON.stringify({
+                        daily_goal: Number(e.target.value),
+                      }),
+                    });
+                    await refresh();
+                  } catch (err) {
+                    setMessage((err as Error).message);
+                  }
+                }}
+              >
+                {[5, 10, 20, 30].map((n) => (
+                  <MenuItem key={n} value={n}>
+                    {n} ta puzzle
+                  </MenuItem>
+                ))}
+              </TextField>
               <Button
                 color="inherit"
                 onClick={async () => {

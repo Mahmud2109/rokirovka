@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Alert, Button } from "@mui/material";
+import { Alert, Button, Paper } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
@@ -221,7 +221,11 @@ export default function GamesPage() {
       ) : !challenge ? (
         <div className="educational-games">
           {games.map((game) => (
-            <article className="educational-game" key={game.key}>
+            <Paper
+              component="article"
+              className="educational-game"
+              key={game.key}
+            >
               <div
                 className="educational-art"
                 style={{ "--card-accent": game.color } as React.CSSProperties}
@@ -261,7 +265,7 @@ export default function GamesPage() {
                   <Icon name="ArrowUpRight" size={17} />
                 </Button>
               </div>
-            </article>
+            </Paper>
           ))}
         </div>
       ) : (
@@ -293,7 +297,7 @@ export default function GamesPage() {
               />
             )}
           </div>
-          <aside className="panel drill-panel">
+          <Paper component="aside" className="panel drill-panel">
             <Pill>{current?.tag}</Pill>
             <div className="training-stat-main">
               <span>{challenge.kind === "knight" ? "YURISHLAR" : "OCHKO"}</span>
@@ -380,7 +384,7 @@ export default function GamesPage() {
                 )}
               </>
             )}
-          </aside>
+          </Paper>
         </div>
       )}
     </>

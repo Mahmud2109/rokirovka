@@ -16,8 +16,7 @@
 }
 .season-year > strong {
   font:
-    650 35px/1.2 "Manrope Variable",
-    sans-serif;
+    650 35px/1.2 var(--font-ui);
   letter-spacing: -2px;
 }
 .season-year > span {

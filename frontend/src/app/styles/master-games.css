@@ -137,8 +137,7 @@
 }
 .master-card-year {
   font:
-    600 25px/1 "Manrope Variable",
-    sans-serif;
+    600 25px/1 var(--font-ui);
   letter-spacing: -0.04em;
   color: var(--muted);
 }

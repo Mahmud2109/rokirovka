@@ -19,24 +19,27 @@ export function createAppTheme(dark: boolean) {
       fontFamily: typography.body,
       h1: {
         fontFamily: typography.display,
-        fontWeight: 650,
-        letterSpacing: "-.045em",
-        lineHeight: 1.12,
+        fontSize: "clamp(32px, 3.7vw, 48px)",
+        fontWeight: 500,
+        letterSpacing: "-.035em",
+        lineHeight: 1.16,
       },
       h2: {
         fontFamily: typography.display,
-        fontWeight: 650,
-        letterSpacing: "-.035em",
+        fontSize: "clamp(27px, 2.6vw, 34px)",
+        fontWeight: 500,
+        letterSpacing: "-.025em",
         lineHeight: 1.25,
       },
       h3: {
-        fontFamily: typography.display,
-        fontWeight: 650,
-        letterSpacing: "-.025em",
-        lineHeight: 1.35,
+        fontFamily: typography.body,
+        fontWeight: 600,
+        letterSpacing: "-.02em",
+        lineHeight: 1.4,
       },
-      body1: { fontSize: 15, lineHeight: 1.7 },
-      body2: { fontSize: 14, lineHeight: 1.6 },
+      body1: { fontSize: 16, lineHeight: 1.75 },
+      body2: { fontSize: 14, lineHeight: 1.7 },
+      caption: { fontSize: 12, lineHeight: 1.6 },
       button: {
         fontSize: 14,
         fontWeight: 600,
@@ -54,6 +57,9 @@ export function createAppTheme(dark: boolean) {
               Object.entries(p).map(([key, value]) => ["--" + key, value]),
             ),
             "--shadow": "var(--shadow-panel)",
+            "--font-body": typography.body,
+            "--font-ui": typography.body,
+            "--font-display": typography.display,
           },
         },
       },
@@ -128,7 +134,46 @@ export function createAppTheme(dark: boolean) {
         },
       },
       MuiInputLabel: { styleOverrides: { root: { fontSize: 14 } } },
-      MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
+      MuiPaper: {
+        defaultProps: { elevation: 0 },
+        styleOverrides: { root: { backgroundImage: "none" } },
+      },
+      MuiChip: {
+        defaultProps: { size: "small" },
+        styleOverrides: {
+          root: {
+            borderRadius: 6,
+            backgroundColor: p.subtle,
+            color: p.muted,
+            fontSize: 12,
+            fontWeight: 500,
+            height: 26,
+          },
+          label: { paddingInline: 9 },
+        },
+      },
+      MuiLinearProgress: {
+        styleOverrides: {
+          root: { height: 5, borderRadius: 5, backgroundColor: p.line },
+          bar: { borderRadius: 5, backgroundColor: p.green },
+        },
+      },
+      MuiTableCell: {
+        styleOverrides: {
+          root: {
+            padding: "12px 16px",
+            fontSize: 14,
+            lineHeight: 1.6,
+            borderBottomColor: p.line,
+          },
+          head: {
+            fontSize: 12,
+            fontWeight: 600,
+            color: p.muted,
+            backgroundColor: p.subtle,
+          },
+        },
+      },
       MuiDialog: {
         styleOverrides: {
           paper: {
@@ -141,9 +186,9 @@ export function createAppTheme(dark: boolean) {
       MuiDialogTitle: {
         styleOverrides: {
           root: {
-            fontFamily: typography.display,
+            fontFamily: typography.body,
             fontSize: 21,
-            fontWeight: 650,
+            fontWeight: 600,
             padding: "24px 24px 16px",
           },
         },

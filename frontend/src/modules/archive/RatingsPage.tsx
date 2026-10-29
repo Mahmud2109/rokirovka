@@ -1,6 +1,19 @@
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Alert, Button, MenuItem, TextField, Pagination } from "@mui/material";
+import {
+  Alert,
+  Button,
+  MenuItem,
+  TextField,
+  Pagination,
+  Paper,
+  ButtonBase,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+} from "@mui/material";
 import { PageIntro, ErrorMessage, Loading, Empty } from "../../shared/ui";
 import { SearchField } from "../../shared/SearchField";
 import { DataTable } from "../../shared/DataTable";
@@ -94,35 +107,35 @@ export default function RatingsPage() {
           </Button>
         </span>
       </div>
-      <section className="world-rating-panel">
+      <Paper component="section" className="world-rating-panel">
         <div className="ratings-controls">
           <div className="segmented-control" aria-label="Reyting yo‘nalishi">
             {disciplines.map((d) => (
-              <button
+              <ButtonBase
                 key={d.key}
                 type="button"
                 aria-pressed={discipline === d.key}
                 onClick={() => update("discipline", d.key)}
               >
                 {d.title}
-              </button>
+              </ButtonBase>
             ))}
           </div>
           <div className="segmented-control" aria-label="Ro‘yxat toifasi">
-            <button
+            <ButtonBase
               type="button"
               aria-pressed={category === "open"}
               onClick={() => update("category", "open")}
             >
               Ochiq
-            </button>
-            <button
+            </ButtonBase>
+            <ButtonBase
               type="button"
               aria-pressed={category === "women"}
               onClick={() => update("category", "women")}
             >
               Ayollar
-            </button>
+            </ButtonBase>
           </div>
         </div>
         <div className="ratings-toolbar">
@@ -155,20 +168,20 @@ export default function RatingsPage() {
             className="segmented-control rating-view"
             aria-label="Reyting ko‘rinishi"
           >
-            <button
+            <ButtonBase
               type="button"
               aria-pressed={expected}
               onClick={() => update("view", "expected")}
             >
               Kutilayotgan
-            </button>
-            <button
+            </ButtonBase>
+            <ButtonBase
               type="button"
               aria-pressed={!expected}
               onClick={() => update("view", "official")}
             >
               Rasmiy oylik
-            </button>
+            </ButtonBase>
           </div>
         </div>
         <ErrorMessage message={error} onRetry={reload} />
@@ -198,24 +211,24 @@ export default function RatingsPage() {
               {rows.length ? (
                 <>
                   <DataTable panel={false} label="Jahon shaxmat reytingi">
-                    <table className="world-ratings-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">O‘rin</th>
-                          <th scope="col">Shaxmatchi</th>
-                          <th scope="col">Davlat</th>
-                          <th scope="col">
+                    <Table className="world-ratings-table">
+                      <TableHead>
+                        <TableRow>
+                          <TableCell scope="col">O‘rin</TableCell>
+                          <TableCell scope="col">Shaxmatchi</TableCell>
+                          <TableCell scope="col">Davlat</TableCell>
+                          <TableCell scope="col">
                             {expected ? "Kutilayotgan" : "FIDE"}
-                          </th>
+                          </TableCell>
                           {expected && (
                             <>
-                              <th scope="col">O‘zgarish</th>
-                              <th scope="col">Oylik</th>
+                              <TableCell scope="col">O‘zgarish</TableCell>
+                              <TableCell scope="col">Oylik</TableCell>
                             </>
                           )}
-                        </tr>
-                      </thead>
-                      <tbody>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
                         {visibleRows.map((row) => {
                           const profile = data.profiles[row.fide_id];
                           const difference =
@@ -225,7 +238,7 @@ export default function RatingsPage() {
                                   (row.expected_rating - row.rating) * 100,
                                 ) / 100;
                           return (
-                            <tr
+                            <TableRow
                               key={row.fide_id}
                               className={
                                 row.federation === "UZB"
@@ -233,12 +246,12 @@ export default function RatingsPage() {
                                   : ""
                               }
                             >
-                              <td className="rating-rank">
+                              <TableCell className="rating-rank">
                                 {expected
                                   ? (row.expected_rank ?? "—")
                                   : row.rank}
-                              </td>
-                              <td>
+                              </TableCell>
+                              <TableCell>
                                 <div className="rating-player-name">
                                   {profile?.photo && (
                                     <PlayerPhoto
@@ -274,13 +287,13 @@ export default function RatingsPage() {
                                     </small>
                                   </div>
                                 </div>
-                              </td>
-                              <td>
+                              </TableCell>
+                              <TableCell>
                                 <span className="federation-code">
                                   {row.federation}
                                 </span>
-                              </td>
-                              <td className="rating-value">
+                              </TableCell>
+                              <TableCell className="rating-value">
                                 {ratingNumber(
                                   expected ? row.expected_rating : row.rating,
                                 )}
@@ -300,10 +313,10 @@ export default function RatingsPage() {
                                     {ratingNumber(difference)}
                                   </small>
                                 )}
-                              </td>
+                              </TableCell>
                               {expected && (
                                 <>
-                                  <td
+                                  <TableCell
                                     className={
                                       difference == null || difference === 0
                                         ? "rating-change"
@@ -316,17 +329,17 @@ export default function RatingsPage() {
                                       ? "—"
                                       : (difference > 0 ? "+" : "") +
                                         ratingNumber(difference)}
-                                  </td>
-                                  <td className="rating-baseline">
+                                  </TableCell>
+                                  <TableCell className="rating-baseline">
                                     {row.rating}
-                                  </td>
+                                  </TableCell>
                                 </>
                               )}
-                            </tr>
+                            </TableRow>
                           );
                         })}
-                      </tbody>
-                    </table>
+                      </TableBody>
+                    </Table>
                   </DataTable>
                   {pageCount > 1 && (
                     <div className="rating-pagination">
@@ -369,7 +382,7 @@ export default function RatingsPage() {
             </>
           )
         )}
-      </section>
+      </Paper>
       <div className="rating-method-note">
         <Icon name="CircleHelp" size={18} />
         <div>

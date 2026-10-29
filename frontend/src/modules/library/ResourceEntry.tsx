@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { IconButton, Tooltip } from "@mui/material";
+import { IconButton, Tooltip, Paper } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import type { Resource } from "../../shared/types";
 import { bookReading } from "../../shared/study";
@@ -17,7 +17,11 @@ export function ResourceEntry({
 }) {
   const book = resource.kind === "book";
   return (
-    <article className="resource-entry" id={"resource-" + resource.slug}>
+    <Paper
+      component="article"
+      className="resource-entry"
+      id={"resource-" + resource.slug}
+    >
       <span className="resource-entry-number" aria-hidden="true">
         {book ? (
           String(index + 1).padStart(2, "0")
@@ -83,6 +87,6 @@ export function ResourceEntry({
           </a>
         </div>
       </aside>
-    </article>
+    </Paper>
   );
 }

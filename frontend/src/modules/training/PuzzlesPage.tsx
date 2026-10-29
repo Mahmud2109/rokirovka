@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Alert, Button, MenuItem, Select } from "@mui/material";
+import {
+  Alert,
+  Button,
+  MenuItem,
+  Select,
+  Paper,
+  ButtonBase,
+} from "@mui/material";
 import { Chess } from "chess.js";
 import { PageIntro, ErrorMessage, Loading, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -252,7 +259,7 @@ export function TrainingSession({
             </span>
           </div>
         </div>
-        <aside className="training-panel">
+        <Paper component="aside" className="training-panel">
           <div className="training-panel-heading">
             <span className="overline">{modeName(run.mode)}</span>
             <Icon
@@ -299,21 +306,21 @@ export function TrainingSession({
               <span className="overline">YECHIMNI TUSHUNING</span>
               <p>{run.solution.explanation}</p>
               <div className="solution-moves">
-                <button
+                <ButtonBase
                   className={step === 0 ? "active" : ""}
                   onClick={() => setStep(0)}
                   aria-label="Boshlang‘ich vaziyat"
                 >
                   <Icon name="RotateCcw" size={14} />
-                </button>
+                </ButtonBase>
                 {run.solution.san.map((m, i) => (
-                  <button
+                  <ButtonBase
                     className={step === i + 1 ? "active" : ""}
                     onClick={() => setStep(i + 1)}
                     key={i}
                   >
                     {m}
-                  </button>
+                  </ButtonBase>
                 ))}
               </div>
               <small className="muted">
@@ -342,8 +349,9 @@ export function TrainingSession({
               )}
             </div>
           )}
-        </aside>
-        <section
+        </Paper>
+        <Paper
+          component="section"
           className="puzzle-flow panel"
           aria-label="Mashq amallari"
           aria-busy={busy}
@@ -406,7 +414,7 @@ export function TrainingSession({
               )}
             </div>
           )}
-        </section>
+        </Paper>
       </div>
     </>
   );
@@ -491,7 +499,7 @@ export default function PuzzlesPage() {
       <div className="puzzles-layout">
         <div className="puzzle-modes">
           {modes.map((mode) => (
-            <button
+            <ButtonBase
               key={mode.key}
               className={`puzzle-mode-option ${selected === mode.key ? "selected" : ""}`}
               aria-pressed={selected === mode.key}
@@ -510,7 +518,7 @@ export default function PuzzlesPage() {
                 <small>{mode.subtitle}</small>
               </span>
               <Icon name="ChevronRight" size={18} />
-            </button>
+            </ButtonBase>
           ))}
           <Link className="race-link" to="/puzzles/race">
             <Icon name="Users" />
@@ -518,7 +526,7 @@ export default function PuzzlesPage() {
             <Icon name="ArrowUpRight" size={16} />
           </Link>
         </div>
-        <div className="puzzle-start-card" id="puzzle-setup">
+        <Paper component="div" className="puzzle-start-card" id="puzzle-setup">
           <Pill>{modes.find((m) => m.key === selected)?.tag}</Pill>
           <h2>{modeName(selected)}</h2>
           <p>{modes.find((m) => m.key === selected)?.description}</p>
@@ -568,7 +576,7 @@ export default function PuzzlesPage() {
             Mehmon sifatida ham boshlashingiz mumkin. Natijalar profilingizda
             saqlanadi.
           </small>
-        </div>
+        </Paper>
       </div>
       {data && (
         <section
@@ -599,7 +607,8 @@ export default function PuzzlesPage() {
                   ].includes(item.key) && item.count > 0,
               )
               .map((item) => (
-                <Link
+                <Paper
+                  component={Link}
                   key={item.key}
                   to={"/puzzles?mode=practice&theme=" + item.key}
                   onClick={() =>
@@ -621,7 +630,7 @@ export default function PuzzlesPage() {
                   </div>
                   <p>{item.description}</p>
                   <span>{item.count} ta puzzle</span>
-                </Link>
+                </Paper>
               ))}
           </div>
         </section>

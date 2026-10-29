@@ -1,4 +1,11 @@
-import { Alert, Skeleton, Button } from "@mui/material";
+import {
+  Alert,
+  Skeleton,
+  Button,
+  Chip,
+  LinearProgress,
+  Typography,
+} from "@mui/material";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
@@ -23,8 +30,8 @@ export function PageIntro({
           <span />
           {eyebrow}
         </div>
-        <h1>{title.replace(/\.$/, "")}</h1>
-        <p>{description}</p>
+        <Typography variant="h1">{title.replace(/\.$/, "")}</Typography>
+        <Typography component="p">{description}</Typography>
       </div>
       {action}
     </div>
@@ -45,7 +52,7 @@ export function SectionTitle({
     <div className="section-title">
       <div>
         {eyebrow && <span className="overline">{eyebrow}</span>}
-        <h2>{title}</h2>
+        <Typography variant="h2">{title}</Typography>
       </div>
       {to && (
         <Link className="text-link" to={to}>
@@ -132,12 +139,12 @@ export function Pill({
   color?: string;
 }) {
   return (
-    <span
+    <Chip
+      component="span"
       className="pill"
-      style={color ? { background: color, color: "#26372b" } : {}}
-    >
-      {children}
-    </span>
+      label={children}
+      sx={color ? { backgroundColor: color, color: "#26372b" } : undefined}
+    />
   );
 }
 export function ProgressBar({
@@ -148,15 +155,11 @@ export function ProgressBar({
   label?: string;
 }) {
   return (
-    <div
+    <LinearProgress
       className="progress-track"
-      role="progressbar"
       aria-label={label}
-      aria-valuenow={Math.round(value)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-    >
-      <span style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
-    </div>
+      variant="determinate"
+      value={Math.min(100, Math.max(0, value))}
+    />
   );
 }

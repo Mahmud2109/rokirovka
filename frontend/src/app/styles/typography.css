@@ -1,0 +1,266 @@
+/* Editorial headings; compact interface text and tabular chess numbers. */
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-optical-sizing: auto;
+}
+h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+h2 {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+h3,
+h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui);
+}
+.page-intro h1 {
+  font-size: clamp(32px, 3.7vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+.page-intro p {
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 68ch;
+}
+.section-title h2 {
+  font-size: clamp(27px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.hero-copy h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(46px, 5.4vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+.hero-copy > p {
+  font-size: 16px;
+  line-height: 1.85;
+  max-width: 40ch;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+.guide-article > h1 {
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.guide-article section > h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+}
+.guide-article section > p,
+.lesson-article section > p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.guide-lead {
+  font-size: 18px;
+  line-height: 1.8;
+}
+:is(
+    .course-section,
+    .master-game-card,
+    .master-study-note,
+    .player-accounts,
+    .game-sidebar,
+    .training-panel
+  )
+  h2 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.master-game-card h2 {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.master-card-summary,
+.master-study-note > p,
+.resource-entry-description,
+.guide-card p {
+  font-size: 14px;
+  line-height: 1.85;
+}
+.master-card-media {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.master-card-event {
+  font-size: 12px;
+}
+.master-card-topics,
+.master-card-topics small {
+  font-size: 12px;
+}
+.master-card-year,
+.profile-rating-tabs strong,
+.player-card-ratings strong,
+.rating-history-stats strong,
+.world-ratings-table,
+.clock,
+.replay-controls {
+  font-variant-numeric: tabular-nums;
+}
+.master-card-year {
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+.master-feature-copy h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.22;
+}
+.master-row-title {
+  font-size: 12px;
+  font-weight: 500;
+}
+.analysis-moves button {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.analysis-players strong {
+  font-weight: 600;
+  line-height: 1.65;
+}
+.analysis-position-bar,
+.analysis-keyboard,
+.back-link {
+  font-size: 13px;
+}
+.reader-kicker,
+.reader-meta,
+.guide-category,
+.home-players-source {
+  font-size: 12px;
+}
+.MuiChip-root.pill {
+  padding: 0;
+  height: 26px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+.MuiChip-root.pill .MuiChip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 9px;
+}
+.progress-track.MuiLinearProgress-root {
+  background: var(--line);
+}
+.progress-track .MuiLinearProgress-bar {
+  background: var(--green);
+}
+/* The same elevation tokens apply to all migrated Material surfaces. */
+.MuiPaper-root:is(
+  .panel,
+  .hero-board-shell,
+  .home-lesson-pick,
+  .home-players,
+  .home-training-card,
+  .home-race-strip,
+  .course-progress,
+  .course-continue,
+  .course-section,
+  .exercise-panel,
+  .term-card,
+  .guide-card,
+  .study-example,
+  .puzzle-start-card,
+  .training-panel,
+  .topic-card,
+  .game-history,
+  .educational-game,
+  .stat-card,
+  .continue-card,
+  .daily-goal-card,
+  .player-entry,
+  .event-card,
+  .world-rating-panel,
+  .master-game-card,
+  .master-feature
+) {
+  border: 0;
+  box-shadow: var(--shadow-panel);
+}
+.MuiButtonBase-root {
+  font-family: var(--font-ui);
+}
+.MuiButtonBase-root[aria-pressed="true"],
+.MuiButtonBase-root[aria-expanded="true"] {
+  font-weight: 600;
+}
+.MuiButtonBase-root.Mui-focusVisible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.MuiTableCell-root {
+  font-family: var(--font-ui);
+}
+@media (max-width: 680px) {
+  .hero-copy h1 {
+    font-size: clamp(43px, 10.5vw, 58px);
+    line-height: 1.09;
+  }
+  .page-intro p {
+    font-size: 14px;
+  }
+  .guide-article section > h2 {
+    font-size: 27px;
+  }
+  .guide-article section > p,
+  .lesson-article section > p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .master-card-summary {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .brand {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .site-header .brand-mark {
+    width: 20px;
+  }
+  .site-header .brand svg {
+    width: 19px;
+    height: 25px;
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Button, MenuItem, Select } from "@mui/material";
+import { Button, MenuItem, Select, ButtonBase, Paper } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import { PageIntro, ErrorMessage, SectionTitle, Pill } from "../../shared/ui";
 import { useSession } from "../../app/Session";
@@ -120,7 +120,7 @@ export default function PlayPage() {
               "#e9d7e2",
             ],
           ].map(([key, title, text, icon, bg]) => (
-            <button
+            <ButtonBase
               className={`play-mode ${mode === key ? "selected" : ""}`}
               aria-pressed={mode === key}
               key={key}
@@ -136,7 +136,7 @@ export default function PlayPage() {
                 <small>{text}</small>
               </div>
               <Icon name="ChevronRight" size={17} />
-            </button>
+            </ButtonBase>
           ))}
           <div className="play-extra">
             <Link to="/tournaments">
@@ -151,7 +151,7 @@ export default function PlayPage() {
             </Link>
           </div>
         </div>
-        <section className="play-config panel">
+        <Paper component="section" className="play-config panel">
           <div className="play-config-art" aria-hidden="true">
             ♞<span>♟</span>
           </div>
@@ -197,7 +197,7 @@ export default function PlayPage() {
                 ["random", "◐", "Tasodifiy"],
                 ["black", "♚", "Qora"],
               ].map(([key, symbol, title]) => (
-                <button
+                <ButtonBase
                   key={key}
                   aria-pressed={color === key}
                   disabled={busy || waiting}
@@ -206,7 +206,7 @@ export default function PlayPage() {
                 >
                   <span>{symbol}</span>
                   {title}
-                </button>
+                </ButtonBase>
               ))}
             </div>
           )}
@@ -299,7 +299,7 @@ export default function PlayPage() {
                 ? "Bitta qurilmada navbat bilan yuring. Bu rejimda vaqt cheklanmaydi."
                 : "Vaqt nazoratini tanlang va boshlang."}
           </small>
-        </section>
+        </Paper>
       </div>
       <ErrorMessage
         message={
@@ -312,7 +312,7 @@ export default function PlayPage() {
       {history.data && history.data.length > 0 && (
         <section className="home-section">
           <SectionTitle title="So‘nggi partiyalaringiz" />
-          <div className="game-history">
+          <Paper component="div" className="game-history">
             {history.data.slice(0, 8).map((game) => (
               <Link
                 className="game-history-row"
@@ -339,7 +339,7 @@ export default function PlayPage() {
                 <Icon name="ArrowUpRight" size={16} />
               </Link>
             ))}
-          </div>
+          </Paper>
         </section>
       )}
     </>

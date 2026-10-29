@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Button } from "@mui/material";
+import { Button, Paper } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -85,7 +85,7 @@ export default function RacePage() {
       )}
       <ErrorMessage message={error} />
       {!id ? (
-        <div className="race-create panel">
+        <Paper component="div" className="race-create panel">
           <Icon name="Users" size={50} />
           <h2>Poyga tartibi</h2>
           <p>
@@ -101,7 +101,7 @@ export default function RacePage() {
             Poyga xonasini yaratish
             <Icon name="ArrowUpRight" />
           </Button>
-        </div>
+        </Paper>
       ) : (
         room && (
           <>
@@ -116,7 +116,7 @@ export default function RacePage() {
               ))}
             </div>
             {!room.starts_at ? (
-              <div className="race-lobby panel">
+              <Paper component="div" className="race-lobby panel">
                 <Pill>ISHTIROKCHILAR KUTILMOQDA</Pill>
                 <h2>{room.players.length} kishi tayyor.</h2>
                 <p>
@@ -158,7 +158,7 @@ export default function RacePage() {
                 ) : (
                   <p className="muted">Xona egasi boshlashini kuting.</p>
                 )}
-              </div>
+              </Paper>
             ) : room.run_id ? (
               <TrainingSession
                 id={room.run_id}
@@ -166,7 +166,7 @@ export default function RacePage() {
                 onRestart={() => navigate("/puzzles/race")}
               />
             ) : (
-              <div className="panel">
+              <Paper component="div" className="panel">
                 <h3>
                   {room.finished
                     ? "Poyga yakunlangan."
@@ -178,7 +178,7 @@ export default function RacePage() {
                 <Button onClick={() => navigate("/puzzles/race")}>
                   Yangi poyga
                 </Button>
-              </div>
+              </Paper>
             )}
           </>
         )

@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router";
-import { Button } from "@mui/material";
+import { Button, Paper } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
@@ -84,7 +84,7 @@ export default function GlossaryPage() {
       {loading && <Loading />}
       <div className="terms-grid">
         {terms?.map((t) => (
-          <article className="term-card" key={t.term}>
+          <Paper component="article" className="term-card" key={t.term}>
             <h3>{t.term}</h3>
             <span>
               {t.english} · {t.russian}
@@ -96,7 +96,7 @@ export default function GlossaryPage() {
                 <Icon name="ArrowUpRight" size={14} />
               </Link>
             )}
-          </article>
+          </Paper>
         ))}
       </div>
       {terms?.length === 0 && (

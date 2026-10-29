@@ -39,7 +39,7 @@
 .catalog-count strong {
   display: block;
   font-size: 35px;
-  font-family: "Manrope Variable", sans-serif;
+  font-family: var(--font-ui);
   letter-spacing: -0.05em;
 }
 .catalog-count span {
@@ -194,8 +194,7 @@
 .training-stat-main > strong {
   display: block;
   font:
-    650 65px/1.2 "Manrope Variable",
-    sans-serif;
+    650 65px/1.2 var(--font-ui);
   letter-spacing: -4px;
   margin-top: 10px;
   font-variant-numeric: tabular-nums;

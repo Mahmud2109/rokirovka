@@ -1,5 +1,12 @@
 import { Link, useSearchParams } from "react-router";
-import { Button, MenuItem, Pagination, TextField } from "@mui/material";
+import {
+  Button,
+  MenuItem,
+  Pagination,
+  TextField,
+  Paper,
+  ButtonBase,
+} from "@mui/material";
 import { Chessboard } from "react-chessboard";
 import { Icon } from "../../shared/Icon";
 import { SearchField } from "../../shared/SearchField";
@@ -25,7 +32,7 @@ function GameCard({
   topics: MasterGameCatalog["topics"];
 }) {
   return (
-    <article className="master-game-card">
+    <Paper component="article" className="master-game-card">
       <div className="master-card-meta">
         <span className="master-card-year">{gameYear(game)}</span>
         <span>
@@ -96,7 +103,7 @@ function GameCard({
           <span>Manba</span>
         </a>
       </div>
-    </article>
+    </Paper>
   );
 }
 
@@ -174,7 +181,8 @@ export default function MasterGamesPage() {
       <ErrorMessage message={error} onRetry={reload} />
       {loading && <Loading count={2} />}
       {showFeature && (
-        <section
+        <Paper
+          component="section"
           className="master-feature"
           aria-labelledby="master-feature-title"
         >
@@ -223,7 +231,7 @@ export default function MasterGamesPage() {
               </Link>
             </div>
           </div>
-        </section>
+        </Paper>
       )}
       {data && (
         <>
@@ -234,7 +242,7 @@ export default function MasterGamesPage() {
                 { value: "world", title: "Jahon" },
                 { value: "uzbek", title: "O‘zbekiston" },
               ].map((c) => (
-                <button
+                <ButtonBase
                   type="button"
                   key={c.value}
                   aria-pressed={collection === c.value}
@@ -247,7 +255,7 @@ export default function MasterGamesPage() {
                       : data.games.filter((g) => g.collection === c.value)
                           .length}
                   </span>
-                </button>
+                </ButtonBase>
               ))}
             </div>
             <span className="muted">
@@ -319,22 +327,22 @@ export default function MasterGamesPage() {
               className="master-player-filters"
               aria-label="O‘zbekiston shaxmatchilari"
             >
-              <button
+              <ButtonBase
                 type="button"
                 aria-pressed={player === "all"}
                 onClick={() => update("player", "all")}
               >
                 Barcha shaxmatchilar
-              </button>
+              </ButtonBase>
               {data.players.map((p) => (
-                <button
+                <ButtonBase
                   type="button"
                   key={p.slug}
                   aria-pressed={player === p.slug}
                   onClick={() => update("player", p.slug)}
                 >
                   {p.name}
-                </button>
+                </ButtonBase>
               ))}
             </div>
           )}

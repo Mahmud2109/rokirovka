@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router";
-import { Button, MenuItem, TextField } from "@mui/material";
+import { Button, MenuItem, TextField, Paper, ButtonBase } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
@@ -43,7 +43,11 @@ export function dateLabel(value: string) {
 }
 export function PlayerCard({ player }: { player: Player }) {
   return (
-    <Link to={`/uzbekistan/players/${player.slug}`} className="player-entry">
+    <Paper
+      component={Link}
+      to={`/uzbekistan/players/${player.slug}`}
+      className="player-entry"
+    >
       <PlayerPhoto name={player.name} photo={player.details?.photo} />
       <div className="player-entry-info">
         <span>
@@ -60,7 +64,7 @@ export function PlayerCard({ player }: { player: Player }) {
         </div>
       </div>
       <Icon name="ArrowUpRight" size={16} />
-    </Link>
+    </Paper>
   );
 }
 export function MasterGameRow({ game }: { game: MasterGame }) {
@@ -168,14 +172,14 @@ export default function UzbekistanPage() {
           aria-label="Shaxmatchilarni reyting bo‘yicha saralash"
         >
           {disciplines.map((d) => (
-            <button
+            <ButtonBase
               type="button"
               key={d.key}
               aria-pressed={discipline === d.key}
               onClick={() => setFilter("discipline", d.key)}
             >
               {d.title}
-            </button>
+            </ButtonBase>
           ))}
         </div>
         <TextField
@@ -240,7 +244,8 @@ export default function UzbekistanPage() {
               </div>
               <div className="event-list">
                 {season.events.map((event) => (
-                  <Link
+                  <Paper
+                    component={Link}
                     className="event-card"
                     to={`/uzbekistan/events/${event.slug}`}
                     key={event.slug}
@@ -284,7 +289,7 @@ export default function UzbekistanPage() {
                       </span>
                     </div>
                     <Icon name="ArrowUpRight" size={19} />
-                  </Link>
+                  </Paper>
                 ))}
               </div>
             </div>
@@ -297,11 +302,11 @@ export default function UzbekistanPage() {
             to="/master-games?collection=uzbek"
             label={`Barcha ${data?.game_count || ""} partiya`}
           />
-          <div className="panel">
+          <Paper component="div" className="panel">
             {data?.games.map((game) => (
               <MasterGameRow key={game.slug} game={game} />
             ))}
-          </div>
+          </Paper>
         </section>
       )}
       <div className="info-callout">

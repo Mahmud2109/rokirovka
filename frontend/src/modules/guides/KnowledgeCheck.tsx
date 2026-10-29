@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Alert } from "@mui/material";
+import { Alert, ButtonBase } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import type { StudyQuestion } from "./types";
 
@@ -20,7 +20,7 @@ export function KnowledgeCheck({ question }: { question: StudyQuestion }) {
           aria-describedby={choice === null ? undefined : id}
         >
           {question.choices.map((text, i) => (
-            <button
+            <ButtonBase
               type="button"
               key={text}
               aria-pressed={choice === i}
@@ -31,7 +31,7 @@ export function KnowledgeCheck({ question }: { question: StudyQuestion }) {
               {choice === i && (
                 <Icon name={correct ? "CheckCircle2" : "RotateCcw"} size={18} />
               )}
-            </button>
+            </ButtonBase>
           ))}
         </div>
       </fieldset>

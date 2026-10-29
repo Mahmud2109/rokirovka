@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { Alert, Button, IconButton } from "@mui/material";
+import { Alert, Button, IconButton, ButtonBase, Paper } from "@mui/material";
 import Board from "../../shared/Board";
 import { Icon } from "../../shared/Icon";
 import { analysisLink } from "../../shared/training";
@@ -20,7 +20,11 @@ export function StudyExample({ example }: { example: StudyPosition }) {
   }, [example.fen, example.moves, index]);
   if (!fen) return <Alert severity="info">Misolni hozir ochib bo‘lmadi.</Alert>;
   return (
-    <figure className="study-example" aria-label={example.title}>
+    <Paper
+      component="figure"
+      className="study-example"
+      aria-label={example.title}
+    >
       <div className="study-example-heading">
         <span className="overline">Doskada ko‘ring</span>
         <h3>{example.title}</h3>
@@ -84,7 +88,7 @@ export function StudyExample({ example }: { example: StudyPosition }) {
           {replayable && (
             <div className="study-example-moves" aria-label="Misol yurishlari">
               {example.san.map((san, i) => (
-                <button
+                <ButtonBase
                   type="button"
                   key={i}
                   aria-pressed={index === i + 1}
@@ -92,7 +96,7 @@ export function StudyExample({ example }: { example: StudyPosition }) {
                 >
                   {movePrefix(example.fen, i)}
                   {san}
-                </button>
+                </ButtonBase>
               ))}
             </div>
           )}
@@ -110,6 +114,6 @@ export function StudyExample({ example }: { example: StudyPosition }) {
           </small>
         </figcaption>
       </div>
-    </figure>
+    </Paper>
   );
 }

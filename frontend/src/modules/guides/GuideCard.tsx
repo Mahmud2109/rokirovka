@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { IconButton, Tooltip } from "@mui/material";
+import { IconButton, Tooltip, Paper } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import { post } from "../../shared/api";
 import { useSession } from "../../app/Session";
@@ -36,7 +36,7 @@ export function GuideCard({
     }
   };
   return (
-    <article className="guide-card">
+    <Paper component="article" className="guide-card">
       <Link to={"/guides/" + guide.slug} className="guide-card-main">
         <span className="guide-card-icon">
           <Icon name={guide.icon} size={22} />
@@ -79,6 +79,6 @@ export function GuideCard({
           {error}
         </p>
       )}
-    </article>
+    </Paper>
   );
 }

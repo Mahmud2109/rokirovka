@@ -46,7 +46,7 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 - Olti O‘zbekiston shaxmatchisining rasmiy portretlari, manbali tarjimai holi va natijalari, tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
 - `/master-games` — 1851–2026-yillardan 35 ta mashhur partiya: 22 ta jahon shaxmati namunasi va O‘zbekiston vakillari qatnashgan 13 ta o‘yin. Zamonaviy mediabop o‘yinlar, klassik/rapid/blits filtrlari, asl PGN, o‘zbekcha izoh, o‘quv savoli va muhim vaziyatdan to‘liq partiyani ochish. Har bir shaxmatchi profilida kamida ikki partiya bor.
 - `/ratings` — ochiq va ayollar FIDE Top 100 ro‘yxatlari; klassik, rapid va blits, ism/FIDE ID/federatsiya qidiruvi va sahifalash. Rasmiy oylik reyting hamda FIDE’ning kutilayotgan qiymatlari alohida ko‘rsatiladi; manba 15 daqiqada qayta tekshiriladi.
-- Alohida `/login` va `/register`, mehmon progressini akkauntga ko‘chirish, xavfsiz qaytish manzili; mobil/desktop, yorug‘/qorong‘i ko‘rinish, klaviatura boshqaruvi va Ctrl K qidiruvi.
+- Alohida `/login` va `/register`, mehmon progressini akkauntga ko‘chirish, xavfsiz qaytish manzili; mobil/desktop, yorug‘/qorong‘i ko‘rinish, klaviatura boshqaruvi va Ctrl K qidiruvi. Source Serif 4 sarlavhalar va Inter matnlar uchun mahalliy yuklanadi; asosiy boshqaruvlar, kartalar va jadvallar MUI komponentlarida.
 
 ## Kontentni yangilash
 
@@ -81,6 +81,8 @@ npm run build
 ```
 
 Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, to‘liq ko‘rik [usability review](docs/usability-review.md) da, mashq va tahlil [training workflow review](docs/training-workflows.md) da, kontent va tahririy soddalashtirish [content review](docs/content-review.md) da, variantlarni doskada sinash [analysis review](docs/analysis-variations.md) da qayd etilgan.
+
+Shriftlar, footer va MUI komponentlari bo‘yicha so‘nggi ko‘rik: [typography and Material review](docs/typography-material-review.md).
 
 ## Docker va server
 

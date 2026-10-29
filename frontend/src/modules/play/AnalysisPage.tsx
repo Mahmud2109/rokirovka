@@ -7,6 +7,8 @@ import {
   IconButton,
   InputAdornment,
   Snackbar,
+  Paper,
+  ButtonBase,
 } from "@mui/material";
 import { Chess } from "chess.js";
 import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
@@ -630,7 +632,7 @@ export default function AnalysisPage() {
         </div>
         <aside className="analysis-sidebar">
           {source?.master && (
-            <section className="panel master-study-note">
+            <Paper component="section" className="panel master-study-note">
               <h2>Partiya haqida</h2>
               <p>{source.master.summary}</p>
               {source.master.details.media_note && (
@@ -696,9 +698,9 @@ export default function AnalysisPage() {
                   qisqa izoh — Rokirovka.
                 </p>
               </details>
-            </section>
+            </Paper>
           )}
-          <section className="panel">
+          <Paper component="section" className="panel">
             <div className="engine-heading">
               <Icon name="Focus" />
               <strong>Stockfish</strong>
@@ -729,7 +731,7 @@ export default function AnalysisPage() {
             {lines.length > 0 && (
               <div className="engine-lines">
                 {lines.map((line, i) => (
-                  <button
+                  <ButtonBase
                     type="button"
                     key={i}
                     onClick={() => previewLine(line)}
@@ -744,7 +746,7 @@ export default function AnalysisPage() {
                       <small>Chuqurlik: {line.depth} · Doskada ko‘rish</small>
                     </span>
                     <Icon name="ChevronRight" size={15} />
-                  </button>
+                  </ButtonBase>
                 ))}
               </div>
             )}
@@ -752,8 +754,8 @@ export default function AnalysisPage() {
               Baho oq nuqtai nazaridan. Avval o‘zingiz variant tanlab, keyin
               tahlil bilan solishtiring.
             </small>
-          </section>
-          <section className="panel">
+          </Paper>
+          <Paper component="section" className="panel">
             <span className="overline">
               {savedLine ? "VARIANT YURISHLARI" : "PARTIYA YURISHLARI"}
             </span>
@@ -766,7 +768,7 @@ export default function AnalysisPage() {
             >
               {san.length ? (
                 san.map((m, i) => (
-                  <button
+                  <ButtonBase
                     key={i}
                     ref={index === i + 1 ? activeMove : undefined}
                     onClick={() => setIndex(i + 1)}
@@ -776,14 +778,15 @@ export default function AnalysisPage() {
                   >
                     {movePrefix(start, i)}
                     {m}
-                  </button>
+                  </ButtonBase>
                 ))
               ) : (
                 <p className="muted">Doskada yuring yoki PGN yuklang.</p>
               )}
             </div>
-          </section>
-          <details
+          </Paper>
+          <Paper
+            component="details"
             className="panel analysis-import-panel"
             open={toolsOpen}
             onToggle={(event) => setToolsOpen(event.currentTarget.open)}
@@ -871,7 +874,7 @@ export default function AnalysisPage() {
                 Yangi doska
               </Button>
             </div>
-          </details>
+          </Paper>
         </aside>
       </div>
     </>

@@ -9,6 +9,8 @@ import {
   DialogTitle,
   IconButton,
   Tooltip,
+  Paper,
+  ButtonBase,
 } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { api, post } from "../../shared/api";
@@ -228,7 +230,7 @@ export default function GamePage() {
             </a>
           </div>
         </div>
-        <aside className="panel game-sidebar">
+        <Paper component="aside" className="panel game-sidebar">
           <div className="game-status">
             <span className="overline">
               {game.status === "waiting"
@@ -345,13 +347,13 @@ export default function GamePage() {
                 <div className="move-pair" key={i}>
                   <span>{i + 1}.</span>
                   {game.san.slice(i * 2, i * 2 + 2).map((san, j) => (
-                    <button
+                    <ButtonBase
                       key={j}
                       className={count === i * 2 + j + 1 ? "active" : ""}
                       onClick={() => setIndex(i * 2 + j + 1)}
                     >
                       {san}
-                    </button>
+                    </ButtonBase>
                   ))}
                 </div>
               ))
@@ -413,7 +415,7 @@ export default function GamePage() {
               </Button>
             </div>
           )}
-        </aside>
+        </Paper>
       </div>
       <Dialog open={confirm} onClose={() => setConfirm(false)}>
         <DialogTitle>Partiyani taslim bo‘lib yakunlaysizmi?</DialogTitle>

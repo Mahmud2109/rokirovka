@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
+import { Paper, TableContainer } from "@mui/material";
 
 export function DataTable({
   label,
@@ -24,14 +25,14 @@ export function DataTable({
     return () => observer.disconnect();
   }, []);
   return (
-    <div className={"data-table" + (panel ? " panel" : "")}>
+    <Paper className={"data-table" + (panel ? " panel" : "")}>
       {overflow && (
         <div className="table-scroll-hint" id={id}>
           <Icon name="MoveHorizontal" size={15} />
           Jadvalni yon tomonga suring
         </div>
       )}
-      <div
+      <TableContainer
         className="table-scroll"
         ref={area}
         role="region"
@@ -40,7 +41,7 @@ export function DataTable({
         tabIndex={overflow ? 0 : undefined}
       >
         {children}
-      </div>
-    </div>
+      </TableContainer>
+    </Paper>
   );
 }

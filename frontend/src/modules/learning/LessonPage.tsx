@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import { Alert, Button } from "@mui/material";
+import { Alert, Button, Paper } from "@mui/material";
 import { Chess } from "chess.js";
 import { useResource } from "../../shared/useResource";
 import { ErrorMessage, Loading, Pill, ProgressBar } from "../../shared/ui";
@@ -199,7 +199,7 @@ export default function LessonPage() {
             )}
           </nav>
         </article>
-        <aside className="exercise-panel" id="lesson-board">
+        <Paper component="aside" className="exercise-panel" id="lesson-board">
           <div className="exercise-heading">
             <Pill>
               <Icon name="Target" size={14} />
@@ -336,7 +336,7 @@ export default function LessonPage() {
               )}
             </>
           )}
-        </aside>
+        </Paper>
       </div>
     </>
   );

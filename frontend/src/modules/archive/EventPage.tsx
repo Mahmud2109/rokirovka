@@ -1,5 +1,13 @@
 import { useParams, Link } from "react-router";
-import { Button } from "@mui/material";
+import {
+  Button,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Paper,
+} from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
@@ -65,25 +73,25 @@ export default function EventPage() {
       </div>
       <SectionTitle title="O‘zbekiston natijalari" />
       <DataTable label="O‘zbekiston musobaqa natijalari">
-        <table className="results-table">
-          <thead>
-            <tr>
-              <th>O‘rin</th>
-              <th>Ishtirokchi / jamoa</th>
-              <th>Yo‘nalish</th>
-              <th>Natija</th>
-              <th>Manba</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table className="results-table">
+          <TableHead>
+            <TableRow>
+              <TableCell>O‘rin</TableCell>
+              <TableCell>Ishtirokchi / jamoa</TableCell>
+              <TableCell>Yo‘nalish</TableCell>
+              <TableCell>Natija</TableCell>
+              <TableCell>Manba</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {event.results.map((result, i) => (
-              <tr key={i}>
-                <td>
+              <TableRow key={i}>
+                <TableCell>
                   <span className={`rank-badge rank-${result.rank}`}>
                     {result.rank || "—"}
                   </span>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   {result.player_slug ? (
                     <Link to={`/uzbekistan/players/${result.player_slug}`}>
                       {result.name}
@@ -91,12 +99,12 @@ export default function EventPage() {
                   ) : (
                     result.name
                   )}
-                </td>
-                <td>{result.category}</td>
-                <td>
+                </TableCell>
+                <TableCell>{result.category}</TableCell>
+                <TableCell>
                   <Pill>{result.award || result.score || "—"}</Pill>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <a
                     href={result.source_url}
                     target="_blank"
@@ -105,20 +113,20 @@ export default function EventPage() {
                   >
                     <Icon name="ExternalLink" size={16} />
                   </a>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </DataTable>
       {!!event.games?.length && (
         <section className="home-section">
           <SectionTitle title="Turnir partiyalari" />
-          <div className="panel">
+          <Paper component="div" className="panel">
             {event.games.map((game) => (
               <MasterGameRow key={game.slug} game={game} />
             ))}
-          </div>
+          </Paper>
         </section>
       )}
       <div className="info-callout">

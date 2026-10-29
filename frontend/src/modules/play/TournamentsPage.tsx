@@ -9,6 +9,12 @@ import {
   DialogContent,
   DialogTitle,
   Alert,
+  Paper,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
 } from "@mui/material";
 import {
   PageIntro,
@@ -180,7 +186,8 @@ export default function TournamentsPage() {
           )}
           <div className="tournament-list">
             {list.data?.map((t) => (
-              <Link
+              <Paper
+                component={Link}
                 key={t.id}
                 to={`/tournaments/${t.id}`}
                 className="tournament-card panel"
@@ -197,7 +204,7 @@ export default function TournamentsPage() {
                   </p>
                 </div>
                 <Icon name="ArrowUpRight" size={19} />
-              </Link>
+              </Paper>
             ))}
           </div>
         </>
@@ -260,44 +267,44 @@ export default function TournamentsPage() {
             </Alert>
           )}
           <DataTable label="Turnir ishtirokchilari va ochkolari">
-            <table>
-              <thead>
-                <tr>
-                  <th>O‘rin</th>
-                  <th>Shaxmatchi</th>
-                  <th>Ochko</th>
-                  <th>Buchholz</th>
-                  <th>G‘alaba</th>
-                  <th>Bye</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>O‘rin</TableCell>
+                  <TableCell>Shaxmatchi</TableCell>
+                  <TableCell>Ochko</TableCell>
+                  <TableCell>Buchholz</TableCell>
+                  <TableCell>G‘alaba</TableCell>
+                  <TableCell>Bye</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {tournament.standings.map((p, i) => (
-                  <tr key={p.user_id}>
-                    <td>
+                  <TableRow key={p.user_id}>
+                    <TableCell>
                       <span className={`rank-badge rank-${i + 1}`}>
                         {i + 1}
                       </span>
-                    </td>
-                    <td>
+                    </TableCell>
+                    <TableCell>
                       {p.name}
                       {p.user_id === user?.id ? " · siz" : ""}
-                    </td>
-                    <td>
+                    </TableCell>
+                    <TableCell>
                       <strong>{p.points}</strong>
-                    </td>
-                    <td>{p.buchholz}</td>
-                    <td>{p.wins}</td>
-                    <td>{p.byes}</td>
-                  </tr>
+                    </TableCell>
+                    <TableCell>{p.buchholz}</TableCell>
+                    <TableCell>{p.wins}</TableCell>
+                    <TableCell>{p.byes}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </DataTable>
           {tournament.games.length > 0 && (
             <section className="home-section">
               <SectionTitle title="Tur partiyalari" />
-              <div className="game-history">
+              <Paper component="div" className="game-history">
                 {tournament.games.map((g) => (
                   <Link
                     className="game-history-row"
@@ -316,7 +323,7 @@ export default function TournamentsPage() {
                     <Icon name="ArrowUpRight" size={16} />
                   </Link>
                 ))}
-              </div>
+              </Paper>
             </section>
           )}
           <div className="info-callout">

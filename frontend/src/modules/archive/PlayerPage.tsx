@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router";
-import { Button } from "@mui/material";
+import { Button, ButtonBase, Paper } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { Loading, ErrorMessage, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -115,7 +115,7 @@ export default function PlayerPage() {
           </div>
           <div className="profile-rating-tabs">
             {disciplines.map((d) => (
-              <button
+              <ButtonBase
                 type="button"
                 key={d.key}
                 aria-pressed={discipline === d.key}
@@ -126,7 +126,7 @@ export default function PlayerPage() {
                 <span>{d.title}</span>
                 <strong>{ratingNumber(player.rating?.[d.key])}</strong>
                 <small>Rasmiy oylik</small>
-              </button>
+              </ButtonBase>
             ))}
           </div>
           <PlayerHistory player={player} discipline={discipline} />
@@ -193,16 +193,16 @@ export default function PlayerPage() {
                 to={`/master-games?collection=uzbek&player=${player.slug}`}
                 label="To‘plamda ko‘rish"
               />
-              <div className="panel">
+              <Paper component="div" className="panel">
                 {player.games.map((g) => (
                   <MasterGameRow key={g.slug} game={g} />
                 ))}
-              </div>
+              </Paper>
             </section>
           )}
         </div>
         <aside className="player-links-sidebar">
-          <section className="panel player-accounts">
+          <Paper component="section" className="panel player-accounts">
             <h2>Onlayn profillar</h2>
             <p>Shaxmatchining partiyalari va ochiq akkauntlari.</p>
             {details.accounts?.map((account) => (
@@ -258,7 +258,7 @@ export default function PlayerPage() {
                 </a>
               ))}
             </details>
-          </section>
+          </Paper>
           <section className="profile-learning-note">
             <Icon name="BookOpen" size={21} />
             <h2>Partiyani tahlil qiling</h2>

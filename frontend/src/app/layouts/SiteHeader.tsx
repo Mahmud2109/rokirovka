@@ -9,6 +9,7 @@ import {
   Tooltip,
   Snackbar,
   Alert,
+  ButtonBase,
 } from "@mui/material";
 import { Brand } from "../../shared/Brand";
 import { ThemeButton } from "../../shared/ThemeButton";
@@ -75,7 +76,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <span>{item.label}</span>
               </NavLink>
             ))}
-            <button
+            <ButtonBase
               type="button"
               className={
                 "nav-more" +
@@ -96,7 +97,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
               <Icon name="MoreHorizontal" size={18} />
               Yana
               <Icon name="ChevronDown" size={13} />
-            </button>
+            </ButtonBase>
           </nav>
           <div className="header-actions">
             <Tooltip title="Qidirish · Ctrl K">

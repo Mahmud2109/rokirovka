@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Button, IconButton, Tooltip } from "@mui/material";
+import { Button, IconButton, Tooltip, Paper } from "@mui/material";
 import { Chess } from "chess.js";
 import Board from "../../shared/Board";
 import { Icon } from "../../shared/Icon";
@@ -128,7 +128,7 @@ export default function HomePage() {
         </div>
         <div className="hero-art">
           <span className="hero-art-caption">Avval bitta vaziyatni sinang</span>
-          <div className="hero-board-shell">
+          <Paper component="div" className="hero-board-shell">
             <div className="hero-board-title">
               <span>
                 <span className={solved ? "sample-success-dot" : "white-dot"} />
@@ -170,7 +170,7 @@ export default function HomePage() {
                 </IconButton>
               </Tooltip>
             </div>
-          </div>
+          </Paper>
           <div className="hero-art-footer">
             <span>O‘quv namunasi</span>
             <Link to="/puzzles">
@@ -208,7 +208,7 @@ export default function HomePage() {
         <ErrorMessage message={lessonError} onRetry={reloadLessons} />
         {!lessonError && (
           <div className="home-study-layout">
-            <aside className="home-lesson-pick">
+            <Paper component="aside" className="home-lesson-pick">
               <span className="home-lesson-label">
                 <Icon name="GraduationCap" size={18} />
                 {user ? "Navbatdagi dars" : "Shu darsdan boshlang"}
@@ -258,7 +258,7 @@ export default function HomePage() {
                 Birinchi hafta uchun reja
                 <Icon name="ArrowUpRight" size={14} />
               </Link>
-            </aside>
+            </Paper>
             <div className="home-stage-list">
               {stages?.map((stage) => (
                 <Link
@@ -305,7 +305,8 @@ export default function HomePage() {
         />
         <div className="home-training-grid">
           {modes.map((mode) => (
-            <Link
+            <Paper
+              component={Link}
               to={"/puzzles?mode=" + mode.key}
               className={"home-training-card " + mode.key}
               key={mode.key}
@@ -323,10 +324,10 @@ export default function HomePage() {
                 Boshlash
                 <Icon name="ArrowRight" size={16} />
               </span>
-            </Link>
+            </Paper>
           ))}
         </div>
-        <Link className="home-race-strip" to="/puzzles/race">
+        <Paper component={Link} className="home-race-strip" to="/puzzles/race">
           <span>
             <Icon name="Users" size={22} />
           </span>
@@ -335,7 +336,7 @@ export default function HomePage() {
             <span>2–8 kishi · bir xil vaziyatlar · 3 daqiqa</span>
           </div>
           <Icon name="ArrowUpRight" size={20} />
-        </Link>
+        </Paper>
       </section>
       <section className="home-section">
         <SectionTitle
@@ -366,7 +367,7 @@ export default function HomePage() {
             <Icon name="ArrowUpRight" size={17} />
           </Button>
         </div>
-        <div className="home-players">
+        <Paper component="div" className="home-players">
           <div className="home-players-heading">
             <span>O‘zbekiston vakillari</span>
             <span>FIDE · klassik</span>
@@ -391,7 +392,7 @@ export default function HomePage() {
             <Icon name="CheckCircle2" size={13} />
             Reytinglar sanasi va manbasi profilda ko‘rsatilgan.
           </span>
-        </div>
+        </Paper>
       </section>
       {(masterGames?.games.length || 0) > 0 && (
         <section className="home-section">
@@ -400,7 +401,7 @@ export default function HomePage() {
             to="/master-games"
             label="To‘plamni ochish"
           />
-          <div className="panel">
+          <Paper component="div" className="panel">
             {["morphy-opera-1858", "wei-yi-sindarov-2025-world-cup-final"].map(
               (slug) => {
                 const game = masterGames?.games.find((g) => g.slug === slug);
@@ -409,7 +410,7 @@ export default function HomePage() {
                 ) : null;
               },
             )}
-          </div>
+          </Paper>
         </section>
       )}
     </>

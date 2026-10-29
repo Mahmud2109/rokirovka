@@ -27,6 +27,6 @@ export const palettes = {
   },
 };
 export const typography = {
-  body: '"DM Sans Variable", sans-serif',
-  display: '"Manrope Variable", sans-serif',
+  body: '"Inter Variable", "Segoe UI", sans-serif',
+  display: '"Source Serif 4 Variable", Georgia, serif',
 };

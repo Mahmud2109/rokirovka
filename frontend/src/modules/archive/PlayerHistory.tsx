@@ -1,3 +1,12 @@
+import {
+  Paper,
+  ButtonBase,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+} from "@mui/material";
 import { useState } from "react";
 import { DataTable } from "../../shared/DataTable";
 import {
@@ -39,7 +48,7 @@ export function PlayerHistory({
   const active = values.find((row) => row.period === hovered) || values.at(-1)!;
   const change = ratings.at(-1)! - ratings[0];
   return (
-    <section className="panel rating-history-panel">
+    <Paper component="section" className="panel rating-history-panel">
       <div className="rating-chart-heading">
         <h2>Reyting tarixi</h2>
         <div className="segmented-control" aria-label="Reyting tarixi davri">
@@ -48,7 +57,7 @@ export function PlayerHistory({
             { value: 12, label: "1 yil" },
             { value: 0, label: "Barchasi" },
           ].map((range) => (
-            <button
+            <ButtonBase
               key={range.value}
               type="button"
               aria-pressed={months === range.value}
@@ -58,7 +67,7 @@ export function PlayerHistory({
               }}
             >
               {range.label}
-            </button>
+            </ButtonBase>
           ))}
         </div>
       </div>
@@ -148,34 +157,34 @@ export function PlayerHistory({
           label={player.name + " oylik FIDE reytinglari"}
           panel={false}
         >
-          <table>
-            <thead>
-              <tr>
-                <th>Davr</th>
-                <th>Klassik</th>
-                <th>Rapid</th>
-                <th>Blits</th>
-                <th>Manba</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell>Davr</TableCell>
+                <TableCell>Klassik</TableCell>
+                <TableCell>Rapid</TableCell>
+                <TableCell>Blits</TableCell>
+                <TableCell>Manba</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {[...values].reverse().map((row) => (
-                <tr key={row.period}>
-                  <td>{row.period.slice(0, 7)}</td>
-                  <td>{ratingNumber(row.standard)}</td>
-                  <td>{ratingNumber(row.rapid)}</td>
-                  <td>{ratingNumber(row.blitz)}</td>
-                  <td>
+                <TableRow key={row.period}>
+                  <TableCell>{row.period.slice(0, 7)}</TableCell>
+                  <TableCell>{ratingNumber(row.standard)}</TableCell>
+                  <TableCell>{ratingNumber(row.rapid)}</TableCell>
+                  <TableCell>{ratingNumber(row.blitz)}</TableCell>
+                  <TableCell>
                     <a href={row.source_url} target="_blank" rel="noreferrer">
                       FIDE ↗
                     </a>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </DataTable>
       </details>
-    </section>
+    </Paper>
   );
 }

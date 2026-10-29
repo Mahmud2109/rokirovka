@@ -1,13 +1,12 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { Alert } from "@mui/material";
-import { Brand } from "../shared/Brand";
-import { Icon } from "../shared/Icon";
 import { useSession } from "./Session";
 import { SiteHeader } from "./layouts/SiteHeader";
 import { GlobalSearch } from "./layouts/GlobalSearch";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
-import { exploreNavigation, pageTitles, primaryNavigation } from "./navigation";
+import { pageTitles } from "./navigation";
+import { SiteFooter } from "./layouts/SiteFooter";
 
 export function Layout() {
   const { error } = useSession();
@@ -73,70 +72,7 @@ export function Layout() {
           <Outlet />
         </RouteErrorBoundary>
       </main>
-      {!focused && (
-        <footer className="site-footer">
-          <div className="footer-top">
-            <div className="footer-brand">
-              <Brand />
-              <p>O‘zbekcha shaxmat darslari va mashqlar.</p>
-            </div>
-            <div className="footer-column">
-              <h3>O‘rganish</h3>
-              {primaryNavigation
-                .filter(
-                  (item) => !["/uzbekistan", "/ratings"].includes(item.to),
-                )
-                .map((item) => (
-                  <Link to={item.to} key={item.to}>
-                    {item.label}
-                    <Icon name="ArrowUpRight" size={13} />
-                  </Link>
-                ))}
-            </div>
-            <div className="footer-column">
-              <h3>Kashf etish</h3>
-              {exploreNavigation
-                .filter((item) => !["/analysis", "/ratings"].includes(item.to))
-                .map((item) => (
-                  <Link to={item.to} key={item.to}>
-                    {item.label}
-                    <Icon name="ArrowUpRight" size={13} />
-                  </Link>
-                ))}
-            </div>
-            <div className="footer-column">
-              <h3>Profil va shaxmat</h3>
-              <Link to="/ratings">
-                Jahon reytingi <Icon name="ArrowUpRight" size={13} />
-              </Link>
-              <Link to="/dashboard">
-                Mening mashg‘ulotim
-                <Icon name="ArrowUpRight" size={13} />
-              </Link>
-              <Link to="/uzbekistan">
-                O‘zbekiston shaxmati
-                <Icon name="ArrowUpRight" size={13} />
-              </Link>
-              <Link to="/library?tab=saved">
-                Saqlanganlar
-                <Icon name="ArrowUpRight" size={13} />
-              </Link>
-              <Link to="/analysis">
-                Tahlil doskasi
-                <Icon name="ArrowUpRight" size={13} />
-              </Link>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Rokirovka</span>
-            <span>Ta’lim · Amaliyot · O‘zbekiston shaxmati</span>
-            <a href="#main">
-              Yuqoriga
-              <Icon name="ArrowUpRight" size={14} />
-            </a>
-          </div>
-        </footer>
-      )}
+      {!focused && <SiteFooter />}
       <GlobalSearch open={search} close={() => setSearch(false)} />
     </>
   );

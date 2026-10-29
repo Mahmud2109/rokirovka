@@ -1,5 +1,7 @@
+import { SvgIcon } from "@mui/material";
 import {
   ArrowLeft,
+  ArrowUp,
   LogIn,
   UserPlus,
   Mail,
@@ -66,6 +68,7 @@ import {
 } from "lucide-react";
 const icons = {
   ArrowLeft,
+  ArrowUp,
   LogIn,
   UserPlus,
   Mail,
@@ -142,6 +145,19 @@ export function Icon({
 }) {
   const Component = icons[name as keyof typeof icons] || CircleHelp;
   return (
-    <Component size={size} strokeWidth={1.7} aria-hidden="true" {...props} />
+    <SvgIcon
+      component={Component}
+      inheritViewBox
+      strokeWidth={1.7}
+      aria-hidden="true"
+      sx={{
+        width: size,
+        height: size,
+        fontSize: size,
+        fill: "none",
+        flexShrink: 0,
+      }}
+      {...props}
+    />
   );
 }
