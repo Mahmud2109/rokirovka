@@ -6,6 +6,7 @@ import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { api, post } from "../../shared/api";
 import { TrainingSession } from "./PuzzlesPage";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 interface Room {
   id: string;
@@ -18,6 +19,7 @@ interface Room {
   players: { id: number; name: string; score: number; mistakes: number }[];
 }
 export default function RacePage() {
+  usePageTitle("Puzzle poygasi");
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, ensureUser } = useSession();
@@ -107,7 +109,7 @@ export default function RacePage() {
               {room.players.map((p, i) => (
                 <div className={p.id === user?.id ? "own" : ""} key={p.id}>
                   <span>{i + 1}</span>
-                  <strong>{p.name}</strong>
+                  <strong title={p.name}>{p.name}</strong>
                   <b>{p.score}</b>
                   <small>{p.mistakes} xato</small>
                 </div>

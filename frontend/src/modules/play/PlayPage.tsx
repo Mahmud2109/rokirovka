@@ -25,7 +25,7 @@ export default function PlayPage() {
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [error, setError] = useState("");
-  const history = useResource<Game[]>(user ? "/games/" : null);
+  const history = useResource<Game[]>(user ? "/games/" : null, user?.id || 0);
   const config = { mode, color, level, minutes, increment };
   useEffect(() => {
     if (!waiting) return;
@@ -301,6 +301,14 @@ export default function PlayPage() {
           </small>
         </section>
       </div>
+      <ErrorMessage
+        message={
+          history.error
+            ? "Partiyalar tarixini yuklab bo‘lmadi. " + history.error
+            : ""
+        }
+        onRetry={history.reload}
+      />
       {history.data && history.data.length > 0 && (
         <section className="home-section">
           <SectionTitle title="So‘nggi partiyalaringiz" />

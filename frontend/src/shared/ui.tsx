@@ -2,6 +2,7 @@ import { Alert, Skeleton, Button } from "@mui/material";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
+import { usePageTitle } from "./usePageTitle";
 
 export function PageIntro({
   eyebrow,
@@ -14,6 +15,7 @@ export function PageIntro({
   description: string;
   action?: ReactNode;
 }) {
+  usePageTitle(title);
   return (
     <div className="page-intro">
       <div>
@@ -21,7 +23,7 @@ export function PageIntro({
           <span />
           {eyebrow}
         </div>
-        <h1>{title}</h1>
+        <h1>{title.replace(/\.$/, "")}</h1>
         <p>{description}</p>
       </div>
       {action}
@@ -68,9 +70,25 @@ export function Loading({ count = 3 }: { count?: number }) {
     </div>
   );
 }
-export function ErrorMessage({ message }: { message: string }) {
+export function ErrorMessage({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry?: () => void;
+}) {
   return message ? (
-    <Alert severity="error" sx={{ my: 2 }}>
+    <Alert
+      severity="error"
+      sx={{ my: 2 }}
+      action={
+        onRetry ? (
+          <Button color="inherit" size="small" onClick={onRetry}>
+            Qayta urinish
+          </Button>
+        ) : undefined
+      }
+    >
       {message}
     </Alert>
   ) : null;
@@ -80,11 +98,13 @@ export function Empty({
   text,
   to,
   action,
+  onAction,
 }: {
   title: string;
   text: string;
   to?: string;
   action?: string;
+  onAction?: () => void;
 }) {
   return (
     <div className="empty-state">
@@ -94,6 +114,11 @@ export function Empty({
       {to && (
         <Button component={Link} to={to} variant="contained">
           {action || "Boshlash"}
+        </Button>
+      )}
+      {!to && onAction && (
+        <Button onClick={onAction} variant="outlined">
+          {action || "Filtrlarni tozalash"}
         </Button>
       )}
     </div>

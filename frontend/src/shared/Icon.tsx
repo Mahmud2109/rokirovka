@@ -60,6 +60,7 @@ import {
   Focus,
   Map,
   Activity,
+  MoveHorizontal,
 } from "lucide-react";
 const icons = {
   ArrowLeft,
@@ -123,6 +124,7 @@ const icons = {
   Focus,
   Map,
   Activity,
+  MoveHorizontal,
 };
 export function Icon({
   name,

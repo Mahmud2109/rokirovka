@@ -9,6 +9,7 @@ import { useSession } from "../../app/Session";
 import { api, post } from "../../shared/api";
 import Board from "../../shared/Board";
 import type { Run, TrainingCatalog } from "../../shared/types";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 const modes = [
   {
@@ -74,7 +75,9 @@ export function TrainingSession({
   id: string;
   onRestart: () => void;
 }) {
-  const { data, loading, error } = useResource<Run>(`/training/runs/${id}/`);
+  const { data, loading, error, reload } = useResource<Run>(
+    `/training/runs/${id}/`,
+  );
   const [run, setRun] = useState<Run | null>(null);
   const [busy, setBusy] = useState(false);
   const [moveError, setMoveError] = useState("");
@@ -82,6 +85,7 @@ export function TrainingSession({
   const [step, setStep] = useState<number | null>(null);
   const { refresh } = useSession();
   const expired = useRef(false);
+  usePageTitle(run ? modeName(run.mode) : undefined);
   useEffect(() => {
     setRun(data);
     setStep(null);
@@ -146,9 +150,11 @@ export function TrainingSession({
       setMoveError((e as Error).message);
     }
   };
-  if (loading) return <Loading count={2} />;
+  if (loading || (data && !run)) return <Loading count={2} />;
   if (error || !run)
-    return <ErrorMessage message={error || "Mashq topilmadi."} />;
+    return (
+      <ErrorMessage message={error || "Mashq topilmadi."} onRetry={reload} />
+    );
   let fen = run.puzzle?.fen;
   if (step !== null && run.solution) {
     const board = new Chess(run.solution.fen);
@@ -390,7 +396,8 @@ export function TrainingSession({
 export default function PuzzlesPage() {
   const [params, setParams] = useSearchParams();
   const { ensureUser } = useSession();
-  const { data, loading, error } = useResource<TrainingCatalog>("/training/");
+  const { data, loading, error, reload } =
+    useResource<TrainingCatalog>("/training/");
   const [theme, setTheme] = useState(params.get("theme") || "all");
   const [busy, setBusy] = useState(false);
   const [startError, setStartError] = useState("");
@@ -441,7 +448,10 @@ export default function PuzzlesPage() {
           </div>
         }
       />
-      <ErrorMessage message={error || startError} />
+      <ErrorMessage
+        message={error || startError}
+        onRetry={error ? reload : undefined}
+      />
       {loading && <Loading />}
       <div className="puzzles-layout">
         <div className="puzzle-modes">

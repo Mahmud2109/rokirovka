@@ -11,6 +11,7 @@ import {
 import { Icon } from "../../shared/Icon";
 import { dateLabel, MasterGameRow } from "./UzbekistanPage";
 import type { Event } from "./types";
+import { DataTable } from "../../shared/DataTable";
 
 export default function EventPage() {
   const { slug } = useParams();
@@ -18,10 +19,13 @@ export default function EventPage() {
     data: event,
     loading,
     error,
+    reload,
   } = useResource<Event>(`/uzbekistan/events/${slug}/`);
   if (loading) return <Loading />;
   if (error || !event)
-    return <ErrorMessage message={error || "Turnir topilmadi."} />;
+    return (
+      <ErrorMessage message={error || "Turnir topilmadi."} onRetry={reload} />
+    );
   return (
     <>
       <Link to="/uzbekistan" className="back-link">
@@ -60,7 +64,7 @@ export default function EventPage() {
         </span>
       </div>
       <SectionTitle title="O‘zbekiston natijalari" />
-      <div className="panel table-scroll">
+      <DataTable label="O‘zbekiston musobaqa natijalari">
         <table className="results-table">
           <thead>
             <tr>
@@ -106,7 +110,7 @@ export default function EventPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </DataTable>
       {!!event.games?.length && (
         <section className="home-section">
           <SectionTitle title="Turnir partiyalari" />

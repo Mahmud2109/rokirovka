@@ -24,6 +24,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const navigate = useNavigate();
   const [drawer, setDrawer] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [explore, setExplore] = useState<HTMLElement | null>(null);
   const [raised, setRaised] = useState(false);
   const [busy, setBusy] = useState(false);
   const [accountError, setAccountError] = useState("");
@@ -31,6 +32,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   useEffect(() => {
     setDrawer(false);
     setAnchor(null);
+    setExplore(null);
   }, [location.key]);
   useEffect(() => {
     const scroll = () => setRaised(window.scrollY > 12);
@@ -73,6 +75,28 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <span>{item.label}</span>
               </NavLink>
             ))}
+            <button
+              type="button"
+              className={
+                "nav-more" +
+                (exploreNavigation.some(
+                  (item) =>
+                    location.pathname === item.to ||
+                    location.pathname.startsWith(item.to + "/"),
+                )
+                  ? " active"
+                  : "")
+              }
+              aria-label="Boshqa bo‘limlar"
+              aria-haspopup="menu"
+              aria-expanded={!!explore}
+              aria-controls={explore ? "explore-menu" : undefined}
+              onClick={(event) => setExplore(event.currentTarget)}
+            >
+              <Icon name="MoreHorizontal" size={18} />
+              Yana
+              <Icon name="ChevronDown" size={13} />
+            </button>
           </nav>
           <div className="header-actions">
             <Tooltip title="Qidirish · Ctrl K">
@@ -119,6 +143,23 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
           </div>
         </div>
       </header>
+      <Menu
+        id="explore-menu"
+        anchorEl={explore}
+        open={!!explore}
+        onClose={() => setExplore(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        slotProps={{ paper: { className: "explore-menu" } }}
+      >
+        {exploreNavigation.map((item) => (
+          <MenuItem component={NavLink} to={item.to} key={item.to}>
+            <Icon name={item.icon} size={19} />
+            {item.label}
+            <Icon name="ArrowUpRight" size={15} />
+          </MenuItem>
+        ))}
+      </Menu>
       <Menu
         anchorEl={anchor}
         open={!!anchor}

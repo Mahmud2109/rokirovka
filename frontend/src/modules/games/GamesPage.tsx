@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 import { Alert, Button } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
-import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { MiniBoard } from "../../shared/MiniBoard";
@@ -95,24 +95,48 @@ interface Challenge {
 }
 export default function GamesPage() {
   const [params, setParams] = useSearchParams();
-  const { ensureUser } = useSession();
+  const { ensureUser, user } = useSession();
   const [statsRevision, setStatsRevision] = useState(0);
-  const { data: stats } = useResource<
-    { kind: string; played: number; best: number | null }[]
-  >("/drills/", statsRevision);
+  const {
+    data: stats,
+    loading: statsLoading,
+    error: statsError,
+    reload: reloadStats,
+  } = useResource<{ kind: string; played: number; best: number | null }[]>(
+    "/drills/",
+    `${user?.id || 0}:${statsRevision}`,
+  );
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(0);
   const id = params.get("attempt");
+  const [loadingAttempt, setLoadingAttempt] = useState(!!id);
   useEffect(() => {
+    setError("");
     if (!id) {
       setChallenge(null);
+      setLoadingAttempt(false);
       return;
     }
-    api<Challenge>(`/drills/${id}/`)
-      .then(setChallenge)
-      .catch((e) => setError(e.message));
+    const controller = new AbortController();
+    setLoadingAttempt(true);
+    api<Challenge>(`/drills/${id}/`, { signal: controller.signal })
+      .then((data) => {
+        if (!controller.signal.aborted)
+          setChallenge((current) =>
+            current?.id === data.id && current.step > data.step
+              ? current
+              : data,
+          );
+      })
+      .catch((e) => {
+        if (!controller.signal.aborted) setError(e.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingAttempt(false);
+      });
+    return () => controller.abort();
   }, [id]);
   useEffect(() => {
     if (!challenge?.preview_until) return;
@@ -170,7 +194,7 @@ export default function GamesPage() {
     <>
       <PageIntro
         eyebrow="O‘YNAB O‘RGANING"
-        title={current?.title || "O‘ynab o‘rganing."}
+        title={current?.title || "O‘quv o‘yinlari"}
         description={
           current?.description ||
           "Diqqat, xotira va tasavvur uchun oltita qisqa doska o‘yini."
@@ -189,8 +213,13 @@ export default function GamesPage() {
           ) : undefined
         }
       />
-      <ErrorMessage message={error} />
-      {!challenge ? (
+      <ErrorMessage
+        message={error || statsError}
+        onRetry={statsError ? reloadStats : undefined}
+      />
+      {id && loadingAttempt && challenge?.id !== id ? (
+        <Loading count={2} />
+      ) : !challenge ? (
         <div className="educational-games">
           {games.map((game) => (
             <article className="educational-game" key={game.key}>
@@ -209,8 +238,11 @@ export default function GamesPage() {
                 <p>{game.description}</p>
                 <div className="drill-stats">
                   <span>
-                    {stats?.find((s) => s.kind === game.key)?.played || 0} ta
-                    yakunlangan mashq
+                    {statsLoading
+                      ? "Natijalar yuklanmoqda…"
+                      : statsError
+                        ? "Natijalar yuklanmadi"
+                        : `${stats?.find((s) => s.kind === game.key)?.played || 0} ta yakunlangan mashq`}
                   </span>
                   {typeof stats?.find((s) => s.kind === game.key)?.best ===
                     "number" && (

@@ -1,17 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Alert, Button, TextField, IconButton } from "@mui/material";
 import { Chess } from "chess.js";
-import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { api, post } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import { replayFen, scoreText } from "./chess-utils";
 import type { AnalysisLine, Game } from "./types";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 export default function AnalysisPage() {
   const [params] = useSearchParams();
+  const gameId = params.get("game"),
+    masterId = params.get("master");
+  const [loadingSource, setLoadingSource] = useState(!!(gameId || masterId));
+  const [sourceError, setSourceError] = useState(false);
+  const [sourceRevision, setSourceRevision] = useState(0);
+  const analysisRequest = useRef<AbortController | null>(null);
   const { ensureUser } = useSession();
   const [start, setStart] = useState(new Chess().fen());
   const [moves, setMoves] = useState<string[]>([]);
@@ -30,19 +37,32 @@ export default function AnalysisPage() {
   } | null>(null);
   const fen = replayFen(start, moves, index);
   const position = new Chess(fen);
+  usePageTitle(
+    source ? `${source.white} — ${source.black}: tahlil` : "Tahlil doskasi",
+  );
   useEffect(() => {
-    const game = params.get("game"),
-      master = params.get("master");
-    if (!game && !master) return;
+    setStart(new Chess().fen());
+    setMoves([]);
+    setSan([]);
+    setIndex(0);
+    setSource(null);
+    setError("");
+    setSourceError(false);
+    setLoadingSource(!!(gameId || masterId));
+    if (!gameId && !masterId) return;
+    const controller = new AbortController();
     api<
       Omit<Game, "white" | "black"> & {
         source_url?: string;
         white: string | Game["white"];
         black: string | Game["black"];
       }
-    >(game ? `/games/${game}/` : `/uzbekistan/games/${master}/`)
+    >(gameId ? `/games/${gameId}/` : `/uzbekistan/games/${masterId}/`, {
+      signal: controller.signal,
+    })
       .then((data) => {
-        if (game && data.status === "active" && data.mode !== "local") {
+        if (controller.signal.aborted) return;
+        if (gameId && data.status === "active" && data.mode !== "local") {
           setError(
             "Faol partiyaga tahlil yordami berilmaydi. Partiyani yakunlagach qayting.",
           );
@@ -58,11 +78,24 @@ export default function AnalysisPage() {
           source_url: data.source_url,
         });
       })
-      .catch((e) => setError(e.message));
-  }, [params]);
+      .catch((e) => {
+        if (!controller.signal.aborted) {
+          setError(e.message);
+          setSourceError(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingSource(false);
+      });
+    return () => controller.abort();
+  }, [gameId, masterId, sourceRevision]);
   useEffect(() => {
+    analysisRequest.current?.abort();
+    analysisRequest.current = null;
+    setBusy(false);
     setLines([]);
   }, [fen]);
+  useEffect(() => () => analysisRequest.current?.abort(), []);
   const move = (uci: string) => {
     const board = new Chess(fen);
     const result = board.move({
@@ -75,16 +108,27 @@ export default function AnalysisPage() {
     setIndex(index + 1);
   };
   const analyze = async () => {
+    const controller = new AbortController();
+    analysisRequest.current?.abort();
+    analysisRequest.current = controller;
     setBusy(true);
     setError("");
     try {
       await ensureUser();
-      const data = await post<{ lines: AnalysisLine[] }>("/analysis/", { fen });
-      setLines(data.lines);
+      if (controller.signal.aborted) return;
+      const data = await api<{ lines: AnalysisLine[] }>("/analysis/", {
+        method: "POST",
+        body: JSON.stringify({ fen }),
+        signal: controller.signal,
+      });
+      if (!controller.signal.aborted) setLines(data.lines);
     } catch (e) {
-      setError((e as Error).message);
+      if (!controller.signal.aborted) setError((e as Error).message);
     } finally {
-      setBusy(false);
+      if (analysisRequest.current === controller) {
+        analysisRequest.current = null;
+        setBusy(false);
+      }
     }
   };
   const importPgn = async () => {
@@ -125,7 +169,14 @@ export default function AnalysisPage() {
         title="Tahlil doskasi."
         description="Partiyangizni oching, variantlar sinang va Stockfish bilan tekshiring."
       />
-      <ErrorMessage message={error} />
+      <ErrorMessage
+        message={error}
+        onRetry={
+          sourceError
+            ? () => setSourceRevision((value) => value + 1)
+            : undefined
+        }
+      />
       <div className="training-layout">
         <div>
           {source && (
@@ -141,17 +192,22 @@ export default function AnalysisPage() {
               )}
             </div>
           )}
-          <Board
-            fen={fen}
-            onMove={move}
-            orientation={flipped ? "black" : "white"}
-          />
+          {loadingSource ? (
+            <Loading count={1} />
+          ) : (
+            <Board
+              fen={fen}
+              onMove={move}
+              orientation={flipped ? "black" : "white"}
+            />
+          )}
           <div className="replay-controls">
             <IconButton aria-label="Boshiga" onClick={() => setIndex(0)}>
               <Icon name="RotateCcw" size={18} />
             </IconButton>
             <IconButton
               aria-label="Oldingi yurish"
+              disabled={index === 0 || loadingSource}
               onClick={() => setIndex(Math.max(0, index - 1))}
             >
               <Icon name="ChevronLeft" />
@@ -161,6 +217,7 @@ export default function AnalysisPage() {
             </span>
             <IconButton
               aria-label="Keyingi yurish"
+              disabled={index === moves.length || loadingSource}
               onClick={() => setIndex(Math.min(moves.length, index + 1))}
             >
               <Icon name="ChevronRight" />
@@ -184,7 +241,7 @@ export default function AnalysisPage() {
               variant="contained"
               fullWidth
               onClick={analyze}
-              disabled={busy || position.isGameOver()}
+              disabled={busy || loadingSource || position.isGameOver()}
             >
               {busy ? "Hisoblanmoqda…" : "Vaziyatni tahlil qilish"}
               <Icon name="Focus" size={17} />

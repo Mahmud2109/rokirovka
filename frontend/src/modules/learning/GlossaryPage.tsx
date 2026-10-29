@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Button, InputAdornment, TextField } from "@mui/material";
-import { Icon } from "../../shared/Icon";
+import { useSearchParams } from "react-router";
+import { Button } from "@mui/material";
+import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
 import { PageIntro, Loading, ErrorMessage, Empty } from "../../shared/ui";
@@ -12,12 +12,21 @@ interface Term {
   description: string;
 }
 export default function GlossaryPage() {
-  const { data, loading, error } = useResource<Term[]>("/glossary/");
-  const [query, setQuery] = useState("");
-  const [letter, setLetter] = useState("all");
+  const { data, loading, error, reload } = useResource<Term[]>("/glossary/");
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") || "";
   const letters = [
     ...new Set(data?.map((term) => term.term.charAt(0).toLocaleUpperCase())),
   ].sort();
+  const letter = letters.includes(params.get("letter") || "")
+    ? params.get("letter")!
+    : "all";
+  const setLetter = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === "all") next.delete("letter");
+    else next.set("letter", value);
+    setParams(next);
+  };
   const terms = data?.filter(
     (t) =>
       (letter === "all" || t.term.charAt(0).toLocaleUpperCase() === letter) &&
@@ -33,22 +42,18 @@ export default function GlossaryPage() {
         description="O‘zbekcha tushuncha, inglizcha va ruscha nomlar."
       />
       <div className="glossary-toolbar">
-        <TextField
+        <SearchField
           fullWidth
           label="Atamani qidiring"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Icon name="Search" size={18} />
-                </InputAdornment>
-              ),
-            },
+          onChange={(value) => {
+            const next = new URLSearchParams(params);
+            if (value) next.set("q", value);
+            else next.delete("q");
+            setParams(next, { replace: true });
           }}
         />
-        <span>{terms?.length || 0} ta atama</span>
+        <span role="status">{loading ? "…" : terms?.length || 0} ta atama</span>
       </div>
       <div
         className="glossary-letters"
@@ -57,6 +62,7 @@ export default function GlossaryPage() {
       >
         <Button
           variant={letter === "all" ? "contained" : "text"}
+          aria-pressed={letter === "all"}
           onClick={() => setLetter("all")}
         >
           Barchasi
@@ -72,7 +78,7 @@ export default function GlossaryPage() {
           </Button>
         ))}
       </div>
-      <ErrorMessage message={error} />
+      <ErrorMessage message={error} onRetry={reload} />
       {loading && <Loading />}
       <div className="terms-grid">
         {terms?.map((t) => (
@@ -89,6 +95,7 @@ export default function GlossaryPage() {
         <Empty
           title="Atama topilmadi"
           text="Boshqa tildagi nomi bilan ham qidirib ko‘ring."
+          onAction={() => setParams({})}
         />
       )}
     </>

@@ -1,0 +1,176 @@
+.search-clear.MuiIconButton-root {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.catalog-result-count {
+  margin: -12px 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.data-table {
+  min-width: 0;
+  max-width: 100%;
+}
+.data-table.panel {
+  padding: 10px;
+}
+.data-table > .table-scroll {
+  width: 100%;
+  border-radius: 8px;
+}
+.table-scroll-hint {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 3px 5px 11px;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.rating-details .table-scroll {
+  max-height: 440px;
+  overflow: auto;
+}
+.rating-choice {
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color 0.18s,
+    background-color 0.18s;
+}
+.rating-choice:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
+}
+.rating-choice[aria-pressed="true"] {
+  background: var(--subtle);
+  border-color: var(--green);
+}
+.rating-choice:disabled {
+  cursor: default;
+}
+.rating-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.rating-chart-heading .section-title {
+  margin: 0;
+}
+.rating-chart-heading h2 {
+  font-size: 22px;
+}
+.guide-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.guide-catalog-toolbar > .MuiTextField-root {
+  flex: 1;
+  max-width: 420px;
+}
+.guide-catalog-toolbar > span {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.search-results a:focus-visible {
+  background: var(--subtle);
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+@media (max-width: 700px) {
+  .guide-catalog-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .guide-catalog-toolbar > .MuiTextField-root {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .catalog-result-count {
+    margin-top: -7px;
+  }
+  .rating-chart-heading h2 {
+    font-size: 21px;
+  }
+  .filter-count {
+    min-width: 17px;
+    padding: 0 3px;
+    font-size: 12px;
+  }
+  .library-tabs .MuiButton-root {
+    gap: 5px;
+  }
+  .table-scroll-hint {
+    justify-content: flex-start;
+  }
+}
+.main-container {
+  overflow-anchor: none;
+}
+.main-container:focus {
+  outline: none;
+}
+.page-intro h1,
+.profile-menu-heading strong,
+.profile-menu-heading span {
+  overflow-wrap: anywhere;
+}
+.race-scoreboard > div {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.race-scoreboard strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.data-table td {
+  overflow-wrap: anywhere;
+}
+.data-table td:nth-child(2) {
+  min-width: 120px;
+}
+.data-table td a:has(svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 7px;
+}
+.data-table td a:has(svg):hover {
+  background: var(--subtle);
+}

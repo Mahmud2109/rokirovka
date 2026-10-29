@@ -14,24 +14,39 @@ import { useSession } from "../../app/Session";
 import { GuideCard } from "./GuideCard";
 import type { Guide, GuideSummary } from "./types";
 import { post } from "../../shared/api";
+import { SearchField } from "../../shared/SearchField";
+import { searchText } from "../../shared/text";
 
 function GuideCatalog() {
   const { user } = useSession();
-  const { data, loading, error } = useResource<GuideSummary[]>(
+  const { data, loading, error, reload } = useResource<GuideSummary[]>(
     "/guides/",
     user?.id || 0,
   );
   const [params, setParams] = useSearchParams();
-  const category = params.get("category") || "all";
   const categories = [...new Set(data?.map((guide) => guide.category))];
+  const category = categories.includes(params.get("category") || "")
+    ? params.get("category")!
+    : "all";
+  const query = params.get("q") || "";
+  const selectCategory = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === "all") next.delete("category");
+    else next.set("category", value);
+    setParams(next);
+  };
   const guides = data?.filter(
-    (guide) => category === "all" || guide.category === category,
+    (guide) =>
+      (category === "all" || guide.category === category) &&
+      searchText(
+        guide.title + " " + guide.summary + " " + guide.category,
+      ).includes(searchText(query)),
   );
   return (
     <>
       <PageIntro
         eyebrow="O‘qishdan amaliyotga"
-        title="Har savolga bir yo‘l."
+        title="Shaxmat qo‘llanmalari"
         description="Shaxmatni tushunish va izchil mashq qilish uchun o‘zbekcha qo‘llanmalar."
         action={
           <Button component={Link} to="/learn" variant="outlined">
@@ -40,10 +55,30 @@ function GuideCatalog() {
           </Button>
         }
       />
-      <div className="filter-row guide-filters">
+      <div className="guide-catalog-toolbar">
+        <SearchField
+          label="Qo‘llanmani qidiring"
+          value={query}
+          onChange={(value) => {
+            const next = new URLSearchParams(params);
+            if (value) next.set("q", value);
+            else next.delete("q");
+            setParams(next, { replace: true });
+          }}
+        />
+        <span role="status">
+          {loading ? "…" : guides?.length || 0} ta qo‘llanma
+        </span>
+      </div>
+      <div
+        className="filter-row guide-filters"
+        role="group"
+        aria-label="Qo‘llanma mavzusi"
+      >
         <Button
           variant={category === "all" ? "contained" : "text"}
-          onClick={() => setParams({})}
+          aria-pressed={category === "all"}
+          onClick={() => selectCategory("all")}
         >
           <Icon name="Grid2X2" size={15} />
           Barchasi
@@ -52,13 +87,14 @@ function GuideCatalog() {
           <Button
             key={item}
             variant={category === item ? "contained" : "text"}
-            onClick={() => setParams({ category: item })}
+            aria-pressed={category === item}
+            onClick={() => selectCategory(item)}
           >
             {item}
           </Button>
         ))}
       </div>
-      <ErrorMessage message={error} />
+      <ErrorMessage message={error} onRetry={reload} />
       {loading ? (
         <Loading />
       ) : (
@@ -67,17 +103,16 @@ function GuideCatalog() {
             <GuideCard
               key={guide.slug}
               guide={guide}
-              featured={category === "all" && i === 0}
+              featured={category === "all" && !query && i === 0}
             />
           ))}
         </div>
       )}
       {guides?.length === 0 && (
         <Empty
-          title="Bu mavzuda hali qo‘llanma yo‘q"
-          text="Boshqa mavzuni tanlang yoki darslarga o‘ting."
-          to="/learn"
-          action="Darslarni ko‘rish"
+          title="Qo‘llanma topilmadi"
+          text="Boshqa so‘z bilan qidiring yoki mavzu filtrini tozalang."
+          onAction={() => setParams({})}
         />
       )}
       <div className="reading-bridge">
@@ -101,7 +136,7 @@ function GuideCatalog() {
 
 function GuideReader({ slug }: { slug: string }) {
   const { user, ensureUser } = useSession();
-  const { data, loading, error } = useResource<Guide>(
+  const { data, loading, error, reload } = useResource<Guide>(
     "/guides/" + slug + "/",
     user?.id || 0,
   );
@@ -179,7 +214,10 @@ function GuideReader({ slug }: { slug: string }) {
           <Icon name="ArrowLeft" size={15} />
           Qo‘llanmalar
         </Link>
-        <ErrorMessage message={error || "Qo‘llanma topilmadi."} />
+        <ErrorMessage
+          message={error || "Qo‘llanma topilmadi."}
+          onRetry={reload}
+        />
       </>
     );
   return (

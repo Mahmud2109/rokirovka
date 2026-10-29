@@ -9,6 +9,7 @@ import Board from "../../shared/Board";
 import { post } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import type { Lesson } from "../../shared/types";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 export default function LessonPage() {
   const { slug } = useParams();
@@ -19,7 +20,9 @@ export default function LessonPage() {
     data: lesson,
     loading,
     error,
+    reload,
   } = useResource<Lesson>(`/lessons/${slug}/`);
+  usePageTitle(lesson?.title);
   const [index, setIndex] = useState(0);
   const [fen, setFen] = useState("");
   const [solved, setSolved] = useState<string[]>([]);
@@ -86,7 +89,9 @@ export default function LessonPage() {
   };
   if (loading) return <Loading count={2} />;
   if (error || !lesson)
-    return <ErrorMessage message={error || "Dars topilmadi."} />;
+    return (
+      <ErrorMessage message={error || "Dars topilmadi."} onRetry={reload} />
+    );
   const completed = solved.length === lesson.exercises.length;
   return (
     <>

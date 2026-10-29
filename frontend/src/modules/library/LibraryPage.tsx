@@ -1,12 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import {
-  Button,
-  IconButton,
-  InputAdornment,
-  TextField,
-  Tooltip,
-} from "@mui/material";
+import { Button, IconButton, Tooltip } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
 import {
@@ -23,6 +17,7 @@ import type { Resource } from "../../shared/types";
 import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
 import { searchText } from "../../shared/text";
+import { SearchField } from "../../shared/SearchField";
 
 const tabs = [
   { key: "all", title: "Barchasi", icon: "Grid2X2" },
@@ -35,13 +30,13 @@ const tabs = [
 export default function LibraryPage() {
   const { user, ensureUser } = useSession();
   const [revision, setRevision] = useState(0);
-  const { data, loading, error } = useResource<Resource[]>(
+  const { data, loading, error, reload } = useResource<Resource[]>(
     "/resources/",
-    revision + (user?.id || 0),
+    `${user?.id || 0}:${revision}`,
   );
   const guides = useResource<GuideSummary[]>(
     "/guides/",
-    revision + (user?.id || 0),
+    `${user?.id || 0}:${revision}`,
   );
   const [params, setParams] = useSearchParams();
   const requestedTab = params.get("tab") || "all";
@@ -52,25 +47,25 @@ export default function LibraryPage() {
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState<string | null>(null);
   const match = (text: string) => searchText(text).includes(searchText(query));
+  const matchResource = (resource: Resource) =>
+    match(
+      resource.title + " " + resource.author + " " + resource.topics.join(" "),
+    );
+  const matchGuide = (guide: GuideSummary) =>
+    match(guide.title + " " + guide.summary + " " + guide.category);
   const resources = data?.filter(
     (resource) =>
       (filter === "all" ||
         (filter === "saved" && resource.saved) ||
         filter === resource.kind) &&
-      match(
-        resource.title +
-          " " +
-          resource.author +
-          " " +
-          resource.topics.join(" "),
-      ),
+      matchResource(resource),
   );
   const readings = guides.data?.filter(
     (guide) =>
       (filter === "all" ||
         filter === "guide" ||
         (filter === "saved" && guide.saved)) &&
-      match(guide.title + " " + guide.summary + " " + guide.category),
+      matchGuide(guide),
   );
   const setFilter = (tab: string) => {
     const next = new URLSearchParams(params);
@@ -158,35 +153,59 @@ export default function LibraryPage() {
             <Button
               key={tab.key}
               variant={filter === tab.key ? "contained" : "text"}
+              aria-pressed={filter === tab.key}
               onClick={() => setFilter(tab.key)}
             >
               <Icon name={tab.icon} size={15} />
               {tab.title}
+              {!loading && !guides.loading && (
+                <span className="filter-count">
+                  {(data?.filter(
+                    (item) =>
+                      (tab.key === "all" ||
+                        tab.key === item.kind ||
+                        (tab.key === "saved" && item.saved)) &&
+                      matchResource(item),
+                  ).length || 0) +
+                    (guides.data?.filter(
+                      (item) =>
+                        (tab.key === "all" ||
+                          tab.key === "guide" ||
+                          (tab.key === "saved" && item.saved)) &&
+                        matchGuide(item),
+                    ).length || 0)}
+                </span>
+              )}
             </Button>
           ))}
         </div>
-        <TextField
-          size="small"
+        <SearchField
           label="Manba yoki muallif"
           value={query}
-          onChange={(event) => {
+          onChange={(value) => {
             const next = new URLSearchParams(params);
-            if (event.target.value) next.set("q", event.target.value);
+            if (value) next.set("q", value);
             else next.delete("q");
             setParams(next, { replace: true });
           }}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Icon name="Search" size={17} />
-                </InputAdornment>
-              ),
-            },
-          }}
         />
       </div>
-      <ErrorMessage message={error || guides.error || message} />
+      {query && !loading && !guides.loading && (
+        <p className="catalog-result-count" role="status">
+          {total} ta material topildi
+        </p>
+      )}
+      <ErrorMessage
+        message={error || guides.error || message}
+        onRetry={
+          error || guides.error
+            ? () => {
+                reload();
+                guides.reload();
+              }
+            : undefined
+        }
+      />
       {loading || guides.loading ? (
         <Loading />
       ) : (
@@ -323,6 +342,12 @@ export default function LibraryPage() {
                 filter === "saved"
                   ? "Yoqtirgan kitob yoki qo‘llanma yonidagi belgini bosib saqlang."
                   : "Boshqa nom yoki muallif bilan qidiring."
+              }
+              onAction={() => setParams({})}
+              action={
+                filter === "saved" && !query
+                  ? "Materiallarni ko‘rish"
+                  : "Filtrlarni tozalash"
               }
             />
           )}

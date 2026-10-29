@@ -1,28 +1,42 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 
-export function useResource<T>(path: string | null, refresh = 0) {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+export function useResource<T>(
+  path: string | null,
+  refresh: number | string = 0,
+) {
+  const [attempt, setAttempt] = useState(0);
+  const reload = useCallback(() => setAttempt((value) => value + 1), []);
+  const key = JSON.stringify([path, refresh, attempt]);
+  const [state, setState] = useState<{
+    key: string;
+    data: T | null;
+    error: string;
+    loading: boolean;
+  }>({ key, data: null, error: "", loading: !!path });
   useEffect(() => {
     if (!path) {
-      setData(null);
-      setLoading(false);
+      setState({ key, data: null, error: "", loading: false });
       return;
     }
     const controller = new AbortController();
-    setLoading(true);
-    setError("");
+    setState({ key, data: null, error: "", loading: true });
     api<T>(path, { signal: controller.signal })
-      .then(setData)
-      .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+      .then((data) => {
+        if (!controller.signal.aborted)
+          setState({ key, data, error: "", loading: false });
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+      .catch((e) => {
+        if (!controller.signal.aborted)
+          setState({ key, data: null, error: e.message, loading: false });
       });
     return () => controller.abort();
-  }, [path, refresh]);
-  return { data, loading, error };
+  }, [path, key]);
+  const current = !!path && state.key === key;
+  return {
+    data: current ? state.data : null,
+    loading: !!path && (!current || state.loading),
+    error: current ? state.error : "",
+    reload,
+  };
 }

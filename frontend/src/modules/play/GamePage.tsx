@@ -17,11 +17,13 @@ import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { clockText, replayFen } from "./chess-utils";
 import type { Game } from "./types";
+import { usePageTitle } from "../../shared/usePageTitle";
 
 export default function GamePage() {
   const { id } = useParams();
   const { user, ensureUser, refresh } = useSession();
   const [game, setGame] = useState<Game | null>(null);
+  usePageTitle(game ? `${game.white.name} — ${game.black.name}` : undefined);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now());
@@ -233,7 +235,9 @@ export default function GamePage() {
                 : game.status === "finished"
                   ? "PARTIYA YAKUNLANDI"
                   : busy
-                    ? "KOMPYUTER O‘YLAYAPTI…"
+                    ? game.mode === "computer"
+                      ? "KOMPYUTER O‘YLAYAPTI…"
+                      : "YURISH SAQLANMOQDA…"
                     : myTurn
                       ? "SIZNING YURISHINGIZ"
                       : "RAQIBNING YURISHI"}

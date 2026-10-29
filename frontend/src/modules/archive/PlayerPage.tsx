@@ -1,29 +1,47 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router";
 import { useResource } from "../../shared/useResource";
 import { Loading, ErrorMessage, SectionTitle, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { MasterGameRow, dateLabel } from "./UzbekistanPage";
 import type { PlayerDetail } from "./types";
+import { DataTable } from "../../shared/DataTable";
+import { usePageTitle } from "../../shared/usePageTitle";
+
+type Discipline = "standard" | "rapid" | "blitz";
+const disciplines: { key: Discipline; title: string; icon: string }[] = [
+  { key: "standard", title: "Klassik", icon: "Clock3" },
+  { key: "rapid", title: "Rapid", icon: "Zap" },
+  { key: "blitz", title: "Blits", icon: "Flame" },
+];
 
 export default function PlayerPage() {
   const { slug } = useParams();
+  const [discipline, setDiscipline] = useState<Discipline>("standard");
   const {
     data: player,
     loading,
     error,
+    reload,
   } = useResource<PlayerDetail>(`/uzbekistan/players/${slug}/`);
+  usePageTitle(player?.name);
   if (loading) return <Loading />;
   if (error || !player)
-    return <ErrorMessage message={error || "Shaxmatchi topilmadi."} />;
-  const values = player.history.filter((r) => r.standard);
+    return (
+      <ErrorMessage
+        message={error || "Shaxmatchi topilmadi."}
+        onRetry={reload}
+      />
+    );
+  const values = player.history.filter((r) => r[discipline] !== null);
   const min =
-    Math.floor((Math.min(...values.map((r) => r.standard!)) - 15) / 10) * 10;
+    Math.floor((Math.min(...values.map((r) => r[discipline]!)) - 15) / 10) * 10;
   const max =
-    Math.ceil((Math.max(...values.map((r) => r.standard!)) + 15) / 10) * 10;
+    Math.ceil((Math.max(...values.map((r) => r[discipline]!)) + 15) / 10) * 10;
   const points = values
     .map(
       (r, i) =>
-        `${30 + (i / Math.max(1, values.length - 1)) * 740},${175 - ((r.standard! - min) / (max - min)) * 140}`,
+        `${30 + (i / Math.max(1, values.length - 1)) * 740},${175 - ((r[discipline]! - min) / (max - min)) * 140}`,
     )
     .join(" ");
   return (
@@ -62,30 +80,37 @@ export default function PlayerPage() {
         </div>
       </section>
       <div className="rating-cards">
-        {[
-          ["standard", "Standard", "Clock3"],
-          ["rapid", "Rapid", "Zap"],
-          ["blitz", "Blitz", "Flame"],
-        ].map(([key, title, icon]) => (
-          <div className="stat-card" key={key}>
+        {disciplines.map(({ key, title, icon }) => (
+          <button
+            className="stat-card rating-choice"
+            key={key}
+            type="button"
+            aria-pressed={discipline === key}
+            aria-label={title + " reyting tarixini ko‘rish"}
+            onClick={() => setDiscipline(key)}
+            disabled={!player.history.some((row) => row[key] !== null)}
+          >
             <span>
               <Icon name={icon} />
               {title}
             </span>
-            <strong>
-              {player.rating?.[key as "standard" | "rapid" | "blitz"] || "—"}
-            </strong>
+            <strong>{player.rating?.[key] || "—"}</strong>
             <small>
               {player.rating
                 ? `${player.rating.period.slice(0, 7)} · Rasmiy oylik reyting`
                 : "Rasmiy ma’lumot kiritilmoqda"}
             </small>
-          </div>
+          </button>
         ))}
       </div>
       {values.length > 0 && (
         <section className="panel rating-history-panel">
-          <SectionTitle title="Reyting yo‘li" />
+          <div className="rating-chart-heading">
+            <SectionTitle title="Reyting yo‘li" />
+            <Pill>
+              {disciplines.find((item) => item.key === discipline)?.title}
+            </Pill>
+          </div>
           <div className="rating-chart">
             <div className="rating-chart-plot">
               <div className="rating-axis">
@@ -102,7 +127,7 @@ export default function PlayerPage() {
                 viewBox="0 0 800 190"
                 preserveAspectRatio="none"
                 role="img"
-                aria-label={`${values[0].period} dan ${values.at(-1)?.period} gacha standard reyting tarixi`}
+                aria-label={`${values[0].period} dan ${values.at(-1)?.period} gacha ${discipline} reyting tarixi`}
               >
                 <path
                   d="M30 35H770M30 105H770M30 175H770"
@@ -122,12 +147,12 @@ export default function PlayerPage() {
                   <circle
                     key={r.period}
                     cx={30 + (i / Math.max(1, values.length - 1)) * 740}
-                    cy={175 - ((r.standard! - min) / (max - min)) * 140}
+                    cy={175 - ((r[discipline]! - min) / (max - min)) * 140}
                     r={3.2}
                     fill="var(--green)"
                   >
                     <title>
-                      {r.period}: {r.standard}
+                      {r.period}: {r[discipline]}
                     </title>
                   </circle>
                 ))}
@@ -140,7 +165,10 @@ export default function PlayerPage() {
           </div>
           <details className="rating-details">
             <summary>Oylik qiymatlarni jadvalda ko‘rish</summary>
-            <div className="table-scroll">
+            <DataTable
+              label={player.name + " oylik FIDE reytinglari"}
+              panel={false}
+            >
               <table>
                 <thead>
                   <tr>
@@ -174,7 +202,7 @@ export default function PlayerPage() {
                     ))}
                 </tbody>
               </table>
-            </div>
+            </DataTable>
           </details>
         </section>
       )}

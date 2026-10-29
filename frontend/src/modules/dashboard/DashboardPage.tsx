@@ -27,8 +27,9 @@ export default function DashboardPage() {
   const [message, setMessage] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [profileSaved, setProfileSaved] = useState(false);
-  const { data, loading, error } = useResource<Dashboard>(
+  const { data, loading, error, reload } = useResource<Dashboard>(
     user ? "/dashboard/" : null,
+    user?.id || 0,
   );
   const start = async () => {
     setBusy(true);
@@ -124,7 +125,7 @@ export default function DashboardPage() {
     <>
       <PageIntro
         eyebrow="MENING MASHG‘ULOTIM"
-        title={`Xush kelibsiz, ${user.name}.`}
+        title={`Xush kelibsiz, ${user.name.trim().split(/\s+/)[0]}.`}
         description="Bugungi mashqingizni tanlang, kechagi g‘oyani mustahkamlang."
         action={
           <div className="profile-rating">
@@ -152,7 +153,10 @@ export default function DashboardPage() {
           ochish uchun akkaunt yarating.
         </Alert>
       )}
-      <ErrorMessage message={error || message} />
+      <ErrorMessage
+        message={error || message}
+        onRetry={error ? reload : undefined}
+      />
       {loading ? (
         <Loading count={4} />
       ) : error ? null : (

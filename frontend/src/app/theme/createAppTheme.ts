@@ -11,6 +11,9 @@ export function createAppTheme(dark: boolean) {
       text: { primary: p.ink, secondary: p.muted },
       divider: p.line,
       success: { main: dark ? "#add1a1" : "#386542" },
+      info: { main: dark ? "#9fb9ad" : "#526e67" },
+      warning: { main: dark ? "#d7bb7f" : "#8b6d30" },
+      error: { main: dark ? "#e69b8e" : "#b65449" },
     },
     typography: {
       fontFamily: typography.body,

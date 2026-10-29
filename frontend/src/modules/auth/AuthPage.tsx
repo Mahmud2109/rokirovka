@@ -167,6 +167,7 @@ export default function AuthPage() {
                   label="Email"
                   type="email"
                   autoComplete="email"
+                  inputProps={{ autoCapitalize: "none", spellCheck: false }}
                   autoFocus={!register}
                   required
                   value={email}
@@ -211,6 +212,7 @@ export default function AuthPage() {
                                 : "Parolni ko‘rsatish"
                             }
                             onClick={() => setVisible((v) => !v)}
+                            aria-pressed={visible}
                             edge="end"
                           >
                             <Icon name={visible ? "EyeOff" : "Eye"} size={18} />

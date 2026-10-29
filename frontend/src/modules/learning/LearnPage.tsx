@@ -17,7 +17,7 @@ const stageNames: Record<string, string> = {
 };
 export default function LearnPage() {
   const { user } = useSession();
-  const { data, loading, error } = useResource<Stage[]>(
+  const { data, loading, error, reload } = useResource<Stage[]>(
     "/curriculum/",
     user?.id || 0,
   );
@@ -53,7 +53,7 @@ export default function LearnPage() {
           </Button>
         }
       />
-      <ErrorMessage message={error} />
+      <ErrorMessage message={error} onRetry={reload} />
       {loading ? (
         <Loading />
       ) : error ? null : (

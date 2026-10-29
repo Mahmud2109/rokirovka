@@ -2,6 +2,8 @@
 
 Implemented and verified locally on 2026-10-29, following the initial delivery. The refresh covers the full public site and the active learning, training, game, race, tournament and account states.
 
+The following full-site pass is recorded in [usability-review.md](usability-review.md), including additional workflow fixes and updated verification counts.
+
 ## Design and architecture
 
 The visual system uses forest green, soft stone surfaces, restrained borders, Manrope headings and DM Sans text. Fonts are bundled locally. Article text has a wider line height; CSS metadata is at least 12 px. Controls, focus indicators, loading, empty and error states share the same theme. Light and dark palettes also set the native browser color scheme.

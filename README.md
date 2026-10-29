@@ -76,7 +76,7 @@ npm test
 npm run build
 ```
 
-Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn va uning tekshiruvlari [design refresh](docs/design-refresh.md) da qayd etilgan.
+Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, keyingi to‘liq ko‘rik va foydalanish qulayligi [usability review](docs/usability-review.md) da qayd etilgan.
 
 ## Docker va server
 

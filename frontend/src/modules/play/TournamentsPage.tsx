@@ -21,6 +21,7 @@ import {
 import { Icon } from "../../shared/Icon";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
+import { DataTable } from "../../shared/DataTable";
 import { api, post } from "../../shared/api";
 
 interface Tournament {
@@ -164,7 +165,10 @@ export default function TournamentsPage() {
           )
         }
       />
-      <ErrorMessage message={error || list.error} />
+      <ErrorMessage
+        message={error || list.error}
+        onRetry={list.error ? list.reload : undefined}
+      />
       {!id ? (
         <>
           {list.loading && <Loading />}
@@ -198,7 +202,9 @@ export default function TournamentsPage() {
           </div>
         </>
       ) : !tournament ? (
-        <Loading />
+        error ? null : (
+          <Loading />
+        )
       ) : (
         <>
           <div className="tournament-toolbar">
@@ -253,7 +259,7 @@ export default function TournamentsPage() {
               Sizning partiyangiz tayyor. Soat ishlayapti.
             </Alert>
           )}
-          <section className="panel table-scroll">
+          <DataTable label="Turnir ishtirokchilari va ochkolari">
             <table>
               <thead>
                 <tr>
@@ -287,7 +293,7 @@ export default function TournamentsPage() {
                 ))}
               </tbody>
             </table>
-          </section>
+          </DataTable>
           {tournament.games.length > 0 && (
             <section className="home-section">
               <SectionTitle title="Tur partiyalari" />

@@ -3,6 +3,20 @@ import { api, post } from "./api";
 
 afterEach(() => vi.unstubAllGlobals());
 describe("Session HTTP contract", () => {
+  it("explains a network interruption in Uzbek", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new TypeError("Failed to fetch")),
+    );
+    await expect(api("/resources/")).rejects.toThrow(
+      "Serverga ulanib bo‘lmadi.",
+    );
+  });
+  it("preserves request cancellation so it is not shown as a network error", async () => {
+    const cancellation = new DOMException("Cancelled", "AbortError");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(cancellation));
+    await expect(api("/resources/")).rejects.toBe(cancellation);
+  });
   it("uses the newly rotated CSRF token on the next mutation", async () => {
     const fetch = vi
       .fn()

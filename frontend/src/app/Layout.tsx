@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import { Alert } from "@mui/material";
 import { Brand } from "../shared/Brand";
@@ -13,9 +13,22 @@ export function Layout() {
   const { error } = useSession();
   const [search, setSearch] = useState(false);
   const location = useLocation();
-  useEffect(() => {
-    setSearch(false);
+  const params = new URLSearchParams(location.search);
+  const workspace =
+    params.get("run") ||
+    params.get("attempt") ||
+    params.get("master") ||
+    params.get("game") ||
+    "";
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("main")?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, workspace]);
+  useLayoutEffect(() => {
     const group = Object.keys(pageTitles).find(
       (path) => path !== "/" && location.pathname.startsWith(path + "/"),
     );
@@ -24,6 +37,7 @@ export function Layout() {
         (group && pageTitles[group]) ||
         "Sahifa topilmadi") + " — Rokirovka";
   }, [location.pathname]);
+  useEffect(() => setSearch(false), [location.pathname]);
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {

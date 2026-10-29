@@ -1,5 +1,7 @@
 import { Link, useSearchParams } from "react-router";
-import { Button, InputAdornment, TextField } from "@mui/material";
+import { Button } from "@mui/material";
+import { SearchField } from "../../shared/SearchField";
+import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
@@ -81,7 +83,7 @@ export function MasterGameRow({ game }: { game: MasterGame }) {
 }
 
 export default function UzbekistanPage() {
-  const { data, loading, error } = useResource<Archive>("/uzbekistan/");
+  const { data, loading, error, reload } = useResource<Archive>("/uzbekistan/");
   const [params, setParams] = useSearchParams();
   const requested = params.get("season") || "all";
   const year = data?.seasons.some((season) => season.slug === requested)
@@ -89,7 +91,7 @@ export default function UzbekistanPage() {
     : "all";
   const query = params.get("q") || "";
   const players = data?.players.filter((player) =>
-    player.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
+    searchText(player.name).includes(searchText(query)),
   );
   const setYear = (value: string) => {
     const next = new URLSearchParams(params);
@@ -104,31 +106,21 @@ export default function UzbekistanPage() {
         title="O‘zbekiston shaxmati."
         description="Shaxmatchilar, FIDE reytinglari va tanlangan musobaqalar natijalari."
       />
-      <ErrorMessage message={error} />
+      <ErrorMessage message={error} onRetry={reload} />
       {loading && <Loading />}
       <div className="archive-players-heading">
         <SectionTitle
           eyebrow="O‘ZBEKISTON VAKILLARI"
           title="O‘zimizning shaxmatchilar"
         />
-        <TextField
-          size="small"
+        <SearchField
           label="Shaxmatchini topish"
           value={query}
-          onChange={(event) => {
+          onChange={(value) => {
             const next = new URLSearchParams(params);
-            if (event.target.value) next.set("q", event.target.value);
+            if (value) next.set("q", value);
             else next.delete("q");
             setParams(next, { replace: true });
-          }}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Icon name="Search" size={17} />
-                </InputAdornment>
-              ),
-            },
           }}
         />
       </div>
@@ -141,6 +133,12 @@ export default function UzbekistanPage() {
         <Empty
           title="Shaxmatchi topilmadi"
           text="Ism yoki familiyaning bir qismini yozib ko‘ring."
+          onAction={() => {
+            const next = new URLSearchParams(params);
+            next.delete("q");
+            setParams(next);
+          }}
+          action="Qidiruvni tozalash"
         />
       )}
       <section className="home-section">
@@ -148,6 +146,7 @@ export default function UzbekistanPage() {
         <div className="filter-row">
           <Button
             variant={year === "all" ? "contained" : "text"}
+            aria-pressed={year === "all"}
             onClick={() => setYear("all")}
           >
             Barcha yillar
@@ -155,6 +154,7 @@ export default function UzbekistanPage() {
           {data?.seasons.map((s) => (
             <Button
               variant={year === s.slug ? "contained" : "text"}
+              aria-pressed={year === s.slug}
               key={s.slug}
               onClick={() => setYear(s.slug)}
             >

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   Dialog,
@@ -21,6 +21,9 @@ export function GlobalSearch({
 }) {
   const [q, setQ] = useState("");
   const [debounced, setDebounced] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const pending = q.trim() !== debounced;
   useEffect(() => {
     const timer = window.setTimeout(() => setDebounced(q.trim()), 220);
     return () => clearTimeout(timer);
@@ -52,14 +55,40 @@ export function GlobalSearch({
           <Icon name="X" size={19} />
         </IconButton>
       </div>
-      <DialogContent>
+      <DialogContent
+        ref={content}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          const links = [
+            ...(content.current?.querySelectorAll<HTMLAnchorElement>(
+              ".search-results a",
+            ) || []),
+          ];
+          if (!links.length) return;
+          event.preventDefault();
+          const index = links.indexOf(
+            document.activeElement as HTMLAnchorElement,
+          );
+          const next =
+            index === -1
+              ? event.key === "ArrowDown"
+                ? 0
+                : links.length - 1
+              : event.key === "ArrowDown"
+                ? index + 1
+                : index - 1;
+          if (index === 0 && event.key === "ArrowUp") input.current?.focus();
+          else links[(next + links.length) % links.length]?.focus();
+        }}
+      >
         <TextField
           autoFocus
+          inputRef={input}
           fullWidth
           placeholder="Dars, kitob, shaxmatchi…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          inputProps={{ "aria-label": "Qidiruv" }}
+          inputProps={{ "aria-label": "Qidiruv", maxLength: 100 }}
           slotProps={{
             input: {
               startAdornment: (
@@ -67,11 +96,26 @@ export function GlobalSearch({
                   <Icon name="Search" size={20} />
                 </InputAdornment>
               ),
+              endAdornment: q ? (
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label="Qidiruvni tozalash"
+                    className="search-clear"
+                    onClick={() => {
+                      setQ("");
+                      setDebounced("");
+                      input.current?.focus();
+                    }}
+                  >
+                    <Icon name="X" size={17} />
+                  </IconButton>
+                </InputAdornment>
+              ) : undefined,
             },
           }}
         />
         <div className="search-results">
-          {debounced.length < 2 ? (
+          {q.trim().length < 2 ? (
             <>
               <span className="nav-section-label">Tezkor o‘tish</span>
               {[
@@ -87,7 +131,7 @@ export function GlobalSearch({
                 </Link>
               ))}
             </>
-          ) : results.loading ? (
+          ) : pending || results.loading ? (
             <p className="search-status" role="status">
               Qidirilmoqda…
             </p>
@@ -104,18 +148,24 @@ export function GlobalSearch({
                 <Icon name="ArrowUpRight" size={16} />
               </Link>
             ))
-          ) : (
+          ) : !results.error ? (
             <div className="search-empty">
               <Icon name="Search" size={28} />
               <strong>Natija topilmadi</strong>
               <p>Boshqa nom yoki atama bilan qidiring.</p>
             </div>
-          )}
-          <ErrorMessage message={results.error} />
+          ) : null}
+          <ErrorMessage
+            message={!pending ? results.error : ""}
+            onRetry={results.reload}
+          />
         </div>
         <div className="search-dialog-foot">
           <span>
-            <kbd>Tab</kbd> tanlash
+            <kbd>↑ ↓</kbd> tanlash
+          </span>
+          <span>
+            <kbd>Enter</kbd> ochish
           </span>
           <span>
             <kbd>Esc</kbd> yopish

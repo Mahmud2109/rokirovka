@@ -12,19 +12,32 @@ export async function api<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const response = await fetch(`/api${path}`, {
-    ...options,
-    credentials: "same-origin",
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRFToken": csrf,
-      ...options.headers,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      ...options,
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": csrf,
+        ...options.headers,
+      },
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    throw new Error(
+      "Serverga ulanib bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.",
+    );
+  }
   const data = await response.json().catch(() => ({
     detail: "Server bilan aloqa uzildi. Qayta urinib ko‘ring.",
   }));
-  if (!response.ok) throw new Error(errorText(data));
+  if (!response.ok)
+    throw new Error(
+      response.status === 404
+        ? "Ma’lumot topilmadi. Havolani tekshiring yoki boshqa sahifaga o‘ting."
+        : errorText(data),
+    );
   if (data && typeof data.csrf === "string") csrf = data.csrf;
   return data as T;
 }
