@@ -5,6 +5,7 @@ from django.test import TestCase
 from apps.accounts.models import Account
 
 from .models import GlossaryTerm, Guide, Lesson, LessonProgress, Resource
+from .special_moves import CASTLING, CASTLING_BLOCKED, EN_PASSANT, EN_PASSANT_PIN, PROMOTION_QUEEN
 
 
 class ReadingTests(TestCase):
@@ -12,15 +13,15 @@ class ReadingTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_academy", verbosity=0)
 
-    def test_fourteen_original_guides_have_substantive_reading_and_actions(self):
-        self.assertEqual(Guide.objects.count(), 14)
+    def test_fifteen_original_guides_have_substantive_reading_and_actions(self):
+        self.assertEqual(Guide.objects.count(), 15)
         for guide in Guide.objects.all():
             self.assertGreaterEqual(len(guide.sections), 4)
             self.assertGreater(sum(len(section["text"].split()) for section in guide.sections), 200)
             self.assertEqual(len(guide.takeaways), 3)
             self.assertTrue(all(link["to"].startswith("/") for link in guide.links))
         data = self.client.get("/api/guides/").json()
-        self.assertEqual(len(data), 14)
+        self.assertEqual(len(data), 15)
         self.assertNotIn("sections", data[0])
 
     def test_every_study_line_is_legal_and_notation_matches_the_board(self):
@@ -106,8 +107,61 @@ class ReadingTests(TestCase):
         self.assertEqual(progress.attempts, 3)
         self.assertEqual([item["id"] for item in lesson.exercises], solved)
         self.assertTrue(self.client.get("/api/guides/birinchi-hafta/").json()["saved"])
-        self.assertEqual(Guide.objects.count(), 14)
+        self.assertEqual(Guide.objects.count(), 15)
         self.assertEqual(Resource.objects.filter(kind="book").count(), 7)
+
+    def test_castling_diagrams_distinguish_attacked_paths_and_rook_rights(self):
+        board = chess.Board(CASTLING["fen"])
+        for uci in CASTLING["moves"]:
+            board.push_uci(uci)
+        for square, symbol in [(chess.G1, "K"), (chess.F1, "R"), (chess.C8, "k"), (chess.D8, "r")]:
+            self.assertEqual(board.piece_at(square).symbol(), symbol)
+        blocked = chess.Board(CASTLING_BLOCKED["fen"])
+        self.assertFalse(blocked.is_check())
+        self.assertTrue(blocked.is_attacked_by(chess.BLACK, chess.F1))
+        self.assertNotIn(chess.Move.from_uci("e1g1"), blocked.legal_moves)
+        long = chess.Board("1r2k3/8/8/8/8/8/8/R3K3 w Q - 0 1")
+        self.assertTrue(long.is_attacked_by(chess.BLACK, chess.B1))
+        self.assertIn(chess.Move.from_uci("e1c1"), long.legal_moves)
+        returned = chess.Board(CASTLING["fen"])
+        for san in ["Rh2", "Kf7", "Rh1", "Ke8"]:
+            returned.push_san(san)
+        self.assertFalse(returned.has_kingside_castling_rights(chess.WHITE))
+        self.assertTrue(returned.has_queenside_castling_rights(chess.WHITE))
+
+    def test_en_passant_diagrams_require_immediate_reply_and_king_safety(self):
+        board = chess.Board(EN_PASSANT["fen"])
+        board.push_uci(EN_PASSANT["moves"][0])
+        capture = chess.Move.from_uci(EN_PASSANT["moves"][1])
+        self.assertTrue(board.is_en_passant(capture))
+        self.assertIn(capture, board.legal_moves)
+        delayed = board.copy()
+        for san in ["Kf2", "Kf7"]:
+            delayed.push_san(san)
+        self.assertNotIn(capture, delayed.legal_moves)
+        board.push(capture)
+        self.assertIsNone(board.piece_at(chess.D5))
+        self.assertEqual(board.piece_at(chess.D6).symbol(), "P")
+        pinned = chess.Board(EN_PASSANT_PIN["fen"])
+        self.assertTrue(pinned.is_valid())
+        self.assertTrue(pinned.has_pseudo_legal_en_passant())
+        self.assertFalse(pinned.has_legal_en_passant())
+
+    def test_promotion_comparison_really_changes_stalemate(self):
+        position = chess.Board(PROMOTION_QUEEN["fen"])
+        for choice in "qrbn":
+            self.assertIn(chess.Move.from_uci("c7c8" + choice), position.legal_moves)
+        queen = position.copy()
+        queen.push_san("c8=Q")
+        self.assertFalse(queen.is_check())
+        self.assertTrue(queen.is_stalemate())
+        rook = position.copy()
+        rook.push_san("c8=R")
+        self.assertFalse(rook.is_stalemate())
+        self.assertIn(chess.Move.from_uci("a7a6"), rook.legal_moves)
+        guide = self.client.get("/api/guides/maxsus-yurishlar/").json()
+        self.assertEqual(guide["example_count"], 6)
+        self.assertEqual(guide["check_count"], 1)
 
     def test_guide_bookmarks_are_persistent_and_private(self):
         first = Account.objects.create_user(username="reader-one")

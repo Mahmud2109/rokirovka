@@ -53,7 +53,7 @@ export function createAppTheme(dark: boolean) {
             ...Object.fromEntries(
               Object.entries(p).map(([key, value]) => ["--" + key, value]),
             ),
-            "--shadow": dark ? "0 12px 40px #0002" : "0 8px 32px #263b3006",
+            "--shadow": "var(--shadow-panel)",
           },
         },
       },
@@ -77,14 +77,19 @@ export function createAppTheme(dark: boolean) {
             padding: "10px 17px",
             gap: 8,
             transition:
-              "background-color .18s, border-color .18s, transform .18s",
+              "background-color .18s, border-color .18s, box-shadow .18s",
           },
           sizeSmall: { minHeight: 34, padding: "6px 12px", fontSize: 13 },
           sizeLarge: { minHeight: 48, padding: "12px 22px", fontSize: 14 },
           outlined: {
-            borderColor: p.line,
+            borderColor: "transparent",
             backgroundColor: p.surface,
-            "&:hover": { borderColor: p.green, backgroundColor: p.subtle },
+            boxShadow: "var(--shadow-control)",
+            "&:hover": {
+              borderColor: "transparent",
+              backgroundColor: p.subtle,
+              boxShadow: "var(--shadow-control-hover)",
+            },
           },
         },
       },
@@ -106,15 +111,20 @@ export function createAppTheme(dark: boolean) {
             fontSize: 14,
             borderRadius: 10,
             backgroundColor: p.surface,
+            boxShadow: "var(--shadow-control)",
+            "&:hover:not(.Mui-focused) .MuiOutlinedInput-notchedOutline": {
+              borderColor: "transparent",
+            },
             "&.Mui-focused": {
               boxShadow: "0 0 0 3px " + (dark ? "#c1dca114" : "#28563c0c"),
             },
             "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
               borderWidth: 1,
+              borderColor: p.green,
             },
           },
           input: { padding: "12px 14px" },
-          notchedOutline: { borderColor: p.line },
+          notchedOutline: { borderColor: "transparent" },
         },
       },
       MuiInputLabel: { styleOverrides: { root: { fontSize: 14 } } },
@@ -123,8 +133,8 @@ export function createAppTheme(dark: boolean) {
         styleOverrides: {
           paper: {
             borderRadius: 20,
-            border: "1px solid " + p.line,
-            boxShadow: "0 24px 100px #0e20142a",
+            border: 0,
+            boxShadow: "var(--shadow-dialog)",
           },
         },
       },
@@ -143,10 +153,10 @@ export function createAppTheme(dark: boolean) {
         defaultProps: { disableScrollLock: true },
         styleOverrides: {
           paper: {
-            border: "1px solid " + p.line,
+            border: 0,
             borderRadius: 14,
             padding: 5,
-            boxShadow: "0 12px 40px #0b24141a",
+            boxShadow: "var(--shadow-popover)",
           },
         },
       },

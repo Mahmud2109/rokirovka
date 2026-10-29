@@ -1,341 +1,23 @@
 .library-total {
   display: flex;
-  gap: 8px;
   align-items: center;
+  gap: 8px;
   padding: 9px 14px;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 12px;
   color: var(--muted);
+  font-size: 12px;
   white-space: nowrap;
 }
-.library-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 25px;
-  margin: 22px 0 32px;
-}
-.library-tabs {
-  margin: 0;
-  gap: 3px;
-  flex: 1;
-}
-.library-tabs .MuiButton-root {
-  font-size: 12px;
-  padding: 8px 12px;
-  min-height: 38px;
-  gap: 7px;
-  white-space: nowrap;
-}
-.library-toolbar > .MuiTextField-root {
-  width: 245px;
-  flex-shrink: 0;
-}
-.library-section + .library-section {
-  margin-top: 45px;
-}
-.library-section .section-title h2 {
-  font-size: 23px;
-}
-.library-guides-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.resource-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 19px;
-}
-.resource-card {
-  display: flex;
-  gap: 22px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 16px;
-  min-width: 0;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-.resource-card:hover {
-  border-color: color-mix(in srgb, var(--green) 40%, var(--line));
-  box-shadow: var(--shadow);
-}
-.resource-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.resource-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 29px;
-  margin-top: -4px;
-}
-.resource-meta .pill {
-  font-size: 12px;
-  padding: 3px 6px;
-  border-radius: 5px;
-  white-space: nowrap;
-  font-weight: 500;
-}
-.resource-meta > span:not(.pill) {
-  font-size: 12px;
-  color: var(--muted);
-}
-.resource-meta .MuiIconButton-root {
-  margin-left: auto;
-  height: 30px;
-  width: 30px;
-  flex-shrink: 0;
-}
-.resource-info h3 {
-  font-size: 17px;
-  letter-spacing: -0.03em;
-  line-height: 1.4;
-  margin: 6px 0;
-}
-.resource-author {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-.resource-info > p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.75;
-  margin-top: 12px;
-}
-.resource-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 15px;
-}
-.resource-bottom > span {
-  font-size: 12px;
-  color: var(--muted);
-}
-.resource-bottom > a {
-  font-size: 12px;
-  color: var(--green);
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-.library-source-note {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  color: var(--muted);
-  font-size: 12px;
-  padding-top: 24px;
-  margin-top: 36px;
-  border-top: 1px solid var(--line);
-}
-.library-source-note > svg {
-  margin-top: 3px;
-}
-.library-source-note > p {
-  font-size: 12px;
-  line-height: 1.7;
-  max-width: 800px;
-}
-@media (max-width: 1100px) {
-  .library-toolbar {
-    flex-direction: column;
-    gap: 18px;
-  }
-  .library-toolbar > .MuiTextField-root {
-    width: 100%;
-    max-width: 420px;
-  }
-  .resource-card {
-    gap: 17px;
-    padding: 18px;
-  }
-  .resource-info h3 {
-    font-size: 16px;
-  }
-  .resource-meta .pill {
-    font-size: 12px;
-  }
-  .resource-meta > span:not(.pill) {
-    font-size: 12px;
-  }
-  .library-guides-grid {
-    gap: 15px;
-  }
-  .library-guides-grid .guide-card-copy {
-    padding: 12px 18px 6px;
-  }
-  .library-guides-grid .guide-card h3 {
-    font-size: 19px;
-  }
-}
-@media (max-width: 800px) {
-  .resource-grid {
-    grid-template-columns: 1fr;
-  }
-  .library-guides-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .library-guides-grid .guide-card:last-child {
-    display: none;
-  }
-  .resource-meta .pill {
-    font-size: 12px;
-  }
-  .resource-info h3 {
-    font-size: 18px;
-  }
-  .resource-info > p {
-    font-size: 13px;
-  }
-}
-@media (max-width: 600px) {
-  .library-total {
-    font-size: 12px;
-    padding: 8px 11px;
-  }
-  .library-toolbar {
-    margin: 20px 0 26px;
-    gap: 20px;
-  }
-  .library-tabs {
-    gap: 4px;
-  }
-  .library-tabs .MuiButton-root {
-    font-size: 12px;
-    padding: 7px 10px;
-    min-height: 35px;
-  }
-  .library-tabs .MuiButton-root svg {
-    width: 14px;
-  }
-  .library-toolbar > .MuiTextField-root {
-    max-width: none;
-  }
-  .library-guides-grid {
-    grid-template-columns: 1fr;
-  }
-  .library-guides-grid .guide-card:last-child {
-    display: flex;
-  }
-  .library-guides-grid .guide-card h3 {
-    font-size: 21px;
-  }
-  .library-guides-grid .guide-card-copy {
-    padding: 13px 22px 7px;
-  }
-  .library-section .section-title h2 {
-    font-size: 22px;
-  }
-  .resource-card {
-    gap: 16px;
-    padding: 17px 16px;
-  }
-  .resource-info h3 {
-    font-size: 16px;
-    margin-top: 7px;
-  }
-  .resource-author {
-    font-size: 12px;
-  }
-  .resource-meta {
-    gap: 5px;
-    flex-wrap: wrap;
-    position: relative;
-    padding-right: 22px;
-  }
-  .resource-meta .pill {
-    font-size: 12px;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .resource-meta > span:not(.pill) {
-    font-size: 12px;
-  }
-  .resource-meta .MuiIconButton-root {
-    position: absolute;
-    right: -5px;
-    top: -2px;
-    width: 28px;
-    height: 28px;
-  }
-  .resource-info > p {
-    font-size: 12px;
-    margin-top: 9px;
-  }
-  .resource-bottom {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .resource-bottom > span {
-    font-size: 12px;
-  }
-  .resource-bottom > a {
-    font-size: 12px;
-  }
-  .library-source-note {
-    gap: 8px;
-    font-size: 12px;
-  }
-  .library-source-note > p {
-    font-size: 12px;
-    line-height: 1.7;
-  }
-}
-.resource-study-note {
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.resource-study-note > summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--green);
-  cursor: pointer;
-  list-style: none;
-  font-weight: 600;
-}
-.resource-study-note > summary::-webkit-details-marker {
-  display: none;
-}
-.resource-study-note[open] > summary svg {
-  transform: rotate(180deg);
-}
-.resource-study-note > p {
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 10px 0 4px;
-}
-.resource-study-note > summary:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 4px;
-}
-
 .library-start {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 24px;
   padding: 24px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 30px;
+  border-block: 1px solid var(--line);
+  margin-bottom: 28px;
 }
 .library-start h2 {
   font-size: 20px;
@@ -349,23 +31,396 @@
 .library-start > .MuiButton-root {
   flex-shrink: 0;
 }
-.resource-card {
-  display: block;
-  box-shadow: none;
+.library-toolbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 24px 0 34px;
 }
-.resource-card:hover {
-  box-shadow: none;
+.library-tabs {
+  flex: 1;
+  gap: 3px;
+  margin: 0;
 }
-.resource-info h3 {
+.library-tabs .MuiButton-root {
+  font-size: 12px;
+  padding: 8px 11px;
+  gap: 7px;
+  white-space: nowrap;
+  min-height: 38px;
+}
+.library-toolbar > .MuiTextField-root {
+  width: 245px;
+  flex-shrink: 0;
+}
+.library-section + .library-section {
+  margin-top: 40px;
+}
+.library-section .section-title h2,
+.library-group-heading h2 {
+  font-size: 23px;
+}
+.library-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.library-group-heading > span {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.library-guide-list {
+  border-top: 1px solid var(--line);
+}
+.library-guide-list .guide-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: 20px;
+  padding: 19px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.library-guide-list .guide-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+.library-guide-list .guide-card-main {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 18px;
+  padding: 0;
+}
+.library-guide-list .guide-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  margin: 0;
+}
+.library-guide-list .guide-card-copy {
+  padding: 0;
+}
+.library-guide-list .guide-category {
+  font-size: 11px;
+  font-weight: 500;
+}
+.library-guide-list .guide-card h3 {
   font-size: 18px;
+  line-height: 1.45;
+  margin: 3px 0 5px;
 }
-.resource-info > p {
+.library-guide-list .guide-card-copy > p {
   font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  display: block;
 }
-@media (max-width: 650px) {
+.library-guide-list .guide-card-format {
+  font-size: 11px;
+  margin-top: 8px;
+}
+.library-guide-list .guide-card-footer {
+  padding: 0;
+  border: 0;
+  gap: 9px;
+}
+.library-guide-list .guide-card-footer > span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.library-guide-list .card-error {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+.library-featured-guide-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.library-featured-guide-list .guide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.library-featured-guide-list .guide-card-main {
+  grid-template-columns: 1fr;
+}
+.library-featured-guide-list .guide-card-icon {
+  display: none;
+}
+.library-featured-guide-list .guide-card-footer {
+  margin-top: auto;
+}
+@media (max-width: 900px) {
+  .library-featured-guide-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .library-featured-guide-list .guide-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px;
+    gap: 18px;
+  }
+}
+.resource-list {
+  border-top: 1px solid var(--line);
+}
+.resource-entry {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: 22px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+.resource-entry-number {
+  padding-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.resource-entry-main,
+.resource-entry-reading {
+  min-width: 0;
+}
+.resource-entry-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.resource-entry-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+.resource-entry-heading h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.resource-entry-heading h3 a {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+.resource-entry-heading h3 a svg {
+  display: inline;
+  vertical-align: middle;
+  margin-left: 6px;
+  color: var(--muted);
+}
+.resource-entry-heading h3 a:hover {
+  color: var(--green);
+}
+.resource-entry-heading .MuiIconButton-root {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.resource-entry-author {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.resource-entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.resource-entry-meta span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.resource-entry-meta span + span::before {
+  content: "·";
+  margin-right: 8px;
+}
+.resource-entry-description {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 12px;
+  max-width: 640px;
+}
+.resource-entry-topics {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.resource-entry-reading {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 4px;
+}
+.resource-reading {
+  border-left: 2px solid var(--line);
+  padding-left: 20px;
+}
+.resource-reading h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0;
+  margin-bottom: 7px;
+}
+.resource-reading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.resource-entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.resource-entry-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  min-height: 32px;
+}
+.library-source-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding-top: 24px;
+  color: var(--muted);
+}
+.library-source-note > svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.library-source-note p {
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 800px;
+}
+@media (max-width: 1100px) {
+  .library-toolbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .library-toolbar > .MuiTextField-root {
+    width: 100%;
+    max-width: 440px;
+  }
+  .resource-entry {
+    gap: 16px;
+    grid-template-columns: 28px minmax(0, 1fr) minmax(210px, 0.8fr);
+  }
+  .resource-reading {
+    padding-left: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .resource-entry {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 24px 0;
+  }
+  .resource-entry-reading {
+    grid-column: 2;
+    padding-top: 0;
+    gap: 12px;
+  }
+  .resource-entry-heading h3 {
+    font-size: 19px;
+  }
+  .resource-entry-description {
+    font-size: 13px;
+  }
+  .resource-reading {
+    padding-left: 14px;
+  }
+  .library-guide-list .guide-card {
+    grid-template-columns: minmax(0, 1fr) 80px;
+    gap: 16px;
+  }
+  .library-guide-list .guide-card-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .library-guide-list .guide-card-icon {
+    display: none;
+  }
+  .library-guide-list .guide-card-footer {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
   .library-start {
     align-items: flex-start;
     flex-direction: column;
     gap: 16px;
+    padding: 22px 0;
+  }
+  .library-total {
+    padding: 8px 11px;
+  }
+  .library-toolbar {
+    margin: 22px 0 28px;
+    gap: 18px;
+  }
+  .library-tabs .MuiButton-root {
+    padding: 8px 10px;
+  }
+  .library-toolbar > .MuiTextField-root {
+    max-width: none;
+  }
+  .library-guide-list .guide-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 20px 0 14px;
+  }
+  .library-guide-list .guide-card-footer {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
+  .library-guide-list .guide-card h3 {
+    font-size: 18px;
+  }
+  .library-section .section-title h2,
+  .library-group-heading h2 {
+    font-size: 22px;
+  }
+  .resource-entry {
+    column-gap: 10px;
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .resource-entry-heading {
+    gap: 6px;
+  }
+  .resource-entry-heading h3 {
+    font-size: 18px;
+  }
+  .resource-entry-number {
+    font-size: 12px;
+  }
+  .resource-entry-author,
+  .resource-entry-description {
+    font-size: 13px;
+  }
+  .resource-entry-meta {
+    margin-top: 10px;
   }
 }

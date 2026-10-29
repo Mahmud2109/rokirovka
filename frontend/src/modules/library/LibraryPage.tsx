@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
-import { Button, IconButton, Tooltip } from "@mui/material";
+import { useSearchParams } from "react-router";
+import { Button } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
 import {
   PageIntro,
   ErrorMessage,
   Loading,
-  Pill,
   Empty,
   SectionTitle,
 } from "../../shared/ui";
@@ -18,7 +17,7 @@ import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
 import { searchText } from "../../shared/text";
 import { SearchField } from "../../shared/SearchField";
-import { bookReading } from "../../shared/study";
+import { ResourceEntry } from "./ResourceEntry";
 
 const tabs = [
   { key: "all", title: "Barchasi", icon: "Grid2X2" },
@@ -28,6 +27,11 @@ const tabs = [
   { key: "course", title: "Interaktiv", icon: "Focus" },
   { key: "saved", title: "Saqlanganlar", icon: "Bookmark" },
 ];
+const resourceKinds: Record<string, string> = {
+  book: "Kitoblar",
+  course: "Interaktiv mashqlar",
+  video: "Videodarslar",
+};
 export default function LibraryPage() {
   const { user, ensureUser } = useSession();
   const [revision, setRevision] = useState(0);
@@ -89,38 +93,42 @@ export default function LibraryPage() {
     }
   };
   const total = (resources?.length || 0) + (readings?.length || 0);
+  const groups = [
+    ...new Set([
+      "book",
+      "course",
+      "video",
+      ...(resources?.map((resource) => resource.kind) || []),
+    ]),
+  ]
+    .map((kind) => ({
+      kind,
+      items: resources?.filter((resource) => resource.kind === kind) || [],
+    }))
+    .filter((group) => group.items.length > 0);
+  const introductoryGuides = [
+    "birinchi-hafta",
+    "maxsus-yurishlar",
+    "notatsiya-va-yozuv",
+  ]
+    .map((slug) => readings?.find((guide) => guide.slug === slug))
+    .filter((guide): guide is GuideSummary => !!guide);
   return (
     <>
       <PageIntro
         eyebrow="KUTUBXONA"
-        title="Shaxmat kutubxonasi."
-        description="O‘zbekcha qo‘llanmalar, shaxmat kitoblari va tashqi darslar."
+        title="Shaxmat kutubxonasi"
+        description="Mavzuni o‘zbekcha tushuning, keyin kitobdagi misol yoki interaktiv mashq bilan mustahkamlang."
         action={
           <span className="library-total">
             <Icon name="Layers" size={18} />
-            {(data?.length || 0) + (guides.data?.length || 0)} material
+            {loading || guides.loading
+              ? "…"
+              : (data?.length || 0) + (guides.data?.length || 0)}{" "}
+            material
           </span>
         }
       />
-      {filter === "all" && !query && (
-        <section className="library-start">
-          <div>
-            <h2>Boshlovchilar uchun</h2>
-            <p>
-              Qoidalarni endi o‘rganayotgan bo‘lsangiz, birinchi hafta
-              qo‘llanmasidan boshlang.
-            </p>
-          </div>
-          <Button
-            component={Link}
-            to="/guides/birinchi-hafta"
-            variant="outlined"
-          >
-            7 kunlik reja
-            <Icon name="ArrowRight" size={16} />
-          </Button>
-        </section>
-      )}
       <div className="library-toolbar">
         <div className="filter-row library-tabs">
           {tabs.map((tab) => (
@@ -193,11 +201,18 @@ export default function LibraryPage() {
                     : "O‘zbekcha qo‘llanmalar"
                 }
                 to={filter === "all" ? "/guides" : undefined}
-                label="Barchasini o‘qish"
+                label={`${guides.data?.length || 0} ta qo‘llanma`}
               />
-              <div className="library-guides-grid">
+              <div
+                className={
+                  "library-guide-list" +
+                  (filter === "all" && !query
+                    ? " library-featured-guide-list"
+                    : "")
+                }
+              >
                 {(filter === "all" && !query
-                  ? readings.slice(0, 3)
+                  ? introductoryGuides
                   : readings
                 ).map((guide) => (
                   <GuideCard
@@ -209,87 +224,25 @@ export default function LibraryPage() {
               </div>
             </section>
           )}
-          {!!resources?.length && (
-            <section className="library-section">
-              {(filter === "all" || filter === "saved") && (
-                <SectionTitle
-                  title={
-                    filter === "saved"
-                      ? "Shaxsiy javoningiz"
-                      : "Adabiyot va tashqi manbalar"
-                  }
-                />
-              )}
-              <div className="resource-grid">
-                {resources.map((resource) => (
-                  <article
-                    className={"resource-card resource-" + resource.kind}
+          {groups.map((group) => (
+            <section className="library-section" key={group.kind}>
+              <div className="library-group-heading">
+                <h2>{resourceKinds[group.kind] || "Boshqa manbalar"}</h2>
+                <span>{group.items.length} ta manba</span>
+              </div>
+              <div className="resource-list">
+                {group.items.map((resource, index) => (
+                  <ResourceEntry
                     key={resource.slug}
-                  >
-                    <div className="resource-info">
-                      <div className="resource-meta">
-                        <Pill>{resource.level}</Pill>
-                        <span>{resource.language}</span>
-                        <Tooltip
-                          title={
-                            resource.saved ? "Saqlanganlardan olish" : "Saqlash"
-                          }
-                        >
-                          <IconButton
-                            aria-label={
-                              resource.title +
-                              (resource.saved ? " olib tashlash" : " saqlash")
-                            }
-                            disabled={saving === resource.slug}
-                            onClick={() => save(resource)}
-                          >
-                            <Icon
-                              name={resource.saved ? "Check" : "Bookmark"}
-                              size={17}
-                            />
-                          </IconButton>
-                        </Tooltip>
-                      </div>
-                      <h3>
-                        <a href={resource.url} target="_blank" rel="noreferrer">
-                          {resource.title}
-                        </a>
-                      </h3>
-                      <span className="resource-author">{resource.author}</span>
-                      <p>{resource.description}</p>
-                      {resource.study_note && (
-                        <details className="resource-study-note">
-                          <summary>
-                            Doska bilan o‘qish
-                            <Icon name="ChevronDown" size={13} />
-                          </summary>
-                          <p>{resource.study_note}</p>
-                        </details>
-                      )}
-                      <div className="resource-bottom">
-                        {resource.kind === "book" ? (
-                          <Link to={bookReading(resource.topics)}>
-                            Avval o‘zbekcha o‘qing
-                            <Icon name="ArrowRight" size={14} />
-                          </Link>
-                        ) : (
-                          <span>{resource.topics.slice(0, 2).join(" · ")}</span>
-                        )}
-                        <a href={resource.url} target="_blank" rel="noreferrer">
-                          {resource.kind === "book"
-                            ? "Rasmiy manba"
-                            : resource.kind === "video"
-                              ? "Ko‘rish"
-                              : "Boshlash"}
-                          <Icon name="ArrowUpRight" size={14} />
-                        </a>
-                      </div>
-                    </div>
-                  </article>
+                    resource={resource}
+                    index={index}
+                    saving={saving === resource.slug}
+                    onSave={() => save(resource)}
+                  />
                 ))}
               </div>
             </section>
-          )}
+          ))}
           {total === 0 && !error && !guides.error && (
             <Empty
               title={

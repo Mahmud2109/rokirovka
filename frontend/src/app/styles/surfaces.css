@@ -1,0 +1,326 @@
+/* Elevation follows Deenly/cp.uz; restrained surfaces follow KEPScience. */
+:root {
+  --panel-radius: 20px;
+  --control-radius: 12px;
+  --shadow-panel: 0 4px 12px -2px #919eab1a, 0 12px 28px -4px #919eab24;
+  --shadow-panel-hover: 0 6px 16px -3px #919eab24, 0 20px 36px -8px #919eab30;
+  --shadow-control: 0 2px 5px #1c252e06, 0 5px 14px #1c252e09;
+  --shadow-control-hover: 0 3px 8px #1c252e0a, 0 7px 20px #1c252e12;
+  --shadow-popover: 0 6px 18px #1c252e0c, 0 20px 48px -6px #1c252e24;
+  --shadow-dialog: 0 12px 36px #1c252e16, 0 36px 90px -12px #1c252e38;
+  --panel-shadow: var(--shadow-panel);
+}
+html[data-theme="dark"] {
+  --shadow-panel: 0 4px 12px -2px #00000020, 0 12px 28px -4px #00000038;
+  --shadow-panel-hover: 0 6px 20px -3px #00000030, 0 20px 40px -8px #00000052;
+  --shadow-control: 0 2px 6px #00000018, 0 5px 14px #00000020;
+  --shadow-control-hover: 0 3px 9px #00000024, 0 8px 22px #00000032;
+  --shadow-popover: 0 6px 18px #00000035, 0 24px 56px -6px #00000060;
+  --shadow-dialog: 0 12px 36px #00000038, 0 36px 90px -12px #00000070;
+}
+
+:is(
+  .panel,
+  .hero-board-shell,
+  .home-lesson-pick,
+  .home-players,
+  .home-training-card,
+  .home-race-strip,
+  .course-progress,
+  .course-continue,
+  .course-section,
+  .exercise-panel,
+  .term-card,
+  .guide-card,
+  .study-example,
+  .puzzle-start-card,
+  .training-panel,
+  .topic-card,
+  .game-history,
+  .educational-game,
+  .stat-card,
+  .continue-card,
+  .daily-goal-card,
+  .player-entry,
+  .event-card,
+  .world-rating-panel
+) {
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-panel);
+}
+.site-header {
+  border: 0;
+  border-radius: 18px;
+  box-shadow:
+    0 4px 12px -3px #919eab12,
+    0 12px 32px -6px #919eab22;
+}
+html[data-theme="dark"] .site-header {
+  box-shadow: var(--shadow-panel);
+}
+.hero-board-shell {
+  padding: 18px;
+  border-radius: 24px;
+}
+.hero-board-note > .MuiIconButton-root {
+  border: 0;
+  background: var(--subtle);
+}
+.home-catalog-line {
+  border: 0;
+  padding: 20px 0;
+}
+.home-stage-list {
+  background: var(--surface);
+  padding: 6px 22px;
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-panel);
+}
+.home-stage-row {
+  border: 0;
+  padding-inline: 4px;
+}
+.home-stage-row + .home-stage-row {
+  border-top: 0;
+}
+.home-stage-number {
+  color: var(--green);
+}
+.home-uzbek-section {
+  background: transparent;
+  padding: 20px 0 0;
+  margin-inline: 0;
+}
+.home-players-heading,
+.home-players > a {
+  border-color: transparent;
+}
+.home-players-source {
+  padding-top: 8px;
+}
+.home-training-card.storm {
+  border: 0;
+  box-shadow: var(--shadow-panel);
+}
+
+.course-stage-nav > button,
+.course-stage-nav > button.active {
+  border-color: transparent;
+}
+.course-stage-nav > button.active {
+  background: var(--surface);
+  box-shadow: var(--shadow-control);
+}
+.course-continue {
+  background: var(--surface);
+}
+.course-section-toggle {
+  border-radius: var(--panel-radius);
+}
+.course-lesson,
+.course-outcomes,
+.course-glossary-link {
+  border-color: transparent;
+}
+.course-lesson:hover {
+  background: var(--subtle);
+  border-radius: 12px;
+}
+.stage-study-plan {
+  border: 0;
+  background: var(--subtle);
+  border-radius: 14px;
+}
+.study-example {
+  padding: 24px;
+}
+.study-example-moves button {
+  border-color: transparent;
+  background: var(--subtle);
+}
+.study-example-moves button[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.guide-card-footer {
+  border-color: transparent;
+}
+.reader-author,
+.guide-takeaways {
+  border-color: transparent;
+}
+
+.library-guide-list,
+.resource-list {
+  border: 0;
+}
+.library-guide-list {
+  display: grid;
+  gap: 16px;
+}
+.library-guide-list .guide-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-panel);
+}
+.library-featured-guide-list {
+  gap: 24px;
+}
+.library-group-heading {
+  margin-bottom: 22px;
+}
+.resource-list {
+  display: grid;
+  gap: 22px;
+}
+.resource-entry {
+  padding: 28px;
+  border: 0;
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+}
+.resource-reading {
+  border: 0;
+  background: var(--subtle);
+  padding: 17px 20px;
+  border-radius: 12px;
+}
+.library-total {
+  border: 0;
+  background: transparent;
+  padding-right: 0;
+}
+.library-source-note {
+  border: 0;
+  margin-top: 32px;
+}
+
+.segmented-control {
+  border: 0;
+  background: var(--subtle);
+  border-radius: 12px;
+  padding: 5px;
+}
+.segmented-control > button[aria-pressed="true"] {
+  box-shadow: var(--shadow-control);
+}
+.topic-card.selected {
+  border: 0;
+  box-shadow:
+    inset 0 0 0 2px var(--green),
+    var(--shadow-panel);
+}
+.profile-rating-tabs > button {
+  border: 0;
+  box-shadow: var(--shadow-control);
+}
+.profile-rating-tabs > button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 1px var(--green),
+    var(--shadow-control);
+}
+.knowledge-check {
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+  border-radius: var(--panel-radius);
+}
+.knowledge-choices > button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--subtle);
+}
+.knowledge-choices > button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--hero);
+}
+.auth-form-icon {
+  border: 0;
+  box-shadow: var(--shadow-control);
+}
+.play-mode.selected {
+  border-color: transparent;
+}
+.analysis-sidebar > .panel {
+  border: 0;
+  box-shadow: var(--shadow-panel);
+}
+.course-lessons,
+.course-section-description {
+  border-color: transparent;
+}
+.archive-section-nav,
+.rating-source-bar {
+  border-color: transparent;
+}
+.world-ratings-table th {
+  background: var(--subtle);
+}
+.world-ratings-table td {
+  border-bottom-color: color-mix(in srgb, var(--line) 45%, transparent);
+}
+.empty-state {
+  border: 0;
+  box-shadow: var(--shadow-panel);
+  background: var(--surface);
+  border-radius: var(--panel-radius);
+}
+
+@media (hover: hover) {
+  :is(
+    .player-entry,
+    .event-card,
+    .guide-card,
+    .topic-card,
+    .home-training-card,
+    .educational-game,
+    .continue-card
+  ):hover {
+    border-color: transparent;
+    box-shadow: var(--shadow-panel-hover);
+  }
+  .library-guide-list .guide-card:hover {
+    box-shadow: var(--shadow-panel-hover);
+  }
+}
+@media (max-width: 760px) {
+  .resource-entry {
+    padding: 23px 20px;
+  }
+  .resource-reading {
+    padding: 14px 16px;
+  }
+  .home-stage-list {
+    padding-inline: 20px;
+  }
+  .study-example {
+    padding: 20px;
+  }
+}
+@media (max-width: 400px) {
+  .resource-entry {
+    padding: 21px 17px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resource-entry-number {
+    display: none;
+  }
+  .resource-entry-reading {
+    grid-column: 1;
+  }
+  .library-guide-list .guide-card {
+    padding: 20px;
+  }
+  .home-stage-list {
+    padding-inline: 18px;
+  }
+  .hero-board-shell {
+    padding: 12px;
+    border-radius: 20px;
+  }
+}

@@ -2,6 +2,8 @@
 
 Implementation pass on 2026-10-29. The full requirement checklist is in [archive-and-design-plan.md](archive-and-design-plan.md).
 
+The subsequent [learning and surface review](learning-and-surface-review.md) records the user's request for fewer borders and more shadows, the actual cross-project comparison and the updated shared appearance. The source and account verification below remains applicable.
+
 ## Sources and rating semantics
 
 The [public FIDE top-list page](https://ratings.fide.com/top_lists.phtml?list=open&expected=show) publishes separate official monthly and `Show expected` columns. All six current lists (open/women × standard/rapid/blitz) were fetched successfully, with 100 players in each and real provisional changes present in every list. The adapter retains the published monthly cohort, FIDE IDs, federation, birth year, rating, expected rating/rank, period and retrieval time. It does not relabel monthly ratings as a per-game live feed.

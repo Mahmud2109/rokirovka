@@ -2,8 +2,16 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button, MenuItem, Select } from "@mui/material";
 import { useResource } from "../../shared/useResource";
-import { ErrorMessage, Loading, PageIntro, ProgressBar } from "../../shared/ui";
+import {
+  Empty,
+  ErrorMessage,
+  Loading,
+  PageIntro,
+  ProgressBar,
+} from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
+import { SearchField } from "../../shared/SearchField";
+import { searchText } from "../../shared/text";
 import { useSession } from "../../app/Session";
 import type { Stage } from "../../shared/types";
 
@@ -26,22 +34,38 @@ export default function LearnPage() {
   const active = data?.some((stage) => stage.slug === requested)
     ? requested
     : "all";
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const query = params.get("q") || "";
+  const matchingStages =
+    data
+      ?.filter((stage) => active === "all" || active === stage.slug)
+      .map((stage) => ({
+        ...stage,
+        lessons: stage.lessons.filter((lesson) =>
+          searchText(
+            `${lesson.title} ${lesson.summary} ${stage.title}`,
+          ).includes(searchText(query)),
+        ),
+      }))
+      .filter((stage) => stage.lessons.length > 0) || [];
   const lessons = data?.flatMap((stage) => stage.lessons) || [];
   const completed = lessons.filter((lesson) => lesson.completed).length;
-  const next = lessons
-    .filter((lesson) => active === "all" || lesson.stage === active)
-    .find((lesson) => !lesson.completed);
-  const openStage = expanded ?? next?.stage ?? data?.[0]?.slug;
+  const matchingLessons = matchingStages.flatMap((stage) => stage.lessons);
+  const next = matchingLessons.find((lesson) => !lesson.completed);
   const total = lessons.length;
-  const select = (slug: string) =>
-    setParams(slug === "all" ? {} : { stage: slug });
+  const select = (slug: string) => {
+    const next = new URLSearchParams(params);
+    if (slug === "all") next.delete("stage");
+    else next.set("stage", slug);
+    setExpanded({});
+    setParams(next);
+  };
   return (
     <>
       <PageIntro
         eyebrow="TA’LIM"
         title="O‘rganish yo‘l xaritasi"
-        description="Qoidalardan ongli o‘yingacha. Har darsda tushuncha va doskada amaliyot."
+        description="Olti bosqich: donalar, xavfsizlik, taktika, endshpil, debyut va partiya tahlili. Darsni o‘qing va doskada sinang."
         action={
           <Button
             component={Link}
@@ -82,6 +106,7 @@ export default function LearnPage() {
             >
               <button
                 className={active === "all" ? "active" : ""}
+                aria-pressed={active === "all"}
                 onClick={() => select("all")}
               >
                 <Icon name="Layers" size={18} />
@@ -92,6 +117,7 @@ export default function LearnPage() {
                 <button
                   key={stage.slug}
                   className={active === stage.slug ? "active" : ""}
+                  aria-pressed={active === stage.slug}
                   onClick={() => select(stage.slug)}
                 >
                   <Icon name={stage.icon} size={18} />
@@ -128,148 +154,191 @@ export default function LearnPage() {
             </Link>
           </aside>
           <div className="curriculum-content">
-            <div className="course-continue">
-              <span className="course-continue-icon">
-                <Icon name={next ? "Play" : "Crown"} size={25} />
+            <div className="course-lesson-search">
+              <SearchField
+                label="Dars yoki mavzu"
+                value={query}
+                onChange={(value) => {
+                  const next = new URLSearchParams(params);
+                  if (value) next.set("q", value);
+                  else next.delete("q");
+                  setExpanded({});
+                  setParams(next, { replace: true });
+                }}
+              />
+              <span role="status">
+                {query.trim()
+                  ? `${matchingLessons.length} ta dars topildi`
+                  : `${matchingLessons.length} dars · ${matchingStages.length} bosqich`}
               </span>
-              <div>
-                <span>
+            </div>
+            {matchingLessons.length > 0 && (
+              <div className="course-continue">
+                <span className="course-continue-icon">
+                  <Icon name={next ? "Play" : "Crown"} size={25} />
+                </span>
+                <div>
+                  <span>
+                    {next
+                      ? completed
+                        ? "Qolgan joyingizdan"
+                        : "Tavsiya etilgan boshlanish"
+                      : query.trim()
+                        ? "Topilgan darslar bajarildi"
+                        : active === "all"
+                          ? "Barcha darslar bajarildi"
+                          : "Bu bosqich bajarildi"}
+                  </span>
+                  <h2>{next?.title || "Endi bilimingizni amalda sinang."}</h2>
+                  <p>
+                    {next
+                      ? next.minutes +
+                        " daqiqa · " +
+                        next.exercise_count +
+                        " amaliy mashq"
+                      : "Puzzle, partiya yoki yangi qo‘llanma tanlang."}
+                  </p>
+                </div>
+                <Button
+                  component={Link}
+                  to={next ? "/learn/" + next.slug : "/puzzles"}
+                  variant="contained"
+                >
                   {next
                     ? completed
-                      ? "Qolgan joyingizdan"
-                      : "Tavsiya etilgan boshlanish"
-                    : active === "all"
-                      ? "Barcha darslar bajarildi"
-                      : "Bu bosqich bajarildi"}
-                </span>
-                <h2>{next?.title || "Endi bilimingizni amalda sinang."}</h2>
-                <p>
-                  {next
-                    ? next.minutes +
-                      " daqiqa · " +
-                      next.exercise_count +
-                      " amaliy mashq"
-                    : "Puzzle, partiya yoki yangi qo‘llanma tanlang."}
-                </p>
+                      ? "Davom etish"
+                      : "Darsni ochish"
+                    : "Puzzlelarni ochish"}
+                  <Icon name="ArrowRight" size={16} />
+                </Button>
               </div>
-              <Button
-                component={Link}
-                to={next ? "/learn/" + next.slug : "/puzzles"}
-                variant="contained"
-              >
-                {completed ? "Davom etish" : "Boshlash"}
-                <Icon name="ArrowRight" size={16} />
-              </Button>
-            </div>
+            )}
+            {matchingLessons.length === 0 && (
+              <Empty
+                title="Dars topilmadi"
+                text="Boshqa mavzu bilan qidiring yoki tanlangan bosqichni o‘zgartiring."
+                action="Qidiruvni tozalash"
+                onAction={() => {
+                  const next = new URLSearchParams(params);
+                  next.delete("q");
+                  setExpanded({});
+                  setParams(next);
+                }}
+              />
+            )}
             <div className="course-sections">
-              {data
-                ?.filter((stage) => active === "all" || active === stage.slug)
-                .map((stage) => {
-                  const open = active !== "all" || openStage === stage.slug;
-                  const done = stage.lessons.filter(
-                    (lesson) => lesson.completed,
-                  ).length;
-                  return (
-                    <section
-                      className={"course-section" + (open ? " is-open" : "")}
-                      key={stage.slug}
-                    >
-                      <h2>
-                        <button
-                          className="course-section-toggle"
-                          onClick={() => {
-                            if (active !== "all") select("all");
-                            setExpanded(open ? "" : stage.slug);
-                          }}
-                          aria-expanded={open}
-                          aria-controls={"stage-" + stage.slug}
+              {matchingStages.map((stage) => {
+                const open =
+                  expanded[stage.slug] ??
+                  (Boolean(query.trim()) ||
+                    active !== "all" ||
+                    (next?.stage ?? matchingStages[0]?.slug) === stage.slug);
+                const done = stage.lessons.filter(
+                  (lesson) => lesson.completed,
+                ).length;
+                return (
+                  <section
+                    className={"course-section" + (open ? " is-open" : "")}
+                    key={stage.slug}
+                  >
+                    <h2>
+                      <button
+                        className="course-section-toggle"
+                        onClick={() => {
+                          setExpanded((value) => ({
+                            ...value,
+                            [stage.slug]: !open,
+                          }));
+                        }}
+                        aria-expanded={open}
+                        aria-controls={"stage-" + stage.slug}
+                      >
+                        <span
+                          className="course-stage-icon"
+                          style={{ background: stage.color }}
                         >
-                          <span
-                            className="course-stage-icon"
-                            style={{ background: stage.color }}
+                          <Icon name={stage.icon} size={23} />
+                        </span>
+                        <span>
+                          <small>
+                            {String(stage.order).padStart(2, "0")} — BOSQICH
+                          </small>
+                          <strong>{stage.title}</strong>
+                        </span>
+                        <span className="course-stage-count">
+                          {done}/{stage.lessons.length}
+                        </span>
+                        <Icon name="ChevronDown" size={18} />
+                      </button>
+                    </h2>
+                    <div id={"stage-" + stage.slug} hidden={!open}>
+                      <p className="course-section-description">
+                        {stage.description}
+                      </p>
+                      <div className="course-lessons">
+                        {stage.lessons.map((lesson) => (
+                          <Link
+                            key={lesson.slug}
+                            to={"/learn/" + lesson.slug}
+                            className={
+                              "course-lesson" +
+                              (lesson.completed ? " completed" : "")
+                            }
                           >
-                            <Icon name={stage.icon} size={23} />
-                          </span>
-                          <span>
-                            <small>
-                              {String(stage.order).padStart(2, "0")} — BOSQICH
-                            </small>
-                            <strong>{stage.title}</strong>
-                          </span>
-                          <span className="course-stage-count">
-                            {done}/{stage.lessons.length}
-                          </span>
-                          <Icon name="ChevronDown" size={18} />
-                        </button>
-                      </h2>
-                      <div id={"stage-" + stage.slug} hidden={!open}>
-                        <p className="course-section-description">
-                          {stage.description}
-                        </p>
-                        <div className="course-lessons">
-                          {stage.lessons.map((lesson) => (
-                            <Link
-                              key={lesson.slug}
-                              to={"/learn/" + lesson.slug}
-                              className={
-                                "course-lesson" +
-                                (lesson.completed ? " completed" : "")
-                              }
-                            >
-                              <span className="course-lesson-status">
-                                {lesson.completed ? (
-                                  <Icon name="Check" size={17} />
-                                ) : (
-                                  stage.order + "." + lesson.order
-                                )}
-                              </span>
-                              <div>
-                                <h3>{lesson.title}</h3>
-                                <p>{lesson.summary}</p>
-                              </div>
-                              <span className="course-lesson-meta">
-                                <Icon name="Clock3" size={13} />
-                                {lesson.minutes} daqiqa
-                              </span>
-                              <Icon name="ArrowUpRight" size={16} />
-                            </Link>
-                          ))}
-                        </div>
-                        <div className="course-outcomes">
-                          {stage.objectives.map((objective) => (
-                            <span key={objective}>
-                              <Icon name="CheckCircle2" size={14} />
-                              {objective}
+                            <span className="course-lesson-status">
+                              {lesson.completed ? (
+                                <Icon name="Check" size={17} />
+                              ) : (
+                                stage.order + "." + lesson.order
+                              )}
                             </span>
-                          ))}
-                        </div>
-                        {stage.study_plan && (
-                          <div className="stage-study-plan">
                             <div>
-                              <span className="overline">
-                                15 daqiqalik amaliyot
-                              </span>
-                              <h3>{stage.study_plan.goal}</h3>
+                              <h3>{lesson.title}</h3>
+                              <p>{lesson.summary}</p>
                             </div>
-                            <ol>
-                              {stage.study_plan.routine.map((step) => (
-                                <li key={step}>{step}</li>
-                              ))}
-                            </ol>
-                            <p>
-                              <strong>Keyingi bosqichga tayyormisiz?</strong>{" "}
-                              {stage.study_plan.checkpoint}
-                            </p>
-                            <Link to={"/guides/" + stage.study_plan.guide}>
-                              Bosqich qo‘llanmasini ochish
-                              <Icon name="ArrowUpRight" size={15} />
-                            </Link>
-                          </div>
-                        )}
+                            <span className="course-lesson-meta">
+                              <Icon name="Clock3" size={13} />
+                              {lesson.minutes} daqiqa
+                            </span>
+                            <Icon name="ArrowUpRight" size={16} />
+                          </Link>
+                        ))}
                       </div>
-                    </section>
-                  );
-                })}
+                      <div className="course-outcomes">
+                        {stage.objectives.map((objective) => (
+                          <span key={objective}>
+                            <Icon name="CheckCircle2" size={14} />
+                            {objective}
+                          </span>
+                        ))}
+                      </div>
+                      {stage.study_plan && (
+                        <div className="stage-study-plan">
+                          <div>
+                            <span className="overline">
+                              15 daqiqalik amaliyot
+                            </span>
+                            <h3>{stage.study_plan.goal}</h3>
+                          </div>
+                          <ol>
+                            {stage.study_plan.routine.map((step) => (
+                              <li key={step}>{step}</li>
+                            ))}
+                          </ol>
+                          <p>
+                            <strong>Keyingi bosqichga tayyormisiz?</strong>{" "}
+                            {stage.study_plan.checkpoint}
+                          </p>
+                          <Link to={"/guides/" + stage.study_plan.guide}>
+                            Bosqich qo‘llanmasini ochish
+                            <Icon name="ArrowUpRight" size={15} />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                );
+              })}
             </div>
             <div className="course-note">
               <Icon name="CircleHelp" size={17} />

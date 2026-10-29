@@ -34,14 +34,14 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 
 ## Imkoniyatlar
 
-- 6 bosqichli yo‘l xaritasi va amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 60 ta atama.
+- 6 bosqichli yo‘l xaritasi, dars va mavzu bo‘yicha qidiruv, amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 60 ta atama.
 - Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
 - Stockfish bilan 6 darajada o‘yin, bitta qurilmada o‘yin, do‘stga taklif, reytingli matchmaking; server soatlari, rokirovka, en passant, aylanish, mot va durang.
 - PGN matni yoki faylini ochish va yuklab olish, yurishlarni klaviaturada qayta ko‘rish, joriy FEN’ni nusxalash va pozitsiya havolasini ulashish. Stockfish’ning uch variantini doskada sinash va asl partiya davomiga qaytish.
 - 1–5 turli turnirlar, juftlash, bye, natijalar, Buchholz va g‘alaba bo‘yicha saralash. Turlarni tashkilotchi boshqaradi.
 - Koordinatalar, ot safari, doska xotirasi, himoyasiz dona, haqiqiy grossmeyster yurishi va endshpil missiyasi.
-- 14 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 12 yurishma-yurish doska misoli, 14 tekshiruv savoli, mundarija va shaxsiy saqlash. Misolni joriy pozitsiyasidan tahlilga ochish mumkin.
-- 7 kitob, 2 video va 3 bepul interaktiv manba; har bir kitob uchun o‘qish topshirig‘i va mos o‘zbekcha qo‘llanma. Kutubxonada muallif, til, daraja va rasmiy manba ko‘rsatilgan.
+- 15 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 18 doskali misol — 16 yurishma-yurish davom va 2 diagramma; 15 tekshiruv savoli, mundarija va shaxsiy saqlash. Maxsus yurishlar qo‘llanmasida rokirovka, yo‘lakay olish va patdan saqlaydigan aylanish solishtiriladi.
+- 7 kitob, 2 video va 3 bepul interaktiv manba; har bir kitob uchun ko‘rinib turadigan o‘qish topshirig‘i va mos o‘zbekcha qo‘llanma. Kutubxonada kitoblar, interaktiv mashqlar va videolar alohida ro‘yxatlarda; muallif, til, daraja va rasmiy manba ko‘rsatilgan.
 - Tugallanmagan shaxsiy mashqni profildan davom ettirish, mashq tarixidan haqiqiy natijani ochish va puzzle yechimini tahlil doskasida sinash. Storm taymeri davom etadi; muddati tugagan mashqlar davom ettirishga taklif qilinmaydi.
 - Olti O‘zbekiston shaxmatchisining rasmiy portretlari, manbali tarjimai holi va natijalari, tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
 - `/ratings` — ochiq va ayollar FIDE Top 100 ro‘yxatlari; klassik, rapid va blits, ism/FIDE ID/federatsiya qidiruvi va sahifalash. Rasmiy oylik reyting hamda FIDE’ning kutilayotgan qiymatlari alohida ko‘rsatiladi; manba 15 daqiqada qayta tekshiriladi.

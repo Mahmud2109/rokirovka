@@ -3,9 +3,11 @@
 from copy import deepcopy
 
 from .reading_data import GUIDES
+from .special_moves import SPECIAL_MOVES_GUIDE
 from .study_data import NEW_GUIDES, OPENING_EXAMPLE, example, question
 
 GUIDE_RELATED = {
+    "maxsus-yurishlar": ["mot-pat-durang", "notatsiya-va-yozuv", "debyutni-tushunish"],
     "birinchi-hafta": ["notatsiya-va-yozuv", "mot-pat-durang", "yurishdan-oldin"],
     "20-daqiqalik-mashgulot": ["taktik-naqshlar", "xatodan-rejaga", "vaqtni-boshqarish"],
     "yurishdan-oldin": ["taktik-naqshlar", "piyoda-tuzilmalari", "xatodan-rejaga"],
@@ -107,7 +109,7 @@ GUIDE_CHECKS = {
 
 
 def all_guides():
-    guides = deepcopy([*GUIDES, *NEW_GUIDES])
+    guides = deepcopy([*GUIDES, *NEW_GUIDES, SPECIAL_MOVES_GUIDE])
     for guide in guides:
         if guide["slug"] in GUIDE_CHECKS:
             guide["sections"][-1]["check"] = deepcopy(GUIDE_CHECKS[guide["slug"]])
@@ -249,6 +251,9 @@ NEW_TERMS = [
 ]
 
 TERM_GUIDES = {
+    "Rokirovka": "maxsus-yurishlar",
+    "Yo‘lakay olish": "maxsus-yurishlar",
+    "Aylanish": "maxsus-yurishlar",
     "Shax": "mot-pat-durang",
     "Mot": "mot-pat-durang",
     "Pat": "mot-pat-durang",

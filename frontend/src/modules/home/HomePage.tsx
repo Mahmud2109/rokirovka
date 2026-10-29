@@ -4,13 +4,15 @@ import { Button, IconButton, Tooltip } from "@mui/material";
 import { Chess } from "chess.js";
 import Board from "../../shared/Board";
 import { Icon } from "../../shared/Icon";
-import { SectionTitle } from "../../shared/ui";
+import { ErrorMessage, ProgressBar, SectionTitle } from "../../shared/ui";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import type { Stage, TrainingCatalog } from "../../shared/types";
 import type { Archive } from "../archive/types";
 import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
+import { PlayerPhoto } from "../archive/PlayerPhoto";
+import { ratingPeriod, sortPlayers } from "../archive/ratings";
 
 const SAMPLE = "7k/8/5KQ1/8/8/8/8/8 w - - 0 1";
 const modes = [
@@ -38,7 +40,11 @@ const modes = [
 ];
 export default function HomePage() {
   const { user } = useSession();
-  const { data: stages } = useResource<Stage[]>("/curriculum/", user?.id || 0);
+  const {
+    data: stages,
+    error: lessonError,
+    reload: reloadLessons,
+  } = useResource<Stage[]>("/curriculum/", user?.id || 0);
   const { data: training } = useResource<TrainingCatalog>("/training/");
   const { data: guides } = useResource<GuideSummary[]>(
     "/guides/",
@@ -52,6 +58,22 @@ export default function HomePage() {
   const nextLesson = stages
     ?.flatMap((stage) => stage.lessons)
     .find((lesson) => !lesson.completed);
+  const completed =
+    stages
+      ?.flatMap((stage) => stage.lessons)
+      .filter((lesson) => lesson.completed).length || 0;
+  const featuredGuides = [
+    "maxsus-yurishlar",
+    "taktik-naqshlar",
+    "xatodan-rejaga",
+  ]
+    .map((slug) => guides?.find((guide) => guide.slug === slug))
+    .filter((guide): guide is GuideSummary => !!guide);
+  const players = sortPlayers(
+    archive?.players || [],
+    "standard",
+    "rating",
+  ).slice(0, 3);
   const trySample = (uci: string) => {
     const board = new Chess(SAMPLE);
     board.move({
@@ -102,7 +124,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="hero-art">
-          <span className="hero-art-caption">DOSKADA SINAB KO‘RING</span>
+          <span className="hero-art-caption">Avval bitta vaziyatni sinang</span>
           <div className="hero-board-shell">
             <div className="hero-board-title">
               <span>
@@ -155,90 +177,120 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <div className="home-facts">
-        <div>
-          <strong>{total || "…"}</strong>
+      <nav className="home-catalog-line" aria-label="O‘quv materiallari">
+        <Link to="/learn">
+          <strong>{total ?? "…"}</strong>
           <span>amaliy dars</span>
-        </div>
-        <div>
+        </Link>
+        <Link to="/puzzles">
           <strong>{training?.total.toLocaleString() || "…"}</strong>
           <span>saralangan puzzle</span>
-        </div>
-        <div>
-          <strong>{guides?.length || "…"}</strong>
+        </Link>
+        <Link to="/guides">
+          <strong>{guides?.length ?? "…"}</strong>
           <span>o‘zbekcha qo‘llanma</span>
-        </div>
-        <div>
+        </Link>
+        <Link to="/games">
           <strong>6</strong>
           <span>o‘quv o‘yini</span>
-        </div>
-        <Link to="/guides/birinchi-hafta">
-          Birinchi haftangiz uchun reja
-          <Icon name="ArrowUpRight" size={17} />
         </Link>
-      </div>
+      </nav>
       <section className="home-section home-journey">
         <SectionTitle
           eyebrow="YO‘L XARITASI"
-          title="Boshlang‘ich darslar"
+          title="Darslar va yo‘l xaritasi"
           to="/learn"
           label="To‘liq yo‘l xaritasi"
         />
-        <div className="journey-grid">
-          {stages?.slice(0, 3).map((stage, i) => {
-            const completed = stage.lessons.filter(
-              (lesson) => lesson.completed,
-            ).length;
-            return (
-              <Link
-                className="journey-card"
-                key={stage.slug}
-                to={"/learn?stage=" + stage.slug}
-              >
-                <div className="journey-top">
-                  <span className="journey-number">0{i + 1}</span>
-                  <span
-                    className="journey-icon"
-                    style={{ background: stage.color }}
-                  >
-                    <Icon name={stage.icon} size={23} />
-                  </span>
-                </div>
-                <h3>{stage.title}</h3>
-                <p>{stage.subtitle}</p>
-                <div className="journey-bottom">
+        <ErrorMessage message={lessonError} onRetry={reloadLessons} />
+        {!lessonError && (
+          <div className="home-study-layout">
+            <aside className="home-lesson-pick">
+              <span className="home-lesson-label">
+                <Icon name="GraduationCap" size={18} />
+                {user ? "Navbatdagi dars" : "Shu darsdan boshlang"}
+              </span>
+              <h3>
+                {nextLesson?.title ||
+                  (stages ? "Darslar bajarildi" : "Darslar yuklanmoqda")}
+              </h3>
+              <p>
+                {nextLesson?.summary ||
+                  (stages
+                    ? "O‘rganganlaringizni puzzle va partiyalarda sinab ko‘ring."
+                    : "Qoidalar, taktika va endshpil bo‘yicha amaliy darslar.")}
+              </p>
+              {nextLesson && (
+                <span className="home-lesson-meta">
+                  <Icon name="Clock3" size={14} />
+                  {nextLesson.minutes} daqiqa<span>·</span>
+                  {nextLesson.exercise_count} amaliy mashq
+                </span>
+              )}
+              {user && !!total && (
+                <div className="home-learning-progress">
                   <span>
-                    {stage.lessons.length} dars<span>·</span>
-                    {stage.lessons.reduce((n, l) => n + l.minutes, 0)} daqiqa
+                    {completed} / {total} dars bajarildi
                   </span>
-                  <Icon name="ArrowUpRight" size={17} />
-                </div>
-                <div
-                  className="journey-progress"
-                  aria-label={completed + " ta dars bajarildi"}
-                >
-                  <span
-                    style={{
-                      width: (completed / stage.lessons.length) * 100 + "%",
-                    }}
+                  <ProgressBar
+                    value={(completed / total) * 100}
+                    label="Bajarilgan darslar"
                   />
                 </div>
+              )}
+              <Button
+                component={Link}
+                to={nextLesson ? "/learn/" + nextLesson.slug : "/puzzles"}
+                variant="contained"
+                disabled={!stages}
+              >
+                {nextLesson
+                  ? completed
+                    ? "Darsni davom ettirish"
+                    : "Birinchi darsni ochish"
+                  : "Puzzlelarni ochish"}
+                <Icon name="ArrowRight" size={16} />
+              </Button>
+              <Link className="text-link" to="/guides/birinchi-hafta">
+                Birinchi hafta uchun reja
+                <Icon name="ArrowUpRight" size={14} />
               </Link>
-            );
-          })}
-        </div>
-        {nextLesson && (
-          <Link className="home-next-lesson" to={"/learn/" + nextLesson.slug}>
-            <span>
-              <Icon name="Play" size={16} />
-              {user ? "Navbatdagi dars" : "Tavsiya etilgan boshlanish"}
-            </span>
-            <strong>{nextLesson.title}</strong>
-            <span>
-              {nextLesson.minutes} daqiqa
-              <Icon name="ArrowRight" size={16} />
-            </span>
-          </Link>
+            </aside>
+            <div className="home-stage-list">
+              {stages?.map((stage) => (
+                <Link
+                  key={stage.slug}
+                  className="home-stage-row"
+                  to={"/learn?stage=" + stage.slug}
+                >
+                  <span className="home-stage-number">
+                    {String(stage.order).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3>{stage.title}</h3>
+                    <span>
+                      {stage.lessons.length} dars ·{" "}
+                      {stage.lessons.reduce(
+                        (sum, lesson) => sum + lesson.minutes,
+                        0,
+                      )}{" "}
+                      daqiqa
+                    </span>
+                  </div>
+                  {user && (
+                    <small>
+                      {
+                        stage.lessons.filter((lesson) => lesson.completed)
+                          .length
+                      }
+                      /{stage.lessons.length}
+                    </small>
+                  )}
+                  <Icon name="ArrowUpRight" size={17} />
+                </Link>
+              ))}
+            </div>
+          </div>
         )}
       </section>
       <section className="home-section">
@@ -290,7 +342,7 @@ export default function HomePage() {
           label="Barcha qo‘llanmalar"
         />
         <div className="home-guide-grid">
-          {guides?.slice(0, 3).map((guide) => (
+          {featuredGuides.map((guide) => (
             <GuideCard guide={guide} key={guide.slug} />
           ))}
         </div>
@@ -314,26 +366,20 @@ export default function HomePage() {
         <div className="home-players">
           <div className="home-players-heading">
             <span>O‘zbekiston vakillari</span>
-            <span>FIDE standard</span>
+            <span>FIDE · klassik</span>
           </div>
-          {archive?.players.slice(0, 3).map((player) => (
+          {players.map((player) => (
             <Link to={"/uzbekistan/players/" + player.slug} key={player.slug}>
-              <span
-                className="home-player-avatar"
-                style={{ background: player.color }}
-              >
-                {player.name
-                  .split(" ")
-                  .map((name) => name[0])
-                  .join("")}
-              </span>
+              <PlayerPhoto name={player.name} photo={player.details.photo} />
               <div>
                 <strong>{player.name}</strong>
                 <span>{player.title} · O‘zbekiston</span>
               </div>
               <div>
                 <strong>{player.rating?.standard || "—"}</strong>
-                <span>{player.rating?.period.slice(0, 7) || "—"}</span>
+                <span>
+                  {player.rating ? ratingPeriod(player.rating.period) : "—"}
+                </span>
               </div>
               <Icon name="ArrowUpRight" size={16} />
             </Link>

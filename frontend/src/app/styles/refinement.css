@@ -157,11 +157,18 @@ html[data-theme="dark"] .rank-3 {
   color: #dfbba1;
 }
 .home-hero {
-  padding: 48px 20px 40px;
+  padding: 28px 0 30px;
   gap: 70px;
 }
+.hero-art {
+  max-width: 380px;
+}
+.hero-art-caption {
+  letter-spacing: 0;
+  font-size: 12px;
+}
 .hero-copy h1 {
-  font-size: clamp(40px, 4.3vw, 61px);
+  font-size: clamp(40px, 4.3vw, 57px);
   line-height: 1.13;
   letter-spacing: -0.055em;
   max-width: 570px;
@@ -182,7 +189,6 @@ html[data-theme="dark"] .rank-3 {
 }
 .stage-preview-card,
 .training-card,
-.resource-card,
 .educational-game,
 .guide-card {
   box-shadow: var(--panel-shadow);
@@ -190,7 +196,6 @@ html[data-theme="dark"] .rank-3 {
 }
 .stage-preview-card:hover,
 .training-card:hover,
-.resource-card:hover,
 .educational-game:hover,
 .guide-card:hover {
   transform: none;
@@ -211,16 +216,6 @@ html[data-theme="dark"] .rank-3 {
 .lesson-prose,
 .guide-prose {
   max-width: 760px;
-}
-.resource-info h3 {
-  font-size: 21px;
-  line-height: 1.45;
-}
-.resource-author {
-  margin-top: 6px;
-}
-.resource-meta {
-  letter-spacing: 0.01em;
 }
 .library-start {
   border-radius: var(--panel-radius);

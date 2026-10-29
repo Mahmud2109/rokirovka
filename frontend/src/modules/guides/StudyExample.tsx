@@ -10,6 +10,7 @@ import type { StudyPosition } from "./types";
 export function StudyExample({ example }: { example: StudyPosition }) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const replayable = example.moves.length > 0;
   const fen = useMemo(() => {
     try {
       return replayFen(example.fen, example.moves, index);
@@ -34,32 +35,42 @@ export function StudyExample({ example }: { example: StudyPosition }) {
             label={example.title + " — o‘quv doskasi"}
           />
           <div className="replay-controls">
-            <IconButton
-              aria-label={"Boshiga: " + example.title}
-              disabled={index === 0}
-              onClick={() => setIndex(0)}
-            >
-              <Icon name="RotateCcw" size={17} />
-            </IconButton>
-            <IconButton
-              aria-label={"Oldingi yurish: " + example.title}
-              disabled={index === 0}
-              onClick={() => setIndex((i) => Math.max(0, i - 1))}
-            >
-              <Icon name="ChevronLeft" size={19} />
-            </IconButton>
+            {replayable && (
+              <IconButton
+                aria-label={"Boshiga: " + example.title}
+                disabled={index === 0}
+                onClick={() => setIndex(0)}
+              >
+                <Icon name="RotateCcw" size={17} />
+              </IconButton>
+            )}
+            {replayable && (
+              <IconButton
+                aria-label={"Oldingi yurish: " + example.title}
+                disabled={index === 0}
+                onClick={() => setIndex((i) => Math.max(0, i - 1))}
+              >
+                <Icon name="ChevronLeft" size={19} />
+              </IconButton>
+            )}
             <span aria-live="polite">
-              {index} / {example.moves.length}
+              {replayable
+                ? `${index} / ${example.moves.length}`
+                : fen.split(" ")[1] === "w"
+                  ? "Oq yuradi"
+                  : "Qora yuradi"}
             </span>
-            <IconButton
-              aria-label={"Keyingi yurish: " + example.title}
-              disabled={index === example.moves.length}
-              onClick={() =>
-                setIndex((i) => Math.min(example.moves.length, i + 1))
-              }
-            >
-              <Icon name="ChevronRight" size={19} />
-            </IconButton>
+            {replayable && (
+              <IconButton
+                aria-label={"Keyingi yurish: " + example.title}
+                disabled={index === example.moves.length}
+                onClick={() =>
+                  setIndex((i) => Math.min(example.moves.length, i + 1))
+                }
+              >
+                <Icon name="ChevronRight" size={19} />
+              </IconButton>
+            )}
             <IconButton
               aria-label={"Doskani aylantirish: " + example.title}
               onClick={() => setFlipped((value) => !value)}
@@ -70,19 +81,21 @@ export function StudyExample({ example }: { example: StudyPosition }) {
         </div>
         <figcaption>
           <p>{example.caption}</p>
-          <div className="study-example-moves" aria-label="Misol yurishlari">
-            {example.san.map((san, i) => (
-              <button
-                type="button"
-                key={i}
-                aria-pressed={index === i + 1}
-                onClick={() => setIndex(i + 1)}
-              >
-                {movePrefix(example.fen, i)}
-                {san}
-              </button>
-            ))}
-          </div>
+          {replayable && (
+            <div className="study-example-moves" aria-label="Misol yurishlari">
+              {example.san.map((san, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  aria-pressed={index === i + 1}
+                  onClick={() => setIndex(i + 1)}
+                >
+                  {movePrefix(example.fen, i)}
+                  {san}
+                </button>
+              ))}
+            </div>
+          )}
           <Button
             component={Link}
             variant="outlined"
