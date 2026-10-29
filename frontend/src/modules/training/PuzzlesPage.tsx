@@ -1,23 +1,23 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
-  Alert,
   Button,
   MenuItem,
-  Select,
+  TextField,
   Paper,
-  ButtonBase,
+  Typography,
+  List,
+  ListItem,
 } from "@mui/material";
-import { Chess } from "chess.js";
-import { PageIntro, ErrorMessage, Loading, Pill } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
-import { api, post } from "../../shared/api";
-import Board from "../../shared/Board";
-import type { Run, TrainingCatalog } from "../../shared/types";
-import { usePageTitle } from "../../shared/usePageTitle";
-import { analysisLink, trainingName as modeName } from "../../shared/training";
+import { post } from "../../shared/api";
+import type { Dashboard, Run, TrainingCatalog } from "../../shared/types";
+import { trainingName as modeName } from "../../shared/training";
+import { TrainingSession } from "./TrainingSession";
+import { SetupModePicker } from "../../shared/SetupModePicker";
 
 const modes = [
   {
@@ -71,358 +71,40 @@ const modes = [
     tag: "TAKRORLASH",
   },
 ];
-export function TrainingSession({
-  id,
-  onRestart,
-  embedded = false,
-}: {
-  id: string;
-  onRestart: () => void;
-  embedded?: boolean;
-}) {
-  const { data, loading, error, reload } = useResource<Run>(
-    `/training/runs/${id}/`,
-  );
-  const [run, setRun] = useState<Run | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [moveError, setMoveError] = useState("");
-  const [remaining, setRemaining] = useState(0);
-  const [step, setStep] = useState<number | null>(null);
-  const { refresh } = useSession();
-  const expired = useRef(false);
-  usePageTitle(run ? modeName(run.mode) : undefined);
-  useEffect(() => {
-    setRun(data);
-    setStep(null);
-    expired.current = false;
-  }, [data]);
-  useEffect(() => {
-    if (!run?.expires_at || run.finished) return;
-    const offset = new Date(run.server_now).getTime() - Date.now();
-    const tick = () => {
-      const seconds = Math.max(
-        0,
-        Math.ceil(
-          (new Date(run.expires_at!).getTime() - Date.now() - offset) / 1000,
-        ),
-      );
-      setRemaining(seconds);
-      if (seconds === 0 && !expired.current) {
-        expired.current = true;
-        api<Run>(`/training/runs/${id}/`)
-          .then(setRun)
-          .catch((e) => setMoveError(e.message));
-      }
-    };
-    tick();
-    const timer = window.setInterval(tick, 250);
-    return () => clearInterval(timer);
-  }, [run?.expires_at, run?.finished, id]);
-  useEffect(() => {
-    if (!run?.starts_at || run.puzzle || run.finished) return;
-    const delay = Math.max(
-      0,
-      new Date(run.starts_at).getTime() - new Date(run.server_now).getTime(),
-    );
-    const timer = window.setTimeout(
-      () =>
-        api<Run>(`/training/runs/${id}/`)
-          .then(setRun)
-          .catch((e) => setMoveError(e.message)),
-      delay + 80,
-    );
-    return () => clearTimeout(timer);
-  }, [run?.starts_at, run?.puzzle, run?.finished, id]);
-  const action = async (path: string, body: unknown = {}) => {
-    if (busy) return;
-    setBusy(true);
-    setMoveError("");
-    try {
-      const updated = await post<Run>(`/training/runs/${id}/${path}/`, body);
-      setRun(updated);
-      setStep(null);
-      if (updated.puzzle_done) await refresh();
-    } catch (e) {
-      setMoveError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-  const stop = async () => {
-    if (busy) return;
-    setBusy(true);
-    setMoveError("");
-    try {
-      setRun(await api<Run>(`/training/runs/${id}/`, { method: "DELETE" }));
-      await refresh();
-    } catch (e) {
-      setMoveError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-  if (loading || (data && !run)) return <Loading count={2} />;
-  if (error || !run)
-    return (
-      <ErrorMessage message={error || "Mashq topilmadi."} onRetry={reload} />
-    );
-  let fen = run.puzzle?.fen;
-  if (step !== null && run.solution) {
-    const board = new Chess(run.solution.fen);
-    for (const move of run.solution.moves.slice(0, step)) {
-      board.move({
-        from: move.slice(0, 2),
-        to: move.slice(2, 4),
-        promotion: move[4],
-      });
-    }
-    fen = board.fen();
-  }
-  const clock = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-  return (
-    <>
-      {!embedded && <h1 className="sr-only">{modeName(run.mode)}</h1>}
-      <div className="training-top">
-        <Link
-          to={run.mode === "race" ? "/puzzles/race" : "/puzzles"}
-          className="back-link"
-        >
-          <Icon name="ChevronLeft" size={16} />
-          {run.mode === "race" ? "Yangi poyga" : "Barcha mashqlar"}
-        </Link>
-        {run.mode !== "race" && <Pill>{modeName(run.mode)}</Pill>}
-        <Button
-          size="small"
-          color="inherit"
-          onClick={stop}
-          disabled={run.finished || busy}
-        >
-          Mashqni yakunlash
-        </Button>
-      </div>
-      <div className="training-layout puzzle-workspace">
-        <div className="training-board-wrap">
-          <div className="board-players">
-            <span>
-              <span
-                className={
-                  run.puzzle?.color === "black" ? "black-dot" : "white-dot"
-                }
-              />
-              {run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi
-            </span>
-            <span>Vaziyat #{run.position}</span>
-            {run.expires_at && !run.finished && (
-              <span
-                className={
-                  "training-mobile-clock" + (remaining <= 20 ? " time-low" : "")
-                }
-                role="timer"
-                aria-label="Qolgan vaqt"
-              >
-                <Icon name="Clock3" size={15} />
-                {clock}
-              </span>
-            )}
-          </div>
-          {!fen && run.starts_at && (
-            <div className="race-countdown">
-              <Icon name="Zap" size={45} />
-              <h2>Poyga boshlanmoqda…</h2>
-              <p>Barcha ishtirokchilar bir vaqtda boshlaydi.</p>
-            </div>
-          )}
-          {fen && (
-            <Board
-              fen={fen}
-              lastMove={
-                step !== null ? run.solution?.moves[step - 1] : run.last_move
-              }
-              orientation={run.puzzle?.color}
-              disabled={
-                busy ||
-                run.puzzle_done ||
-                run.finished ||
-                (!!run.starts_at &&
-                  new Date(run.starts_at).getTime() > Date.now())
-              }
-              onMove={(uci) => action("move", { move: uci })}
-            />
-          )}
-          <div className="board-foot">
-            <span>
-              <Icon name="Shield" size={14} />
-              Donani suring yoki ikki katakni bosing
-            </span>
-            <span>
-              {run.mode === "practice" ? "Reytingli mashq" : "Shaxsiy mashq"}
-            </span>
-          </div>
-        </div>
-        <Paper component="aside" className="training-panel">
-          <div className="training-panel-heading">
-            <span className="overline">{modeName(run.mode)}</span>
-            <Icon
-              name={modes.find((m) => m.key === run.mode)?.icon || "Target"}
-              size={28}
-            />
-          </div>
-          <div className="training-stat-main">
-            {run.expires_at ? (
-              <>
-                <span>QOLGAN VAQT</span>
-                <strong className={remaining <= 20 ? "time-low" : ""}>
-                  {clock}
-                </strong>
-              </>
-            ) : (
-              <>
-                <span>YECHILGAN PUZZLE</span>
-                <strong>
-                  {run.score}
-                  <small>ta</small>
-                </strong>
-              </>
-            )}
-          </div>
-          <div className="training-stats">
-            <div>
-              <strong>{run.score}</strong>
-              <span>To‘g‘ri</span>
-            </div>
-            <div>
-              <strong>{run.mistakes}</strong>
-              <span>Xato</span>
-            </div>
-            <div>
-              <strong>
-                {run.mode === "practice" ? run.rating : run.combo}
-              </strong>
-              <span>{run.mode === "practice" ? "Reyting" : "Combo"}</span>
-            </div>
-          </div>
-          {run.solution && (
-            <div className="solution">
-              <span className="overline">YECHIMNI TUSHUNING</span>
-              <p>{run.solution.explanation}</p>
-              <div className="solution-moves">
-                <ButtonBase
-                  className={step === 0 ? "active" : ""}
-                  onClick={() => setStep(0)}
-                  aria-label="Boshlang‘ich vaziyat"
-                >
-                  <Icon name="RotateCcw" size={14} />
-                </ButtonBase>
-                {run.solution.san.map((m, i) => (
-                  <ButtonBase
-                    className={step === i + 1 ? "active" : ""}
-                    onClick={() => setStep(i + 1)}
-                    key={i}
-                  >
-                    {m}
-                  </ButtonBase>
-                ))}
-              </div>
-              <small className="muted">
-                Yurish ustiga bosib doskada ko‘ring.
-              </small>
-              <Button
-                component={Link}
-                to={analysisLink(run.solution.fen)}
-                fullWidth
-                variant="outlined"
-                sx={{ mt: 2 }}
-              >
-                Tahlilda sinab ko‘rish
-                <Icon name="Search" size={16} />
-              </Button>
-              {run.solution.source_url && (
-                <a
-                  className="source-link"
-                  href={run.solution.source_url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Asl partiya · Lichess
-                  <Icon name="ExternalLink" size={13} />
-                </a>
-              )}
-            </div>
-          )}
-        </Paper>
-        <Paper
-          component="section"
-          className="puzzle-flow panel"
-          aria-label="Mashq amallari"
-          aria-busy={busy}
-        >
-          <ErrorMessage message={moveError} />
-          {run.puzzle_done && !run.finished && (
-            <Alert severity={run.correct === false ? "info" : "success"}>
-              {run.correct === false
-                ? "Bu vaziyatni keyin yana mashq qiling."
-                : "Yaxshi topdingiz! Yechim g‘oyasini eslab qoling."}
-            </Alert>
-          )}
-          {run.finished ? (
-            <div className="run-finished">
-              <Icon name="Flag" size={30} />
-              <h2>Mashq yakunlandi.</h2>
-              <p>
-                {run.score} ta yechim · {run.mistakes} ta xato
-              </p>
-              <Button variant="contained" fullWidth onClick={onRestart}>
-                Yana mashq qilish
-                <Icon name="RotateCcw" size={17} />
-              </Button>
-              <Button component={Link} to="/dashboard" fullWidth>
-                Natijalarimni ko‘rish
-              </Button>
-            </div>
-          ) : (
-            <div className="training-next">
-              {run.puzzle_done ? (
-                <Button
-                  variant="contained"
-                  fullWidth
-                  size="large"
-                  disabled={busy}
-                  onClick={() => action("next")}
-                >
-                  Keyingi puzzle
-                  <Icon name="ArrowRight" size={18} />
-                </Button>
-              ) : (
-                <>
-                  <h3>Eng kuchli davomni toping.</h3>
-                  <p className="muted">
-                    Avval raqibning tahdidini, keyin shoh berishlar va
-                    olishlarni tekshiring.
-                  </p>
-                  <Button
-                    fullWidth
-                    variant="outlined"
-                    disabled={busy || !fen}
-                    onClick={() => action("reveal")}
-                  >
-                    Yechimni ochish
-                  </Button>
-                  <small className="muted">
-                    Yechimni ochish muvaffaqiyatsiz urinish sifatida saqlanadi.
-                  </small>
-                </>
-              )}
-            </div>
-          )}
-        </Paper>
-      </div>
-    </>
-  );
-}
-
+const modeFacts: Record<string, string[][]> = {
+  practice: [
+    ["Target", "Shaxsiy reyting"],
+    ["Clock3", "Vaqtsiz"],
+  ],
+  storm: [
+    ["Clock3", "3 daqiqa"],
+    ["X", "Xato −10 s"],
+    ["ArrowRight", "Avtomatik davom"],
+  ],
+  streak: [
+    ["Flame", "Birinchi xatogacha"],
+    ["Clock3", "Vaqtsiz"],
+  ],
+  daily: [
+    ["Sun", "Kuniga bitta"],
+    ["Users", "Barchaga bir xil"],
+  ],
+  review: [
+    ["RotateCcw", "Oldingi xatolar"],
+    ["Clock3", "Vaqtsiz"],
+  ],
+};
+const topicDetails: Record<string, string[]> = {
+  mateIn1: ["Crown", "Bir yurishda yakuniy zarba"],
+  fork: ["Swords", "Bir yurish bilan ikki nishon"],
+  pin: ["LockKeyhole", "Harakati cheklangan dona"],
+  hangingPiece: ["Shield", "Himoyasiz donani toping"],
+  endgame: ["Flag", "Kam dona bilan aniq o‘yin"],
+  promotion: ["ArrowUp", "Piyodani oxirgi qatorga olib boring"],
+};
 export default function PuzzlesPage() {
   const [params, setParams] = useSearchParams();
-  const { ensureUser } = useSession();
+  const { ensureUser, user, loading: sessionLoading } = useSession();
   const { data, loading, error, reload } =
     useResource<TrainingCatalog>("/training/");
   const theme = params.get("theme") || "all";
@@ -433,10 +115,23 @@ export default function PuzzlesPage() {
     setParams(next);
   };
   const [busy, setBusy] = useState(false);
+  const starting = useRef(false);
   const [startError, setStartError] = useState("");
   const selected = modes.some((mode) => mode.key === params.get("mode"))
     ? params.get("mode")!
     : "practice";
+  const review = useResource<Pick<Dashboard, "mistakes">>(
+    selected === "review" && user && !params.get("run") ? "/dashboard/" : null,
+    user?.id || 0,
+  );
+  const reviewLoading =
+    selected === "review" &&
+    (sessionLoading ||
+      (!!user && (review.loading || (!review.data && !review.error))));
+  const reviewEmpty =
+    selected === "review" &&
+    !sessionLoading &&
+    (!user || (!review.loading && review.data?.mistakes.length === 0));
   const availableThemes: TrainingCatalog["themes"] = (
     data?.themes || [{ key: "all", title: "Aralash", count: 0 }]
   ).filter((t) => t.key === "all" || t.count > 0);
@@ -446,6 +141,8 @@ export default function PuzzlesPage() {
   const topic = availableThemes.find((item) => item.key === activeTheme);
   const runId = params.get("run");
   const begin = async (mode: string) => {
+    if (starting.current) return;
+    starting.current = true;
     setBusy(true);
     setStartError("");
     try {
@@ -462,6 +159,7 @@ export default function PuzzlesPage() {
     } catch (e) {
       setStartError((e as Error).message);
     } finally {
+      starting.current = false;
       setBusy(false);
     }
   };
@@ -470,12 +168,17 @@ export default function PuzzlesPage() {
       <TrainingSession
         key={runId}
         id={runId}
-        onRestart={() =>
+        onRestart={async (mode) => {
+          const run = await post<Run>("/training/start/", {
+            mode,
+            theme: activeTheme,
+          });
           setParams({
-            mode: selected,
+            mode,
+            run: run.id,
             ...(activeTheme === "all" ? {} : { theme: activeTheme }),
-          })
-        }
+          });
+        }}
       />
     );
   return (
@@ -485,164 +188,248 @@ export default function PuzzlesPage() {
         title="Shaxmat mashqlari."
         description="Bir vaziyatni puxta hisoblang yoki tezkor rejimda o‘zingizni sinang."
         action={
-          <div className="catalog-count">
-            <strong>{data?.total.toLocaleString() || "…"}</strong>
-            <span>saralangan puzzle</span>
-          </div>
+          <Pill>{data?.total.toLocaleString("uz-UZ") || "…"} ta puzzle</Pill>
         }
       />
-      <ErrorMessage
-        message={error || startError}
-        onRetry={error ? reload : undefined}
-      />
-      {loading && <Loading />}
-      <div className="puzzles-layout">
-        <div className="puzzle-modes">
-          {modes.map((mode) => (
-            <ButtonBase
-              key={mode.key}
-              className={`puzzle-mode-option ${selected === mode.key ? "selected" : ""}`}
-              aria-pressed={selected === mode.key}
-              onClick={() =>
-                setParams({
-                  mode: mode.key,
-                  ...(activeTheme === "all" ? {} : { theme: activeTheme }),
-                })
-              }
-            >
-              <span className="mode-icon" style={{ background: mode.color }}>
-                <Icon name={mode.icon} size={25} />
-              </span>
-              <span>
-                <strong>{mode.title}</strong>
-                <small>{mode.subtitle}</small>
-              </span>
-              <Icon name="ChevronRight" size={18} />
-            </ButtonBase>
-          ))}
-          <Link className="race-link" to="/puzzles/race">
-            <Icon name="Users" />
-            Do‘stlar bilan puzzle poygasi
-            <Icon name="ArrowUpRight" size={16} />
-          </Link>
-        </div>
-        <Paper component="div" className="puzzle-start-card" id="puzzle-setup">
-          <Pill>{modes.find((m) => m.key === selected)?.tag}</Pill>
-          <h2>{modeName(selected)}</h2>
-          <p>{modes.find((m) => m.key === selected)?.description}</p>
-          {selected !== "daily" && (
-            <div className="theme-select">
-              <label htmlFor="puzzle-theme">Mavzu</label>
-              <Select
+      <ErrorMessage message={error} onRetry={error ? reload : undefined} />
+      <div className="activity-setup">
+        <aside className="setup-sidebar">
+          <SetupModePicker
+            label="Mashq turi"
+            modes={[
+              ...modes.map((mode) => ({
+                value: mode.key,
+                title: mode.title,
+                description: mode.subtitle,
+                icon: mode.icon,
+              })),
+              {
+                value: "race",
+                title: "Puzzle poygasi",
+                description: "2–8 kishi, bir xil vaziyatlar",
+                icon: "Users",
+                to: "/puzzles/race",
+              },
+            ]}
+            value={selected}
+            disabled={busy}
+            onChange={(mode) => {
+              setStartError("");
+              setParams({
+                mode,
+                ...(activeTheme === "all" ? {} : { theme: activeTheme }),
+              });
+            }}
+          />
+        </aside>
+        <Paper
+          component="form"
+          className="setup-card"
+          id="puzzle-setup"
+          aria-busy={busy || loading}
+          aria-labelledby="puzzle-setup-title"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void begin(reviewEmpty ? "practice" : selected);
+          }}
+        >
+          <div className="setup-card-header">
+            <Typography component="h2" id="puzzle-setup-title">
+              {modeName(selected)}
+            </Typography>
+            <Typography component="p">
+              {modes.find((mode) => mode.key === selected)?.description}
+            </Typography>
+          </div>
+          <List disablePadding className="setup-facts">
+            {modeFacts[selected].map(([icon, text]) => (
+              <ListItem disablePadding key={text}>
+                <Icon name={icon} size={15} />
+                <span>{text}</span>
+              </ListItem>
+            ))}
+          </List>
+          <div className="setup-card-body">
+            {reviewEmpty && (
+              <div className="setup-local-note">
+                <Icon name="CheckCircle2" size={23} />
+                <div>
+                  <strong>Hali xato qayd etilmagan</strong>
+                  <p>
+                    Oddiy mashqdan boshlang. Xato qilingan vaziyatlar keyin shu
+                    bo‘limda to‘planadi.
+                  </p>
+                </div>
+              </div>
+            )}
+            {reviewLoading && (
+              <Typography component="p" className="setup-loading-note">
+                Xatolaringiz tekshirilmoqda…
+              </Typography>
+            )}
+            {selected === "review" && (
+              <ErrorMessage message={review.error} onRetry={review.reload} />
+            )}
+            {selected !== "daily" && !reviewEmpty && !reviewLoading && (
+              <TextField
+                select
+                className="setup-field"
                 id="puzzle-theme"
+                label="Mavzu"
                 value={activeTheme}
-                onChange={(e) => setTheme(e.target.value)}
+                onChange={(event) => {
+                  setStartError("");
+                  setTheme(event.target.value);
+                }}
                 size="small"
                 fullWidth
-                inputProps={{ "aria-label": "Puzzle mavzusi" }}
+                disabled={busy}
               >
-                {availableThemes.map((t) => (
-                  <MenuItem value={t.key} key={t.key}>
-                    {t.title} · {t.count}
+                {availableThemes.map((item) => (
+                  <MenuItem value={item.key} key={item.key}>
+                    {item.title} · {item.count.toLocaleString("uz-UZ")}
                   </MenuItem>
                 ))}
-              </Select>
-            </div>
-          )}
-          {selected !== "daily" && topic?.description && (
-            <div className="puzzle-topic-note">
-              <strong>{topic.title}</strong>
-              <p>{topic.description}</p>
-              <small>{topic.focus}</small>
-              {topic.guide && (
-                <Link to={"/guides/" + topic.guide}>
-                  G‘oyani misolda ko‘rish
-                  <Icon name="ArrowUpRight" size={14} />
-                </Link>
+              </TextField>
+            )}
+            {selected !== "daily" &&
+              !reviewEmpty &&
+              !reviewLoading &&
+              activeTheme !== "all" &&
+              topic?.description && (
+                <div className="setup-topic-note">
+                  <Icon name="Lightbulb" size={18} />
+                  <div>
+                    <strong>{topic.title}</strong>
+                    <p>{topic.description}</p>
+                    {topic.guide && (
+                      <Link to={"/guides/" + topic.guide}>
+                        Qo‘llanmani o‘qish{" "}
+                        <Icon name="ArrowUpRight" size={13} />
+                      </Link>
+                    )}
+                  </div>
+                </div>
               )}
+            <ErrorMessage message={startError} />
+          </div>
+          <div className="setup-footer">
+            <div className="setup-selection-summary">
+              <Icon name={selected === "daily" ? "Sun" : "Target"} size={18} />
+              <div>
+                <strong>
+                  {reviewEmpty
+                    ? "Xatolar ro‘yxati bo‘sh"
+                    : selected === "daily"
+                      ? "Bugungi vaziyat"
+                      : topic?.title || "Aralash"}
+                </strong>
+                <span>
+                  {reviewEmpty
+                    ? "Oddiy mashqda boshlang"
+                    : selected === "review"
+                      ? "Oldingi xatolaringizdan"
+                      : selected === "daily"
+                        ? "Barcha uchun bir xil"
+                        : `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`}
+                </span>
+              </div>
             </div>
-          )}
-          <Button
-            variant="contained"
-            size="large"
-            fullWidth
-            disabled={busy || !data?.total}
-            onClick={() => begin(selected)}
-          >
-            {busy ? "Tayyorlanmoqda…" : "Mashqni boshlash"}
-            <Icon name="ArrowUpRight" />
-          </Button>
-          <small className="muted">
-            Mehmon sifatida ham boshlashingiz mumkin. Natijalar profilingizda
-            saqlanadi.
-          </small>
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={
+                busy ||
+                !data?.total ||
+                reviewLoading ||
+                (selected === "review" && !!review.error)
+              }
+            >
+              {busy
+                ? "Tayyorlanmoqda…"
+                : loading || reviewLoading
+                  ? "Yuklanmoqda…"
+                  : reviewEmpty
+                    ? "Oddiy mashqni boshlash"
+                    : selected === "storm"
+                      ? "Storm’ni boshlash"
+                      : selected === "streak"
+                        ? "Streak’ni boshlash"
+                        : selected === "daily"
+                          ? "Bugungi puzzleni ochish"
+                          : "Mashqni boshlash"}
+              <Icon name="ArrowRight" size={18} />
+            </Button>
+          </div>
+          <Typography component="p" className="setup-guest-note">
+            Mehmon sifatida ham boshlash mumkin. Natijalar saqlanadi.
+          </Typography>
         </Paper>
       </div>
       {data && (
         <section
-          className="topic-explorer"
+          className="setup-topics"
           aria-labelledby="topic-explorer-title"
         >
-          <div className="topic-explorer-heading">
-            <span className="overline">Bitta mavzu — aniq maqsad</span>
-            <h2 id="topic-explorer-title">
-              Bugun qaysi ko‘nikmani mashq qilasiz?
-            </h2>
-            <p className="muted">
-              Avval g‘oyani tushuning, keyin shu mavzuda bir nechta vaziyatni
-              mustaqil yeching.
-            </p>
+          <div className="setup-topics-heading">
+            <Typography component="h2" id="topic-explorer-title">
+              Mavzu bo‘yicha mashqlar
+            </Typography>
+            <Typography component="p">
+              Bir mavzuni tanlab, shu turdagi vaziyatlarni yeching.
+            </Typography>
           </div>
-          <div className="topic-cards">
+          <div className="setup-topic-grid">
             {data.themes
-              .filter(
-                (item) =>
-                  [
-                    "mateIn1",
-                    "fork",
-                    "pin",
-                    "hangingPiece",
-                    "endgame",
-                    "promotion",
-                  ].includes(item.key) && item.count > 0,
-              )
+              .filter((item) => item.key in topicDetails && item.count > 0)
               .map((item) => (
                 <Paper
                   component={Link}
                   key={item.key}
                   to={"/puzzles?mode=practice&theme=" + item.key}
+                  className={
+                    "setup-topic-card" +
+                    (activeTheme === item.key ? " is-selected" : "")
+                  }
                   onClick={() =>
                     requestAnimationFrame(() =>
-                      document
-                        .getElementById("puzzle-setup")
-                        ?.scrollIntoView({ block: "start" }),
+                      document.getElementById("puzzle-setup")?.scrollIntoView({
+                        block: "start",
+                        behavior: "smooth",
+                      }),
                     )
                   }
-                  className={
-                    activeTheme === item.key
-                      ? "topic-card selected"
-                      : "topic-card"
-                  }
                 >
+                  <span className="setup-topic-icon">
+                    <Icon name={topicDetails[item.key][0]} size={21} />
+                  </span>
                   <div>
-                    <h3>{item.title}</h3>
-                    <Icon name="ArrowUpRight" size={17} />
+                    <Typography component="h3">{item.title}</Typography>
+                    <Typography component="p">
+                      {topicDetails[item.key][1]}
+                    </Typography>
+                    <span className="setup-topic-count">
+                      {item.count.toLocaleString("uz-UZ")} ta puzzle
+                    </span>
                   </div>
-                  <p>{item.description}</p>
-                  <span>{item.count} ta puzzle</span>
+                  <Icon name="ArrowUpRight" size={16} />
                 </Paper>
               ))}
           </div>
+          <Button
+            component={Link}
+            to="/guides/20-daqiqalik-mashgulot"
+            color="inherit"
+            size="small"
+            className="setup-study-link"
+          >
+            <Icon name="BookOpen" size={17} />
+            20 daqiqalik mashg‘ulot rejasi{" "}
+            <Icon name="ArrowUpRight" size={14} />
+          </Button>
         </section>
       )}
-      <div className="info-callout">
-        <Icon name="Lightbulb" />
-        <p>Qisqa va izchil mashq uchun 20 daqiqalik reja.</p>
-        <Link to="/guides/20-daqiqalik-mashgulot">
-          Rejani ochish
-          <Icon name="ArrowUpRight" size={15} />
-        </Link>
-      </div>
     </>
   );
 }

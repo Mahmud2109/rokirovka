@@ -20,6 +20,7 @@ import Board from "../../shared/Board";
 import { clockText, replayFen } from "./chess-utils";
 import type { Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
+import { FocusHeader } from "../../shared/FocusHeader";
 
 export default function GamePage() {
   const { id } = useParams();
@@ -123,7 +124,16 @@ export default function GamePage() {
     }
   };
   if (!game)
-    return error ? <ErrorMessage message={error} /> : <Loading count={2} />;
+    return (
+      <>
+        <FocusHeader
+          title="Shaxmat partiyasi"
+          backTo="/play"
+          backLabel="Barcha o‘yinlar"
+        />
+        {error ? <ErrorMessage message={error} /> : <Loading count={2} />}
+      </>
+    );
   const myTurn =
     game.mode === "local"
       ? !!game.viewer_color
@@ -176,19 +186,14 @@ export default function GamePage() {
   );
   return (
     <>
-      <h1 className="sr-only">
+      <p className="sr-only">
         {game.white.name} — {game.black.name}: shaxmat partiyasi
-      </h1>
-      <div className="training-top">
-        <Link
-          to={game.tournament ? `/tournaments/${game.tournament}` : "/play"}
-          className="back-link"
-        >
-          <Icon name="ChevronLeft" size={16} />
-          {game.tournament ? "Turnir jadvali" : "O‘ynash"}
-        </Link>
-        <Pill>
-          {game.rated
+      </p>
+      <FocusHeader
+        backTo={game.tournament ? `/tournaments/${game.tournament}` : "/play"}
+        backLabel={game.tournament ? "Turnir jadvali" : "Barcha o‘yinlar"}
+        title={
+          game.rated
             ? "Reytingli"
             : game.mode === "computer"
               ? "Kompyuter bilan"
@@ -196,8 +201,9 @@ export default function GamePage() {
                 ? "Bir doskada"
                 : game.mode === "tournament"
                   ? "Turnir partiyasi"
-                  : "Do‘st bilan"}
-        </Pill>
+                  : "Do‘st bilan"
+        }
+      >
         <Tooltip title="Doskani aylantirish">
           <IconButton
             aria-label="Doskani aylantirish"
@@ -206,9 +212,9 @@ export default function GamePage() {
             <Icon name="RotateCcw" size={17} />
           </IconButton>
         </Tooltip>
-      </div>
+      </FocusHeader>
       <ErrorMessage message={error} />
-      <div className="training-layout game-layout">
+      <div className="focus-layout game-focus-layout">
         <div className="game-board-column">
           {playerCard(orientation === "white" ? "black" : "white")}
           <Board
@@ -219,18 +225,14 @@ export default function GamePage() {
             disabled={!active || !myTurn || busy || index !== null}
           />
           {playerCard(orientation === "white" ? "white" : "black")}
-          <div className="board-foot">
-            <span>
-              <Icon name="Shield" size={14} />
-              Donani suring yoki ikki katakni bosing
-            </span>
+          <div className="focus-board-hint">
             <a href={`/api/games/${id}/pgn/`} download>
               <Icon name="Download" size={13} />
               PGN
             </a>
           </div>
         </div>
-        <Paper component="aside" className="panel game-sidebar">
+        <Paper component="aside" className="focus-panel game-sidebar">
           <div className="game-status">
             <span className="overline">
               {game.status === "waiting"
@@ -335,7 +337,12 @@ export default function GamePage() {
               </Button>
             </div>
           )}
-          <div className="move-list">
+          <div
+            className="move-list focus-move-list"
+            role="region"
+            aria-label="Partiya yurishlari"
+            tabIndex={0}
+          >
             <div className="move-list-heading">
               <span>YURISHLAR</span>
               <span>{game.san.length} yarim yurish</span>
@@ -350,6 +357,7 @@ export default function GamePage() {
                     <ButtonBase
                       key={j}
                       className={count === i * 2 + j + 1 ? "active" : ""}
+                      disabled={active}
                       onClick={() => setIndex(i * 2 + j + 1)}
                     >
                       {san}
@@ -359,28 +367,30 @@ export default function GamePage() {
               ))
             )}
           </div>
-          <div className="replay-controls">
-            <IconButton aria-label="Boshiga" onClick={() => setIndex(0)}>
-              <Icon name="RotateCcw" size={17} />
-            </IconButton>
-            <IconButton
-              aria-label="Oldingi yurish"
-              onClick={() => setIndex(Math.max(0, count - 1))}
-            >
-              <Icon name="ChevronLeft" size={18} />
-            </IconButton>
-            <IconButton
-              aria-label="Keyingi yurish"
-              onClick={() =>
-                setIndex(count + 1 >= game.moves.length ? null : count + 1)
-              }
-            >
-              <Icon name="ChevronRight" size={18} />
-            </IconButton>
-            <Button size="small" onClick={() => setIndex(null)}>
-              Hozirgi vaziyat
-            </Button>
-          </div>
+          {!active && (
+            <div className="replay-controls">
+              <IconButton aria-label="Boshiga" onClick={() => setIndex(0)}>
+                <Icon name="RotateCcw" size={17} />
+              </IconButton>
+              <IconButton
+                aria-label="Oldingi yurish"
+                onClick={() => setIndex(Math.max(0, count - 1))}
+              >
+                <Icon name="ChevronLeft" size={18} />
+              </IconButton>
+              <IconButton
+                aria-label="Keyingi yurish"
+                onClick={() =>
+                  setIndex(count + 1 >= game.moves.length ? null : count + 1)
+                }
+              >
+                <Icon name="ChevronRight" size={18} />
+              </IconButton>
+              <Button size="small" onClick={() => setIndex(null)}>
+                Hozirgi vaziyat
+              </Button>
+            </div>
+          )}
           {active && game.viewer_color && (
             <div className="game-actions">
               {game.draw_offer_by && game.draw_offer_by !== user?.id && (

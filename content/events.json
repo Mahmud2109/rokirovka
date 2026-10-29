@@ -1,0 +1,675 @@
+[
+  {
+    "slug": "olympiad-2026",
+    "title": "Samarqand 2026 · Shaxmat olimpiadasi",
+    "kind": "Jamoaviy",
+    "location": "Samarqand, O‘zbekiston",
+    "start_date": "2026-09-15",
+    "end_date": "2026-09-27",
+    "summary": "O‘zbekiston ochiq yo‘nalishda ikkinchi olimpiada oltinini o‘z maydonida qo‘lga kiritdi. So‘nggi turda Ukraina 2½–1½ hisobida yengildi; Nodirbek Abdusattorov birinchi doskada ham oltin medal oldi.",
+    "source_url": "https://www.fide.com/uzbekistans-dream-finish-olympiad-gold-in-samarkand/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "name": "O‘zbekiston terma jamoasi",
+        "rank": 1,
+        "score": "",
+        "award": "Oltin medal",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "",
+        "award": "Oltin medal",
+        "category": "Ochiq yo‘nalish · 1-doska"
+      }
+    ]
+  },
+  {
+    "slug": "uzchess-cup-2026",
+    "title": "UzChess Cup 2026",
+    "kind": "Klassik",
+    "location": "Toshkent, O‘zbekiston",
+    "start_date": "2026-06-07",
+    "end_date": "2026-06-15",
+    "summary": "Masters guruhida Muhiddin Madaminov va Shamsiddin Vohidov 5½ ochko bilan birinchi o‘rinni bo‘lishdi. Madaminov tay-brekda 2–0 hisobida g‘alaba qozondi. Futures guruhida Xumoyun Begmuratov g‘olib bo‘ldi.",
+    "source_url": "https://www.fide.com/mukhiddin-madaminov-triumphs-in-uzchess-cup-masters/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "name": "Muhiddin Madaminov",
+        "rank": 1,
+        "score": "5½ / 9",
+        "award": "G‘olib",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "vokhidov",
+        "rank": 2,
+        "score": "5½ / 9",
+        "award": "2-o‘rin",
+        "category": "Masters"
+      },
+      {
+        "name": "Xumoyun Begmuratov",
+        "rank": 1,
+        "score": "",
+        "award": "G‘olib",
+        "category": "Futures"
+      }
+    ]
+  },
+  {
+    "slug": "candidates-2026",
+    "title": "FIDE Nomzodlar turniri 2026",
+    "kind": "Klassik",
+    "location": "Pafos, Kipr",
+    "start_date": "2026-03-28",
+    "end_date": "2026-04-16",
+    "summary": "Javohir Sindarov 14 partiyada 6 g‘alaba va 8 durang qayd etib, mag‘lubiyatsiz g‘olib bo‘ldi. U chempionlikni bir tur oldin ta’minladi va jahon chempionligi uchun matchda o‘ynash huquqini oldi.",
+    "source_url": "https://www.fide.com/sindarov-storms-to-candidates-victory-womens-title-hangs-in-the-balance/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "sindarov",
+        "rank": 1,
+        "score": "10 / 14",
+        "award": "G‘olib",
+        "category": "Ochiq yo‘nalish",
+        "source_url": "https://chessfed.am/en/news/datail/993"
+      }
+    ]
+  },
+  {
+    "slug": "prague-masters-2026",
+    "title": "Praga Masters 2026",
+    "kind": "Klassik",
+    "location": "Praga, Chexiya",
+    "start_date": "2026-02-24",
+    "end_date": "2026-03-06",
+    "summary": "Nodirbek Abdusattorov Praga Masters turnirida ikkinchi bor g‘olib bo‘ldi. U 6/9 ochko to‘plab, yagona mag‘lubiyatsiz ishtirokchi bo‘lib qoldi. Nodirbek Yoqubboyev 4½ ochko bilan oltinchi o‘rinni egalladi.",
+    "source_url": "https://www.fide.com/nodirbek-abdusattorov-triumphs-in-prague/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://praguechessfestival.com/en/2026",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "6 / 9",
+        "award": "G‘olib",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "yakubboev",
+        "rank": 6,
+        "score": "4½ / 9",
+        "award": "",
+        "category": "Masters",
+        "source_url": "https://praguechessfestival.com/en/2026"
+      }
+    ]
+  },
+  {
+    "slug": "tata-steel-2026",
+    "title": "Tata Steel Masters 2026",
+    "kind": "Klassik",
+    "location": "Veyk-an-Zee, Niderlandiya",
+    "start_date": "2026-01-16",
+    "end_date": "2026-02-01",
+    "summary": "Nodirbek Abdusattorov 9/13 ochko bilan Tata Steel Masters g‘olibi bo‘lgan birinchi o‘zbekistonlik shaxmatchiga aylandi. Javohir Sindarov mag‘lubiyatsiz o‘ynab, undan yarim ochko ortda ikkinchi bo‘ldi.",
+    "source_url": "https://www.fide.com/nodirbek-abdusattorov-wins-tata-steel-chess-masters-2026/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "9 / 13",
+        "award": "G‘olib",
+        "category": "Masters",
+        "source_url": "https://uzchess.uz/en/news/view?id=236"
+      },
+      {
+        "player_slug": "sindarov",
+        "rank": 2,
+        "score": "8½ / 13",
+        "award": "2-o‘rin",
+        "category": "Masters",
+        "source_url": "https://tatasteelchess.com/nl/masters-2026/players/44/sindarov-javokhir"
+      }
+    ]
+  },
+  {
+    "slug": "world-blitz-2025",
+    "title": "Blits bo‘yicha jahon chempionati 2025",
+    "kind": "Blits",
+    "location": "Doha, Qatar",
+    "start_date": "2025-12-29",
+    "end_date": "2025-12-30",
+    "summary": "Nodirbek Abdusattorov pley-off yarim finalida Arjun Erigaisini 2½–½ hisobida yengdi. Finalda Magnus Karlsenga 1½–2½ hisobida imkoniyatni boy berib, jahon chempionatining kumush medalini oldi.",
+    "source_url": "https://www.fide.com/magnus-carlsen-and-bibisara-assaubayeva-win-world-blitz-crowns/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://www.fide.com/fide-world-r-b-championships-2025-to-be-held-in-doha-qatar/",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 2,
+        "score": "Final: 1½–2½",
+        "award": "Kumush medal",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  },
+  {
+    "slug": "london-classic-2025",
+    "title": "London Chess Classic 2025",
+    "kind": "Klassik",
+    "location": "London, Buyuk Britaniya",
+    "start_date": "2025-11-26",
+    "end_date": "2025-12-05",
+    "summary": "Nodirbek Abdusattorov dastlabki olti partiyasida ketma-ket g‘alaba qozondi. U turnirni mag‘lubiyatsiz, 7½/9 ochko bilan yakunlab, eng yaqin ta’qibchisidan ikki ochko oldinda bo‘ldi.",
+    "source_url": "https://www.londonchessclassic.com/elite-pairings-results-2025",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "7½ / 9",
+        "award": "G‘olib",
+        "category": "Elite"
+      }
+    ]
+  },
+  {
+    "slug": "world-cup-2025",
+    "title": "FIDE Jahon kubogi 2025",
+    "kind": "Nokaut",
+    "location": "Goa, Hindiston",
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-26",
+    "summary": "Javohir Sindarov finalning rapid tay-brekida Vey Ini 1½–½ hisobida yengib, Jahon kubogini qo‘lga kiritdi. Nodirbek Yoqubboyev yarim finalga chiqdi va to‘rtinchi o‘rinni egalladi.",
+    "source_url": "https://www.fide.com/javokhir-sindarov-crowned-2025-fide-world-cup-champion/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "sindarov",
+        "rank": 1,
+        "score": "Tay-brek: 1½–½",
+        "award": "Jahon kubogi g‘olibi",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "player_slug": "yakubboev",
+        "rank": 4,
+        "score": "3-o‘rin uchun: 0–2",
+        "award": "Kuchli to‘rtlik",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  },
+  {
+    "slug": "uzchess-cup-2025",
+    "title": "UzChess Cup 2025",
+    "kind": "Klassik",
+    "location": "Toshkent, O‘zbekiston",
+    "start_date": "2025-06-19",
+    "end_date": "2025-06-27",
+    "summary": "Javohir Sindarov va Nodirbek Abdusattorov Praggnanandhaa bilan birga 5½ ochko to‘plab, tay-brekka chiqdi. Ikki bosqichli tay-brekdan so‘ng Sindarov ikkinchi, Abdusattorov uchinchi bo‘ldi.",
+    "source_url": "https://www.fide.com/praggnanandhaa-r-wins-uzchess-cup-2025-masters/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://uzchesscup.uz/en/2025",
+    "results": [
+      {
+        "player_slug": "sindarov",
+        "rank": 2,
+        "score": "5½ / 9",
+        "award": "2-o‘rin",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "abdusattorov",
+        "rank": 3,
+        "score": "5½ / 9",
+        "award": "3-o‘rin",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "yakubboev",
+        "rank": 7,
+        "score": "4½ / 9",
+        "award": "",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "vokhidov",
+        "rank": 8,
+        "score": "4 / 9",
+        "award": "",
+        "category": "Masters"
+      }
+    ]
+  },
+  {
+    "slug": "uzbekistan-championship-2025",
+    "title": "O‘zbekiston chempionati 2025",
+    "kind": "Nokaut",
+    "location": "Qiziltepa, Navoiy, O‘zbekiston",
+    "start_date": "2025-04-18",
+    "end_date": "2025-04-28",
+    "summary": "Ochiq yo‘nalishda Nodirbek Yoqubboyev, ayollar o‘rtasida Umida Omonova mamlakat chempioni bo‘ldi. Har ikki final 1½–½ hisobida tugadi. Afruza Hamdamova ayollar musobaqasida bronza medal oldi.",
+    "source_url": "https://www.fide.com/2025-uzbekistan-championship-nodirbek-yakubboev-and-umida-omonova-win-titles/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "yakubboev",
+        "rank": 1,
+        "score": "Final: 1½–½",
+        "award": "O‘zbekiston chempioni",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "name": "Ortiq Nigmatov",
+        "rank": 2,
+        "score": "Final: ½–1½",
+        "award": "Kumush medal",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "name": "Muhammadzohid Suyarov",
+        "rank": 3,
+        "score": "",
+        "award": "Bronza medal",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "name": "Umida Omonova",
+        "rank": 1,
+        "score": "Final: 1½–½",
+        "award": "O‘zbekiston chempioni",
+        "category": "Ayollar"
+      },
+      {
+        "name": "Nodira Nodirjonova",
+        "rank": 2,
+        "score": "Final: ½–1½",
+        "award": "Kumush medal",
+        "category": "Ayollar"
+      },
+      {
+        "player_slug": "khamdamova",
+        "rank": 3,
+        "score": "",
+        "award": "Bronza medal",
+        "category": "Ayollar"
+      }
+    ]
+  },
+  {
+    "slug": "world-youth-2024",
+    "title": "Yoshlar jahon chempionati 2024",
+    "kind": "Yoshlar",
+    "location": "Florianopolis, Braziliya",
+    "start_date": "2024-10-28",
+    "end_date": "2024-11-09",
+    "summary": "Afruza Hamdamova 16 yoshgacha qizlar o‘rtasida 10½/11 ochko bilan jahon chempioni bo‘ldi. U o‘n g‘alaba va bir durang qayd etdi hamda chempionlikni so‘nggi turdan oldin ta’minladi.",
+    "source_url": "https://www.fide.com/champions-crowned-at-36th-fide-world-youth-championship/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "khamdamova",
+        "rank": 1,
+        "score": "10½ / 11",
+        "award": "Jahon chempioni",
+        "category": "Qizlar · U16"
+      }
+    ]
+  },
+  {
+    "slug": "olympiad-2024",
+    "title": "Budapesht 2024 · Shaxmat olimpiadasi",
+    "kind": "Jamoaviy",
+    "location": "Budapesht, Vengriya",
+    "start_date": "2024-09-10",
+    "end_date": "2024-09-23",
+    "summary": "O‘zbekiston ochiq yo‘nalishda bronza medal oldi. Shamsiddin Vohidov to‘rtinchi doskada oltin, Nodirbek Abdusattorov birinchi doskada kumush medalga sazovor bo‘ldi. Nodira Nodirjonova ayollar zaxira doskasida kumush oldi.",
+    "source_url": "https://www.fide.com/triumphant-moments-celebrating-the-winners-of-45th-chess-olympiad/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://chessolympiad2024.fide.com/",
+    "results": [
+      {
+        "name": "O‘zbekiston terma jamoasi",
+        "rank": 3,
+        "score": "",
+        "award": "Bronza medal",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "player_slug": "abdusattorov",
+        "rank": 2,
+        "score": "",
+        "award": "Kumush medal",
+        "category": "Ochiq yo‘nalish · 1-doska"
+      },
+      {
+        "player_slug": "vokhidov",
+        "rank": 1,
+        "score": "",
+        "award": "Oltin medal",
+        "category": "Ochiq yo‘nalish · 4-doska"
+      },
+      {
+        "name": "Nodira Nodirjonova",
+        "rank": 2,
+        "score": "",
+        "award": "Kumush medal",
+        "category": "Ayollar · zaxira doska"
+      }
+    ]
+  },
+  {
+    "slug": "uzchess-cup-2024",
+    "title": "UzChess Cup 2024",
+    "kind": "Klassik",
+    "location": "Toshkent, O‘zbekiston",
+    "start_date": "2024-06-06",
+    "end_date": "2024-06-14",
+    "summary": "Ilk UzChess Cup Masters turnirida Nodirbek Yoqubboyev va Nodirbek Abdusattorov 5½ ochkodan to‘pladi. Qo‘shimcha ko‘rsatkichlar Yoqubboyevga g‘oliblikni berdi. Challengers guruhida Shamsiddin Vohidov birinchi bo‘ldi.",
+    "source_url": "https://www.chess.com/news/view/nodirbek-yakubboev-wins-2024-uzchess-cup",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://uzchesscup.uz/en/2024",
+    "results": [
+      {
+        "player_slug": "yakubboev",
+        "rank": 1,
+        "score": "5½ / 9",
+        "award": "G‘olib",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "abdusattorov",
+        "rank": 2,
+        "score": "5½ / 9",
+        "award": "2-o‘rin",
+        "category": "Masters"
+      },
+      {
+        "player_slug": "vokhidov",
+        "rank": 1,
+        "score": "",
+        "award": "G‘olib",
+        "category": "Challengers",
+        "source_url": "https://www.fide.com/fide-july-2024-rating-list-arjun-erigaisi-enters-top-5-open/"
+      }
+    ]
+  },
+  {
+    "slug": "tepe-sigeman-2024",
+    "title": "TePe Sigeman & Co 2024",
+    "kind": "Klassik",
+    "location": "Malmyo, Shvetsiya",
+    "start_date": "2024-04-27",
+    "end_date": "2024-05-03",
+    "summary": "Nodirbek Abdusattorov, Arjun Erigaisi va Pyotr Svidler asosiy turnirda 4½ ochkodan jamg‘ardi. Abdusattorov uch kishilik tay-brekdan o‘tib, hal qiluvchi ikki partiyada Erigaisini 1½–½ hisobida yengdi.",
+    "source_url": "https://www.tepesigemanchess.com/2024/05/03/nodirbek-abdusattorov-wins-the-2024-tepe-sigeman-co-chess-tournament/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://www.fide.com/fide-circuit-2024/",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "4½ / 7",
+        "award": "Tay-brek g‘olibi",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  },
+  {
+    "slug": "prague-masters-2024",
+    "title": "Praga Masters 2024",
+    "kind": "Klassik",
+    "location": "Praga, Chexiya",
+    "start_date": "2024-02-27",
+    "end_date": "2024-03-07",
+    "summary": "Nodirbek Abdusattorov to‘qqiz partiyada 6½ ochko to‘plab, Praga Masters turnirida g‘olib bo‘ldi. U chempionlikni bir tur oldin hal qildi va yakuniy jadvalda ikkinchi o‘rindan bir yarim ochko oldinda bo‘ldi.",
+    "source_url": "https://www.fide.com/nodirbek-abdusattorov-wins-prague-chess-festival-masters/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://praguechessfestival.com/en/2024",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "6½ / 9",
+        "award": "G‘olib",
+        "category": "Masters",
+        "source_url": "https://praguechessfestival.com/en/2024"
+      }
+    ]
+  },
+  {
+    "slug": "world-youth-2023",
+    "title": "Yoshlar jahon chempionati 2023",
+    "kind": "Yoshlar",
+    "location": "Montesilvano, Italiya",
+    "start_date": "2023-11-12",
+    "end_date": "2023-11-25",
+    "summary": "Afruza Hamdamova 14 yoshgacha qizlar o‘rtasida jahon chempioni bo‘ldi. Parvoz bekor qilingani sabab birinchi turga yetib bora olmaganidan keyin, qolgan o‘n partiyaning barchasida g‘alaba qozondi.",
+    "source_url": "https://www.fide.com/world-youth-champions-crowned-in-montesilvano-italy/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://www.fide.com/fide-world-youth-championship-2023-registration-is-open/",
+    "results": [
+      {
+        "player_slug": "khamdamova",
+        "rank": 1,
+        "score": "10 / 11",
+        "award": "Jahon chempioni",
+        "category": "Qizlar · U14"
+      }
+    ]
+  },
+  {
+    "slug": "qatar-masters-2023",
+    "title": "Qatar Masters 2023",
+    "kind": "Klassik",
+    "location": "Doha, Qatar",
+    "start_date": "2023-10-11",
+    "end_date": "2023-10-20",
+    "summary": "Nodirbek Yoqubboyev va Nodirbek Abdusattorov 7/9 ochko bilan birinchi o‘rinni bo‘lishdi. Yoqubboyev blits tay-brekning ikki partiyasini ham yutib, bosh sovrinni oldi. Javohir Sindarov 6½ ochko bilan to‘rtinchi bo‘ldi.",
+    "source_url": "https://s3.chess-results.com/tnr831193.aspx?SNode=S0&art=4&flag=30&lan=1&turdet=YES",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://uscf1-nyc1.aodhosting.com/CL-AND-CR-ALL/CL-ALL/2024/2024.01.v2.pdf",
+    "results": [
+      {
+        "player_slug": "yakubboev",
+        "rank": 1,
+        "score": "7 / 9",
+        "award": "Tay-brek g‘olibi",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "player_slug": "abdusattorov",
+        "rank": 2,
+        "score": "7 / 9",
+        "award": "2-o‘rin",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "player_slug": "sindarov",
+        "rank": 4,
+        "score": "6½ / 9",
+        "award": "4-o‘rin",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  },
+  {
+    "slug": "asian-games-team-2023",
+    "title": "Osiyo o‘yinlari 2023 · jamoaviy",
+    "kind": "Jamoaviy",
+    "location": "Xanchjou, Xitoy",
+    "start_date": "2023-09-29",
+    "end_date": "2023-10-07",
+    "summary": "O‘zbekiston erkaklar terma jamoasi to‘qqiz turli klassik musobaqada bronza medalini qo‘lga kiritdi. Oltin Eron, kumush Hindiston jamoasiga nasib etdi.",
+    "source_url": "https://www.fide.com/asian-games-iran-and-china-win-team-competitions/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "name": "O‘zbekiston terma jamoasi",
+        "rank": 3,
+        "score": "",
+        "award": "Bronza medal",
+        "category": "Erkaklar · klassik"
+      }
+    ]
+  },
+  {
+    "slug": "asian-games-rapid-2023",
+    "title": "Osiyo o‘yinlari 2023 · rapid",
+    "kind": "Rapid",
+    "location": "Xanchjou, Xitoy",
+    "start_date": "2023-09-24",
+    "end_date": "2023-09-27",
+    "summary": "Individual rapid musobaqalarida O‘zbekiston uch medal oldi: Nodirbek Abdusattorov va Umida Omonova kumush, Javohir Sindarov bronza. Omonova Xou Ifan bilan teng ochko to‘plab, qo‘shimcha ko‘rsatkichlarda oldinga chiqdi.",
+    "source_url": "https://www.fide.com/asian-games-wei-yi-and-zhu-jiner-clinch-individual-titles/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 2,
+        "score": "7 / 9",
+        "award": "Kumush medal",
+        "category": "Erkaklar · rapid"
+      },
+      {
+        "player_slug": "sindarov",
+        "rank": 3,
+        "score": "6½ / 9",
+        "award": "Bronza medal",
+        "category": "Erkaklar · rapid"
+      },
+      {
+        "name": "Umida Omonova",
+        "rank": 2,
+        "score": "6½ / 9",
+        "award": "Kumush medal",
+        "category": "Ayollar · rapid"
+      }
+    ]
+  },
+  {
+    "slug": "asian-continental-2023",
+    "title": "Osiyo individual chempionati 2023",
+    "kind": "Klassik",
+    "location": "Olmaota, Qozog‘iston",
+    "start_date": "2023-06-03",
+    "end_date": "2023-06-12",
+    "summary": "Shamsiddin Vohidov ochiq yo‘nalishda 7/9 ochko bilan Osiyo chempioni bo‘ldi. Muhiddin Madaminov sakkizinchi o‘rinni egalladi. Ayollar musobaqasida Afruza Hamdamova 6 ochko bilan oltinchi bo‘ldi.",
+    "source_url": "https://www.fide.com/2023-asian-championship-vohidov-and-deshmukh-clinch-titles/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "player_slug": "vokhidov",
+        "rank": 1,
+        "score": "7 / 9",
+        "award": "Osiyo chempioni",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "name": "Muhiddin Madaminov",
+        "rank": 8,
+        "score": "6 / 9",
+        "award": "8-o‘rin",
+        "category": "Ochiq yo‘nalish"
+      },
+      {
+        "player_slug": "khamdamova",
+        "rank": 6,
+        "score": "6 / 9",
+        "award": "6-o‘rin",
+        "category": "Ayollar"
+      }
+    ]
+  },
+  {
+    "slug": "olympiad-2022",
+    "title": "Chennai 2022 · Shaxmat olimpiadasi",
+    "kind": "Jamoaviy",
+    "location": "Chennai, Hindiston",
+    "start_date": "2022-07-28",
+    "end_date": "2022-08-09",
+    "summary": "O‘zbekiston ochiq yo‘nalishda ilk olimpiada oltinini qo‘lga kiritdi. Jamoa o‘n bir turda mag‘lubiyatga uchramadi va 19 uchrashuv ochkosi jamg‘ardi. Oltin medal qo‘shimcha ko‘rsatkichlar orqali hal bo‘ldi.",
+    "source_url": "https://www.fide.com/uzbekistan-youngsters-surprise-winners-of-44th-chess-olympiad/",
+    "checked_on": "2026-10-30",
+    "results": [
+      {
+        "name": "O‘zbekiston terma jamoasi",
+        "rank": 1,
+        "score": "19 / 22 uchrashuv ochkosi",
+        "award": "Oltin medal",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  },
+  {
+    "slug": "world-rapid-2021",
+    "title": "Rapid bo‘yicha jahon chempionati 2021",
+    "kind": "Rapid",
+    "location": "Varshava, Polsha",
+    "start_date": "2021-12-26",
+    "end_date": "2021-12-28",
+    "summary": "17 yoshli Nodirbek Abdusattorov 9½/13 ochko to‘plab, rapid bo‘yicha jahon chempioni bo‘ldi. U asosiy musobaqada Magnus Karlsenni, g‘oliblik tay-brekida esa Yan Nepomnyashchiyni yengdi.",
+    "source_url": "https://www.fide.com/nodirbek-abdusattorov-and-alexandra-kosteniuk-win-world-rapid-championship/",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://www.fide.com/fide-world-rapid-blitz-championships-2021-registration-is-open/",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "9½ / 13",
+        "award": "Jahon chempioni",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  },
+  {
+    "slug": "youth-olympiad-2018",
+    "title": "Yoshlar U16 olimpiadasi 2018",
+    "kind": "Yoshlar",
+    "location": "Ko‘nya, Turkiya",
+    "start_date": "2018-11-24",
+    "end_date": "2018-12-03",
+    "summary": "O‘zbekiston 16 yoshgacha shaxmatchilar olimpiadasida 16 uchrashuv ochkosi bilan g‘olib bo‘ldi. So‘nggi turda Xitoyni 2½–1½ hisobida yenggan jamoa Hindistondan ikki ochko oldinda yakunladi.",
+    "source_url": "https://old.fide.com/component/content/article/1-fide-news/11291-world-youth-u-16-chess-olympiad-finished-in-turkey.html",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://new.uschess.org/news/2018-fide-world-youth-u16-olympiad",
+    "results": [
+      {
+        "name": "O‘zbekiston U16 terma jamoasi",
+        "rank": 1,
+        "score": "16 / 18 uchrashuv ochkosi",
+        "award": "Oltin medal",
+        "category": "U16 · jamoaviy"
+      }
+    ]
+  },
+  {
+    "slug": "fide-world-championship-2004",
+    "title": "FIDE Jahon chempionati 2004",
+    "kind": "Nokaut",
+    "location": "Tripoli, Liviya",
+    "start_date": "2004-06-18",
+    "end_date": "2004-07-13",
+    "summary": "Rustam Qosimjonov finalda Maykl Adamsni yengib, FIDE jahon chempioni bo‘ldi. Oltita klassik partiya 3–3 tugadi; rapid tay-brekdagi 1½–½ g‘alaba unga jahon tojini olib berdi.",
+    "source_url": "https://uzchess.uz/en/history/view?id=10",
+    "checked_on": "2026-10-30",
+    "date_source_url": "https://old.fide.com/index.php?option=com_fidecalendar&view=archiveview&aid=199",
+    "results": [
+      {
+        "player_slug": "kasimdzhanov",
+        "rank": 1,
+        "score": "Final: 4½–3½",
+        "award": "FIDE jahon chempioni",
+        "category": "Ochiq yo‘nalish"
+      }
+    ]
+  }
+]

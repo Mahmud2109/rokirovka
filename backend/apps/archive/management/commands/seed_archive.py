@@ -8,8 +8,9 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils.dateparse import parse_datetime
 
+from apps.archive.competitions import link_competition_games, seed_competitions
 from apps.archive.master_games import seed_master_games
-from apps.archive.models import Event, MasterGame, Player, RatingSnapshot, Result, Season, WorldRatingList
+from apps.archive.models import Event, MasterGame, Player, RatingSnapshot, WorldRatingList
 
 PLAYERS = [
     (
@@ -68,59 +69,26 @@ PLAYERS = [
     ),
 ]
 
-EVENTS = [
-    (
-        "olympiad-2026",
-        2026,
-        "Samarqand 2026 · Shaxmat olimpiadasi",
-        "Jamoaviy",
-        "Samarqand, O‘zbekiston",
-        "2026-09-15",
-        "2026-09-27",
-        "O‘zbekiston ochiq yo‘nalishda o‘z maydonida oltin medal oldi. So‘nggi turdagi Ukraina ustidan 2½–1½ g‘alaba chempionlikni ta’minladi.",
-        "https://www.fide.com/uzbekistans-dream-finish-olympiad-gold-in-samarkand/",
-    ),
-    (
-        "candidates-2026",
-        2026,
-        "FIDE Nomzodlar turniri 2026",
-        "Classical",
-        "Pafos, Kipr",
-        "2026-03-28",
-        "2026-04-16",
-        "Javohir Sindarov bir tur oldin turnir g‘olibligini ta’minladi. Musobaqa jahon chempionligi uchun da’vogarni aniqlaydi.",
-        "https://www.fide.com/sindarov-storms-to-candidates-victory-womens-title-hangs-in-the-balance/",
-    ),
-    (
-        "world-cup-2025",
-        2025,
-        "FIDE Jahon kubogi 2025",
-        "Nokaut",
-        "Goa, Hindiston",
-        "2025-11-01",
-        "2025-11-26",
-        "Javohir Sindarov final tay-brekida Vey I ustidan g‘alaba qozonib, Jahon kubogini yutdi. Nodirbek Yoqubboyev turnirning kuchli to‘rtligiga kirdi.",
-        "https://www.fide.com/javokhir-sindarov-crowned-2025-fide-world-cup-champion/",
-    ),
-    (
-        "olympiad-2022",
-        2022,
-        "Chennai 2022 · Shaxmat olimpiadasi",
-        "Jamoaviy",
-        "Chennai, Hindiston",
-        "2022-07-28",
-        "2022-08-09",
-        "O‘zbekiston ochiq yo‘nalishda birinchi o‘rinni oldi. Jamoa o‘n bir tur davomida mag‘lubiyatsiz o‘ynadi va qo‘shimcha ko‘rsatkichlar bilan Armanistondan oldinga chiqdi.",
-        "https://www.fide.com/uzbekistan-youngsters-surprise-winners-of-44th-chess-olympiad/",
-    ),
-]
-
 
 class Command(BaseCommand):
     help = "Import curated, sourced Uzbekistan chess profiles and competition archive without changing user data."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--events-only",
+            action="store_true",
+            help="Update competition content without changing profiles, ratings or game scores.",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        content_dir = settings.BASE_DIR.parent / "content"
+        if options.get("events_only"):
+            players = {player.slug: player for player in Player.objects.all()}
+            events = seed_competitions(content_dir / "events.json", players)
+            link_competition_games(content_dir / "master-games.json", events)
+            self.stdout.write(self.style.SUCCESS(f"{len(events)} sourced competitions updated."))
+            return
         players, events = {}, {}
         details_path = settings.BASE_DIR.parent / "content" / "player-profiles.json"
         profiles = json.loads(details_path.read_text(encoding="utf-8")) if details_path.exists() else {}
@@ -138,78 +106,7 @@ class Command(BaseCommand):
                     "order": i,
                 },
             )
-        for slug, year, title, kind, location, start, end, summary, source in EVENTS:
-            season, _ = Season.objects.update_or_create(
-                slug=str(year),
-                defaults={
-                    "year": year,
-                    "title": f"{year} shaxmat mavsumi",
-                    "description": "O‘zbekiston shaxmatining xalqaro maydondagi tanlangan musobaqalari. Natijalar rasmiy manbalar bilan bog‘langan; bu to‘liq turnir reyestri emas.",
-                },
-            )
-            event, _ = Event.objects.update_or_create(
-                slug=slug,
-                defaults={
-                    "season": season,
-                    "title": title,
-                    "kind": kind,
-                    "location": location,
-                    "start_date": start,
-                    "end_date": end,
-                    "summary": summary,
-                    "source_url": source,
-                    "verification": "verified",
-                    "checked_on": date(2026, 10, 29),
-                },
-            )
-            events[slug] = event
-            if slug.startswith("olympiad"):
-                Result.objects.update_or_create(
-                    event=event,
-                    team="O‘zbekiston terma jamoasi",
-                    player=None,
-                    defaults={
-                        "rank": 1,
-                        "award": "Oltin medal",
-                        "category": "Ochiq yo‘nalish",
-                        "source_url": source,
-                    },
-                )
-            elif slug == "candidates-2026":
-                Result.objects.update_or_create(
-                    event=event,
-                    player=players["sindarov"],
-                    team="",
-                    defaults={
-                        "rank": 1,
-                        "award": "G‘olib",
-                        "category": "Ochiq yo‘nalish",
-                        "source_url": source,
-                    },
-                )
-            elif slug == "world-cup-2025":
-                Result.objects.update_or_create(
-                    event=event,
-                    player=players["sindarov"],
-                    team="",
-                    defaults={
-                        "rank": 1,
-                        "award": "Jahon kubogi g‘olibi",
-                        "category": "Ochiq yo‘nalish",
-                        "source_url": source,
-                    },
-                )
-                Result.objects.update_or_create(
-                    event=event,
-                    player=players["yakubboev"],
-                    team="",
-                    defaults={
-                        "rank": 4,
-                        "award": "Kuchli to‘rtlik",
-                        "category": "Ochiq yo‘nalish",
-                        "source_url": source,
-                    },
-                )
+        events = seed_competitions(content_dir / "events.json", players)
         pgn_path = settings.BASE_DIR.parent / "content" / "candidates-2026-round14.pgn"
         if pgn_path.exists():
             stream = io.StringIO(pgn_path.read_text(encoding="utf-8"))

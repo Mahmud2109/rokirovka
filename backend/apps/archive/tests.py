@@ -18,10 +18,10 @@ class ArchiveTests(TestCase):
 
     def test_every_curated_result_links_to_primary_source(self):
         self.assertEqual(Player.objects.count(), 6)
-        self.assertEqual(Event.objects.count(), 4)
+        self.assertEqual(Event.objects.count(), 24)
         for event in Event.objects.prefetch_related("results"):
             self.assertLessEqual(event.start_date, event.end_date)
-            self.assertTrue(event.source_url.startswith("https://www.fide.com/"))
+            self.assertTrue(event.source_url.startswith("https://"))
             for result in event.results.all():
                 self.assertEqual(bool(result.player_id) + bool(result.team), 1)
                 self.assertTrue(result.source_url)

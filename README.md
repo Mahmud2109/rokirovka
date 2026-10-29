@@ -44,6 +44,8 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 
 - 6 bosqichli yo‘l xaritasi, dars va mavzu bo‘yicha qidiruv, amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 60 ta atama.
 - Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
+- Storm va poygada avtomatik keyingi puzzle; oddiy mashqda avtomatik yoki qo‘lda davom etish, yechimni ko‘rishda to‘xtash. O‘yin paytida ixcham doska, taymer va zarur boshqaruvlar; bir bosishda qayta boshlash.
+- O‘yin va mashq boshlash uchun umumiy rejim tanlovi; olti tayyor vaqt nazorati, maxsus vaqt, kirishdan keyin tanlangan vaqtni saqlash va xatolar bo‘lmaganda oddiy mashqqa o‘tish.
 - Stockfish bilan 6 darajada o‘yin, bitta qurilmada o‘yin, do‘stga taklif, reytingli matchmaking; server soatlari, rokirovka, en passant, aylanish, mot va durang.
 - PGN matni yoki faylini ochish va yuklab olish, yurishlarni klaviaturada qayta ko‘rish, joriy FEN’ni nusxalash va pozitsiya havolasini ulashish. Stockfish’ning uch variantini doskada sinash va asl partiya davomiga qaytish.
 - 1–5 turli turnirlar, juftlash, bye, natijalar, Buchholz va g‘alaba bo‘yicha saralash. Turlarni tashkilotchi boshqaradi.
@@ -91,6 +93,10 @@ npm run build
 Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, to‘liq ko‘rik [usability review](docs/usability-review.md) da, mashq va tahlil [training workflow review](docs/training-workflows.md) da, kontent va tahririy soddalashtirish [content review](docs/content-review.md) da, variantlarni doskada sinash [analysis review](docs/analysis-variations.md) da qayd etilgan.
 
 Shriftlar, footer va MUI komponentlari bo‘yicha so‘nggi ko‘rik: [typography and Material review](docs/typography-material-review.md).
+
+Puzzle oqimi va o‘yin ekranlari bo‘yicha ko‘rik: [focused gameplay review](docs/focused-gameplay-review.md).
+
+O‘yin va mashq sozlamalari: [setup screens review](docs/setup-screens-review.md).
 
 ## Docker va server
 

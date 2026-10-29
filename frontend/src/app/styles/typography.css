@@ -253,14 +253,14 @@ textarea {
 }
 @media (max-width: 360px) {
   .site-header .brand {
-    font-size: 22px;
-    gap: 6px;
+    font-size: 20px;
+    gap: 5px;
   }
   .site-header .brand-mark {
-    width: 20px;
+    width: 18px;
   }
   .site-header .brand svg {
-    width: 19px;
+    width: 18px;
     height: 25px;
   }
 }

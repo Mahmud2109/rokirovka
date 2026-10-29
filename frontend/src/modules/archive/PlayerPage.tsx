@@ -174,6 +174,12 @@ export default function PlayerPage() {
                       <strong>{r.event}</strong>
                       <small>
                         {dateLabel(r.date)} · {r.category}
+                        {r.score && (
+                          <>
+                            {" "}
+                            · <b>{r.score}</b>
+                          </>
+                        )}
                       </small>
                     </div>
                     <span>
