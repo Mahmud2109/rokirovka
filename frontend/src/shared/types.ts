@@ -97,6 +97,17 @@ export interface Run {
   };
   correct?: boolean;
   message?: string;
+  last_move?: string | null;
+}
+export interface TrainingHistory {
+  id: string;
+  mode: string;
+  score: number;
+  mistakes: number;
+  date: string;
+  finished: boolean;
+  expires_at: string | null;
+  url: string;
 }
 export interface Dashboard {
   completed_lessons: number;
@@ -106,7 +117,8 @@ export interface Dashboard {
   accuracy: number | null;
   streak: number;
   activity: { date: string; puzzles: number; active: boolean }[];
-  history: { mode: string; score: number; mistakes: number; date: string }[];
+  history: TrainingHistory[];
+  continue_training: TrainingHistory | null;
   mistakes: {
     puzzle__id: number;
     puzzle__themes: string[];

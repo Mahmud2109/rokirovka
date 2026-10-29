@@ -1,6 +1,7 @@
 from datetime import timedelta
 from urllib.parse import urlencode
 
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.decorators import api_view
@@ -254,10 +255,30 @@ def dashboard(request):
         .first()
     )
     runs = TrainingRun.objects.filter(user=user)
-    history = [
-        {"mode": r.mode, "score": r.score, "mistakes": r.mistakes, "date": r.created_at}
-        for r in runs.order_by("-created_at")[:10]
-    ]
+    now = timezone.now()
+
+    def history_item(run):
+        return {
+            "id": str(run.id),
+            "mode": run.mode,
+            "score": run.score,
+            "mistakes": run.mistakes,
+            "date": run.created_at,
+            "finished": run.finished or bool(run.expires_at and run.expires_at <= now),
+            "expires_at": run.expires_at,
+            "url": f"/puzzles/race/{run.room_id}"
+            if run.mode == "race" and run.room_id
+            else f"/puzzles?mode={run.mode}&run={run.id}",
+        }
+
+    history = [history_item(run) for run in runs.order_by("-created_at")[:10]]
+    active_run = (
+        runs.filter(finished=False)
+        .exclude(mode="race")
+        .filter(Q(expires_at__isnull=True) | Q(expires_at__gt=now))
+        .order_by("-created_at")
+        .first()
+    )
     mistakes = list(
         attempts.filter(solved=False)
         .order_by("-created_at")
@@ -275,6 +296,7 @@ def dashboard(request):
             "streak": streak,
             "activity": activity,
             "history": history,
+            "continue_training": history_item(active_run) if active_run else None,
             "mistakes": mistakes,
             "review_lessons": [
                 lesson_summary(p.lesson)

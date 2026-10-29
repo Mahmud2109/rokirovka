@@ -18,6 +18,7 @@ import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
 import { searchText } from "../../shared/text";
 import { SearchField } from "../../shared/SearchField";
+import { bookReading } from "../../shared/study";
 
 const tabs = [
   { key: "all", title: "Barchasi", icon: "Grid2X2" },
@@ -315,7 +316,14 @@ export default function LibraryPage() {
                       <span className="resource-author">{resource.author}</span>
                       <p>{resource.description}</p>
                       <div className="resource-bottom">
-                        <span>{resource.topics.slice(0, 2).join(" · ")}</span>
+                        {resource.kind === "book" ? (
+                          <Link to={bookReading(resource.topics)}>
+                            Avval o‘zbekcha o‘qing
+                            <Icon name="ArrowRight" size={14} />
+                          </Link>
+                        ) : (
+                          <span>{resource.topics.slice(0, 2).join(" · ")}</span>
+                        )}
                         <a href={resource.url} target="_blank" rel="noreferrer">
                           {resource.kind === "book"
                             ? "Rasmiy manba"

@@ -157,6 +157,53 @@
 .activity-caption i:nth-child(3) {
   opacity: 1;
 }
+.resume-training {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  margin: 0 0 24px;
+  background: var(--hero);
+}
+.resume-training-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--green);
+  flex-shrink: 0;
+}
+.resume-training > div {
+  flex: 1;
+  min-width: 0;
+}
+.resume-training h2 {
+  font-size: 20px;
+  margin: 5px 0 7px;
+}
+.resume-training p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.resume-training > .MuiButton-root {
+  flex-shrink: 0;
+}
+@media (max-width: 800px) {
+  .resume-training {
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 14px;
+  }
+  .resume-training > .MuiButton-root {
+    width: 100%;
+  }
+  .resume-training h2 {
+    font-size: 18px;
+  }
+}
 .simple-row {
   display: flex;
   gap: 13px;
@@ -167,6 +214,14 @@
 }
 .simple-row:last-child {
   border: 0;
+}
+a.simple-row:hover {
+  color: var(--green);
+}
+a.simple-row:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 .simple-row > svg {
   color: var(--green);

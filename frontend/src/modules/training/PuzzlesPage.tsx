@@ -10,6 +10,7 @@ import { api, post } from "../../shared/api";
 import Board from "../../shared/Board";
 import type { Run, TrainingCatalog } from "../../shared/types";
 import { usePageTitle } from "../../shared/usePageTitle";
+import { analysisLink, trainingName as modeName } from "../../shared/training";
 
 const modes = [
   {
@@ -63,17 +64,14 @@ const modes = [
     tag: "TAKRORLASH",
   },
 ];
-const modeName = (key: string) =>
-  key === "race"
-    ? "Puzzle poygasi"
-    : modes.find((m) => m.key === key)?.title || key;
-
 export function TrainingSession({
   id,
   onRestart,
+  embedded = false,
 }: {
   id: string;
   onRestart: () => void;
+  embedded?: boolean;
 }) {
   const { data, loading, error, reload } = useResource<Run>(
     `/training/runs/${id}/`,
@@ -144,10 +142,16 @@ export function TrainingSession({
     }
   };
   const stop = async () => {
+    if (busy) return;
+    setBusy(true);
+    setMoveError("");
     try {
       setRun(await api<Run>(`/training/runs/${id}/`, { method: "DELETE" }));
+      await refresh();
     } catch (e) {
       setMoveError((e as Error).message);
+    } finally {
+      setBusy(false);
     }
   };
   if (loading || (data && !run)) return <Loading count={2} />;
@@ -170,7 +174,7 @@ export function TrainingSession({
   const clock = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
   return (
     <>
-      {run.mode !== "race" && <h1 className="sr-only">{modeName(run.mode)}</h1>}
+      {!embedded && <h1 className="sr-only">{modeName(run.mode)}</h1>}
       <div className="training-top">
         <Link
           to={run.mode === "race" ? "/puzzles/race" : "/puzzles"}
@@ -184,12 +188,12 @@ export function TrainingSession({
           size="small"
           color="inherit"
           onClick={stop}
-          disabled={run.finished}
+          disabled={run.finished || busy}
         >
           Mashqni yakunlash
         </Button>
       </div>
-      <div className="training-layout">
+      <div className="training-layout puzzle-workspace">
         <div className="training-board-wrap">
           <div className="board-players">
             <span>
@@ -224,6 +228,9 @@ export function TrainingSession({
           {fen && (
             <Board
               fen={fen}
+              lastMove={
+                step !== null ? run.solution?.moves[step - 1] : run.last_move
+              }
               orientation={run.puzzle?.color}
               disabled={
                 busy ||
@@ -287,33 +294,6 @@ export function TrainingSession({
               <span>{run.mode === "practice" ? "Reyting" : "Combo"}</span>
             </div>
           </div>
-          <ErrorMessage message={moveError} />
-          {run.puzzle_done && !run.finished && (
-            <Alert
-              severity={run.correct === false ? "info" : "success"}
-              sx={{ my: 2 }}
-            >
-              {run.correct === false
-                ? "Bu vaziyatni keyin yana mashq qiling."
-                : "Yaxshi topdingiz! Yechim g‘oyasini eslab qoling."}
-            </Alert>
-          )}
-          {run.finished && (
-            <div className="run-finished">
-              <Icon name="Flag" size={30} />
-              <h2>Mashq yakunlandi.</h2>
-              <p>
-                {run.score} ta vaziyat yechildi. Har bir urinish yangi tajriba.
-              </p>
-              <Button variant="contained" fullWidth onClick={onRestart}>
-                Yana mashq qilish
-                <Icon name="RotateCcw" size={17} />
-              </Button>
-              <Button component={Link} to="/dashboard" fullWidth>
-                Natijalarimni ko‘rish
-              </Button>
-            </div>
-          )}
           {run.solution && (
             <div className="solution">
               <span className="overline">YECHIMNI TUSHUNING</span>
@@ -339,6 +319,16 @@ export function TrainingSession({
               <small className="muted">
                 Yurish ustiga bosib doskada ko‘ring.
               </small>
+              <Button
+                component={Link}
+                to={analysisLink(run.solution.fen)}
+                fullWidth
+                variant="outlined"
+                sx={{ mt: 2 }}
+              >
+                Tahlilda sinab ko‘rish
+                <Icon name="Search" size={16} />
+              </Button>
               {run.solution.source_url && (
                 <a
                   className="source-link"
@@ -352,7 +342,36 @@ export function TrainingSession({
               )}
             </div>
           )}
-          {!run.finished && (
+        </aside>
+        <section
+          className="puzzle-flow panel"
+          aria-label="Mashq amallari"
+          aria-busy={busy}
+        >
+          <ErrorMessage message={moveError} />
+          {run.puzzle_done && !run.finished && (
+            <Alert severity={run.correct === false ? "info" : "success"}>
+              {run.correct === false
+                ? "Bu vaziyatni keyin yana mashq qiling."
+                : "Yaxshi topdingiz! Yechim g‘oyasini eslab qoling."}
+            </Alert>
+          )}
+          {run.finished ? (
+            <div className="run-finished">
+              <Icon name="Flag" size={30} />
+              <h2>Mashq yakunlandi.</h2>
+              <p>
+                {run.score} ta yechim · {run.mistakes} ta xato
+              </p>
+              <Button variant="contained" fullWidth onClick={onRestart}>
+                Yana mashq qilish
+                <Icon name="RotateCcw" size={17} />
+              </Button>
+              <Button component={Link} to="/dashboard" fullWidth>
+                Natijalarimni ko‘rish
+              </Button>
+            </div>
+          ) : (
             <div className="training-next">
               {run.puzzle_done ? (
                 <Button
@@ -375,7 +394,7 @@ export function TrainingSession({
                   <Button
                     fullWidth
                     variant="outlined"
-                    disabled={busy}
+                    disabled={busy || !fen}
                     onClick={() => action("reveal")}
                   >
                     Yechimni ochish
@@ -387,7 +406,7 @@ export function TrainingSession({
               )}
             </div>
           )}
-        </aside>
+        </section>
       </div>
     </>
   );

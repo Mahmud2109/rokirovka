@@ -19,6 +19,7 @@ export function Layout() {
     params.get("attempt") ||
     params.get("master") ||
     params.get("game") ||
+    params.get("fen") ||
     "";
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });

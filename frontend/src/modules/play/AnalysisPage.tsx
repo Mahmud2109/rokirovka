@@ -5,20 +5,31 @@ import { Chess } from "chess.js";
 import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
-import { api, post } from "../../shared/api";
+import { api } from "../../shared/api";
 import { useSession } from "../../app/Session";
-import { replayFen, scoreText } from "./chess-utils";
+import {
+  analysisPgn,
+  movePrefix,
+  normalizeFen,
+  replayFen,
+  scoreText,
+} from "./chess-utils";
 import type { AnalysisLine, Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
+import { analysisLink } from "../../shared/training";
 
 export default function AnalysisPage() {
   const [params] = useSearchParams();
   const gameId = params.get("game"),
-    masterId = params.get("master");
+    masterId = params.get("master"),
+    linkedFen = params.get("fen");
   const [loadingSource, setLoadingSource] = useState(!!(gameId || masterId));
   const [sourceError, setSourceError] = useState(false);
   const [sourceRevision, setSourceRevision] = useState(0);
   const analysisRequest = useRef<AbortController | null>(null);
+  const importRequest = useRef<AbortController | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const importVersion = useRef(0);
   const { ensureUser } = useSession();
   const [start, setStart] = useState(new Chess().fen());
   const [moves, setMoves] = useState<string[]>([]);
@@ -28,12 +39,15 @@ export default function AnalysisPage() {
   const [fenInput, setFenInput] = useState("");
   const [lines, setLines] = useState<AnalysisLine[]>([]);
   const [busy, setBusy] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [flipped, setFlipped] = useState(false);
   const [source, setSource] = useState<{
     white: string;
     black: string;
     source_url?: string;
+    headers?: Record<string, string>;
   } | null>(null);
   const fen = replayFen(start, moves, index);
   const position = new Chess(fen);
@@ -47,9 +61,23 @@ export default function AnalysisPage() {
     setIndex(0);
     setSource(null);
     setError("");
+    setNotice("");
+    setFenInput(linkedFen || "");
+    importRequest.current?.abort();
+    importVersion.current += 1;
+    setImporting(false);
     setSourceError(false);
     setLoadingSource(!!(gameId || masterId));
-    if (!gameId && !masterId) return;
+    if (!gameId && !masterId) {
+      if (linkedFen) {
+        try {
+          setStart(normalizeFen(linkedFen));
+        } catch {
+          setError("Havoladagi FEN noto‘g‘ri. To‘g‘ri pozitsiyani kiriting.");
+        }
+      }
+      return;
+    }
     const controller = new AbortController();
     api<
       Omit<Game, "white" | "black"> & {
@@ -76,6 +104,7 @@ export default function AnalysisPage() {
           white: typeof data.white === "string" ? data.white : data.white.name,
           black: typeof data.black === "string" ? data.black : data.black.name,
           source_url: data.source_url,
+          headers: { Result: data.result || "*" },
         });
       })
       .catch((e) => {
@@ -88,14 +117,47 @@ export default function AnalysisPage() {
         if (!controller.signal.aborted) setLoadingSource(false);
       });
     return () => controller.abort();
-  }, [gameId, masterId, sourceRevision]);
+  }, [gameId, masterId, linkedFen, sourceRevision]);
   useEffect(() => {
     analysisRequest.current?.abort();
     analysisRequest.current = null;
     setBusy(false);
     setLines([]);
   }, [fen]);
-  useEffect(() => () => analysisRequest.current?.abort(), []);
+  useEffect(
+    () => () => {
+      analysisRequest.current?.abort();
+      importRequest.current?.abort();
+      importVersion.current += 1;
+    },
+    [],
+  );
+  useEffect(() => {
+    const replayKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        loadingSource ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        target?.closest(
+          "input, textarea, select, button, a, [contenteditable=true], [role=button], [role=dialog], [role=menu]",
+        )
+      )
+        return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setIndex((value) => Math.max(0, value - 1));
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setIndex((value) => Math.min(moves.length, value + 1));
+      }
+    };
+    window.addEventListener("keydown", replayKey);
+    return () => window.removeEventListener("keydown", replayKey);
+  }, [moves.length, loadingSource]);
   const move = (uci: string) => {
     const board = new Chess(fen);
     const result = board.move({
@@ -106,6 +168,10 @@ export default function AnalysisPage() {
     setMoves([...moves.slice(0, index), uci]);
     setSan([...san.slice(0, index), result.san]);
     setIndex(index + 1);
+    setNotice("");
+    setSource((value) =>
+      value ? { ...value, headers: { ...value.headers, Result: "*" } } : null,
+    );
   };
   const analyze = async () => {
     const controller = new AbortController();
@@ -131,35 +197,112 @@ export default function AnalysisPage() {
       }
     }
   };
-  const importPgn = async () => {
+  const importPgn = async (text: string) => {
+    const controller = new AbortController();
+    importRequest.current?.abort();
+    importRequest.current = controller;
+    setImporting(true);
+    setError("");
+    setNotice("");
     try {
-      const data = await post<{
+      const data = await api<{
         start_fen: string;
         moves: string[];
         san: string[];
         headers: Record<string, string>;
-      }>("/pgn/import/", { pgn: input });
+      }>("/pgn/import/", {
+        method: "POST",
+        body: JSON.stringify({ pgn: text }),
+        signal: controller.signal,
+      });
+      if (controller.signal.aborted) return;
       setStart(data.start_fen);
       setMoves(data.moves);
       setSan(data.san);
       setIndex(0);
-      setSource({ white: data.headers.White, black: data.headers.Black });
+      setSource({
+        white: data.headers.White || "Oq",
+        black: data.headers.Black || "Qora",
+        headers: data.headers,
+      });
+      setFenInput(data.start_fen);
+      setSourceError(false);
       setError("");
+      setNotice(`PGN ochildi · ${data.moves.length} yarim yurish.`);
     } catch (e) {
-      setError((e as Error).message);
+      if (!controller.signal.aborted) setError((e as Error).message);
+    } finally {
+      if (importRequest.current === controller) {
+        importRequest.current = null;
+        setImporting(false);
+      }
+    }
+  };
+  const openFile = async (file?: File) => {
+    if (!file) return;
+    const version = ++importVersion.current;
+    if (file.size > 400000) {
+      setError("PGN fayli 400 KB dan oshmasin.");
+      return;
+    }
+    try {
+      const text = await file.text();
+      if (version !== importVersion.current) return;
+      if (text.length > 100000) {
+        setError("PGN matni 100 000 belgidan oshmasin.");
+        return;
+      }
+      setInput(text);
+      await importPgn(text);
+    } catch {
+      if (version === importVersion.current)
+        setError("Faylni o‘qib bo‘lmadi. PGN matnini kiriting.");
     }
   };
   const loadFen = () => {
     try {
-      const board = new Chess(fenInput);
-      setStart(board.fen());
+      setStart(normalizeFen(fenInput));
       setMoves([]);
       setSan([]);
       setIndex(0);
       setSource(null);
+      setSourceError(false);
       setError("");
+      setNotice("Pozitsiya ochildi.");
     } catch {
       setError("FEN yozuvi noto‘g‘ri. Shohlar va yurish navbatini tekshiring.");
+    }
+  };
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        new URL(analysisLink(fen), window.location.origin).href,
+      );
+      setNotice("Pozitsiya havolasi nusxalandi.");
+    } catch {
+      setError("Havolani nusxalab bo‘lmadi. Brauzer ruxsatini tekshiring.");
+    }
+  };
+  const download = () => {
+    try {
+      const text = analysisPgn(start, moves, {
+        ...source?.headers,
+        White: source?.white || "Oq",
+        Black: source?.black || "Qora",
+      });
+      const url = URL.createObjectURL(
+        new Blob([text], { type: "application/x-chess-pgn;charset=utf-8" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "rokirovka-tahlil.pgn";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNotice("Partiya PGN fayli sifatida saqlandi.");
+    } catch {
+      setError("PGN faylini tayyorlab bo‘lmadi. Pozitsiyani qayta oching.");
     }
   };
   return (
@@ -177,6 +320,11 @@ export default function AnalysisPage() {
             : undefined
         }
       />
+      {notice && (
+        <Alert severity="success" sx={{ mb: 2 }} onClose={() => setNotice("")}>
+          {notice}
+        </Alert>
+      )}
       <div className="training-layout">
         <div>
           {source && (
@@ -197,12 +345,18 @@ export default function AnalysisPage() {
           ) : (
             <Board
               fen={fen}
+              lastMove={moves[index - 1]}
+              disabled={importing}
               onMove={move}
               orientation={flipped ? "black" : "white"}
             />
           )}
           <div className="replay-controls">
-            <IconButton aria-label="Boshiga" onClick={() => setIndex(0)}>
+            <IconButton
+              aria-label="Boshiga"
+              disabled={index === 0 || loadingSource}
+              onClick={() => setIndex(0)}
+            >
               <Icon name="RotateCcw" size={18} />
             </IconButton>
             <IconButton
@@ -229,6 +383,27 @@ export default function AnalysisPage() {
               <Icon name="Shuffle" size={18} />
             </IconButton>
           </div>
+          <div className="analysis-tools">
+            <Button
+              variant="outlined"
+              onClick={share}
+              disabled={loadingSource || importing}
+            >
+              <Icon name="Copy" size={16} />
+              Pozitsiya havolasi
+            </Button>
+            <Button
+              variant="outlined"
+              onClick={download}
+              disabled={loadingSource || importing}
+            >
+              <Icon name="Download" size={16} />
+              PGN yuklab olish
+            </Button>
+          </div>
+          <p className="analysis-keyboard muted">
+            Yurishlarni ← va → tugmalari bilan ham ko‘rishingiz mumkin.
+          </p>
         </div>
         <aside className="analysis-sidebar">
           <section className="panel">
@@ -241,7 +416,9 @@ export default function AnalysisPage() {
               variant="contained"
               fullWidth
               onClick={analyze}
-              disabled={busy || loadingSource || position.isGameOver()}
+              disabled={
+                busy || importing || loadingSource || position.isGameOver()
+              }
             >
               {busy ? "Hisoblanmoqda…" : "Vaziyatni tahlil qilish"}
               <Icon name="Focus" size={17} />
@@ -285,7 +462,7 @@ export default function AnalysisPage() {
                     onClick={() => setIndex(i + 1)}
                     className={index === i + 1 ? "active" : ""}
                   >
-                    {i % 2 === 0 ? `${Math.floor(i / 2) + 1}. ` : ""}
+                    {movePrefix(start, i)}
                     {m}
                   </button>
                 ))
@@ -295,6 +472,26 @@ export default function AnalysisPage() {
             </div>
           </section>
           <section className="panel import-panel">
+            <input
+              ref={fileInput}
+              type="file"
+              accept=".pgn,application/x-chess-pgn,text/plain"
+              hidden
+              aria-label="PGN fayli"
+              onChange={(event) => {
+                void openFile(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
+            <Button
+              fullWidth
+              variant="outlined"
+              disabled={importing || loadingSource}
+              onClick={() => fileInput.current?.click()}
+            >
+              <Icon name="Upload" size={16} />
+              {importing ? "Ochilmoqda…" : "PGN faylini tanlash"}
+            </Button>
             <TextField
               label="PGN matni"
               multiline
@@ -308,8 +505,11 @@ export default function AnalysisPage() {
             <Button
               fullWidth
               variant="outlined"
-              onClick={importPgn}
-              disabled={!input.trim()}
+              onClick={() => {
+                importVersion.current += 1;
+                void importPgn(input);
+              }}
+              disabled={!input.trim() || importing || loadingSource}
             >
               PGN ochish
               <Icon name="Upload" size={16} />
@@ -321,19 +521,27 @@ export default function AnalysisPage() {
               value={fenInput}
               onChange={(e) => setFenInput(e.target.value)}
             />
-            <Button fullWidth onClick={loadFen} disabled={!fenInput.trim()}>
+            <Button
+              fullWidth
+              onClick={loadFen}
+              disabled={!fenInput.trim() || importing || loadingSource}
+            >
               Pozitsiyani ochish
             </Button>
             <Button
               fullWidth
               color="inherit"
+              disabled={importing || loadingSource}
               onClick={() => {
                 setStart(new Chess().fen());
                 setMoves([]);
                 setSan([]);
                 setIndex(0);
                 setSource(null);
+                setSourceError(false);
                 setError("");
+                setFenInput("");
+                setNotice("");
               }}
             >
               Yangi doska

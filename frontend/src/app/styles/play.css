@@ -1322,3 +1322,25 @@
     font-size: 12px;
   }
 }
+.analysis-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.analysis-tools > .MuiButton-root {
+  flex: 1;
+  font-size: 12px;
+  min-width: 0;
+}
+.analysis-keyboard {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
+  margin: 13px 0;
+}
+@media (max-width: 380px) {
+  .analysis-tools {
+    flex-direction: column;
+  }
+}

@@ -162,6 +162,7 @@ export default function RacePage() {
             ) : room.run_id ? (
               <TrainingSession
                 id={room.run_id}
+                embedded
                 onRestart={() => navigate("/puzzles/race")}
               />
             ) : (

@@ -14,6 +14,7 @@ import {
 import { Icon } from "../../shared/Icon";
 import type { Dashboard } from "../../shared/types";
 import { post, api } from "../../shared/api";
+import { trainingName } from "../../shared/training";
 
 export default function DashboardPage() {
   const {
@@ -173,6 +174,31 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
+          {data?.continue_training && (
+            <section className="resume-training panel">
+              <span className="resume-training-icon">
+                <Icon name="Play" size={23} />
+              </span>
+              <div>
+                <span className="overline">Qolgan joyingizdan</span>
+                <h2>{trainingName(data.continue_training.mode)}</h2>
+                <p>
+                  {data.continue_training.score} ta yechim
+                  {data.continue_training.expires_at
+                    ? " · Taymer davom etmoqda"
+                    : " · Saqlangan mashg‘ulot"}
+                </p>
+              </div>
+              <Button
+                component={Link}
+                to={data.continue_training.url}
+                variant="contained"
+              >
+                Mashqni davom ettirish
+                <Icon name="ArrowRight" size={17} />
+              </Button>
+            </section>
+          )}
           <div className="dashboard-grid">
             <section className="continue-card">
               <div className="eyebrow">
@@ -322,21 +348,19 @@ export default function DashboardPage() {
             <section className="panel">
               <SectionTitle title="So‘nggi mashqlar" />
               {data?.history.length ? (
-                data.history.slice(0, 5).map((r, i) => (
-                  <div className="simple-row" key={i}>
+                data.history.slice(0, 5).map((r) => (
+                  <Link className="simple-row" key={r.id} to={r.url}>
                     <Icon name={r.mode === "storm" ? "Zap" : "Target"} />
                     <span>
-                      {r.mode === "storm"
-                        ? "Puzzle Storm"
-                        : r.mode === "streak"
-                          ? "Puzzle Streak"
-                          : "Puzzle mashqi"}
+                      {trainingName(r.mode)}
                       <small>
-                        {new Date(r.date).toLocaleDateString("uz-UZ")}
+                        {new Date(r.date).toLocaleDateString("uz-UZ")} ·{" "}
+                        {r.finished ? "Yakunlangan" : "Davom ettirish"}
                       </small>
                     </span>
                     <strong>{r.score} ta</strong>
-                  </div>
+                    <Icon name="ChevronRight" size={16} />
+                  </Link>
                 ))
               ) : (
                 <p className="muted">

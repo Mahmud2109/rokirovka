@@ -12,6 +12,7 @@ interface Props {
   onSquare?: (square: string) => void;
   hidePieces?: boolean;
   label?: string;
+  lastMove?: string | null;
 }
 export default function Board({
   fen,
@@ -22,6 +23,7 @@ export default function Board({
   onSquare,
   hidePieces = false,
   label = "Shaxmat doskasi",
+  lastMove,
 }: Props) {
   const id = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -55,6 +57,10 @@ export default function Board({
       });
   }, [fen, hidePieces, disabled]);
   const styles: Record<string, React.CSSProperties> = {};
+  if (lastMove && !hidePieces) {
+    for (const square of [lastMove.slice(0, 2), lastMove.slice(2, 4)])
+      styles[square] = { backgroundColor: "rgba(225, 203, 90, .5)" };
+  }
   for (const s of highlighted)
     styles[s] = { backgroundColor: "rgba(237, 193, 93, .6)" };
   if (selected) {
@@ -65,6 +71,19 @@ export default function Board({
           "radial-gradient(circle, rgba(18,40,29,.24) 20%, transparent 24%)",
       };
   }
+  const checkedKing =
+    !hidePieces && game.isCheck()
+      ? game
+          .board()
+          .flat()
+          .find((piece) => piece?.type === "k" && piece.color === game.turn())
+          ?.square
+      : undefined;
+  if (checkedKing)
+    styles[checkedKing] = {
+      backgroundImage:
+        "radial-gradient(ellipse at center, #db6159 0%, #d65b5355 65%, transparent 80%)",
+    };
   const tryMove = (from: string, to: string) => {
     if (disabled || !onMove) return false;
     const choices = game

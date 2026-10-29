@@ -871,6 +871,51 @@
 .training-layout .training-board-wrap > .board-players {
   margin: 0 0 12px;
 }
+.puzzle-workspace {
+  grid-template-areas: "board stats" "board actions";
+  row-gap: 18px;
+}
+.puzzle-workspace > .training-board-wrap {
+  grid-area: board;
+}
+.puzzle-workspace > .training-panel {
+  grid-area: stats;
+}
+.puzzle-flow {
+  grid-area: actions;
+  min-width: 0;
+  padding: 23px;
+}
+.puzzle-flow .training-next {
+  padding-top: 0;
+}
+.puzzle-flow .MuiAlert-root + .training-next {
+  padding-top: 18px;
+}
+.puzzle-flow .run-finished {
+  padding-top: 0;
+}
+.training-panel .solution {
+  padding-top: 20px;
+  border-top: 0;
+  margin-top: 0;
+}
+.training-panel .solution p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .training-layout.puzzle-workspace {
+    display: grid;
+    grid-template-areas: "board" "actions" "stats";
+    grid-template-columns: minmax(0, 520px);
+    width: 100%;
+  }
+  .puzzle-flow {
+    padding: 20px;
+  }
+}
 @media (max-width: 1000px) {
   .puzzles-layout {
     grid-template-columns: 290px minmax(0, 1fr);

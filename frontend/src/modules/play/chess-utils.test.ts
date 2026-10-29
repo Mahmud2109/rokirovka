@@ -1,6 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { Chess } from "chess.js";
-import { replayFen, clockText } from "./chess-utils";
+import {
+  analysisPgn,
+  movePrefix,
+  normalizeFen,
+  replayFen,
+  clockText,
+} from "./chess-utils";
 
 describe("Replay preserves chess state at each cursor", () => {
   it("moves the king and rook together when replaying castling", () => {
@@ -39,4 +45,48 @@ describe("Server clock display", () => {
     expect(clockText(1)).toBe("0:01"));
   it("handles a minute boundary without a 60-second field", () =>
     expect(clockText(59999)).toBe("1:00"));
+});
+
+describe("Portable analysis positions and games", () => {
+  it("exports a complete main line independently of the replay cursor", () => {
+    const moves = ["e2e4", "e7e5", "g1f3"];
+    const imported = new Chess();
+    imported.loadPgn(
+      analysisPgn(new Chess().fen(), moves, {
+        White: "Oq o‘yinchi",
+        Black: "Qora",
+        Result: "0-1",
+      }),
+    );
+    expect(imported.fen()).toBe(
+      replayFen(new Chess().fen(), moves, moves.length),
+    );
+    expect(imported.getHeaders().White).toBe("Oq o‘yinchi");
+    expect(imported.getHeaders().Result).toBe("0-1");
+  });
+  it("preserves a custom starting position, black to move and promotion in PGN", () => {
+    const start = "4k3/8/8/8/8/8/p7/7K b - - 0 42";
+    const imported = new Chess();
+    imported.loadPgn(
+      analysisPgn(start, ["a2a1n"], { FEN: new Chess().fen(), SetUp: "0" }),
+    );
+    expect(imported.getHeaders().FEN).toBe(start);
+    expect(imported.getHeaders().SetUp).toBe("1");
+    expect(imported.get("a1")?.type).toBe("n");
+    expect(imported.turn()).toBe("w");
+    expect(movePrefix(start, 0)).toBe("42... ");
+    expect(movePrefix(start, 1)).toBe("43. ");
+  });
+  it("exports a checkmate with the actual result", () => {
+    const imported = new Chess();
+    imported.loadPgn(analysisPgn("7k/8/5KQ1/8/8/8/8/8 w - - 0 1", ["g6g7"]));
+    expect(imported.isCheckmate()).toBe(true);
+    expect(imported.getHeaders().Result).toBe("1-0");
+  });
+  it("accepts a valid linked FEN and rejects malformed positions", () => {
+    const fen = "7k/8/5KQ1/8/8/8/8/8 w - - 0 1";
+    expect(normalizeFen(`  ${fen}  `)).toBe(fen);
+    expect(() => normalizeFen("bad-link")).toThrow();
+    expect(() => normalizeFen("8/8/8/8/8/8/8/8 w - - 0 1")).toThrow();
+  });
 });

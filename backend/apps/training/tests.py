@@ -28,12 +28,15 @@ class PuzzleTests(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertNotIn("solution", response.json())
         self.assertNotIn("moves", response.json()["puzzle"])
+        self.assertIsNone(response.json()["last_move"])
 
     def test_correct_move_updates_rating_once_per_puzzle(self):
         run = start_run(self.user, "practice")
         result = play_move(self.user, run.id, "g6g7")
         self.assertTrue(result["correct"])
         self.assertEqual(result["score"], 1)
+        self.assertEqual(result["last_move"], "g6g7")
+        self.assertTrue(self.client.get(f"/api/training/runs/{run.id}/").json()["correct"])
         self.user.refresh_from_db()
         rating = self.user.puzzle_rating
         self.assertGreater(rating, 1000)
@@ -51,6 +54,17 @@ class PuzzleTests(TestCase):
         self.assertIn("solution", result)
         self.user.refresh_from_db()
         self.assertLess(self.user.puzzle_rating, 1000)
+
+    def test_alternative_checkmate_does_not_highlight_a_move_that_was_not_played(self):
+        self.puzzle.fen = "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1"
+        self.puzzle.moves = ["f7g7"]
+        self.puzzle.save()
+        run = start_run(self.user, "practice")
+        result = play_move(self.user, run.id, "f7f8")
+        self.assertTrue(result["correct"])
+        self.assertTrue(chess.Board(result["puzzle"]["fen"]).is_checkmate())
+        self.assertIsNone(result["last_move"])
+        self.assertIsNone(self.client.get(f"/api/training/runs/{run.id}/").json()["last_move"])
 
     def test_illegal_move_is_rejected_without_consuming_attempt(self):
         run = start_run(self.user, "practice")
@@ -111,6 +125,7 @@ class PuzzleTests(TestCase):
         response = self.client.post(f"/api/training/runs/{run.id}/reveal/")
         self.assertTrue(response.json()["puzzle_done"])
         self.assertFalse(PuzzleAttempt.objects.get(run=run).solved)
+        self.assertFalse(self.client.get(f"/api/training/runs/{run.id}/").json()["correct"])
 
     def test_multi_move_solution_autoplays_opponent(self):
         self.puzzle.delete()
@@ -126,9 +141,12 @@ class PuzzleTests(TestCase):
         self.assertTrue(result["correct"])
         self.assertFalse(result["puzzle_done"])
         self.assertEqual(result["score"], 0)
+        self.assertEqual(result["last_move"], "h7h8")
+        self.assertNotIn("solution", result)
         self.assertEqual(
             chess.Board(result["puzzle"]["fen"]).piece_at(chess.H8), chess.Piece(chess.KING, chess.BLACK)
         )
         result = play_move(self.user, run.id, "f6d7")
         self.assertTrue(result["puzzle_done"])
         self.assertEqual(result["score"], 1)
+        self.assertEqual(result["last_move"], "f6d7")

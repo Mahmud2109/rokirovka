@@ -40,6 +40,7 @@ class RaceTests(TestCase):
         run = self.room["run_id"]
         pending = self.client.get(f"/api/training/runs/{run}/").json()
         self.assertNotIn("puzzle", pending)
+        self.assertNotIn("last_move", pending)
         self.assertEqual(self.client.post(f"/api/training/runs/{run}/reveal/").status_code, 400)
         self.assertEqual(self.client.post(f"/api/training/runs/{run}/next/").status_code, 400)
         self.assertEqual(

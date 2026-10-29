@@ -86,6 +86,15 @@ def run_payload(run):
             data["waiting"] = True
             return data
     if puzzle:
+        data["last_move"] = (
+            puzzle.moves[run.line_index - 1] if 0 < run.line_index <= len(puzzle.moves) else None
+        )
+        if data["last_move"]:
+            previous = chess.Board(puzzle.fen)
+            for move in puzzle.moves[: run.line_index]:
+                previous.push_uci(move)
+            if previous.fen() != run.fen:
+                data["last_move"] = None
         data["puzzle"] = {
             "id": puzzle.id,
             "fen": run.fen,
@@ -94,6 +103,12 @@ def run_payload(run):
             "themes": puzzle.themes,
         }
         if run.puzzle_done or run.finished:
+            if run.puzzle_done:
+                data["correct"] = (
+                    PuzzleAttempt.objects.filter(run=run, puzzle=puzzle)
+                    .values_list("solved", flat=True)
+                    .first()
+                )
             board = chess.Board(puzzle.fen)
             san = []
             for move in puzzle.moves:

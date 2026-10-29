@@ -211,6 +211,7 @@ export default function GamePage() {
           {playerCard(orientation === "white" ? "black" : "white")}
           <Board
             fen={fen}
+            lastMove={game.moves[count - 1]}
             orientation={orientation}
             onMove={move}
             disabled={!active || !myTurn || busy || index !== null}

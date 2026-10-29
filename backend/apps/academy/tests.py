@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from apps.academy.models import Bookmark, Lesson, LessonProgress
 from apps.accounts.models import Account
+from apps.training.models import TrainingRun
 
 
 class AcademyTests(TestCase):
@@ -178,3 +179,46 @@ class AcademyTests(TestCase):
         data = self.client.get("/api/dashboard/").json()
         self.assertNotEqual(data["continue_lesson"]["slug"], first.slug)
         self.assertEqual(data["continue_lesson"]["slug"], "fil-va-diagonal")
+
+    def test_dashboard_resumes_only_my_latest_available_personal_training(self):
+        older = TrainingRun.objects.create(user=self.user, mode="practice", score=2)
+        TrainingRun.objects.filter(pk=older.pk).update(created_at=timezone.now() - timedelta(minutes=1))
+        latest = TrainingRun.objects.create(
+            user=self.user, mode="storm", expires_at=timezone.now() + timedelta(minutes=2)
+        )
+        TrainingRun.objects.create(user=self.user, mode="streak", finished=True)
+        TrainingRun.objects.create(
+            user=self.user, mode="storm", expires_at=timezone.now() - timedelta(seconds=1)
+        )
+        TrainingRun.objects.create(user=self.user, mode="race")
+        other = Account.objects.create_user(username="other-solver")
+        private = TrainingRun.objects.create(user=other, mode="practice")
+        data = self.client.get("/api/dashboard/").json()
+        self.assertEqual(data["continue_training"]["id"], str(latest.id))
+        self.assertIn(str(latest.id), data["continue_training"]["url"])
+        self.assertNotIn(str(private.id), [item["id"] for item in data["history"]])
+        self.assertIn(str(older.id), [item["id"] for item in data["history"]])
+
+    def test_dashboard_expired_training_stays_in_history_without_resume(self):
+        run = TrainingRun.objects.create(
+            user=self.user,
+            mode="storm",
+            score=3,
+            mistakes=1,
+            expires_at=timezone.now() - timedelta(seconds=1),
+        )
+        data = self.client.get("/api/dashboard/").json()
+        self.assertIsNone(data["continue_training"])
+        item = data["history"][0]
+        self.assertEqual(item["id"], str(run.id))
+        self.assertTrue(item["finished"])
+        self.assertEqual(item["score"], 3)
+        self.assertEqual(item["mistakes"], 1)
+        self.assertEqual(item["url"], f"/puzzles?mode=storm&run={run.id}")
+
+    def test_dashboard_completed_training_is_reviewable_without_resume(self):
+        run = TrainingRun.objects.create(user=self.user, mode="daily", score=1, finished=True)
+        data = self.client.get("/api/dashboard/").json()
+        self.assertIsNone(data["continue_training"])
+        self.assertEqual(data["history"][0]["id"], str(run.id))
+        self.assertTrue(data["history"][0]["finished"])

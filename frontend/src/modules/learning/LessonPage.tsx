@@ -10,6 +10,7 @@ import { post } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import type { Lesson } from "../../shared/types";
 import { usePageTitle } from "../../shared/usePageTitle";
+import { stagePractice } from "../../shared/study";
 
 export default function LessonPage() {
   const { slug } = useParams();
@@ -93,6 +94,7 @@ export default function LessonPage() {
       <ErrorMessage message={error || "Dars topilmadi."} onRetry={reload} />
     );
   const completed = solved.length === lesson.exercises.length;
+  const practice = stagePractice[lesson.stage] || stagePractice.poydevor;
   return (
     <>
       <Link to={`/learn?stage=${lesson.stage}`} className="back-link">
@@ -223,6 +225,7 @@ export default function LessonPage() {
               {fen && (
                 <Board
                   fen={fen}
+                  lastMove={correct ? answers[exercise.id] : undefined}
                   orientation={
                     exercise.fen.split(" ")[1] === "w" ? "white" : "black"
                   }
@@ -320,6 +323,15 @@ export default function LessonPage() {
                       <Icon name="ArrowRight" size={17} />
                     </Button>
                   )}
+                  <Button
+                    component={Link}
+                    to={practice.to}
+                    fullWidth
+                    variant="outlined"
+                  >
+                    <Icon name={practice.icon} size={17} />
+                    {practice.title}
+                  </Button>
                 </div>
               )}
             </>
