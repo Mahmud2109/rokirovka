@@ -1,4 +1,12 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Rokirovka — chess learning and analysis" width="100%"></picture>
+
+[![Verify Rokirovka](https://github.com/archon1999/rokirovka/actions/workflows/verify.yml/badge.svg)](https://github.com/archon1999/rokirovka/actions/workflows/verify.yml)
+
 # Rokirovka
+
+**Uzbek chess learning, tactical practice and game analysis.** React, TypeScript and MUI connect to a Django REST API and Stockfish UCI analysis.
+
+[Website](https://rokirovka.uz/) · [Architecture case study](https://github.com/archon1999/engineering-portfolio/blob/main/projects/rokirovka.md)
 
 O‘zbekcha shaxmat ta’limi, mashqlar, o‘yinlar va O‘zbekiston shaxmati arxivi. Django REST API, React/TypeScript, MUI va Stockfish.
 
@@ -98,7 +106,6 @@ docker compose up -d
 
 Mahalliy Docker manzili: http://localhost:8086. PostgreSQL doimiy volume’da saqlanadi. Haqiqiy domen uchun tashqi HTTPS reverse proxy, to‘g‘ri `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DJANGO_COOKIE_SECURE=1` va `DJANGO_SECURE_SSL_REDIRECT=1` ni sozlang. Tashqi proxy `X-Forwarded-Proto` ni ishonchli belgilashi, backend esa to‘g‘ridan-to‘g‘ri internetga ochilmasligi kerak.
 
-Bu repo hozircha hech qanday production domeniga chiqarilmagan. Ushbu kompyuterda Docker o‘rnatilmaganligi sababli container build va PostgreSQL integratsiyasi lokal bajarilmadi. PostgreSQL testlari GitHub Actions’da sozlangan; masofaviy CI hali bajarilmagan. Standart Docker engine’i distributiv paketidan o‘rnatiladi; mahalliy o‘rnatishda rasmiy Stockfish 19 tekshirilgan. Jarayonlar, baza backup/restore va engine resurs chegaralarini server ehtiyojiga moslang.
 
 ## Tuzilma
 
