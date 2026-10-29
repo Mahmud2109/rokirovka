@@ -25,6 +25,7 @@ const Uzbekistan = lazy(() => import("../modules/archive/UzbekistanPage"));
 const Ratings = lazy(() => import("../modules/archive/RatingsPage"));
 const Player = lazy(() => import("../modules/archive/PlayerPage"));
 const Event = lazy(() => import("../modules/archive/EventPage"));
+const MasterGames = lazy(() => import("../modules/archive/MasterGamesPage"));
 const Auth = lazy(() => import("../modules/auth/AuthPage"));
 const Guides = lazy(() => import("../modules/guides/GuidesPage"));
 
@@ -77,6 +78,7 @@ export default function App() {
                   <Route path="analysis" element={<Analysis />} />
                   <Route path="uzbekistan" element={<Uzbekistan />} />
                   <Route path="ratings" element={<Ratings />} />
+                  <Route path="master-games" element={<MasterGames />} />
                   <Route path="uzbekistan/players/:slug" element={<Player />} />
                   <Route path="uzbekistan/events/:slug" element={<Event />} />
                   <Route path="*" element={<MissingPage />} />

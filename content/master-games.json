@@ -1,0 +1,1243 @@
+[
+  {
+    "slug": "gukesh-carlsen-2025-norway",
+    "white": "Gukesh D",
+    "black": "Magnus Carlsen",
+    "date": "2025-06-01",
+    "year": 2025,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Norway Chess · 6-tur\"]\n[Site \"Stavanger, Norvegiya\"]\n[Date \"2025.06.01\"]\n[Round \"6\"]\n[White \"Gukesh D\"]\n[Black \"Magnus Carlsen\"]\n[Result \"1-0\"]\n[WhiteElo \"2776\"]\n[BlackElo \"2837\"]\n[WhiteFideId \"46616543\"]\n[BlackFideId \"1503014\"]\n[ECO \"C65\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3 Bc5 5. c3 O-O 6. O-O d6 7. h3 a6 8. Ba4 h6\n9. Re1 b5 10. Bc2 Bb6 11. Nbd2 Ne7 12. a4 Rb8 13. d4 Ng6 14. Nf1 c5 15. Ng3\ncxd4 16. cxd4 bxa4 17. Bxa4 Bb7 18. d5 a5 19. Be3 Bc8 20. b3 Bxe3 21. Rxe3 Nf4\n22. Bc6 Rb4 23. Qc2 g6 24. Kh1 Ba6 25. Qa2 Bd3 26. Nd2 h5 27. Qxa5 Qxa5 28.\nRxa5 h4 29. Ra4 Rfb8 30. Ra2 Kg7 31. Ra7 Rd4 32. Nf3 hxg3 33. fxg3 Nxh3 34.\ngxh3 Bxe4 35. Kh2 Rd1 36. g4 Bxd5 37. Bxd5 Nxd5 38. Re2 Nf4 39. Rc2 Kf6 40. h4\nKe6 41. Ng5+ Kd5 42. Ra5+ Kd4 43. Ra4+ Kd3 44. Rf2 f6 45. Rf3+ Ke2 46. Ra2+ Rd2\n47. Rxd2+ Kxd2 48. Ne4+ Ke2 49. Kg3 d5 50. Nxf6 Rf8 51. Rf2+ Ke1 52. Nd7 Ne2+\n53. Rxe2+ Kxe2 54. Nxf8 d4 55. Ne6 d3 56. Nc5 Ke3 57. Na4 e4 58. h5 gxh5 59.\ngxh5 Kd2 60. Nb2 e3 61. Nc4+ Ke2 62. Kf4 1-0",
+    "summary": "Carlsen uzoq vaqt ustun turadi, ammo Gukesh qarshilikni davom ettirib, vaziyatni o‘zgartiradi. Bu Gukeshning Carlsen ustidan klassik shaxmatdagi ilk g‘alabasi.",
+    "source_url": "https://lichess.org/broadcast/norway-chess-2025-open/round-6/4MpGqf5j/NJVkg8AG",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Gukesh–Carlsen: Norway Chess 2025",
+      "event_name": "Norway Chess · 6-tur",
+      "site": "Stavanger, Norvegiya",
+      "round": "6",
+      "topics": [
+        "endgame",
+        "calculation"
+      ],
+      "question": "52...Ne2+ oldidan qora ustunligini qanday saqlashi mumkinligini tekshiring. Oq nega keyingi yurishda ruxini otga bera oladi?",
+      "focus_ply": 103,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "Chess.com · Norway Chess 2025, 6-tur reportaji",
+          "url": "https://www.chess.com/news/view/2025-norway-chess-round-6"
+        }
+      ],
+      "source_note": "Translyatsiyadagi Date maydoni turnir yaratilgan kunga teng edi. O‘ynalgan sana tur jadvali va rasmiy xabar bilan tekshirilib tuzatildi.",
+      "original_date": "2025.05.26",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "Partiyadan keyingi Carlsenning stolga urishi aks etgan video keng muhokama qilingan. Doskada esa Gukeshning yomon vaziyatdan chiqish yo‘lini ko‘rish mumkin.",
+      "order": 0
+    }
+  },
+  {
+    "slug": "morphy-opera-1858",
+    "white": "Paul Morphy",
+    "black": "Braunshveyg gersogi va graf Isouard",
+    "date": null,
+    "year": 1858,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Parijdagi Opera partiyasi\"]\n[Site \"Parij, Fransiya\"]\n[Date \"1858.??.??\"]\n[Round \"?\"]\n[White \"Paul Morphy\"]\n[Black \"Braunshveyg gersogi va graf Isouard\"]\n[Result \"1-0\"]\n[ECO \"C41\"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8.\nNc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14.\nRd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0",
+    "summary": "Morphy rivojlanishda ustunlikni ochiq chiziqlar va shohga hujumga aylantiradi. Yakunda vazir qurbonligi ikki faol donaga yo‘l ochadi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/Oxp16LCn",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Opera partiyasi",
+      "event_name": "Parijdagi Opera partiyasi",
+      "site": "Parij, Fransiya",
+      "round": "?",
+      "topics": [
+        "development",
+        "sacrifice"
+      ],
+      "question": "16.Qb8+ oldidan oqning barcha donalari hujumga qanday qo‘shilganini tekshiring. Qora vazirni olsa, qaysi dona mat beradi?",
+      "focus_ply": 30,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "Aniq kun ko‘rsatilmagan; 1858-yilgi mashhur e’lon qilingan yozuv. Ikki raqib qora tomonda birgalikda o‘ynagan.",
+      "original_date": "1858.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "casual",
+      "media_note": "",
+      "order": 1
+    }
+  },
+  {
+    "slug": "abdusattorov-carlsen-2021-rapid",
+    "white": "Nodirbek Abdusattorov",
+    "black": "Magnus Carlsen",
+    "date": "2021-12-28",
+    "year": 2021,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Rapid bo‘yicha jahon chempionati · 10-tur\"]\n[Site \"Varshava, Polsha\"]\n[Date \"2021.12.28\"]\n[Round \"10\"]\n[White \"Nodirbek Abdusattorov\"]\n[Black \"Magnus Carlsen\"]\n[Result \"1-0\"]\n[WhiteElo \"2593\"]\n[BlackElo \"2842\"]\n[ECO \"A28\"]\n[WhiteFideId \"14204118\"]\n\n1. c4 Nf6 2. Nc3 e5 3. Nf3 Nc6 4. e4 Bb4 5. d3 d6 6. a3 Bc5 7. b4 Bb6 8. Na4\nBg4 9. Nxb6 axb6 10. Bb2 Bxf3 11. Qxf3 Nd7 12. g3 Qf6 13. Qd1 Nf8 14. Bg2 Ne6\n15. O-O g5 16. Bh3 h5 17. Bxe6 Qxe6 18. b5 Nb8 19. f4 gxf4 20. gxf4 Nd7 21. Kh1\nQg4 22. Qf3 f6 23. Qe3 O-O-O 24. f5 h4 25. Rg1 Qh5 26. Rg6 Rdg8 27. Rag1 Rxg6\n28. fxg6 Rg8 29. g7 Qh7 30. Qh3 Rxg7 31. Rxg7 Qxg7 32. Qxh4 Nc5 33. Bc1 c6 34.\nbxc6 bxc6 35. Qh3+ Kb7 36. Qf3 Qh7 37. Bd2 Ka6 38. Kg2 Qg7+ 39. Kf1 Qh7 40. h3\nd5 41. Qf5 Qg8 42. cxd5 cxd5 43. exd5 Qxd5 44. Ke2 Kb5 45. Be3 Qg2+ 46. Bf2 Ka4\n47. h4 e4 48. dxe4 Nxe4 49. Qf3 Qg6 50. h5 Qe8 51. Be3 f5 52. h6 Qe5 53. Kf1\nQd5 54. Kg2 Qg8+ 55. Kh3 Ng5+ 56. Bxg5 Qxg5 57. Qc6+ Kxa3 58. Qc3+ Ka4 59. Qc4+\nKa5 60. Qc3+ Ka4 61. Qg7 Qe3+ 62. Kh4 f4 63. Qd7+ b5 64. h7 Qe5 65. Kg4 f3 66.\nKxf3 Qf6+ 67. Ke4 Qh4+ 68. Kd5 Qh5+ 69. Kc6 Qg6+ 70. Kc7 Qg3+ 71. Kb7 Qf3+ 72.\nKa6 Qf6+ 73. Ka7 Qf2+ 74. Kb7 Qf3+ 75. Qc6 Qf7+ 76. Qc7 Qf3+ 77. Ka6 Qa8+ 78.\nKb6 Qh8 79. Qc2+ Ka3 80. Qd3+ Ka2 81. Kc5 b4 82. Qd2+ Ka1 83. Qd4+ 1-0",
+    "summary": "Abdusattorov amaldagi chempionni uzoq davom etgan endshpilda yengadi. Bu g‘alaba u jahon rapid chempioniga aylangan kundagi muhim natijalardan biri.",
+    "source_url": "https://lichess.org/broadcast/fide-world-rapid-championship-2021/round-10/qG2jh1uy/DLKWEZUx",
+    "player_fide_ids": [
+      "14204118"
+    ],
+    "details": {
+      "title": "Jahon chempioniga qarshi 83 yurish",
+      "event_name": "Rapid bo‘yicha jahon chempionati · 10-tur",
+      "site": "Varshava, Polsha",
+      "round": "10",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "50-yurish oldidan shohlarning faolligi va o‘tuvchi piyodalarni solishtiring. Shu yerdan oxirigacha material necha marta almashadi?",
+      "focus_ply": 98,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "2021.12.28",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "",
+      "order": 2
+    }
+  },
+  {
+    "slug": "carlsen-nepomniachtchi-2021-g6",
+    "white": "Magnus Carlsen",
+    "black": "Ian Nepomniachtchi",
+    "date": "2021-12-03",
+    "year": 2021,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Jahon chempionligi uchun match · 6-partiya\"]\n[Site \"Dubay, BAA\"]\n[Date \"2021.12.03\"]\n[Round \"6\"]\n[White \"Magnus Carlsen\"]\n[Black \"Ian Nepomniachtchi\"]\n[Result \"1-0\"]\n[WhiteElo \"2855\"]\n[BlackElo \"2782\"]\n[ECO \"D02\"]\n\n1. d4 Nf6 2. Nf3 d5 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. b3 c5 7. dxc5 Bxc5 8. c4\ndxc4 9. Qc2 Qe7 10. Nbd2 Nc6 11. Nxc4 b5 12. Nce5 Nb4 13. Qb2 Bb7 14. a3 Nc6\n15. Nd3 Bb6 16. Bg5 Rfd8 17. Bxf6 gxf6 18. Rac1 Nd4 19. Nxd4 Bxd4 20. Qa2 Bxg2\n21. Kxg2 Qb7+ 22. Kg1 Qe4 23. Qc2 a5 24. Rfd1 Kg7 25. Rd2 Rac8 26. Qxc8 Rxc8\n27. Rxc8 Qd5 28. b4 a4 29. e3 Be5 30. h4 h5 31. Kh2 Bb2 32. Rc5 Qd6 33. Rd1\nBxa3 34. Rxb5 Qd7 35. Rc5 e5 36. Rc2 Qd5 37. Rdd2 Qb3 38. Ra2 e4 39. Nc5 Qxb4\n40. Nxe4 Qb3 41. Rac2 Bf8 42. Nc5 Qb5 43. Nd3 a3 44. Nf4 Qa5 45. Ra2 Bb4 46.\nRd3 Kh6 47. Rd1 Qa4 48. Rda1 Bd6 49. Kg1 Qb3 50. Ne2 Qd3 51. Nd4 Kh7 52. Kh2\nQe4 53. Rxa3 Qxh4+ 54. Kg1 Qe4 55. Ra4 Be5 56. Ne2 Qc2 57. R1a2 Qb3 58. Kg2\nQd5+ 59. f3 Qd1 60. f4 Bc7 61. Kf2 Bb6 62. Ra1 Qb3 63. Re4 Kg7 64. Re8 f5 65.\nRaa8 Qb4 66. Rac8 Ba5 67. Rc1 Bb6 68. Re5 Qb3 69. Re8 Qd5 70. Rcc8 Qh1 71. Rc1\nQd5 72. Rb1 Ba7 73. Re7 Bc5 74. Re5 Qd3 75. Rb7 Qc2 76. Rb5 Ba7 77. Ra5 Bb6 78.\nRab5 Ba7 79. Rxf5 Qd3 80. Rxf7+ Kxf7 81. Rb7+ Kg6 82. Rxa7 Qd5 83. Ra6+ Kh7 84.\nRa1 Kg6 85. Nd4 Qb7 86. Ra2 Qh1 87. Ra6+ Kf7 88. Nf3 Qb1 89. Rd6 Kg7 90. Rd5\nQb2+ 91. Rd2 Qb1 92. Re2 Qb6 93. Rc2 Qb1 94. Nd4 Qh1 95. Rc7+ Kf6 96. Rc6+ Kf7\n97. Nf3 Qb1 98. Ng5+ Kg7 99. Ne6+ Kf7 100. Nd4 Qh1 101. Rc7+ Kf6 102. Nf3 Qb1\n103. Rd7 Qc2+ 104. Rd2 Qb1 105. Ng1 Qb4 106. Rd1 Qb3 107. Rd6+ Kg7 108. Rd4\nQb2+ 109. Ne2 Qb1 110. e4 Qh1 111. Rd7+ Kg8 112. Rd4 Qh2+ 113. Ke3 h4 114. gxh4\nQh3+ 115. Kd2 Qxh4 116. Rd3 Kf8 117. Rf3 Qd8+ 118. Ke3 Qa5 119. Kf2 Qa7+ 120.\nRe3 Qd7 121. Ng3 Qd2+ 122. Kf3 Qd1+ 123. Re2 Qb3+ 124. Kg2 Qb7 125. Rd2 Qb3\n126. Rd5 Ke7 127. Re5+ Kf7 128. Rf5+ Ke8 129. e5 Qa2+ 130. Kh3 Qe6 131. Kh4\nQh6+ 132. Nh5 Qh7 133. e6 Qg6 134. Rf7 Kd8 135. f5 Qg1 136. Ng7 1-0",
+    "summary": "Qariyb sakkiz soatlik kurash jahon chempionligi matchlari tarixidagi eng uzun partiyaga aylangan. Vazir ikki ruxga almashganidan keyin Carlsen uzoq endshpilni yutadi.",
+    "source_url": "https://lichess.org/study/emWIjAq0/Z1tIh4Bb",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Dubaydagi 136 yurish",
+      "event_name": "Jahon chempionligi uchun match · 6-partiya",
+      "site": "Dubay, BAA",
+      "round": "6",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "80-yurish oldidan qora vazirning shoh berishlari va oq donalarning himoyasini tekshiring. Oq shoh qanday qilib piyodalariga yaqinlasha oladi?",
+      "focus_ply": 158,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [
+        {
+          "title": "US Chess · 6-partiya reportaji",
+          "url": "https://new.uschess.org/news/carlsen-wins-sixth-game-world-championship-so-annotates"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2021.12.03",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "136 yurish va deyarli sakkiz soat davom etgani bilan turnir xabarlaridan tashqarida ham yoritilgan chempionlik partiyasi.",
+      "order": 3
+    }
+  },
+  {
+    "slug": "anderssen-kieseritzky-1851",
+    "white": "Adolf Anderssen",
+    "black": "Lionel Kieseritzky",
+    "date": null,
+    "year": 1851,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Londondagi norasmiy partiya\"]\n[Site \"London, Angliya\"]\n[Date \"1851.??.??\"]\n[Round \"?\"]\n[White \"Adolf Anderssen\"]\n[Black \"Lionel Kieseritzky\"]\n[Result \"1-0\"]\n[ECO \"C33\"]\n\n1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8.\nNh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15.\nBxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21.\nNxg7+ Kd8 22. Qf6+ Nxf6 23. Be7# 1-0",
+    "summary": "Ikki rux va vazirni berish bilan esda qolgan XIX asr hujum namunasi. Oq qolgan yengil donalarning hamkorligidan foydalanadi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/Ddxxksd2",
+    "player_fide_ids": [],
+    "details": {
+      "title": "O‘lmas partiya",
+      "event_name": "Londondagi norasmiy partiya",
+      "site": "London, Angliya",
+      "round": "?",
+      "topics": [
+        "sacrifice",
+        "attack"
+      ],
+      "question": "22.Qf6+ oldidan qora shohning qochish kataklarini sanang. Vazir berilgach, ot va fillar qanday ishlaydi?",
+      "focus_ply": 42,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "Tarixiy manbalarda keng tarqalgan e’lon qilingan yozuv. Ochiq to‘plamdagi kun-oy ishonchli tasdiqlanmagani uchun faqat yil berildi.",
+      "original_date": "1851.07.21",
+      "checked_on": "2026-10-30",
+      "speed": "casual",
+      "media_note": "",
+      "order": 4
+    }
+  },
+  {
+    "slug": "gukesh-abdusattorov-2022-olympiad",
+    "white": "Gukesh D",
+    "black": "Nodirbek Abdusattorov",
+    "date": "2022-08-08",
+    "year": 2022,
+    "result": "0-1",
+    "event_slug": "olympiad-2022",
+    "pgn": "[Event \"44-shaxmat olimpiadasi · 10-tur\"]\n[Site \"Chennay, Hindiston\"]\n[Date \"2022.08.08\"]\n[Round \"10\"]\n[White \"Gukesh D\"]\n[Black \"Nodirbek Abdusattorov\"]\n[Result \"0-1\"]\n[WhiteElo \"2684\"]\n[BlackElo \"2688\"]\n[ECO \"D38\"]\n[BlackFideId \"14204118\"]\n\n1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4 5. Qa4+ Nc6 6. e3 O-O 7. Bd2 a5 8. a3\nBxc3 9. Bxc3 Ne7 10. Qc2 b6 11. b3 Ba6 12. a4 Ne4 13. Bb2 Nc6 14. Ba3 Nb4 15.\nBxb4 axb4 16. Bd3 Nf6 17. O-O c5 18. dxc5 bxc5 19. e4 dxe4 20. Bxe4 Ra7 21. Ne5\nQd6 22. Rfe1 Nxe4 23. Qxe4 Rd8 24. Qf3 Qc7 25. Rad1 Raa8 26. Rxd8+ Rxd8 27. Rd1\nRc8 28. Qg3 h5 29. h3 Rd8 30. Rxd8+ Qxd8 31. Nd3 h4 32. Qe3 Bb7 33. f3 Qd6 34.\nKf1 e5 35. Nxc5 Bc8 36. Ke1 Bf5 37. a5 Qc7 38. a6 Bc8 39. Nd3 Bxa6 40. Qxe5 Qb6\n41. Nc5 Qa5 42. Kd1 Qd8+ 43. Kc2 Bc8 44. Ne4 Be6 45. Kb2 Qa8 46. Nc5 Qa3+ 47.\nKb1 g6 48. Kc2 Qa2+ 49. Qb2 Bf5+ 50. Ne4 Qa7 51. Kd3 Qg1 52. Qc2 Qc5 53. Qd2\nQg1 54. Kc2 Qa1 55. Kd3 Qg1 56. Qe2 Qa7 57. Qe3 Qa2 58. Kd4 Qxg2 59. Ng5 f6 60.\nQe8+ Kg7 61. Qe7+ Kh6 62. Nf7+ Kh5 63. Kc5 Qxf3 64. Qxf6 Qe3+ 65. Kxb4 Bxh3 66.\nNe5 Qd2+ 67. Kb5 Bd7+ 68. Kc5 Qe3+ 69. Kb4 Bf5 70. Qh8+ Qh6 71. Qd8 Qg7 72. Nf3\nQb7+ 0-1",
+    "summary": "Abdusattorov qora donalarda Gukeshni yengib, O‘zbekiston — Hindiston-2 uchrashuvidagi hisobni tenglashtiradi. Vazir va yengil donalar qatnashgan yakunda shoh xavfsizligi hal qiluvchi ahamiyatga ega.",
+    "source_url": "https://lichess.org/broadcast/44th-chess-olympiad-2022-open-boards-1-40/round-10/SrtZrxZZ/ZzhlVJLc",
+    "player_fide_ids": [
+      "14204118"
+    ],
+    "details": {
+      "title": "Chennaydagi hal qiluvchi doska",
+      "event_name": "44-shaxmat olimpiadasi · 10-tur",
+      "site": "Chennay, Hindiston",
+      "round": "10",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "60-yurish oldidan vazirlarning shoh berish imkoniyatlarini tekshiring. O‘tuvchi piyodani ilgari surishdan avval qaysi shoh xavfsizroq?",
+      "focus_ply": 118,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "2022.08.08",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 5
+    }
+  },
+  {
+    "slug": "nepomniachtchi-ding-2023-rapid4",
+    "white": "Ian Nepomniachtchi",
+    "black": "Ding Liren",
+    "date": "2023-04-30",
+    "year": 2023,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Jahon chempionligi uchun match · rapid 4\"]\n[Site \"Astana, Qozog‘iston\"]\n[Date \"2023.04.30\"]\n[Round \"Rapid 4\"]\n[White \"Ian Nepomniachtchi\"]\n[Black \"Ding Liren\"]\n[Result \"0-1\"]\n[WhiteElo \"2761\"]\n[BlackElo \"2829\"]\n[WhiteFideId \"4168119\"]\n[BlackFideId \"8603677\"]\n[ECO \"C84\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. d3 b5 7. Bb3 d6 8. a4\nBd7 9. h3 O-O 10. Be3 Na5 11. Ba2 bxa4 12. Nc3 Rb8 13. Bb1 Qe8 14. b3 c5 15.\nNxa4 Nc6 16. Nc3 a5 17. Nd2 Be6 18. Nc4 d5 19. exd5 Nxd5 20. Bd2 Nxc3 21. Bxc3\nBxc4 22. bxc4 Bd8 23. Bd2 Bc7 24. c3 f5 25. Re1 Rd8 26. Ra2 Qg6 27. Qe2 Qd6 28.\ng3 Rde8 29. Qf3 e4 30. dxe4 Ne5 31. Qg2 Nd3 32. Bxd3 Qxd3 33. exf5 Rxe1+ 34.\nBxe1 Qxc4 35. Ra1 Rxf5 36. Bd2 h6 37. Qc6 Rf7 38. Re1 Kh7 39. Be3 Be5 40. Qe8\nBxc3 41. Rc1 Rf6 42. Qd7 Qe2 43. Qd5 Bb4 44. Qe4+ Kg8 45. Qd5+ Kh7 46. Qe4+ Rg6\n47. Qf5 c4 48. h4 Qd3 49. Qf3 Rf6 50. Qg4 c3 51. Rd1 Qg6 52. Qc8 Rc6 53. Qa8\nRd6 54. Rxd6 Qxd6 55. Qe4+ Qg6 56. Qc4 Qb1+ 57. Kh2 a4 58. Bd4 a3 59. Qc7 Qg6\n60. Qc4 c2 61. Be3 Bd6 62. Kg2 h5 63. Kf1 Be5 64. g4 hxg4 65. h5 Qf5 66. Qd5 g3\n67. f4 a2 68. Qxa2 Bxf4 0-1",
+    "summary": "Ding yurishlar takrorlanishi mumkin bo‘lgan vaziyatda 46...Rg6 ni tanlab, kurashni davom ettiradi. 68-yurishdagi g‘alaba unga jahon chempioni unvonini olib keladi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-chess-championship-2023/tie-breaks/jCs1wd0E/8QvKR1zU",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Dingning 46...Rg6 qarori",
+      "event_name": "Jahon chempionligi uchun match · rapid 4",
+      "site": "Astana, Qozog‘iston",
+      "round": "Rapid 4",
+      "topics": [
+        "calculation",
+        "endgame"
+      ],
+      "question": "46...Rg6 oldidan ruxni shoh oldidagi bog‘lanishga qo‘yishning xavfini baholang. Qora qaysi piyoda bilan qarshi tahdid yaratadi?",
+      "focus_ply": 91,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · Ding Liren jahon chempioni",
+          "url": "https://www.fide.com/ding-liren-crowned-world-champion/"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2023.04.30",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "Durangga rozi bo‘lish o‘rniga kurashni davom ettirish qarori va chempionlikdan keyingi hissiyotlar bilan mashhur bo‘lgan rapid final.",
+      "order": 6
+    }
+  },
+  {
+    "slug": "anderssen-dufresne-1852",
+    "white": "Adolf Anderssen",
+    "black": "Jean Dufresne",
+    "date": null,
+    "year": 1852,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Berlindagi norasmiy partiya\"]\n[Site \"Berlin, Germaniya\"]\n[Date \"1852.??.??\"]\n[Round \"?\"]\n[White \"Adolf Anderssen\"]\n[Black \"Jean Dufresne\"]\n[Result \"1-0\"]\n[ECO \"C52\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3\nQf6 9. e5 Qg6 10. Re1 Nge7 11. Ba3 b5 12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15.\nNe4 Qf5 16. Bxd3 Qh5 17. Nf6+ gxf6 18. exf6 Rg8 19. Rad1 Qxf3 20. Rxe7+ Nxe7\n21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7# 1-0",
+    "summary": "Evans gambitidan chiqqan faol rivojlanish qora shohga hujum bilan yakunlanadi. Ikkala tomonning ham tahdidini hisobga olish kerak bo‘lgan qisqa partiya.",
+    "source_url": "https://lichess.org/study/nOziOOfT/nLxfvZr7",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Doim yashil partiya",
+      "event_name": "Berlindagi norasmiy partiya",
+      "site": "Berlin, Germaniya",
+      "round": "?",
+      "topics": [
+        "development",
+        "calculation"
+      ],
+      "question": "19.Rad1 oldidan qora tomonning tahdidini ham tekshiring. Oq tempni nima sababdan hujumga sarflay oladi?",
+      "focus_ply": 36,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "Aniq kun manbada noma’lum; sana o‘rniga 1852-yil ko‘rsatiladi.",
+      "original_date": "1852.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "casual",
+      "media_note": "",
+      "order": 7
+    }
+  },
+  {
+    "slug": "wei-yi-sindarov-2025-world-cup-final",
+    "white": "Wei Yi",
+    "black": "Javohir Sindarov",
+    "date": "2025-11-26",
+    "year": 2025,
+    "result": "0-1",
+    "event_slug": "world-cup-2025",
+    "pgn": "[Event \"FIDE Jahon kubogi · final, rapid 2\"]\n[Site \"Goa, Hindiston\"]\n[Date \"2025.11.26\"]\n[Round \"Final · rapid 2\"]\n[White \"Wei Yi\"]\n[Black \"Javohir Sindarov\"]\n[Result \"0-1\"]\n[WhiteElo \"2752\"]\n[BlackElo \"2721\"]\n[WhiteFideId \"8603405\"]\n[BlackFideId \"14205483\"]\n[ECO \"C55\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Be7 5. O-O O-O 6. Nc3 d6 7. a4 Bg4 8. h3\nBxf3 9. Qxf3 Nd4 10. Qd1 c6 11. Ba2 Ne6 12. Re1 Qc7 13. Be3 b6 14. Qf3 Rad8 15.\nh4 Qd7 16. Qh3 Rfe8 17. Bxe6 fxe6 18. Ne2 d5 19. Ng3 Rf8 20. h5 h6 21. Re2 Rf7\n22. Rae1 Bd6 23. Bd2 Rdf8 24. Bc3 d4 25. Bd2 c5 26. b3 a6 27. Nf1 Qe8 28. Ra1\nRe7 29. Ng3 Qc8 30. Nf1 b5 31. Nh2 c4 32. axb5 axb5 33. bxc4 bxc4 34. Ng4 c3\n35. Nxf6+ Rxf6 36. Be1 Rff7 37. f3 Ra7 38. Rd1 Ra2 39. Bh4 Rb7 40. Qg4 Qe8 41.\nKh2 Qf7 42. g3 Rbb2 43. Rc1 Kh7 44. Kg2 Rb8 45. Rf1 Rb7 46. f4 exf4 47. e5 Bc5\n48. Rxf4 Qe8 49. Ref2 Ra1 50. Qf3 Rbb1 51. Qe4+ Kg8 52. g4 Rh1 53. Kg3 Rae1 54.\nRe2 Rxe2 55. Qxe2 Be7 56. Bxe7 Qxe7 57. Rxd4 Qh4+ 58. Kf4 Re1 59. Qg2 Qg5+ 60.\nKg3 Qe3+ 0-1",
+    "summary": "Ikki klassik durang va birinchi rapid durangidan keyin Sindarov qora donalarda g‘alaba qozonadi. Shu natija unga 2025-yilgi Jahon kubogini olib beradi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-cup-2025-finals/tiebreak-1-rapid-2/YZcOMOB1/teQ1BGeS",
+    "player_fide_ids": [
+      "14205483"
+    ],
+    "details": {
+      "title": "Jahon kubogini olib bergan partiya",
+      "event_name": "FIDE Jahon kubogi · final, rapid 2",
+      "site": "Goa, Hindiston",
+      "round": "Final · rapid 2",
+      "topics": [
+        "attack",
+        "calculation"
+      ],
+      "question": "40-yurish oldidan ikkala shohning xavfsizligini tekshiring. Qora vazir raqib shohiga qanday kirib borishini kuzating.",
+      "focus_ply": 78,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · Sindarov Jahon kubogi g‘olibi",
+          "url": "https://www.fide.com/javokhir-sindarov-crowned-2025-fide-world-cup-champion/"
+        }
+      ],
+      "source_note": "Translyatsiyadagi Date maydoni turnir yaratilgan kunga teng edi. O‘ynalgan sana tur jadvali va rasmiy xabar bilan tekshirilib tuzatildi.",
+      "original_date": "2025.10.27",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "",
+      "order": 8
+    }
+  },
+  {
+    "slug": "praggnanandhaa-carlsen-2023-world-cup",
+    "white": "R Praggnanandhaa",
+    "black": "Magnus Carlsen",
+    "date": "2023-08-24",
+    "year": 2023,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"FIDE Jahon kubogi · final, rapid 1\"]\n[Site \"Boku, Ozarbayjon\"]\n[Date \"2023.08.24\"]\n[Round \"Final · rapid 1\"]\n[White \"R Praggnanandhaa\"]\n[Black \"Magnus Carlsen\"]\n[Result \"0-1\"]\n[WhiteElo \"2690\"]\n[BlackElo \"2835\"]\n[WhiteFideId \"25059530\"]\n[BlackFideId \"1503014\"]\n[ECO \"C50\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5 5. a4 d6 6. O-O a5 7. Be3 Bxe3 8. fxe3\nO-O 9. Nbd2 Ne7 10. Nh4 c6 11. Qe1 d5 12. Bb3 Qd6 13. Qg3 Nh5 14. Qg5 g6 15.\nNf5 Bxf5 16. exf5 Kg7 17. Kh1 Qf6 18. Qxf6+ Nxf6 19. fxg6 hxg6 20. e4 dxe4 21.\ndxe4 Rad8 22. Rf2 Rd4 23. Raf1 Neg8 24. c3 Rd7 25. Re2 Re7 26. Bc2 Nd7 27. Nc4\nRa8 28. g4 f6 29. Rg2 Nh6 30. g5 fxg5 31. Rxg5 Nf7 32. Rg2 Re6 33. Rd2 Rf6 34.\nRxf6 Nxf6 35. b4 axb4 36. cxb4 Kf8 37. Kg2 Ke7 38. a5 Rh8 39. Re2 Nh5 40. Kg1\nNf4 41. Rd2 Rh3 42. a6 bxa6 43. Ba4 Rc3 44. Na5 Ng5 45. Rc2 Ngh3+ 46. Kf1 Ra3\n47. Nxc6+ Kf6 0-1",
+    "summary": "18 yoshli Praggnanandhaa finalda Carlsenga qarshi o‘ynaydi. Birinchi rapidda Carlsen qora donalarda g‘alaba qozonadi; keyingi durang bilan ilk Jahon kubogini oladi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-cup-2023-open-section/finals-tiebreaks/yqPHVy7p/JTCjaxga",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Bokudagi final tay-breki",
+      "event_name": "FIDE Jahon kubogi · final, rapid 1",
+      "site": "Boku, Ozarbayjon",
+      "round": "Final · rapid 1",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "35-yurish oldidan qora rux uchun faol kataklarni qidiring. Oq shoh va piyodalar himoyasi qanday qilib bir-biriga bog‘lanib qolgan?",
+      "focus_ply": 68,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "Chess.com · Jahon kubogi finali reportaji",
+          "url": "https://www.chess.com/news/view/fide-world-cup-2023-finals-game-3"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2023.08.24",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "Praggnanandhaaning finalgacha yetib kelishi va Carlsenning ilk Jahon kubogi g‘olibligi bilan e’tibor qozongan uchrashuv.",
+      "order": 9
+    }
+  },
+  {
+    "slug": "lasker-bauer-1889",
+    "white": "Emanuel Lasker",
+    "black": "Johann Bauer",
+    "date": null,
+    "year": 1889,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Amsterdam turniri\"]\n[Site \"Amsterdam, Niderlandiya\"]\n[Date \"1889.??.??\"]\n[Round \"?\"]\n[White \"Emanuel Lasker\"]\n[Black \"Johann Bauer\"]\n[Result \"1-0\"]\n[ECO \"A03\"]\n\n1. f4 d5 2. e3 Nf6 3. b3 e6 4. Bb2 Be7 5. Bd3 b6 6. Nf3 Bb7 7. Nc3 Nbd7 8. O-O\nO-O 9. Ne2 c5 10. Ng3 Qc7 11. Ne5 Nxe5 12. Bxe5 Qc6 13. Qe2 a6 14. Nh5 Nxh5 15.\nBxh7+ Kxh7 16. Qxh5+ Kg8 17. Bxg7 Kxg7 18. Qg4+ Kh7 19. Rf3 e5 20. Rh3+ Qh6 21.\nRxh6+ Kxh6 22. Qd7 Bf6 23. Qxb7 Kg7 24. Rf1 Rab8 25. Qd7 Rfd8 26. Qg4+ Kf8 27.\nfxe5 Bg7 28. e6 Rb7 29. Qg6 f6 30. Rxf6+ Bxf6 31. Qxf6+ Ke8 32. Qh8+ Ke7 33.\nQg7+ Kxe6 34. Qxb7 Rd6 35. Qxa6 d4 36. exd4 cxd4 37. h4 d3 38. Qxd3 1-0",
+    "summary": "h7 va g7 dagi piyodalar ikki fil evaziga yo‘qotiladi. Lasker vazir va ruxni shohga yaqinlashtirib, ochilgan chiziqlardan foydalanadi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/Jd2gFZtK",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Ikki fil qurbonligi",
+      "event_name": "Amsterdam turniri",
+      "site": "Amsterdam, Niderlandiya",
+      "round": "?",
+      "topics": [
+        "sacrifice",
+        "attack"
+      ],
+      "question": "15.Bxh7+ oldidan hujumchilar va himoyachilarni sanang. Birinchi fil berilgach, ikkinchi filning vazifasi nimaga o‘zgaradi?",
+      "focus_ply": 28,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "1889.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 10
+    }
+  },
+  {
+    "slug": "yakubboev-sindarov-2025-world-cup-semi",
+    "white": "Nodirbek Yoqubboyev",
+    "black": "Javohir Sindarov",
+    "date": "2025-11-23",
+    "year": 2025,
+    "result": "0-1",
+    "event_slug": "world-cup-2025",
+    "pgn": "[Event \"FIDE Jahon kubogi · yarim final, rapid 1\"]\n[Site \"Goa, Hindiston\"]\n[Date \"2025.11.23\"]\n[Round \"Yarim final · rapid 1\"]\n[White \"Nodirbek Yoqubboyev\"]\n[Black \"Javohir Sindarov\"]\n[Result \"0-1\"]\n[WhiteElo \"2689\"]\n[BlackElo \"2721\"]\n[WhiteFideId \"14203987\"]\n[BlackFideId \"14205483\"]\n[ECO \"D43\"]\n\n1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 c6 5. Bg5 Nbd7 6. cxd5 exd5 7. e3 h6 8. Bf4\nNh5 9. Be5 Nxe5 10. dxe5 g6 11. Be2 Bb4 12. O-O Qe7 13. Qd4 Ng7 14. a3 Bc5 15.\nQd2 Bg4 16. Na4 Bb6 17. Nxb6 axb6 18. Qd4 Bxf3 19. Bxf3 b5 20. Bd1 O-O 21. Bc2\nNe6 22. Qc3 Qc5 23. Qxc5 Nxc5 24. f4 Na4 25. Rab1 Nb6 26. Kf2 Nc4 27. Rfd1 Kg7\n28. Bb3 f6 29. exf6+ Rxf6 30. Bxc4 bxc4 31. g3 Re6 32. Rbc1 b5 33. Rd4 Rae8 34.\nRc3 Kf6 35. Kf3 h5 36. b3 g5 37. fxg5+ Kxg5 38. bxc4 Rf6+ 39. Kg2 dxc4 40. a4\nRa8 41. axb5 Ra2+ 42. Kg1 cxb5 43. e4 Rb2 44. Rd5+ Kg6 45. Rc1 Rc6 46. e5 c3\n47. Rd3 c2 0-1",
+    "summary": "Ikki o‘zbekistonlik yarim finalda uchrashadi. Sindarov birinchi rapid partiyasini yutib, keyingi durang bilan finalga chiqadi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-cup-2025-semifinals/tiebreak-1-rapid-1/SDOEWNnt/sCkmsbrG",
+    "player_fide_ids": [
+      "14203987",
+      "14205483"
+    ],
+    "details": {
+      "title": "O‘zbek yarim finali",
+      "event_name": "FIDE Jahon kubogi · yarim final, rapid 1",
+      "site": "Goa, Hindiston",
+      "round": "Yarim final · rapid 1",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "35-yurish oldidan ruxlarning faolligi va piyoda tuzilmasini baholang. Qora ustunlikni qaysi qanotda kuchaytiradi?",
+      "focus_ply": 68,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · yarim final tay-breklari",
+          "url": "https://worldcup2025.fide.com/2025/11/23/fide-world-cup-sindarov-and-wei-yi-advance-to-final-after-dramatic-tiebreaks/"
+        }
+      ],
+      "source_note": "Translyatsiyadagi Date maydoni turnir yaratilgan kunga teng edi. O‘ynalgan sana tur jadvali va rasmiy xabar bilan tekshirilib tuzatildi.",
+      "original_date": "2025.10.27",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "",
+      "order": 11
+    }
+  },
+  {
+    "slug": "ding-gukesh-2024-g14",
+    "white": "Ding Liren",
+    "black": "Gukesh D",
+    "date": "2024-12-12",
+    "year": 2024,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Jahon chempionligi uchun match · 14-partiya\"]\n[Site \"Singapur\"]\n[Date \"2024.12.12\"]\n[Round \"14\"]\n[White \"Ding Liren\"]\n[Black \"Gukesh D\"]\n[Result \"0-1\"]\n[WhiteElo \"2728\"]\n[BlackElo \"2783\"]\n[WhiteFideId \"8603677\"]\n[BlackFideId \"46616543\"]\n[ECO \"A08\"]\n\n1. Nf3 d5 2. g3 c5 3. Bg2 Nc6 4. d4 e6 5. O-O cxd4 6. Nxd4 Nge7 7. c4 Nxd4 8.\nQxd4 Nc6 9. Qd1 d4 10. e3 Bc5 11. exd4 Bxd4 12. Nc3 O-O 13. Nb5 Bb6 14. b3 a6\n15. Nc3 Bd4 16. Bb2 e5 17. Qd2 Be6 18. Nd5 b5 19. cxb5 axb5 20. Nf4 exf4 21.\nBxc6 Bxb2 22. Qxb2 Rb8 23. Rfd1 Qb6 24. Bf3 fxg3 25. hxg3 b4 26. a4 bxa3 27.\nRxa3 g6 28. Qd4 Qb5 29. b4 Qxb4 30. Qxb4 Rxb4 31. Ra8 Rxa8 32. Bxa8 g5 33. Bd5\nBf5 34. Rc1 Kg7 35. Rc7 Bg6 36. Rc4 Rb1+ 37. Kg2 Re1 38. Rb4 h5 39. Ra4 Re5 40.\nBf3 Kh6 41. Kg1 Re6 42. Rc4 g4 43. Bd5 Rd6 44. Bb7 Kg5 45. f3 f5 46. fxg4 hxg4\n47. Rb4 Bf7 48. Kf2 Rd2+ 49. Kg1 Kf6 50. Rb6+ Kg5 51. Rb4 Be6 52. Ra4 Rb2 53.\nBa8 Kf6 54. Rf4 Ke5 55. Rf2 Rxf2 56. Kxf2 Bd5 57. Bxd5 Kxd5 58. Ke3 Ke5 0-1",
+    "summary": "Durangga yaqin endshpilda Dingning 55.Rf2 yurishi partiya yo‘nalishini o‘zgartiradi. Gukesh ruxlar va fillarni almashtirib, piyoda yakunida g‘alabaga erishadi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-championship-2024/game-14/LtsCRK9D/YaARFAYu",
+    "player_fide_ids": [],
+    "details": {
+      "title": "58-yurishda aniqlangan jahon chempioni",
+      "event_name": "Jahon chempionligi uchun match · 14-partiya",
+      "site": "Singapur",
+      "round": "14",
+      "topics": [
+        "endgame",
+        "calculation"
+      ],
+      "question": "55.Rf2 oldidan ruxlar almashtirilgach paydo bo‘ladigan fil almashuvini hisoblang. Keyin shohlar qaysi katakka poyga qiladi?",
+      "focus_ply": 108,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · Gukesh chempionlikni qo‘lga kiritdi",
+          "url": "https://www.fide.com/fide-world-championship-game-14-gukesh-d-claims-title/"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2024.12.12",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "Gukeshni klassik shaxmatning eng yosh jahon chempioniga aylantirgan yakuniy partiya.",
+      "order": 12
+    }
+  },
+  {
+    "slug": "steinitz-bardeleben-1895",
+    "white": "Wilhelm Steinitz",
+    "black": "Curt von Bardeleben",
+    "date": "1895-08-17",
+    "year": 1895,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Hastings turniri\"]\n[Site \"Hastings, Angliya\"]\n[Date \"1895.08.17\"]\n[Round \"?\"]\n[White \"Wilhelm Steinitz\"]\n[Black \"Curt von Bardeleben\"]\n[Result \"1-0\"]\n[ECO \"C54\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d5 8.\nexd5 Nxd5 9. O-O Be6 10. Bg5 Be7 11. Bxd5 Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7 14.\nRe1 f6 15. Qe2 Qd7 16. Rac1 c6 17. d5 cxd5 18. Nd4 Kf7 19. Ne6 Rhc8 20. Qg4 g6\n21. Ng5+ Ke8 22. Rxe7+ Kf8 23. Rf7+ Kg8 24. Rg7+ Kh8 25. Rxh7+ 1-0",
+    "summary": "Markazda qolgan shoh va oxirgi qatordagi bog‘lanish Steinitzga rux bilan ketma-ket shoh berish imkonini yaratadi. O‘ynalgan yozuv 25.Rxh7+ da tugaydi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/diPGifhC",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Ruxning shoh oldidagi yurishi",
+      "event_name": "Hastings turniri",
+      "site": "Hastings, Angliya",
+      "round": "?",
+      "topics": [
+        "calculation",
+        "attack"
+      ],
+      "question": "22.Rxe7+ oldidan qora vazir va ruxning nega erkin harakat qila olmayotganini aniqlang.",
+      "focus_ply": 42,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [
+        {
+          "title": "FIDE Open Chess Museum · Steinitz",
+          "url": "https://museum.fide.com/champions/wilhelm-steinitz"
+        },
+        {
+          "title": "Edward Winter · zamondosh manbalar tahlili",
+          "url": "https://www.chesshistory.com/winter/extra/steinitzvonbardeleben.html"
+        }
+      ],
+      "source_note": "Asosiy yozuv 25.Rxh7+ bilan cheklangan. Keyin ko‘rsatilgan 25...Kg8–35.Qd6# varianti o‘ynalgan yurishlarga qo‘shilmadi.",
+      "original_date": "1895.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 13
+    }
+  },
+  {
+    "slug": "yakubboev-donchenko-2025-world-cup",
+    "white": "Nodirbek Yoqubboyev",
+    "black": "Alexander Donchenko",
+    "date": "2025-11-17",
+    "year": 2025,
+    "result": "1-0",
+    "event_slug": "world-cup-2025",
+    "pgn": "[Event \"FIDE Jahon kubogi · chorak final, 1-partiya\"]\n[Site \"Goa, Hindiston\"]\n[Date \"2025.11.17\"]\n[Round \"Chorak final · 1\"]\n[White \"Nodirbek Yoqubboyev\"]\n[Black \"Alexander Donchenko\"]\n[Result \"1-0\"]\n[WhiteElo \"2689\"]\n[BlackElo \"2641\"]\n[WhiteFideId \"14203987\"]\n[BlackFideId \"24603295\"]\n[ECO \"E60\"]\n\n1. d4 Nf6 2. c4 g6 3. f3 c5 4. d5 d6 5. e4 Bg7 6. Ne2 e6 7. Nec3 exd5 8. cxd5\na6 9. a4 Nh5 10. Qe2 Bd4 11. g4 Qh4+ 12. Kd1 Nf6 13. Kc2 Nfd7 14. Bf4 Qf6 15.\nBe3 Ne5 16. Nd2 Qh4 17. Bf4 h5 18. Bg3 Qe7 19. gxh5 Rxh5 20. h4 Ra7 21. a5 b5\n22. axb6 Rb7 23. Bxe5 Bxe5 24. Nc4 Rxh4 25. Rxh4 Qxh4 26. Nxe5 dxe5 27. Qe3\nRxb6 28. b4 Nd7 29. bxc5 Rb4 30. c6 Nb6 31. Be2 Qh2 32. d6 Be6 33. d7+ Bxd7 34.\ncxd7+ Nxd7 35. Rxa6 Kf8 36. Rd6 Rb7 37. Qd2 Nc5 38. Qd5 Rc7 39. Rxg6 Ne6 40.\nQd6+ Re7 41. Rg4 f6 42. Qb8+ Re8 43. Rg8+ Kxg8 44. Qxe8+ 1-0",
+    "summary": "Yoqubboyev chorak finalning birinchi kunidagi yagona g‘alabani qo‘lga kiritadi. Ertasi kungi durang uni yarim finalga olib chiqadi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-cup-2025-quarterfinals/game-1/5vdfH3Tr/eCXGFE1M",
+    "player_fide_ids": [
+      "14203987"
+    ],
+    "details": {
+      "title": "Yarim final sari birinchi qadam",
+      "event_name": "FIDE Jahon kubogi · chorak final, 1-partiya",
+      "site": "Goa, Hindiston",
+      "round": "Chorak final · 1",
+      "topics": [
+        "strategy",
+        "calculation"
+      ],
+      "question": "30-yurish oldidan oq ruxning faol kataklarini qidiring. Qora donalar markaz va shoh himoyasini bir vaqtda bajara oladimi?",
+      "focus_ply": 58,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · chorak finalning birinchi kuni",
+          "url": "https://www.fide.com/fide-world-cup-tight-starts-in-quarterfinals-as-only-yakubboev-strikes/"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2025.11.17",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 14
+    }
+  },
+  {
+    "slug": "carlsen-nepomniachtchi-2024-blitz-final4",
+    "white": "Magnus Carlsen",
+    "black": "Ian Nepomniachtchi",
+    "date": "2024-12-31",
+    "year": 2024,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Blits bo‘yicha jahon chempionati · final, 4-partiya\"]\n[Site \"New York, AQSH\"]\n[Date \"2024.12.31\"]\n[Round \"Final · 4\"]\n[White \"Magnus Carlsen\"]\n[Black \"Ian Nepomniachtchi\"]\n[Result \"0-1\"]\n[WhiteElo \"2890\"]\n[BlackElo \"2770\"]\n[WhiteFideId \"1503014\"]\n[BlackFideId \"4168119\"]\n[ECO \"C11\"]\n\n1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. Nce2 c5 6. c3 Nc6 7. a3 a5 8. Nf3 a4\n9. h4 Nb6 10. Nf4 Na5 11. Rb1 Bd7 12. Bd3 h6 13. O-O Qc7 14. Re1 Nbc4 15. Nh5\nBb5 16. dxc5 Qxc5 17. Nd4 Bd7 18. Qg4 O-O-O 19. Qf4 Qe7 20. b3 axb3 21. Nxb3\nNxb3 22. Rxb3 Bc6 23. Be3 g5 24. Qd4 gxh4 25. Nf6 Bg7 26. Reb1 Bxf6 27. exf6\nQc7 28. Qa7 Rhg8 29. Bf4 Qxf4 30. Rxb7 Rxg2+ 31. Kxg2 Ne3+ 0-1",
+    "summary": "Nepomniachtchi dastlabki ikki partiyani yutqazgach, uchinchi va to‘rtinchisini yutib hisobni tenglashtiradi. Bu partiyada u qora donalar bilan hujum qiladi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-rapid-blitz-championships-2024-blitz-open-knockout/final-game-4/nO8RQtYi/Rtau2eSb",
+    "player_fide_ids": [],
+    "details": {
+      "title": "0:2 dan qaytish: blits finalining to‘rtinchi o‘yini",
+      "event_name": "Blits bo‘yicha jahon chempionati · final, 4-partiya",
+      "site": "New York, AQSH",
+      "round": "Final · 4",
+      "topics": [
+        "attack",
+        "calculation"
+      ],
+      "question": "24-yurish oldidan qora rux va otning shohga hujumdagi yo‘llarini toping. Oq shohning qaysi kataklari himoyasiz?",
+      "focus_ply": 46,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · ikki g‘olib bilan tugagan blits finali",
+          "url": "https://www.fide.com/world-blitz-championship-carlsen-nepomniachtchi-share-gold-ju-wenjun-triumphs-in-womens-blitz/"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2024-12-31",
+      "checked_on": "2026-10-30",
+      "speed": "blitz",
+      "media_note": "Keyingi uch durangdan so‘ng chempionlik ikki o‘yinchi o‘rtasida bo‘lingani bilan muhokamaga sabab bo‘lgan final. Bu yerda esa finalning 2:2 hisobini ta’minlagan partiya berilgan.",
+      "order": 15
+    }
+  },
+  {
+    "slug": "rotlewi-rubinstein-1907",
+    "white": "Georg Rotlewi",
+    "black": "Akiba Rubinstein",
+    "date": null,
+    "year": 1907,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Łódź turniri\"]\n[Site \"Łódź, Polsha\"]\n[Date \"1907.??.??\"]\n[Round \"?\"]\n[White \"Georg Rotlewi\"]\n[Black \"Akiba Rubinstein\"]\n[Result \"0-1\"]\n[ECO \"D32\"]\n\n1. d4 d5 2. Nf3 e6 3. e3 c5 4. c4 Nc6 5. Nc3 Nf6 6. dxc5 Bxc5 7. a3 a6 8. b4\nBd6 9. Bb2 O-O 10. Qd2 Qe7 11. Bd3 dxc4 12. Bxc4 b5 13. Bd3 Rd8 14. Qe2 Bb7 15.\nO-O Ne5 16. Nxe5 Bxe5 17. f4 Bc7 18. e4 Rac8 19. e5 Bb6+ 20. Kh1 Ng4 21. Be4\nQh4 22. g3 Rxc3 23. gxh4 Rd2 24. Qxd2 Bxe4+ 25. Qg2 Rh3 0-1",
+    "summary": "Qora fillar va ruxlar oq shohning himoyasiga bosim qiladi. Material hisobidan ko‘ra donalarning muvofiq ishlashi ustun kelgan kombinatsiya.",
+    "source_url": "https://lichess.org/study/nOziOOfT/MYbOh7DW",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Rubinstein kombinatsiyasi",
+      "event_name": "Łódź turniri",
+      "site": "Łódź, Polsha",
+      "round": "?",
+      "topics": [
+        "sacrifice",
+        "calculation"
+      ],
+      "question": "22-yurishdagi vaziyatda e4 dagi piyoda va c3 dagi otning himoya vazifalarini solishtiring. Bitta himoyachi yo‘qolsa nima ochiladi?",
+      "focus_ply": 42,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "1907.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 16
+    }
+  },
+  {
+    "slug": "yakubboev-sargissian-2025-world-cup",
+    "white": "Nodirbek Yoqubboyev",
+    "black": "Gabriel Sargissian",
+    "date": "2025-11-15",
+    "year": 2025,
+    "result": "1-0",
+    "event_slug": "world-cup-2025",
+    "pgn": "[Event \"FIDE Jahon kubogi · 5-bosqich, 2-partiya\"]\n[Site \"Goa, Hindiston\"]\n[Date \"2025.11.15\"]\n[Round \"5-bosqich · 2\"]\n[White \"Nodirbek Yoqubboyev\"]\n[Black \"Gabriel Sargissian\"]\n[Result \"1-0\"]\n[WhiteElo \"2689\"]\n[BlackElo \"2616\"]\n[WhiteFideId \"14203987\"]\n[BlackFideId \"13300881\"]\n[ECO \"D37\"]\n\n1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 Be7 5. Bf4 O-O 6. e3 c5 7. dxc5 Bxc5 8. Qc2\nNc6 9. a3 Qa5 10. O-O-O Be7 11. Kb1 a6 12. h4 Rd8 13. g4 dxc4 14. Bxc4 b5 15.\nBb3 Bb7 16. Ng5 Rxd1+ 17. Rxd1 Rd8 18. Rc1 b4 19. Nce4 Nxe4 20. Qxe4 Bxg5 21.\nBxg5 Rc8 22. a4 h6 23. Bf4 Nd8 24. Qd3 Rxc1+ 25. Kxc1 Bd5 26. Bc2 b3 27. Qh7+\nKf8 28. Bd6+ Ke8 29. Bd1 Nc6 30. Qxg7 Qxa4 31. Qf8+ Kd7 32. Ba3 Qc4+ 33. Kd2 e5\n34. Qd6+ Kc8 35. Qc5 1-0",
+    "summary": "Yoqubboyev oq donalarda shohga bosim qilib, Sargissianni yengadi va kuchli sakkizlikka kiradi. Vazir va filning kelishilgan hujumini ko‘rish mumkin.",
+    "source_url": "https://lichess.org/broadcast/fide-world-cup-2025-round-5/game-2/rTASPfGE/kO7nlxut",
+    "player_fide_ids": [
+      "14203987"
+    ],
+    "details": {
+      "title": "Vazirning yettinchi qatorga kirishi",
+      "event_name": "FIDE Jahon kubogi · 5-bosqich, 2-partiya",
+      "site": "Goa, Hindiston",
+      "round": "5-bosqich · 2",
+      "topics": [
+        "attack",
+        "calculation"
+      ],
+      "question": "27.Qh7+ oldidan qora shohning qochish yo‘llarini tekshiring. Oq fil shohni qaysi yo‘nalishga haydaydi?",
+      "focus_ply": 52,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "2025.11.15",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 17
+    }
+  },
+  {
+    "slug": "niemann-carlsen-2024-blitz-quarter4",
+    "white": "Hans Moke Niemann",
+    "black": "Magnus Carlsen",
+    "date": "2024-12-31",
+    "year": 2024,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Blits bo‘yicha jahon chempionati · chorak final, 4-partiya\"]\n[Site \"New York, AQSH\"]\n[Date \"2024.12.31\"]\n[Round \"Chorak final · 4\"]\n[White \"Hans Moke Niemann\"]\n[Black \"Magnus Carlsen\"]\n[Result \"0-1\"]\n[WhiteElo \"2709\"]\n[BlackElo \"2890\"]\n[WhiteFideId \"2093596\"]\n[BlackFideId \"1503014\"]\n[ECO \"C50\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. O-O O-O 6. h3 h6 7. c3 d6 8. Re1 a6\n9. Nbd2 Re8 10. Nf1 Ba7 11. Ng3 Be6 12. Bxe6 Rxe6 13. d4 Re8 14. Be3 exd4 15.\nBxd4 Nxd4 16. cxd4 c6 17. Qb3 Rb8 18. Rad1 Re6 19. Qc2 g6 20. Qc1 Kg7 21. Qf4\nQe7 22. Nh4 Kh7 23. Nf3 Re8 24. e5 Nd5 25. Qg4 dxe5 26. Rxe5 Bb8 27. Rxe6 Qxe6\n28. Qh4 Qe7 29. Qxe7 Rxe7 30. Nf1 Kg7 31. g3 Re2 32. N1d2 Ba7 33. Kf1 Re7 34.\na3 Nc7 35. Nc4 Rd7 36. Ne3 Ne6 37. Nc2 f5 38. Ke2 Kf6 39. Kd3 c5 40. Kc3 cxd4+\n41. Nfxd4 Ng5 42. Rf1 Ne4+ 43. Kd3 Nc5+ 44. Ke2 Na4 45. Nf3 Re7+ 46. Kd2 Nxb2\n47. Nb4 Rd7+ 48. Kc3 Na4+ 49. Kc2 Nc5 50. Nd2 Ne6 51. Nb3 g5 52. f3 Bb8 53. g4\nNf4 54. Re1 Be5 55. Kb1 Rc7 56. Rd1 Rc3 57. Ka2 Rxf3 58. Nc5 Rxh3 59. Nd7+ Ke6\n60. Nc5+ Kf7 61. gxf5 Kf6 62. Rd7 Kxf5 63. Rxb7 a5 64. Nc6 Rh2+ 65. Kb1 Bf6 66.\nRb5 Kg4 67. Ne4 Bg7 68. Rxa5 Rb2+ 69. Kc1 Ne2+ 70. Kd1 Nc3+ 71. Nxc3 Bxc3 72.\nRc5 Bf6 73. a4 Ra2 74. a5 h5 75. Nb4 Ra4 76. Rc4+ Kf3 77. Rc6 Rxb4 78. Rxf6+\nKg3 79. a6 Ra4 80. Kc2 h4 81. Kb3 Ra1 82. Kb2 Ra5 83. Kb3 h3 84. Kb4 Ra1 85.\nKb5 h2 0-1",
+    "summary": "Niemann matchda oldinga chiqadi, Carlsen esa so‘nggi ikki partiyada hisobni o‘zgartiradi. Hal qiluvchi to‘rtinchi o‘yindagi 85 yurishlik yakunda vaqt va otlarning tahdidlari birga hisobga olinadi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-rapid-blitz-championships-2024-blitz-open-knockout/quarter-final-game-4/ItP4Pipu/I2QLG4eB",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Carlsen–Niemann: 85 yurishlik blits",
+      "event_name": "Blits bo‘yicha jahon chempionati · chorak final, 4-partiya",
+      "site": "New York, AQSH",
+      "round": "Chorak final · 4",
+      "topics": [
+        "endgame",
+        "calculation"
+      ],
+      "question": "75-yurish oldidan oq otning shoh berish imkoniyatlarini tekshiring. Qora rux va fil oq shohni qanday cheklaydi?",
+      "focus_ply": 148,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · ikki g‘olib bilan tugagan blits finali",
+          "url": "https://www.fide.com/world-blitz-championship-carlsen-nepomniachtchi-share-gold-ju-wenjun-triumphs-in-womens-blitz/"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2024-12-31",
+      "checked_on": "2026-10-30",
+      "speed": "blitz",
+      "media_note": "Ko‘p kuzatilgan Carlsen–Niemann uchrashuvi. Bu safar diqqat 3+2 blitsdagi uzun va amaliy jihatdan murakkab yakunda.",
+      "order": 18
+    }
+  },
+  {
+    "slug": "capablanca-marshall-1918",
+    "white": "José Raúl Capablanca",
+    "black": "Frank Marshall",
+    "date": null,
+    "year": 1918,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"New York turniri\"]\n[Site \"New York, AQSH\"]\n[Date \"1918.??.??\"]\n[Round \"?\"]\n[White \"José Raúl Capablanca\"]\n[Black \"Frank Marshall\"]\n[Result \"1-0\"]\n[ECO \"C89\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3\nd5 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 Nf6 12. Re1 Bd6 13. h3 Ng4 14. Qf3 Qh4\n15. d4 Nxf2 16. Re2 Bg4 17. hxg4 Bh2+ 18. Kf1 Bg3 19. Rxf2 Qh1+ 20. Ke2 Bxf2\n21. Bd2 Bh4 22. Qh3 Rae8+ 23. Kd3 Qf1+ 24. Kc2 Bf2 25. Qf3 Qg1 26. Bd5 c5 27.\ndxc5 Bxc5 28. b4 Bd6 29. a4 a5 30. axb5 axb4 31. Ra6 bxc3 32. Nxc3 Bb4 33. b6\nBxc3 34. Bxc3 h6 35. b7 Re3 36. Bxf7+ 1-0",
+    "summary": "Marshall Ispan partiyasida piyoda evaziga faol hujum boshlaydi. Capablanca tahdidlarni qaytarib, ortiqcha piyodani yakungacha saqlash yo‘lini ko‘rsatadi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/pBzOlauy",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Marshall hujumiga qarshi himoya",
+      "event_name": "New York turniri",
+      "site": "New York, AQSH",
+      "round": "?",
+      "topics": [
+        "strategy",
+        "calculation"
+      ],
+      "question": "Qora ...Qh3 bilan tahdid qilganda shohni himoya qilish va ortiqcha materialni qaytarish variantlarini solishtiring.",
+      "focus_ply": 34,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "1918.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 19
+    }
+  },
+  {
+    "slug": "carlsen-vokhidov-2018-rapid",
+    "white": "Magnus Carlsen",
+    "black": "Shamsiddin Vohidov",
+    "date": "2018-12-26",
+    "year": 2018,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Rapid bo‘yicha jahon chempionati · 2-tur\"]\n[Site \"Sankt-Peterburg, Rossiya\"]\n[Date \"2018.12.26\"]\n[Round \"2\"]\n[White \"Magnus Carlsen\"]\n[Black \"Shamsiddin Vohidov\"]\n[Result \"0-1\"]\n[WhiteElo \"2835\"]\n[BlackElo \"2480\"]\n[BlackFideId \"14204223\"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Qe7 5. Ne2 Nf6 6. d3 Bg7 7. Nbc3 h6 8. Nd5\nNxd5 9. exd5 Na5 10. d6 cxd6 11. Bd5 Nc6 12. Bd2 Qf6 13. Qe4 O-O 14. O-O Ne7\n15. Nc3 Qf5 16. Qb4 Nxd5 17. Nxd5 Kh7 18. Nc7 Rb8 19. Qxd6 b6 20. f3 Bb7 21.\nRae1 Rfc8 22. Bc3 Bf8 23. Nb5 Bxd6 24. Nxd6 Qe6 25. Nxc8 Rxc8 26. Rxe5 Qd6 27.\nRfe1 Bd5 28. a4 Be6 29. a5 bxa5 30. Kf1 Rc5 31. Rxc5 Qxc5 32. Ra1 d5 33. Rxa5\nQc7 34. Ra4 Qxh2 35. Rxa7 Qh1+ 36. Kf2 d4 0-1",
+    "summary": "Carlsen debyutda vazirni h5 ga chiqaradi, Vohidov esa rivojlanishni davom ettiradi. Qora donalarda erishilgan bu g‘alaba 36 yurish davom etgan.",
+    "source_url": "https://lichess.org/uqrCiXCD",
+    "player_fide_ids": [
+      "14204223"
+    ],
+    "details": {
+      "title": "Vohidovning Karlsen ustidan g‘alabasi",
+      "event_name": "Rapid bo‘yicha jahon chempionati · 2-tur",
+      "site": "Sankt-Peterburg, Rossiya",
+      "round": "2",
+      "topics": [
+        "development",
+        "calculation"
+      ],
+      "question": "22-yurish oldidan oq otlarning himoyalanganini tekshiring. Qora donalar vazirga qanday temp bilan hujum qila oladi?",
+      "focus_ply": 42,
+      "source_label": "Lichess · import qilingan partiya",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "2018.12.26",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "",
+      "order": 20
+    }
+  },
+  {
+    "slug": "reti-alekhine-1925",
+    "white": "Richard Réti",
+    "black": "Alexander Alekhine",
+    "date": null,
+    "year": 1925,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Baden-Baden turniri\"]\n[Site \"Baden-Baden, Germaniya\"]\n[Date \"1925.??.??\"]\n[Round \"?\"]\n[White \"Richard Réti\"]\n[Black \"Alexander Alekhine\"]\n[Result \"0-1\"]\n[ECO \"A00\"]\n\n1. g3 e5 2. Nf3 e4 3. Nd4 d5 4. d3 exd3 5. Qxd3 Nf6 6. Bg2 Bb4+ 7. Bd2 Bxd2+ 8.\nNxd2 O-O 9. c4 Na6 10. cxd5 Nb4 11. Qc4 Nbxd5 12. N2b3 c6 13. O-O Re8 14. Rfd1\nBg4 15. Rd2 Qc8 16. Nc5 Bh3 17. Bf3 Bg4 18. Bg2 Bh3 19. Bf3 Bg4 20. Bh1 h5 21.\nb4 a6 22. Rc1 h4 23. a4 hxg3 24. hxg3 Qc7 25. b5 axb5 26. axb5 Re3 27. Nf3 cxb5\n28. Qxb5 Nc3 29. Qxb7 Qxb7 30. Nxb7 Nxe2+ 31. Kh2 Ne4 32. Rc4 Nxf2 33. Bg2 Be6\n34. Rcc2 Ng4+ 35. Kh3 Ne5+ 36. Kh2 Rxf3 37. Rxe2 Ng4+ 38. Kh3 Ne3+ 39. Kh2 Nxc2\n40. Bxf3 Nd4 41. Rf2 Nxf3+ 42. Rxf3 Bd5 0-1",
+    "summary": "Réti qanotdan o‘ynaydi, Alekhine esa markaz va ochiq chiziqlardan qarshi o‘yin topadi. Ruxning kutilmagan kirishi taktik tahdidlarni birlashtiradi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/gzGCFTgx",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Alekhinening faol ruxi",
+      "event_name": "Baden-Baden turniri",
+      "site": "Baden-Baden, Germaniya",
+      "round": "?",
+      "topics": [
+        "strategy",
+        "calculation"
+      ],
+      "question": "26...Re3 oldidan ruxni olish variantlarini hisoblang. Qora donalarning qaysi bog‘lanishi bu kirishni ta’minlaydi?",
+      "focus_ply": 51,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "1925.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 21
+    }
+  },
+  {
+    "slug": "sasikiran-vokhidov-2022-olympiad",
+    "white": "Krishnan Sasikiran",
+    "black": "Shamsiddin Vohidov",
+    "date": "2022-08-03",
+    "year": 2022,
+    "result": "0-1",
+    "event_slug": "olympiad-2022",
+    "pgn": "[Event \"44-shaxmat olimpiadasi · 6-tur\"]\n[Site \"Chennay, Hindiston\"]\n[Date \"2022.08.03\"]\n[Round \"6\"]\n[White \"Krishnan Sasikiran\"]\n[Black \"Shamsiddin Vohidov\"]\n[Result \"0-1\"]\n[WhiteElo \"2638\"]\n[BlackElo \"2552\"]\n[ECO \"B51\"]\n[BlackFideId \"14204223\"]\n\n1. e4 c5 2. Nf3 d6 3. Bb5+ Nd7 4. Ba4 Nf6 5. O-O e6 6. d3 Be7 7. c4 O-O 8. Nc3\na6 9. h3 Qc7 10. Qe2 b6 11. Bf4 Bb7 12. Bh2 Rac8 13. Rac1 Nb8 14. Rfd1 Nc6 15.\nQe3 Rfd8 16. Kh1 h6 17. a3 Nd7 18. Ne2 Bf6 19. Rb1 Nde5 20. Bxc6 Bxc6 21. b4\nNxf3 22. Qxf3 Qd7 23. Nf4 b5 24. Qe2 Bd4 25. f3 Rb8 26. Qd2 e5 27. Ne2 bxc4 28.\ndxc4 Rdc8 29. Rbc1 Ba4 30. Re1 f6 31. Ng3 Rb6 32. Nf5 Qf7 33. f4 Rbc6 34. Nxd4\ncxd4 35. c5 Qe6 36. fxe5 dxe5 37. Rf1 a5 38. Rf3 Ra6 39. Bg3 Bb5 40. bxa5 Bc6\n41. Qd3 Rxa5 42. Be1 Ra7 43. Bb4 Rf7 44. Kg1 Rcf8 45. Re1 Qd7 46. Rg3 Kh7 47.\nKh2 Kh8 48. Rg6 Qb7 49. Bd2 Ra8 50. Bb4 Rd8 51. Ba5 Rb8 52. Bb4 Qc7 53. Rg3\nRbf8 54. Rg6 Qd7 55. Bd2 Rb8 56. Bb4 Qe6 57. Qe2 Rff8 58. Qd3 Rbe8 59. Qe2 Qf7\n60. Rg3 Re7 61. Qa6 Qe6 62. Qd3 f5 63. exf5 Rxf5 64. a4 Qf6 65. a5 e4 66. Qa6\ne3 67. Qc8+ Kh7 68. a6 Rf2 69. Rg1 e2 70. Re1 Re3 71. Rg4 Bxg2 72. Rxg2 Qf4+\n73. Kh1 Rxg2 74. Kxg2 Rg3+ 0-1",
+    "summary": "Hindiston-1 bilan uchrashuvda Vohidov qora donalarda g‘alaba qozonadi. 74 yurishlik kurash endshpilda sabr va aniq o‘yin talab qilgan.",
+    "source_url": "https://lichess.org/broadcast/44th-chess-olympiad-2022-open-boards-1-40/round-6/DdKeMFRF/LIs89Epo",
+    "player_fide_ids": [
+      "14204223"
+    ],
+    "details": {
+      "title": "Olimpiadada qora donalar bilan",
+      "event_name": "44-shaxmat olimpiadasi · 6-tur",
+      "site": "Chennay, Hindiston",
+      "round": "6",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "60-yurish oldidan shoh va ruxning hamkorligini baholang. Qaysi piyodalar ruxni himoyaga bog‘lab qo‘yadi?",
+      "focus_ply": 118,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "2022.08.03",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 22
+    }
+  },
+  {
+    "slug": "botvinnik-capablanca-1938",
+    "white": "Mikhail Botvinnik",
+    "black": "José Raúl Capablanca",
+    "date": null,
+    "year": 1938,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"AVRO turniri\"]\n[Site \"Niderlandiya\"]\n[Date \"1938.??.??\"]\n[Round \"?\"]\n[White \"Mikhail Botvinnik\"]\n[Black \"José Raúl Capablanca\"]\n[Result \"1-0\"]\n[ECO \"E40\"]\n\n1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 exd5 8.\nBd3 O-O 9. Ne2 b6 10. O-O Ba6 11. Bxa6 Nxa6 12. Bb2 Qd7 13. a4 Rfe8 14. Qd3 c4\n15. Qc2 Nb8 16. Rae1 Nc6 17. Ng3 Na5 18. f3 Nb3 19. e4 Qxa4 20. e5 Nd7 21. Qf2\ng6 22. f4 f5 23. exf6 Nxf6 24. f5 Rxe1 25. Rxe1 Re8 26. Re6 Rxe6 27. fxe6 Kg7\n28. Qf4 Qe8 29. Qe5 Qe7 30. Ba3 Qxa3 31. Nh5+ gxh5 32. Qg5+ Kf8 33. Qxf6+ Kg8\n34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3 Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+ 39. Kh4 Qe4+\n40. g4 Qe1+ 41. Kh5 1-0",
+    "summary": "Qanotdagi o‘tuvchi piyoda bilan markazdagi piyodalar to‘qnashadi. Botvinnik fil qurbonligi orqali markazni oldinga surish yo‘lini ochadi.",
+    "source_url": "https://lichess.org/study/nOziOOfT/kvTj276S",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Markazdagi o‘tuvchi piyodalar",
+      "event_name": "AVRO turniri",
+      "site": "Niderlandiya",
+      "round": "?",
+      "topics": [
+        "strategy",
+        "sacrifice"
+      ],
+      "question": "30.Ba3 oldidan ikki tomonning o‘tuvchi piyodalarini solishtiring. Qaysi piyoda shohga ko‘proq tahdid bilan yuradi?",
+      "focus_ply": 58,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "1938.??.??",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 23
+    }
+  },
+  {
+    "slug": "mallick-khamdamova-2024-world-youth",
+    "white": "Mrittika Mallick",
+    "black": "Afruza Hamdamova",
+    "date": "2024-11-08",
+    "year": 2024,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Yoshlar jahon chempionati · qizlar U16, 10-tur\"]\n[Site \"Florianópolis, Braziliya\"]\n[Date \"2024.11.08\"]\n[Round \"10\"]\n[White \"Mrittika Mallick\"]\n[Black \"Afruza Hamdamova\"]\n[Result \"0-1\"]\n[WhiteElo \"2055\"]\n[BlackElo \"2330\"]\n[WhiteFideId \"25902997\"]\n[BlackFideId \"14210444\"]\n[ECO \"C50\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5 5. O-O d6 6. c3 a5 7. a4 Ba7 8. Re1 h6\n9. Nbd2 O-O 10. Nf1 Be6 11. Bxe6 fxe6 12. d4 exd4 13. cxd4 d5 14. e5 Ne4 15.\nBe3 Qe7 16. Rc1 Nb4 17. Qe2 Rac8 18. N3d2 c5 19. dxc5 Nxc5 20. Ng3 Qd7 21. Nb3\nNxb3 22. Rxc8 Rxc8 23. Bxa7 d4 24. Ne4 Qd5 25. Nd6 Rc2 26. Qh5 Nd3 27. Rf1 Nxe5\n28. Ne8 Nd2 29. Qd1 d3 30. Nc7 Qe4 31. Nb5 Nxf1 32. Nc3 Qf4 33. Qxf1 Rc1 34.\nNd1 Qxa4 0-1",
+    "summary": "Hamdamova qora donalarda Mallickni yengib, 10 turdan 9½ ochko bilan chempionlikni muddatidan oldin ta’minlaydi. Shoh qanotidagi tashabbusni kuzating.",
+    "source_url": "https://lichess.org/broadcast/-/-/45VU8tdJ",
+    "player_fide_ids": [
+      "14210444"
+    ],
+    "details": {
+      "title": "Bir tur oldin jahon chempioni",
+      "event_name": "Yoshlar jahon chempionati · qizlar U16, 10-tur",
+      "site": "Florianópolis, Braziliya",
+      "round": "10",
+      "topics": [
+        "attack",
+        "strategy"
+      ],
+      "question": "16-yurish oldidan qora piyodalarning oldinga yurishi ochadigan chiziqlarni toping. Oq markazdan qarshi o‘yin boshlay oladimi?",
+      "focus_ply": 30,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "O‘zA · Afruza ikki karra jahon chempioni",
+          "url": "https://uza.uz/en/posts/chess-afruza-hamdamova-is-a-two-time-world-champion_655341"
+        }
+      ],
+      "source_note": "Translyatsiyadagi Date maydoni turnir yaratilgan kunga teng edi. O‘ynalgan sana tur jadvali va rasmiy xabar bilan tekshirilib tuzatildi.",
+      "original_date": "2024.10.29",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 24
+    }
+  },
+  {
+    "slug": "byrne-fischer-1956",
+    "white": "Donald Byrne",
+    "black": "Bobby Fischer",
+    "date": null,
+    "year": 1956,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Rosenwald Trophy turniri\"]\n[Site \"New York, AQSH\"]\n[Date \"1956.??.??\"]\n[Round \"?\"]\n[White \"Donald Byrne\"]\n[Black \"Bobby Fischer\"]\n[Result \"0-1\"]\n[ECO \"A15\"]\n\n1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6 8. e4\nNbd7 9. Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 12. Qa3 Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6\n15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ 20. Kf1\nNxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3\nRxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5\n33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+ 38. Kd1 Bb3+ 39.\nKc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# 0-1",
+    "summary": "13 yoshli Fischer vazirini hujum ostida qoldirib, yengil donalar va rux bilan tashabbusni qo‘lga oladi. Raqib — Donald Byrne.",
+    "source_url": "https://lichess.org/study/daOPuS07/ZnFg5dpp",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Asr partiyasi",
+      "event_name": "Rosenwald Trophy turniri",
+      "site": "New York, AQSH",
+      "round": "?",
+      "topics": [
+        "sacrifice",
+        "calculation"
+      ],
+      "question": "17...Be6 oldidan vazirni olishdan keyingi shoh berishlar zanjirini hisoblang. Qora tempni qanday ushlab turadi?",
+      "focus_ply": 33,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [
+        {
+          "title": "Chess Life · 1956-yil noyabr soni",
+          "url": "https://uscf1-nyc1.aodhosting.com/CL-AND-CR-ALL/CL-ALL/1956/1956_11_2.pdf"
+        }
+      ],
+      "source_note": "To‘plamdagi 2023-yil bob yaratilgan sanaga tegishli. Partiya yili 1956 deb tuzatildi; aniq kun berilmadi.",
+      "original_date": "2023.01.10",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 25
+    }
+  },
+  {
+    "slug": "khamdamova-nurgaliyeva-2024-world-youth",
+    "white": "Afruza Hamdamova",
+    "black": "Zarina Nurgaliyeva",
+    "date": "2024-11-09",
+    "year": 2024,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Yoshlar jahon chempionati · qizlar U16, 11-tur\"]\n[Site \"Florianópolis, Braziliya\"]\n[Date \"2024.11.09\"]\n[Round \"11\"]\n[White \"Afruza Hamdamova\"]\n[Black \"Zarina Nurgaliyeva\"]\n[Result \"1-0\"]\n[WhiteElo \"2330\"]\n[BlackElo \"2129\"]\n[WhiteFideId \"14210444\"]\n[BlackFideId \"13730096\"]\n[ECO \"B40\"]\n\n1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Bc5 5. Nb3 Bb6 6. Bd3 Ne7 7. O-O Nbc6 8.\nc4 O-O 9. Nc3 f5 10. c5 Bc7 11. f4 b6 12. exf5 Nxf5 13. Be4 Bb7 14. Kh1 Qh4 15.\nQe1 Qh5 16. Bf3 Qg6 17. Nb5 Bd8 18. Be3 Be7 19. Rd1 Rf7 20. Bf2 Bf8 21. a3 Rb8\n22. Rc1 Ba6 23. a4 Nfe7 24. Qd2 Nd5 25. Bg3 Re8 26. Rfe1 Ncb4 27. Be4 Qh6 28.\nNxa7 bxc5 29. Nxc5 Bxc5 30. Rxc5 d6 31. Ra5 Bb7 32. Nb5 Rd8 33. Nc3 Nxc3 34.\nbxc3 Bxe4 35. Rxe4 Nd5 36. c4 Qg6 37. Re1 Nb6 38. Qd4 Nc8 39. Ra8 Rfd7 40. a5\nNe7 41. Rxd8+ Rxd8 42. Qb6 Rc8 43. Qb7 Re8 44. a6 Nf5 45. Bf2 Qf6 46. a7 Qf8\n47. Ra1 Ra8 48. Rb1 1-0",
+    "summary": "Chempionlikni oldindan hal qilgan Hamdamova so‘nggi turni ham g‘alaba bilan tugatadi. U musobaqani mag‘lubiyatsiz, 11 imkoniyatdan 10½ ochko bilan yakunlaydi.",
+    "source_url": "https://lichess.org/broadcast/-/-/2Z7JQWkr",
+    "player_fide_ids": [
+      "14210444"
+    ],
+    "details": {
+      "title": "Yakuniy natija — 10½ / 11",
+      "event_name": "Yoshlar jahon chempionati · qizlar U16, 11-tur",
+      "site": "Florianópolis, Braziliya",
+      "round": "11",
+      "topics": [
+        "strategy",
+        "calculation"
+      ],
+      "question": "31-yurish oldidan ikkala tomondagi shoh xavfsizligini va o‘tuvchi piyodalarni baholang. Donalarni almashtirish kimga qulay?",
+      "focus_ply": 60,
+      "source_label": "Lichess · partiya translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · yoshlar jahon chempionati yakuni",
+          "url": "https://www.fide.com/champions-crowned-at-36th-fide-world-youth-championship/"
+        }
+      ],
+      "source_note": "Translyatsiyadagi Date maydoni turnir yaratilgan kunga teng edi. O‘ynalgan sana tur jadvali va rasmiy xabar bilan tekshirilib tuzatildi.",
+      "original_date": "2024.10.29",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 26
+    }
+  },
+  {
+    "slug": "fischer-spassky-1972-g6",
+    "white": "Bobby Fischer",
+    "black": "Boris Spassky",
+    "date": "1972-07-23",
+    "year": 1972,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Jahon chempionligi uchun match · 6-partiya\"]\n[Site \"Reykyavik, Islandiya\"]\n[Date \"1972.07.23\"]\n[Round \"6\"]\n[White \"Bobby Fischer\"]\n[Black \"Boris Spassky\"]\n[Result \"1-0\"]\n[ECO \"D59\"]\n\n1. c4 e6 2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5\nNxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Qa4 c5 13. Qa3 Rc8 14. Bb5 a6\n15. dxc5 bxc5 16. O-O Ra7 17. Be2 Nd7 18. Nd4 Qf8 19. Nxe6 fxe6 20. e4 d4 21.\nf4 Qe7 22. e5 Rb8 23. Bc4 Kh8 24. Qh3 Nf8 25. b3 a5 26. f5 exf5 27. Rxf5 Nh7\n28. Rcf1 Qd8 29. Qg3 Re7 30. h4 Rbb7 31. e6 Rbc7 32. Qe5 Qe8 33. a4 Qd8 34.\nR1f2 Qe8 35. R2f3 Qd8 36. Bd3 Qe8 37. Qe4 Nf6 38. Rxf6 gxf6 39. Rxf6 Kg8 40.\nBc4 Kh8 41. Qf4 1-0",
+    "summary": "Fischer vazir gambiti tuzilmasida fillar va ruxlar uchun faol kataklar topadi. Piyoda tuzilmasidagi ustunlikni bosqichma-bosqich kuchaytirish namunasi.",
+    "source_url": "https://lichess.org/study/qulVhlfa/WNO6lWvr",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Reykyavikdagi oltinchi partiya",
+      "event_name": "Jahon chempionligi uchun match · 6-partiya",
+      "site": "Reykyavik, Islandiya",
+      "round": "6",
+      "topics": [
+        "strategy",
+        "endgame"
+      ],
+      "question": "20.e4 oldidan oqning markazni ochishga tayyor donalarini toping. Piyoda yurishi qaysi diagonalni o‘zgartiradi?",
+      "focus_ply": 38,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "Ochiq to‘plamdan yurishlar olindi. Ishonchsiz Elo qiymatlari mahalliy PGNga kiritilmadi.",
+      "original_date": "1972.07.23",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 27
+    }
+  },
+  {
+    "slug": "kasimdzhanov-adams-2004-final2",
+    "white": "Rustam Qosimjonov",
+    "black": "Michael Adams",
+    "date": "2004-07-07",
+    "year": 2004,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"FIDE jahon chempionati · final, 2-partiya\"]\n[Site \"Tripoli, Liviya\"]\n[Date \"2004.07.07\"]\n[Round \"Final · 2\"]\n[White \"Rustam Qosimjonov\"]\n[Black \"Michael Adams\"]\n[Result \"1-0\"]\n[WhiteElo \"2652\"]\n[BlackElo \"2731\"]\n[ECO \"C42\"]\n[WhiteFideId \"14200244\"]\n\n1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Nc6 7. O-O Be7 8. c4\nNb4 9. Be2 O-O 10. Nc3 Be6 11. Ne5 f6 12. Nf3 Kh8 13. a3 Nxc3 14. bxc3 Nc6 15.\nNd2 Na5 16. cxd5 Bxd5 17. c4 Bf7 18. Bb2 f5 19. Bc3 c5 20. d5 Bf6 21. Qc2 b6\n22. Bd3 Bxc3 23. Qxc3 Nb7 24. Nf3 Nd6 25. Ne5 f4 26. Rfe1 Bg8 27. Nc6 Qg5 28.\nQe5 Qxe5 29. Nxe5 Rfe8 30. a4 g6 31. g3 fxg3 32. hxg3 Kg7 33. f4 Re7 34. a5 b5\n35. cxb5 Bxd5 36. Bf1 Nf5 37. Ra3 Nd4 38. Rd1 Rd8 39. Rc3 Be6 40. Kf2 Rc8 41.\nRb1 g5 42. b6 axb6 43. axb6 gxf4 44. gxf4 Bd5 45. Bd3 Rf8 46. Ke3 Nc6 47. Rxc5\nNxe5 48. fxe5 Bb7 49. Be4 Rff7 50. Bxb7 Rxb7 51. Ke4 Rfd7 52. Rc6 Kf8 53. e6\nRd2 54. Rf1+ Ke8 55. Rc8+ 1-0",
+    "summary": "Qosimjonov Petroff himoyasiga qarshi oq donalarda ustunlikka erishadi. Markaz va vazir qanotidagi o‘tuvchi piyodalar final hisobida oldinga chiqishga yordam beradi.",
+    "source_url": "https://www.thechessdrum.net/tournaments/FideCh2004/games/FIDEfinals.pgn",
+    "player_fide_ids": [
+      "14200244"
+    ],
+    "details": {
+      "title": "Finaldagi birinchi g‘alaba",
+      "event_name": "FIDE jahon chempionati · final, 2-partiya",
+      "site": "Tripoli, Liviya",
+      "round": "Final · 2",
+      "topics": [
+        "endgame",
+        "strategy"
+      ],
+      "question": "45-yurish oldidan o‘tuvchi piyodalarni qo‘llab-quvvatlayotgan donalarni toping. Qora shoh qaysi qanotdagi xavfga ulgurmayapti?",
+      "focus_ply": 88,
+      "source_label": "The Chess Drum · 2004-yil turnir arxivi",
+      "context_sources": [
+        {
+          "title": "The Chess Drum · finalning kunlik reportaji",
+          "url": "https://www.thechessdrum.net/tournaments/FideCh2004/round7.html"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2004.07.07",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 28
+    }
+  },
+  {
+    "slug": "karpov-kasparov-1985-g16",
+    "white": "Anatoly Karpov",
+    "black": "Garry Kasparov",
+    "date": "1985-10-15",
+    "year": 1985,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"Jahon chempionligi uchun match · 16-partiya\"]\n[Site \"Moskva\"]\n[Date \"1985.10.15\"]\n[Round \"16\"]\n[White \"Anatoly Karpov\"]\n[Black \"Garry Kasparov\"]\n[Result \"0-1\"]\n[ECO \"B44\"]\n\n1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nb5 d6 6. c4 Nf6 7. N1c3 a6 8. Na3\nd5 9. cxd5 exd5 10. exd5 Nb4 11. Be2 Bc5 12. O-O O-O 13. Bf3 Bf5 14. Bg5 Re8\n15. Qd2 b5 16. Rad1 Nd3 17. Nab1 h6 18. Bh4 b4 19. Na4 Bd6 20. Bg3 Rc8 21. b3\ng5 22. Bxd6 Qxd6 23. g3 Nd7 24. Bg2 Qf6 25. a3 a5 26. axb4 axb4 27. Qa2 Bg6 28.\nd6 g4 29. Qd2 Kg7 30. f3 Qxd6 31. fxg4 Qd4+ 32. Kh1 Nf6 33. Rf4 Ne4 34. Qxd3\nNf2+ 35. Rxf2 Bxd3 36. Rfd2 Qe3 37. Rxd3 Rc1 38. Nb2 Qf2 39. Nd2 Rxd1+ 40. Nxd1\nRe1+ 41. Nf1 Rxf1+ 42. Bxf1 Qxf1# 0-1",
+    "summary": "Kasparovning d3 ga joylashgan oti oq donalarning ishini cheklaydi. Faol dona va tashabbusning materialdan ustun bo‘lishi ko‘rinadigan match partiyasi.",
+    "source_url": "https://lichess.org/study/daOPuS07/OxvnN6QC",
+    "player_fide_ids": [],
+    "details": {
+      "title": "d3 dagi ot",
+      "event_name": "Jahon chempionligi uchun match · 16-partiya",
+      "site": "Moskva",
+      "round": "16",
+      "topics": [
+        "strategy",
+        "sacrifice"
+      ],
+      "question": "16...Nd3 oldidan d3 katagini oq piyodalar hayday oladimi? Ot u yerdan qaysi kataklarni nazorat qilishini belgilang.",
+      "focus_ply": 31,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "",
+      "original_date": "1985.10.15",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 29
+    }
+  },
+  {
+    "slug": "adams-kasimdzhanov-2004-rapid1",
+    "white": "Michael Adams",
+    "black": "Rustam Qosimjonov",
+    "date": "2004-07-13",
+    "year": 2004,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"FIDE jahon chempionati · final, rapid 1\"]\n[Site \"Tripoli, Liviya\"]\n[Date \"2004.07.13\"]\n[Round \"Final · rapid 1\"]\n[White \"Michael Adams\"]\n[Black \"Rustam Qosimjonov\"]\n[Result \"0-1\"]\n[WhiteElo \"2731\"]\n[BlackElo \"2652\"]\n[ECO \"B51\"]\n[BlackFideId \"14200244\"]\n\n1. e4 c5 2. Nf3 Nc6 3. Bb5 d6 4. O-O Bd7 5. Re1 Nf6 6. c3 a6 7. Ba4 b5 8. Bc2\nRc8 9. a4 g6 10. axb5 axb5 11. d4 cxd4 12. cxd4 Bg4 13. Nc3 b4 14. Ne2 Bg7 15.\nd5 Bxf3 16. gxf3 Ne5 17. Ba4+ Nfd7 18. Nd4 O-O 19. f4 Nc4 20. Nc6 Rxc6 21. dxc6\nNc5 22. Qe2 Nb6 23. Bb5 Nb3 24. Ra6 Nd4 25. Qd3 Na8 26. Ra4 Nc7 27. Rxb4 Qb8\n28. Rxd4 Bxd4 29. Qxd4 Qxb5 30. f5 Rc8 31. Bh6 Ne8 32. e5 Rxc6 33. exd6 Rxd6\n34. Qe5 Qxe5 35. Rxe5 Rd7 36. Rc5 f6 37. fxg6 hxg6 38. Be3 Rb7 39. Bd4 Kf7 40.\nKg2 Nd6 41. Bc3 e5 42. Ra5 Nc4 43. Ra1 Rb6 44. b4 Nd6 45. Rb1 Ke6 46. Bd2 f5\n47. Be3 Rb7 48. Bc5 Ne4 49. Rd1 Rc7 50. Bb6 Rc6 51. Ba7 Ra6 52. Be3 f4 53. Bc1\nRa4 54. Re1 Kf5 55. Bb2 Rxb4 56. Bxe5 f3+ 57. Kxf3 Kxe5 58. Kg4 Kf6 59. f4 Nf2+\n60. Kg3 Nd3 0-1",
+    "summary": "Klassik partiyalardan keyin hisob 3:3 bo‘ladi. Qosimjonov birinchi rapidni qora donalarda yutadi, ikkinchisidagi durang esa unga jahon chempioni unvonini olib keladi.",
+    "source_url": "https://www.thechessdrum.net/tournaments/FideCh2004/games/FIDEfinals.pgn",
+    "player_fide_ids": [
+      "14200244"
+    ],
+    "details": {
+      "title": "Jahon chempionligi sari rapid g‘alaba",
+      "event_name": "FIDE jahon chempionati · final, rapid 1",
+      "site": "Tripoli, Liviya",
+      "round": "Final · rapid 1",
+      "topics": [
+        "endgame",
+        "calculation"
+      ],
+      "question": "45-yurish oldidan qora shohning faolligi va oqning piyoda zaifliklarini solishtiring. Ruxlar almashtirilsa, kimga qulay?",
+      "focus_ply": 88,
+      "source_label": "The Chess Drum · 2004-yil turnir arxivi",
+      "context_sources": [
+        {
+          "title": "The Chess Drum · finalning kunlik reportaji",
+          "url": "https://www.thechessdrum.net/tournaments/FideCh2004/round7.html"
+        }
+      ],
+      "source_note": "",
+      "original_date": "2004.07.13",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "",
+      "order": 30
+    }
+  },
+  {
+    "slug": "kasparov-topalov-1999",
+    "white": "Garry Kasparov",
+    "black": "Veselin Topalov",
+    "date": "1999-01-20",
+    "year": 1999,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Hoogovens turniri\"]\n[Site \"Wijk aan Zee, Niderlandiya\"]\n[Date \"1999.01.20\"]\n[Round \"4\"]\n[White \"Garry Kasparov\"]\n[Black \"Veselin Topalov\"]\n[Result \"1-0\"]\n[WhiteElo \"2812\"]\n[BlackElo \"2700\"]\n[ECO \"B07\"]\n\n1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6\nBxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4\n15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1\nd4 22. Nd5 Nbxd5 23. exd5 Qd6 24. Rxd4 cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+\nKa4 28. Qc3 Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+\nKxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4 39. Qxh8\nRd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0",
+    "summary": "24.Rxd4 bilan boshlangan hujum qora shohni oqning hududigacha olib keladi. Uzoq variantda har bir shoh berishning tartibi ahamiyatli.",
+    "source_url": "https://lichess.org/study/2dSemwq2/V5j7jbIj",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Kasparovning rux qurbonligi",
+      "event_name": "Hoogovens turniri",
+      "site": "Wijk aan Zee, Niderlandiya",
+      "round": "4",
+      "topics": [
+        "sacrifice",
+        "calculation"
+      ],
+      "question": "24.Rxd4 oldidan ruxni olishga qarshi davomni hisoblang. Shohni quvishda shoh beruvchi va sokin yurishlar qayerda almashadi?",
+      "focus_ply": 46,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [],
+      "source_note": "Faqat 44.Qa7 gacha bo‘lgan o‘ynalgan asosiy davom. Muallif izohlari va tahlil variantlari ko‘chirilmagan.",
+      "original_date": "1999.01.20",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 31
+    }
+  },
+  {
+    "slug": "polgar-anand-1999",
+    "white": "Judit Polgár",
+    "black": "Viswanathan Anand",
+    "date": "1999-04-06",
+    "year": 1999,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Dos Hermanas turniri\"]\n[Site \"Dos Hermanas, Ispaniya\"]\n[Date \"1999.04.06\"]\n[Round \"1\"]\n[White \"Judit Polgár\"]\n[Black \"Viswanathan Anand\"]\n[Result \"1-0\"]\n[WhiteElo \"2677\"]\n[BlackElo \"2781\"]\n[ECO \"B90\"]\n\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e6 7. g4 e5 8. Nf5\ng6 9. g5 gxf5 10. exf5 d5 11. Qf3 d4 12. O-O-O Nbd7 13. Bd2 dxc3 14. Bxc3 Bg7\n15. Rg1 O-O 16. gxf6 Qxf6 17. Qe3 Kh8 18. f4 Qb6 19. Qg3 Qh6 20. Rd6 f6 21. Bd2\ne4 22. Bc4 b5 23. Be6 Ra7 24. Rc6 a5 25. Be3 Rb7 26. Bd5 Rb8 27. Rc7 b4 28. b3\nRb5 29. Bc6 Rxf5 30. Rxc8 Rxc8 31. Bxd7 Rcc5 32. Bxf5 Rxf5 33. Rd1 Kg8 34. Qg2\n1-0",
+    "summary": "Polgár ikkala otini ham berib, evaziga ochiq chiziqlar va faol fillarga ega bo‘ladi. Ruxning oltinchi qatorga kirishini kuzating.",
+    "source_url": "https://lichess.org/study/daOPuS07/4hoco2ph",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Polgárning Anandga qarshi hujumi",
+      "event_name": "Dos Hermanas turniri",
+      "site": "Dos Hermanas, Ispaniya",
+      "round": "1",
+      "topics": [
+        "sacrifice",
+        "attack"
+      ],
+      "question": "20.Rd6 oldidan oq donalarning hujum yo‘llarini toping. Qora tomonda ko‘proq yengil dona bo‘lsa ham, ularning qaysilari o‘yinga qo‘shila olmayapti?",
+      "focus_ply": 38,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [
+        {
+          "title": "Judit Polgár · o‘z partiyasi haqida",
+          "url": "https://www.chess.com/article/view/judit-polgar-shows-her-best-game-ever-vs-anand-1999"
+        }
+      ],
+      "source_note": "",
+      "original_date": "1999.04.06",
+      "checked_on": "2026-10-30",
+      "speed": "classical",
+      "media_note": "",
+      "order": 32
+    }
+  },
+  {
+    "slug": "carlsen-karjakin-2016-rapid4",
+    "white": "Magnus Carlsen",
+    "black": "Sergey Karjakin",
+    "date": "2016-11-30",
+    "year": 2016,
+    "result": "1-0",
+    "event_slug": null,
+    "pgn": "[Event \"Jahon chempionligi uchun match · rapid 4\"]\n[Site \"New York, AQSH\"]\n[Date \"2016.11.30\"]\n[Round \"Rapid 4\"]\n[White \"Magnus Carlsen\"]\n[Black \"Sergey Karjakin\"]\n[Result \"1-0\"]\n[WhiteElo \"2894\"]\n[BlackElo \"2818\"]\n[ECO \"B54\"]\n\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. f3 e5 6. Nb3 Be7 7. c4 a5 8. Be3\na4 9. Nc1 O-O 10. Nc3 Qa5 11. Qd2 Na6 12. Be2 Nc5 13. O-O Bd7 14. Rb1 Rfc8 15.\nb4 axb3 16. axb3 Qd8 17. Nd3 Ne6 18. Nb4 Bc6 19. Rfd1 h5 20. Bf1 h4 21. Qf2 Nd7\n22. g3 Ra3 23. Bh3 Rca8 24. Nc2 R3a6 25. Nb4 Ra5 26. Nc2 b6 27. Rd2 Qc7 28.\nRbd1 Bf8 29. gxh4 Nf4 30. Bxf4 exf4 31. Bxd7 Qxd7 32. Nb4 Ra3 33. Nxc6 Qxc6 34.\nNb5 Rxb3 35. Nd4 Qxc4 36. Nxb3 Qxb3 37. Qe2 Be7 38. Kg2 Qe6 39. h5 Ra3 40. Rd3\nRa2 41. R3d2 Ra3 42. Rd3 Ra7 43. Rd5 Rc7 44. Qd2 Qf6 45. Rf5 Qh4 46. Rc1 Ra7\n47. Qxf4 Ra2+ 48. Kh1 Qf2 49. Rc8+ Kh7 50. Qh6+ 1-0",
+    "summary": "Rapid tay-brekning so‘nggi partiyasida Carlsen 50.Qh6+ bilan matchni yakunlaydi. Vazirni olishning ikki usuli turli matlarga olib keladi.",
+    "source_url": "https://lichess.org/study/emWIjAq0/BImfeitk",
+    "player_fide_ids": [],
+    "details": {
+      "title": "Chempionlikni yakunlagan vazir yurishi",
+      "event_name": "Jahon chempionligi uchun match · rapid 4",
+      "site": "New York, AQSH",
+      "round": "Rapid 4",
+      "topics": [
+        "sacrifice",
+        "attack"
+      ],
+      "question": "50.Qh6+ oldidan ikki javobni hisoblang: ...Kxh6 va ...gxh6. Har birida qaysi rux mat beradi?",
+      "focus_ply": 98,
+      "source_label": "Lichess · ochiq partiyalar to‘plami",
+      "context_sources": [
+        {
+          "title": "Lichess · match reportaji",
+          "url": "https://lichess.org/blog/WECV-iQAAOTcy76a/2016-wcc-tie-breaks-the-elegant-end"
+        }
+      ],
+      "source_note": "Partiya 50.Qh6+ da tugagan. Qurbonlik qabul qilingandan keyingi namoyish matlari asosiy yozuvga qo‘shilmadi.",
+      "original_date": "2016.11.30",
+      "checked_on": "2026-10-30",
+      "speed": "rapid",
+      "media_note": "",
+      "order": 33
+    }
+  }
+]

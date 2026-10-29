@@ -188,7 +188,11 @@ export default function PlayerPage() {
           )}
           {player.games.length > 0 && (
             <section className="home-section">
-              <SectionTitle title="Doska ustida o‘rganing" />
+              <SectionTitle
+                title="Doska ustida o‘rganing"
+                to={`/master-games?collection=uzbek&player=${player.slug}`}
+                label="To‘plamda ko‘rish"
+              />
               <div className="panel">
                 {player.games.map((g) => (
                   <MasterGameRow key={g.slug} game={g} />

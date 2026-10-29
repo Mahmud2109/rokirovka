@@ -41,6 +41,7 @@ export function GlobalSearch({
     Kutubxona: "BookOpen",
     Shaxmatchi: "UserRound",
     Turnir: "Trophy",
+    Partiya: "Crown",
   };
   const pages = [...primaryNavigation, ...exploreNavigation];
   const pageMatches =
@@ -48,7 +49,7 @@ export function GlobalSearch({
       ? pages
           .filter((item) =>
             searchText(
-            `${item.label} ${"description" in item ? item.description : ""} ${item.to === "/ratings" ? "fide jahon rating elo" : ""}`,
+              `${item.label} ${"description" in item ? item.description : ""} ${item.to === "/ratings" ? "fide jahon rating elo" : ""}`,
             ).includes(searchText(debounced)),
           )
           .map((item) => ({ title: item.label, kind: "Bo‘lim", url: item.to }))

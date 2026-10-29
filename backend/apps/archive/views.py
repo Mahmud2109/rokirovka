@@ -7,6 +7,7 @@ from rest_framework.response import Response
 
 from apps.play.services import parse_pgn
 
+from .master_games import TOPICS
 from .models import Event, MasterGame, Player, Season
 from .ratings import REFRESH_SECONDS, get_rating_list, source_url
 
@@ -63,15 +64,22 @@ def event_data(event):
 
 
 def game_data(game, include_moves=False):
+    players = list(game.players.all())
+    details = game.details
     data = {
         "slug": game.slug,
         "white": game.white,
         "black": game.black,
         "date": game.date,
+        "year": game.year or (game.date.year if game.date else None),
         "result": game.result,
         "summary": game.summary,
         "source_url": game.source_url,
-        "event_title": game.event.title if game.event else "",
+        "event_title": details.get("event_name") or (game.event.title if game.event else ""),
+        "event_slug": game.event.slug if game.event else None,
+        "collection": "uzbek" if players else "world",
+        "players": [{"slug": p.slug, "name": p.name} for p in players],
+        "details": details,
     }
     if include_moves:
         data.update(parse_pgn(game.pgn))
@@ -95,8 +103,14 @@ def overview(request):
                 for s in Season.objects.all()
             ],
             "games": [
-                game_data(g) for g in MasterGame.objects.select_related("event").order_by("-date")[:12]
+                game_data(g)
+                for g in MasterGame.objects.filter(players__isnull=False)
+                .distinct()
+                .select_related("event")
+                .prefetch_related("players")
+                .order_by("-year", "-date")[:6]
             ],
+            "game_count": MasterGame.objects.filter(players__isnull=False).distinct().count(),
         }
     )
 
@@ -119,7 +133,10 @@ def player_detail(request, slug):
         }
         for r in player.results.select_related("event")
     ]
-    data["games"] = [game_data(g) for g in player.games.select_related("event").order_by("-date")]
+    data["games"] = [
+        game_data(g)
+        for g in player.games.select_related("event").prefetch_related("players").order_by("-year", "-date")
+    ]
     return Response(data)
 
 
@@ -131,7 +148,30 @@ def event_detail(request, slug):
 
 @api_view(["GET"])
 def master_game(request, slug):
-    return Response(game_data(get_object_or_404(MasterGame.objects.select_related("event"), slug=slug), True))
+    return Response(
+        game_data(
+            get_object_or_404(
+                MasterGame.objects.select_related("event").prefetch_related("players"), slug=slug
+            ),
+            True,
+        )
+    )
+
+
+@api_view(["GET"])
+def master_games(request):
+    games = MasterGame.objects.select_related("event").prefetch_related("players")
+    ordered = sorted(games, key=lambda g: (g.details.get("order", 1000), g.slug))
+    return Response(
+        {
+            "games": [game_data(g) for g in ordered],
+            "players": [
+                {"slug": p.slug, "name": p.name}
+                for p in Player.objects.filter(games__isnull=False).distinct()
+            ],
+            "topics": [{"slug": slug, "title": title} for slug, title in TOPICS.items()],
+        }
+    )
 
 
 @api_view(["GET"])

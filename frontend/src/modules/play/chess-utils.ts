@@ -1,5 +1,10 @@
 import { Chess } from "chess.js";
 
+export function replayIndex(value: string | null, total: number) {
+  const index = Number(value);
+  return Number.isInteger(index) && index >= 0 ? Math.min(index, total) : 0;
+}
+
 export function replayFen(start: string, moves: string[], count: number) {
   const board = new Chess(start);
   for (const move of moves.slice(0, count))

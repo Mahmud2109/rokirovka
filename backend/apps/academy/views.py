@@ -339,7 +339,7 @@ def search(request):
     query = request.query_params.get("q", "").strip()[:100]
     if len(query) < 2:
         return Response([])
-    from apps.archive.models import Event, Player
+    from apps.archive.models import Event, MasterGame, Player
 
     results = []
     for guide in Guide.objects.filter(search_fields(["title", "summary"], query), is_published=True)[:8]:
@@ -360,4 +360,14 @@ def search(request):
         )
     for event in Event.objects.filter(search_fields(["title"], query))[:6]:
         results.append({"title": event.title, "kind": "Turnir", "url": f"/uzbekistan/events/{event.slug}"})
+    for game in MasterGame.objects.filter(
+        search_fields(["white", "black", "summary", "details__title"], query)
+    )[:8]:
+        results.append(
+            {
+                "title": f"{game.white} — {game.black}",
+                "kind": "Partiya",
+                "url": f"/analysis?master={game.slug}",
+            }
+        )
     return Response(results)

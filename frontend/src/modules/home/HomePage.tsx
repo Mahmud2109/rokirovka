@@ -8,7 +8,8 @@ import { ErrorMessage, ProgressBar, SectionTitle } from "../../shared/ui";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import type { Stage, TrainingCatalog } from "../../shared/types";
-import type { Archive } from "../archive/types";
+import type { Archive, MasterGameCatalog } from "../archive/types";
+import { MasterGameRow } from "../archive/UzbekistanPage";
 import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
 import { PlayerPhoto } from "../archive/PlayerPhoto";
@@ -51,6 +52,8 @@ export default function HomePage() {
     user?.id || 0,
   );
   const { data: archive } = useResource<Archive>("/uzbekistan/");
+  const { data: masterGames } =
+    useResource<MasterGameCatalog>("/master-games/");
   const [sample, setSample] = useState(SAMPLE);
   const [solved, setSolved] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -390,6 +393,25 @@ export default function HomePage() {
           </span>
         </div>
       </section>
+      {(masterGames?.games.length || 0) > 0 && (
+        <section className="home-section">
+          <SectionTitle
+            title="Mashhur partiyalar"
+            to="/master-games"
+            label="To‘plamni ochish"
+          />
+          <div className="panel">
+            {["morphy-opera-1858", "wei-yi-sindarov-2025-world-cup-final"].map(
+              (slug) => {
+                const game = masterGames?.games.find((g) => g.slug === slug);
+                return game ? (
+                  <MasterGameRow game={game} key={game.slug} />
+                ) : null;
+              },
+            )}
+          </div>
+        </section>
+      )}
     </>
   );
 }

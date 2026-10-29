@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import {
   Alert,
   Button,
@@ -20,17 +20,32 @@ import {
   movePrefix,
   normalizeFen,
   replayFen,
+  replayIndex,
   scoreText,
 } from "./chess-utils";
 import type { AnalysisLine, Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink } from "../../shared/training";
+import type { MasterGame } from "../archive/types";
+import { dateLabel } from "../archive/UzbekistanPage";
 
 interface AnalysisSource {
   white: string;
   black: string;
   source_url?: string;
   headers?: Record<string, string>;
+  master?: Pick<
+    MasterGame,
+    | "slug"
+    | "details"
+    | "summary"
+    | "event_title"
+    | "event_slug"
+    | "date"
+    | "year"
+    | "players"
+    | "collection"
+  >;
 }
 interface AnalysisSnapshot {
   start: string;
@@ -44,7 +59,8 @@ export default function AnalysisPage() {
   const [params] = useSearchParams();
   const gameId = params.get("game"),
     masterId = params.get("master"),
-    linkedFen = params.get("fen");
+    linkedFen = params.get("fen"),
+    linkedPly = params.get("ply");
   const [loadingSource, setLoadingSource] = useState(!!(gameId || masterId));
   const [sourceError, setSourceError] = useState(false);
   const [sourceRevision, setSourceRevision] = useState(0);
@@ -68,6 +84,7 @@ export default function AnalysisPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [flipped, setFlipped] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(!masterId);
   const [source, setSource] = useState<AnalysisSource | null>(null);
   const [savedLine, setSavedLine] = useState<AnalysisSnapshot | null>(null);
   const moveList = useRef<HTMLDivElement>(null);
@@ -84,6 +101,7 @@ export default function AnalysisPage() {
     setSan([]);
     setIndex(0);
     setSource(null);
+    setToolsOpen(!masterId);
     setSavedLine(null);
     setError("");
     setNotice("");
@@ -109,8 +127,17 @@ export default function AnalysisPage() {
         source_url?: string;
         white: string | Game["white"];
         black: string | Game["black"];
+        headers?: Record<string, string>;
+        details?: MasterGame["details"];
+        summary?: string;
+        event_title?: string;
+        event_slug?: string | null;
+        date?: string | null;
+        year?: number;
+        players?: MasterGame["players"];
+        collection?: MasterGame["collection"];
       }
-    >(gameId ? `/games/${gameId}/` : `/uzbekistan/games/${masterId}/`, {
+    >(gameId ? `/games/${gameId}/` : `/master-games/${masterId}/`, {
       signal: controller.signal,
     })
       .then((data) => {
@@ -124,12 +151,26 @@ export default function AnalysisPage() {
         setStart(data.start_fen);
         setMoves(data.moves);
         setSan(data.san);
-        setIndex(0);
+        setIndex(replayIndex(linkedPly, data.moves.length));
         setSource({
           white: typeof data.white === "string" ? data.white : data.white.name,
           black: typeof data.black === "string" ? data.black : data.black.name,
           source_url: data.source_url,
-          headers: { Result: data.result || "*" },
+          headers: { ...data.headers, Result: data.result || "*" },
+          master:
+            masterId && !gameId
+              ? {
+                  slug: masterId,
+                  details: data.details || {},
+                  summary: data.summary || "",
+                  event_title: data.event_title || "",
+                  event_slug: data.event_slug || null,
+                  date: data.date || null,
+                  year: data.year || 0,
+                  players: data.players || [],
+                  collection: data.collection || "world",
+                }
+              : undefined,
         });
       })
       .catch((e) => {
@@ -142,7 +183,7 @@ export default function AnalysisPage() {
         if (!controller.signal.aborted) setLoadingSource(false);
       });
     return () => controller.abort();
-  }, [gameId, masterId, linkedFen, sourceRevision]);
+  }, [gameId, masterId, linkedFen, linkedPly, sourceRevision]);
   useEffect(() => {
     analysisRequest.current?.abort();
     analysisRequest.current = null;
@@ -151,14 +192,30 @@ export default function AnalysisPage() {
   useEffect(() => {
     const list = moveList.current,
       active = activeMove.current;
-    if (!list || !active) return;
-    const listRect = list.getBoundingClientRect(),
-      activeRect = active.getBoundingClientRect();
-    if (activeRect.top < listRect.top)
-      list.scrollTop -= listRect.top - activeRect.top + 5;
-    else if (activeRect.bottom > listRect.bottom)
-      list.scrollTop += activeRect.bottom - listRect.bottom + 5;
-  }, [index, moves.length]);
+    if (!list) return;
+    if (!active) {
+      if (index === 0) list.scrollTop = 0;
+      return;
+    }
+    let disposed = false;
+    const reveal = () => {
+      if (disposed) return;
+      const listRect = list.getBoundingClientRect(),
+        activeRect = active.getBoundingClientRect();
+      if (activeRect.top < listRect.top)
+        list.scrollTop -= listRect.top - activeRect.top + 5;
+      else if (activeRect.bottom > listRect.bottom)
+        list.scrollTop += activeRect.bottom - listRect.bottom + 5;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(list);
+    void document.fonts.ready.then(reveal);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+    };
+  }, [index, moves]);
   useEffect(
     () => () => {
       analysisRequest.current?.abort();
@@ -405,8 +462,19 @@ export default function AnalysisPage() {
     <>
       <PageIntro
         eyebrow="TAHLIL"
-        title="Tahlil doskasi."
-        description="Partiyangizni oching, variantlar sinang va Stockfish bilan tekshiring."
+        title={source?.master?.details.title || "Tahlil doskasi"}
+        description={
+          source?.master
+            ? `${source.master.event_title} · ${source.master.date ? dateLabel(source.master.date) : source.master.year}`
+            : "Partiyangizni oching, variantlar sinang va Stockfish bilan tekshiring."
+        }
+        action={
+          masterId && (
+            <Button component={Link} to="/master-games" color="inherit">
+              <Icon name="ArrowLeft" size={16} /> Mashhur partiyalar
+            </Button>
+          )
+        }
       />
       <ErrorMessage
         message={error}
@@ -561,6 +629,75 @@ export default function AnalysisPage() {
           </p>
         </div>
         <aside className="analysis-sidebar">
+          {source?.master && (
+            <section className="panel master-study-note">
+              <h2>Partiya haqida</h2>
+              <p>{source.master.summary}</p>
+              {source.master.details.media_note && (
+                <p className="master-card-media">
+                  {source.master.details.media_note}
+                </p>
+              )}
+              {source.master.details.question && (
+                <div className="master-study-question">
+                  <strong>DOSKADA O‘YLAB KO‘RING</strong>
+                  <p>{source.master.details.question}</p>
+                </div>
+              )}
+              {source.master.details.focus_ply !== undefined && (
+                <Button
+                  variant="outlined"
+                  size="small"
+                  disabled={loadingSource || importing}
+                  onClick={() => {
+                    if (savedLine) restoreLine();
+                    setIndex(source.master!.details.focus_ply!);
+                  }}
+                >
+                  <Icon name="Focus" size={16} />{" "}
+                  {Math.floor(source.master.details.focus_ply / 2) + 1}-yurish
+                  oldiga o‘tish
+                </Button>
+              )}
+              <div className="master-study-links">
+                {source.master.players.map((p) => (
+                  <Link key={p.slug} to={`/uzbekistan/players/${p.slug}`}>
+                    {p.name} <Icon name="ArrowUpRight" size={12} />
+                  </Link>
+                ))}
+                {source.master.event_slug && (
+                  <Link to={`/uzbekistan/events/${source.master.event_slug}`}>
+                    Musobaqa natijalari <Icon name="ArrowRight" size={12} />
+                  </Link>
+                )}
+              </div>
+              <details>
+                <summary>Manbalar va partiya yozuvi</summary>
+                <a href={source.source_url} target="_blank" rel="noreferrer">
+                  {source.master.details.source_label || "Partiya manbasi"}
+                  <Icon name="ExternalLink" size={13} />
+                </a>
+                {source.master.details.context_sources?.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.title}
+                    <Icon name="ExternalLink" size={13} />
+                  </a>
+                ))}
+                {source.master.details.source_note && (
+                  <p>{source.master.details.source_note}</p>
+                )}
+                <p className="master-study-source-meta">
+                  Yurishlar — havoladagi partiya yozuvidan. O‘quv savoli va
+                  qisqa izoh — Rokirovka.
+                </p>
+              </details>
+            </section>
+          )}
           <section className="panel">
             <div className="engine-heading">
               <Icon name="Focus" />
@@ -646,83 +783,95 @@ export default function AnalysisPage() {
               )}
             </div>
           </section>
-          <section className="panel import-panel">
-            <input
-              ref={fileInput}
-              type="file"
-              accept=".pgn,application/x-chess-pgn,text/plain"
-              hidden
-              aria-label="PGN fayli"
-              onChange={(event) => {
-                void openFile(event.target.files?.[0]);
-                event.target.value = "";
-              }}
-            />
-            <Button
-              fullWidth
-              variant="outlined"
-              disabled={importing || loadingSource}
-              onClick={() => fileInput.current?.click()}
-            >
-              <Icon name="Upload" size={16} />
-              {importing ? "Ochilmoqda…" : "PGN faylini tanlash"}
-            </Button>
-            <TextField
-              label="PGN matni"
-              multiline
-              minRows={3}
-              maxRows={8}
-              fullWidth
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={'[White "Oq"]\n[Black "Qora"]\n\n1. e4 e5 2. Nf3'}
-            />
-            <Button
-              fullWidth
-              variant="outlined"
-              onClick={() => {
-                importVersion.current += 1;
-                void importPgn(input);
-              }}
-              disabled={!input.trim() || importing || loadingSource}
-            >
-              PGN ochish
-              <Icon name="Upload" size={16} />
-            </Button>
-            <TextField
-              label="FEN pozitsiyasi"
-              fullWidth
-              size="small"
-              value={fenInput}
-              onChange={(e) => setFenInput(e.target.value)}
-            />
-            <Button
-              fullWidth
-              onClick={loadFen}
-              disabled={!fenInput.trim() || importing || loadingSource}
-            >
-              Pozitsiyani ochish
-            </Button>
-            <Button
-              fullWidth
-              color="inherit"
-              disabled={importing || loadingSource}
-              onClick={() => {
-                setStart(new Chess().fen());
-                setMoves([]);
-                setSan([]);
-                setIndex(0);
-                setSource(null);
-                setSavedLine(null);
-                setSourceError(false);
-                setError("");
-                setFenInput("");
-                setNotice("");
-              }}
-            >
-              Yangi doska
-            </Button>
-          </section>
+          <details
+            className="panel analysis-import-panel"
+            open={toolsOpen}
+            onToggle={(event) => setToolsOpen(event.currentTarget.open)}
+          >
+            <summary>
+              <span>
+                <Icon name="Upload" size={16} /> PGN yoki FEN ochish
+              </span>
+              <Icon name="ChevronDown" size={16} />
+            </summary>
+            <div className="import-panel">
+              <input
+                ref={fileInput}
+                type="file"
+                accept=".pgn,application/x-chess-pgn,text/plain"
+                hidden
+                aria-label="PGN fayli"
+                onChange={(event) => {
+                  void openFile(event.target.files?.[0]);
+                  event.target.value = "";
+                }}
+              />
+              <Button
+                fullWidth
+                variant="outlined"
+                disabled={importing || loadingSource}
+                onClick={() => fileInput.current?.click()}
+              >
+                <Icon name="Upload" size={16} />
+                {importing ? "Ochilmoqda…" : "PGN faylini tanlash"}
+              </Button>
+              <TextField
+                label="PGN matni"
+                multiline
+                minRows={3}
+                maxRows={8}
+                fullWidth
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={'[White "Oq"]\n[Black "Qora"]\n\n1. e4 e5 2. Nf3'}
+              />
+              <Button
+                fullWidth
+                variant="outlined"
+                onClick={() => {
+                  importVersion.current += 1;
+                  void importPgn(input);
+                }}
+                disabled={!input.trim() || importing || loadingSource}
+              >
+                PGN ochish
+                <Icon name="Upload" size={16} />
+              </Button>
+              <TextField
+                label="FEN pozitsiyasi"
+                fullWidth
+                size="small"
+                value={fenInput}
+                onChange={(e) => setFenInput(e.target.value)}
+              />
+              <Button
+                fullWidth
+                onClick={loadFen}
+                disabled={!fenInput.trim() || importing || loadingSource}
+              >
+                Pozitsiyani ochish
+              </Button>
+              <Button
+                fullWidth
+                color="inherit"
+                disabled={importing || loadingSource}
+                onClick={() => {
+                  setStart(new Chess().fen());
+                  setMoves([]);
+                  setSan([]);
+                  setIndex(0);
+                  setSource(null);
+                  setSavedLine(null);
+                  setSourceError(false);
+                  setError("");
+                  setFenInput("");
+                  setNotice("");
+                }}
+              >
+                Yangi doska
+              </Button>
+            </div>
+          </details>
         </aside>
       </div>
     </>

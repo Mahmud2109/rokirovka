@@ -8,6 +8,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils.dateparse import parse_datetime
 
+from apps.archive.master_games import seed_master_games
 from apps.archive.models import Event, MasterGame, Player, RatingSnapshot, Result, Season, WorldRatingList
 
 PLAYERS = [
@@ -238,6 +239,7 @@ class Command(BaseCommand):
                         "black": game.headers["Black"],
                         "event": events["candidates-2026"],
                         "date": date(2026, 4, 15),
+                        "year": 2026,
                         "result": game.headers["Result"],
                         "pgn": str(clean),
                         "summary": "Nomzodlar turnirining so‘nggi turidagi partiya. Yurishlarni doskada qayta ko‘rib, o‘zingizning nomzodlaringiz bilan solishtiring.",
@@ -245,9 +247,21 @@ class Command(BaseCommand):
                             "GameURL",
                             "https://lichess.org/broadcast/fide-candidates-2026-open/round-14/oBkeHnpi",
                         ),
+                        "details": {
+                            "title": "Nomzodlar turnirining so‘nggi turi",
+                            "event_name": "FIDE Nomzodlar turniri 2026",
+                            "topics": ["strategy"],
+                            "speed": "classical",
+                            "source_label": "Lichess · partiya translyatsiyasi",
+                            "source_note": "Translyatsiyadagi sana 14-tur jadvali bilan tekshirilib, 2026-yil 15-aprelga tuzatildi.",
+                            "order": 99,
+                        },
                     },
                 )
                 obj.players.set(matched)
+        collection_path = settings.BASE_DIR.parent / "content" / "master-games.json"
+        if collection_path.exists():
+            seed_master_games(collection_path, players, events)
         rating_path = settings.BASE_DIR.parent / "content" / "fide-ratings.json"
         if rating_path.exists():
             by_fide = {p.fide_id: p for p in players.values()}

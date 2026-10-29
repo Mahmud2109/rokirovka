@@ -14,6 +14,7 @@ import {
 import { Icon } from "../../shared/Icon";
 import type { Archive, MasterGame, Player } from "./types";
 import { PlayerPhoto } from "./PlayerPhoto";
+import { gameYear, masterGameLink } from "./master-games";
 import {
   disciplines,
   ratingNumber,
@@ -64,14 +65,18 @@ export function PlayerCard({ player }: { player: Player }) {
 }
 export function MasterGameRow({ game }: { game: MasterGame }) {
   return (
-    <Link className="master-game-row" to={`/analysis?master=${game.slug}`}>
+    <Link className="master-game-row" to={masterGameLink(game)}>
       <span className="master-game-piece">♔</span>
       <div>
+        {game.details?.title && (
+          <span className="master-row-title">{game.details.title}</span>
+        )}
         <strong>
           {game.white} — {game.black}
         </strong>
         <small>
-          {game.event_title} · {dateLabel(game.date)}
+          {game.event_title} ·{" "}
+          {game.date ? dateLabel(game.date) : gameYear(game)}
         </small>
       </div>
       <Pill>{game.result}</Pill>
@@ -287,7 +292,11 @@ export default function UzbekistanPage() {
       </section>
       {(data?.games.length || 0) > 0 && (
         <section className="home-section" id="master-games">
-          <SectionTitle title="Partiyalarni qayta ko‘ring" />
+          <SectionTitle
+            title="Partiyalarni qayta ko‘ring"
+            to="/master-games?collection=uzbek"
+            label={`Barcha ${data?.game_count || ""} partiya`}
+          />
           <div className="panel">
             {data?.games.map((game) => (
               <MasterGameRow key={game.slug} game={game} />

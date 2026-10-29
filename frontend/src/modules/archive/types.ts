@@ -94,15 +94,40 @@ export interface MasterGame {
   slug: string;
   white: string;
   black: string;
-  date: string;
+  date: string | null;
+  year: number;
   result: string;
   summary: string;
   source_url: string;
   event_title: string;
+  event_slug: string | null;
+  collection: "world" | "uzbek";
+  players: { slug: string; name: string }[];
+  details: MasterGameDetails;
   start_fen?: string;
   moves?: string[];
   san?: string[];
   pgn?: string;
+}
+export interface MasterGameDetails {
+  title?: string;
+  site?: string;
+  round?: string;
+  topics?: string[];
+  speed?: "classical" | "rapid" | "blitz" | "casual";
+  media_note?: string;
+  question?: string;
+  focus_ply?: number;
+  focus_fen?: string;
+  ply_count?: number;
+  source_label?: string;
+  source_note?: string;
+  context_sources?: { title: string; url: string }[];
+}
+export interface MasterGameCatalog {
+  games: MasterGame[];
+  players: { slug: string; name: string }[];
+  topics: { slug: string; title: string }[];
 }
 export interface Season {
   slug: string;
@@ -115,6 +140,7 @@ export interface Archive {
   players: Player[];
   seasons: Season[];
   games: MasterGame[];
+  game_count: number;
 }
 export interface PlayerDetail extends Player {
   history: {
