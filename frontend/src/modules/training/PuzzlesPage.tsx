@@ -417,18 +417,25 @@ export default function PuzzlesPage() {
   const { ensureUser } = useSession();
   const { data, loading, error, reload } =
     useResource<TrainingCatalog>("/training/");
-  const [theme, setTheme] = useState(params.get("theme") || "all");
+  const theme = params.get("theme") || "all";
+  const setTheme = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === "all") next.delete("theme");
+    else next.set("theme", value);
+    setParams(next);
+  };
   const [busy, setBusy] = useState(false);
   const [startError, setStartError] = useState("");
   const selected = modes.some((mode) => mode.key === params.get("mode"))
     ? params.get("mode")!
     : "practice";
-  const availableThemes = (
+  const availableThemes: TrainingCatalog["themes"] = (
     data?.themes || [{ key: "all", title: "Aralash", count: 0 }]
   ).filter((t) => t.key === "all" || t.count > 0);
   const activeTheme = availableThemes.some((item) => item.key === theme)
     ? theme
     : "all";
+  const topic = availableThemes.find((item) => item.key === activeTheme);
   const runId = params.get("run");
   const begin = async (mode: string) => {
     setBusy(true);
@@ -439,7 +446,11 @@ export default function PuzzlesPage() {
         mode,
         theme: activeTheme,
       });
-      setParams({ mode, run: run.id });
+      setParams({
+        mode,
+        run: run.id,
+        ...(activeTheme === "all" ? {} : { theme: activeTheme }),
+      });
     } catch (e) {
       setStartError((e as Error).message);
     } finally {
@@ -451,7 +462,12 @@ export default function PuzzlesPage() {
       <TrainingSession
         key={runId}
         id={runId}
-        onRestart={() => setParams({ mode: selected })}
+        onRestart={() =>
+          setParams({
+            mode: selected,
+            ...(activeTheme === "all" ? {} : { theme: activeTheme }),
+          })
+        }
       />
     );
   return (
@@ -479,7 +495,12 @@ export default function PuzzlesPage() {
               key={mode.key}
               className={`puzzle-mode-option ${selected === mode.key ? "selected" : ""}`}
               aria-pressed={selected === mode.key}
-              onClick={() => setParams({ mode: mode.key })}
+              onClick={() =>
+                setParams({
+                  mode: mode.key,
+                  ...(activeTheme === "all" ? {} : { theme: activeTheme }),
+                })
+              }
             >
               <span className="mode-icon" style={{ background: mode.color }}>
                 <Icon name={mode.icon} size={25} />
@@ -497,23 +518,7 @@ export default function PuzzlesPage() {
             <Icon name="ArrowUpRight" size={16} />
           </Link>
         </div>
-        <div className="puzzle-start-card">
-          <div
-            className="puzzle-start-art"
-            style={
-              {
-                "--card-accent": modes.find((m) => m.key === selected)?.color,
-              } as React.CSSProperties
-            }
-          >
-            <Icon
-              name={modes.find((m) => m.key === selected)?.icon || "Target"}
-              size={84}
-            />
-            <span />
-            <span />
-            <span />
-          </div>
+        <div className="puzzle-start-card" id="puzzle-setup">
           <Pill>{modes.find((m) => m.key === selected)?.tag}</Pill>
           <h2>{modeName(selected)}</h2>
           <p>{modes.find((m) => m.key === selected)?.description}</p>
@@ -536,6 +541,19 @@ export default function PuzzlesPage() {
               </Select>
             </div>
           )}
+          {selected !== "daily" && topic?.description && (
+            <div className="puzzle-topic-note">
+              <strong>{topic.title}</strong>
+              <p>{topic.description}</p>
+              <small>{topic.focus}</small>
+              {topic.guide && (
+                <Link to={"/guides/" + topic.guide}>
+                  G‘oyani misolda ko‘rish
+                  <Icon name="ArrowUpRight" size={14} />
+                </Link>
+              )}
+            </div>
+          )}
           <Button
             variant="contained"
             size="large"
@@ -552,6 +570,62 @@ export default function PuzzlesPage() {
           </small>
         </div>
       </div>
+      {data && (
+        <section
+          className="topic-explorer"
+          aria-labelledby="topic-explorer-title"
+        >
+          <div className="topic-explorer-heading">
+            <span className="overline">Bitta mavzu — aniq maqsad</span>
+            <h2 id="topic-explorer-title">
+              Bugun qaysi ko‘nikmani mashq qilasiz?
+            </h2>
+            <p className="muted">
+              Avval g‘oyani tushuning, keyin shu mavzuda bir nechta vaziyatni
+              mustaqil yeching.
+            </p>
+          </div>
+          <div className="topic-cards">
+            {data.themes
+              .filter(
+                (item) =>
+                  [
+                    "mateIn1",
+                    "fork",
+                    "pin",
+                    "hangingPiece",
+                    "endgame",
+                    "promotion",
+                  ].includes(item.key) && item.count > 0,
+              )
+              .map((item) => (
+                <Link
+                  key={item.key}
+                  to={"/puzzles?mode=practice&theme=" + item.key}
+                  onClick={() =>
+                    requestAnimationFrame(() =>
+                      document
+                        .getElementById("puzzle-setup")
+                        ?.scrollIntoView({ block: "start" }),
+                    )
+                  }
+                  className={
+                    activeTheme === item.key
+                      ? "topic-card selected"
+                      : "topic-card"
+                  }
+                >
+                  <div>
+                    <h3>{item.title}</h3>
+                    <Icon name="ArrowUpRight" size={17} />
+                  </div>
+                  <p>{item.description}</p>
+                  <span>{item.count} ta puzzle</span>
+                </Link>
+              ))}
+          </div>
+        </section>
+      )}
       <div className="info-callout">
         <Icon name="Lightbulb" />
         <p>Qisqa va izchil mashq uchun 20 daqiqalik reja.</p>

@@ -31,9 +31,11 @@ export const stagePractice: Record<
 };
 export function bookReading(topics: string[]) {
   const text = topics.join(" ").toLocaleLowerCase();
-  if (/endshpil|endgame/.test(text)) return "/guides/endshpil-hisoblash";
+  if (/endshpil|endgame/.test(text)) return "/guides/shoh-va-piyoda";
   if (/debyut|opening/.test(text)) return "/guides/debyutni-tushunish";
-  if (/taktika|taktik|mot/.test(text)) return "/guides/yurishdan-oldin";
-  if (/tahlil|strategy|strategiya/.test(text)) return "/guides/xatodan-rejaga";
+  if (/taktika|taktik|mot|hisoblash/.test(text))
+    return "/guides/taktik-naqshlar";
+  if (/tahlil|strategy|strategiya|reja|partiya/.test(text))
+    return "/guides/xatodan-rejaga";
   return "/guides/birinchi-hafta";
 }

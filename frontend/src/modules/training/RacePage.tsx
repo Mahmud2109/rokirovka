@@ -78,7 +78,7 @@ export default function RacePage() {
         </div>
       ) : (
         <PageIntro
-          eyebrow="BIR XONA. BIR XIL VAZIYATLAR."
+          eyebrow="DO‘STLAR BILAN"
           title="Puzzle poygasi."
           description="2–8 kishi, bir xil vaziyatlar, uch daqiqa. Do‘stlaringiz bilan birga boshlang."
         />
@@ -87,7 +87,7 @@ export default function RacePage() {
       {!id ? (
         <div className="race-create panel">
           <Icon name="Users" size={50} />
-          <h2>Birga mashq qilish qiziqroq.</h2>
+          <h2>Poyga tartibi</h2>
           <p>
             2–8 ishtirokchi. Umumiy boshlanish vaqti. Har bir to‘g‘ri vaziyat —
             bir ochko.

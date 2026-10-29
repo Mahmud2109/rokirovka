@@ -3,102 +3,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
-.player-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  overflow: hidden;
-  transition:
-    transform 0.2s,
-    border-color 0.2s;
-}
-.player-card:hover {
-  transform: translateY(-3px);
-  border-color: #a2b697;
-}
-.player-portrait {
-  position: relative;
-  overflow: hidden;
-  height: 220px;
-  background: var(--player-color);
-  color: #29382e;
-}
-.player-title {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  font-size: 12px;
-  font-weight: 650;
-  background: #ffffff55;
-  padding: 5px 8px;
-  border-radius: 5px;
-  z-index: 2;
-}
-.portrait-letter {
-  position: absolute;
-  left: 23px;
-  bottom: 20px;
-  font:
-    750 67px/1 "Manrope Variable",
-    sans-serif;
-  letter-spacing: -5px;
-  z-index: 2;
-}
-.portrait-piece {
-  position: absolute;
-  right: -1px;
-  bottom: -19px;
-  font:
-    190px/1 Georgia,
-    serif;
-  color: #24362b25;
-  transform: rotate(-15deg);
-}
-.player-portrait > svg {
-  position: absolute;
-  right: 19px;
-  top: 20px;
-  z-index: 2;
-}
-.portrait-grid {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  right: -35px;
-  top: -25px;
-  background-image:
-    linear-gradient(#ffffff16 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff16 1px, transparent 1px);
-  background-size: 35px 35px;
-  transform: rotate(27deg);
-}
-.player-card-info {
-  padding: 22px;
-}
-.player-card-info h3 {
-  font-size: 20px;
-  letter-spacing: -0.04em;
-}
-.player-card-info > span {
-  font-size: 12px;
-  color: var(--muted);
-  display: block;
-  margin-top: 7px;
-}
-.player-card-info > div {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 19px;
-}
-.player-card-info strong {
-  font-size: 25px;
-  letter-spacing: -0.04em;
-}
-.player-card-info small {
-  font-size: 12px;
-  color: var(--muted);
-}
 .archive-season {
   display: flex;
   gap: 35px;
@@ -246,18 +150,6 @@
   color: var(--green);
   flex-shrink: 0;
 }
-.player-profile-hero {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  margin-bottom: 35px;
-}
-.profile-portrait {
-  width: 220px;
-  height: 220px;
-  flex-shrink: 0;
-  border-radius: 17px;
-}
 .player-profile-hero > div:last-child {
   max-width: 650px;
 }
@@ -316,24 +208,6 @@
   .players-grid {
     gap: 20px;
   }
-  .player-portrait {
-    height: 185px;
-  }
-  .portrait-letter {
-    font-size: 53px;
-  }
-  .portrait-piece {
-    font-size: 160px;
-  }
-  .player-card-info {
-    padding: 18px;
-  }
-  .player-card-info h3 {
-    font-size: 17px;
-  }
-  .player-card-info small {
-    font-size: 12px;
-  }
   .archive-season {
     gap: 23px;
   }
@@ -350,62 +224,11 @@
   .player-profile-hero h1 {
     font-size: 36px;
   }
-  .profile-portrait {
-    width: 190px;
-    height: 190px;
-  }
 }
 @media (max-width: 700px) {
   .players-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
-  }
-  .player-portrait {
-    height: 160px;
-  }
-  .player-title {
-    top: 14px;
-    left: 13px;
-    font-size: 12px;
-    padding: 4px 6px;
-  }
-  .portrait-letter {
-    font-size: 43px;
-    left: 15px;
-    bottom: 17px;
-    letter-spacing: -3px;
-  }
-  .portrait-piece {
-    font-size: 145px;
-    right: -15px;
-    bottom: -14px;
-  }
-  .player-portrait > svg {
-    right: 14px;
-    top: 15px;
-    width: 16px;
-  }
-  .player-card-info {
-    padding: 15px 13px;
-  }
-  .player-card-info h3 {
-    font-size: 14px;
-    letter-spacing: -0.03em;
-  }
-  .player-card-info > span {
-    font-size: 12px;
-  }
-  .player-card-info > div {
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 13px;
-  }
-  .player-card-info strong {
-    font-size: 23px;
-  }
-  .player-card-info small {
-    font-size: 12px;
-    line-height: 1.6;
   }
   .archive-season {
     display: block;
@@ -488,15 +311,6 @@
   .master-game-row > svg {
     display: none;
   }
-  .player-profile-hero {
-    display: block;
-    margin-bottom: 25px;
-  }
-  .profile-portrait {
-    height: 160px;
-    width: 160px;
-    margin-bottom: 25px;
-  }
   .player-profile-hero h1 {
     font-size: 32px;
   }
@@ -551,77 +365,6 @@
 }
 .players-grid {
   gap: 20px;
-}
-.player-card {
-  border-radius: 17px;
-}
-.player-card .player-portrait {
-  height: 166px;
-}
-.player-card .portrait-letter {
-  font-size: 49px;
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  left: 23px;
-  bottom: 18px;
-}
-.player-card .portrait-piece {
-  font-size: 150px;
-  right: 11px;
-  bottom: -25px;
-  opacity: 0.8;
-}
-.player-card .player-title {
-  font-size: 12px;
-  left: 20px;
-  top: 18px;
-  font-weight: 550;
-  padding: 5px 8px;
-}
-.player-card-info {
-  padding: 21px 23px;
-}
-.player-card-info h3 {
-  font-size: 19px;
-  letter-spacing: -0.035em;
-}
-.player-card-info > span {
-  font-size: 12px;
-  margin-top: 6px;
-}
-.player-card-info > div {
-  margin-top: 17px;
-  gap: 9px;
-}
-.player-card-info strong {
-  font-size: 27px;
-  font-weight: 550;
-  letter-spacing: -0.05em;
-}
-.player-card-info small {
-  font-size: 12px;
-}
-.player-profile-hero {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 36px;
-  align-items: center;
-  margin-bottom: 28px;
-}
-.profile-portrait {
-  width: 180px;
-  height: 180px;
-  border-radius: 17px;
-  margin: 0;
-}
-.profile-portrait .portrait-letter {
-  font-size: 52px;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  left: 20px;
-}
-.profile-portrait .portrait-piece {
-  font-size: 155px;
 }
 .player-profile-hero h1 {
   font-size: 41px;
@@ -851,19 +594,6 @@
   .players-grid {
     gap: 16px;
   }
-  .player-card .player-portrait {
-    height: 150px;
-  }
-  .player-card-info {
-    padding: 20px;
-  }
-  .player-card-info h3 {
-    font-size: 18px;
-  }
-  .player-card-info > div {
-    flex-wrap: wrap;
-    gap: 5px 8px;
-  }
   .rating-cards .stat-card {
     padding: 21px 18px;
     display: block;
@@ -893,17 +623,6 @@
   }
   .archive-players-heading > .MuiTextField-root {
     width: 220px;
-  }
-  .player-profile-hero {
-    grid-template-columns: 150px 1fr;
-    gap: 25px;
-  }
-  .profile-portrait {
-    height: 150px;
-    width: 150px;
-  }
-  .profile-portrait .portrait-letter {
-    font-size: 43px;
   }
   .player-profile-hero h1 {
     font-size: 34px;
@@ -942,68 +661,6 @@
   .players-grid {
     grid-template-columns: 1fr;
     gap: 15px;
-  }
-  .player-card {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
-    border-radius: 14px;
-  }
-  .player-card .player-portrait {
-    height: 100%;
-    min-height: 152px;
-  }
-  .player-card .portrait-letter {
-    font-size: 33px;
-    left: 16px;
-    bottom: 16px;
-  }
-  .player-card .player-title {
-    top: 14px;
-    left: 13px;
-    font-size: 12px;
-    padding: 4px 6px;
-  }
-  .player-card .portrait-piece {
-    font-size: 100px;
-    right: -11px;
-    bottom: 19px;
-  }
-  .player-card .player-portrait > svg {
-    display: none;
-  }
-  .player-card-info {
-    padding: 20px 17px;
-  }
-  .player-card-info h3 {
-    font-size: 19px;
-  }
-  .player-card-info > span {
-    font-size: 12px;
-    margin-top: 6px;
-  }
-  .player-card-info > div {
-    margin-top: 14px;
-    gap: 5px 8px;
-  }
-  .player-card-info strong {
-    font-size: 25px;
-  }
-  .player-card-info small {
-    font-size: 12px;
-    line-height: 1.6;
-    max-width: 150px;
-  }
-  .player-profile-hero {
-    display: block;
-    margin-bottom: 23px;
-  }
-  .profile-portrait {
-    width: 140px;
-    height: 140px;
-    margin-bottom: 24px;
-  }
-  .profile-portrait .portrait-letter {
-    font-size: 45px;
   }
   .player-profile-hero h1 {
     font-size: 34px;
@@ -1147,5 +804,110 @@
   .master-game-row .pill {
     font-size: 12px;
     white-space: nowrap;
+  }
+}
+
+.player-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  min-width: 0;
+  transition: border-color 0.18s;
+}
+.player-entry:hover {
+  border-color: var(--green);
+}
+.player-entry-initials {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--green);
+  font-weight: 650;
+  font-size: 15px;
+}
+.player-entry-info {
+  min-width: 0;
+  flex: 1;
+}
+.player-entry-info > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.player-entry-info h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 4px 0 13px;
+  overflow-wrap: anywhere;
+}
+.player-entry-info > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.player-entry-info strong {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.player-entry-info small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.player-entry > svg {
+  color: var(--muted);
+  margin-top: 3px;
+}
+.player-profile-hero {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  margin: 20px 0 35px;
+}
+.profile-initials {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--subtle);
+  color: var(--green);
+  font-size: 32px;
+  font-weight: 650;
+}
+.player-profile-hero > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+@media (max-width: 800px) {
+  .players-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .player-entry {
+    padding: 19px;
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+  .player-profile-hero {
+    gap: 16px;
+  }
+  .profile-initials {
+    width: 60px;
+    height: 60px;
+    font-size: 21px;
   }
 }

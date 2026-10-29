@@ -6,6 +6,8 @@ further reading, not claims that these positions occurred in historical games.
 
 import chess
 
+from .study_data import LESSON_NOTES
+
 START = chess.STARTING_FEN
 ROOK = "7k/8/8/8/8/8/4K3/R7 w - - 0 1"
 BISHOP = "7k/8/8/8/8/8/8/2B1K3 w - - 0 1"
@@ -48,7 +50,7 @@ def opening(moves):
 STAGES = [
     (
         "poydevor",
-        "Shaxmat bilan tanishing",
+        "Qoidalar va donalar",
         "Birinchi yurishdan birinchi motgacha",
         "Doska, donalar va qoidalarni haqiqiy vaziyatlarda o‘rganing. Har dars kichik amaliy mashq bilan tugaydi.",
         "Crown",
@@ -57,7 +59,7 @@ STAGES = [
     ),
     (
         "xavfsizlik",
-        "Har bir donangiz muhim",
+        "Dona xavfsizligi",
         "Tahdidni ko‘ring, donalarni asrang",
         "Yurishdan oldin raqib tahdidini ko‘rish, himoyani sanash va oddiy xatolardan qochish odatini hosil qiling.",
         "Shield",
@@ -66,7 +68,7 @@ STAGES = [
     ),
     (
         "taktika",
-        "Imkoniyatni ilg‘ang",
+        "Taktik naqshlar",
         "Ko‘rinmayotgan yurishni toping",
         "Qo‘sh hujum, bog‘lash va ochilgan hujumni pozitsiyada tanishni mashq qiling. Har yechimda raqib javobini ham tekshiring.",
         "Zap",
@@ -75,7 +77,7 @@ STAGES = [
     ),
     (
         "endshpil",
-        "Ustunlikni g‘alabaga aylantiring",
+        "Asosiy endshpillar",
         "Kam dona, aniq hisob",
         "Shohning faolligi, piyoda poygasi va asosiy mot usullarini o‘rganing. Pat xavfini doimo hisobga oling.",
         "Flag",
@@ -84,7 +86,7 @@ STAGES = [
     ),
     (
         "debyut",
-        "Partiyani ongli boshlang",
+        "Debyut tamoyillari",
         "Markaz, rivojlanish va xavfsizlik",
         "Yurishlarni maqsadi bilan o‘rganing: markazni egallash, donalarni chiqarish va shohni xavfsiz joyga olib o‘tish.",
         "Compass",
@@ -93,10 +95,10 @@ STAGES = [
     ),
     (
         "amaliyot",
-        "O‘z o‘yiningizni quring",
+        "Hisoblash va tahlil",
         "Fikrlash, hisoblash va tahlil",
         "Nomzod yurishlardan ongli tanlovga, partiya yakunidan keyingi mashg‘ulotgacha. Shaxsiy xatolaringizni rivojlanish manbaiga aylantiring.",
-        "Sparkles",
+        "Activity",
         "#e8adbc",
         ["Nomzod yurishlarni solishtirish", "Raqib javobini tekshirish", "Partiyadan amaliy xulosa olish"],
     ),
@@ -745,13 +747,14 @@ def build_lessons():
                 "title": title,
                 "summary": summary,
                 "order": counts[stage],
-                "minutes": 5 + len(exercises) * 2,
+                "minutes": 7 + len(exercises) * 2,
                 "sections": [
                     {"title": heading, "text": text}
                     for heading, text in zip(
                         ["Asosiy g‘oya", "Doskada qanday ishlaydi?", "Mashqdan oldin"], paragraphs
                     )
-                ],
+                ]
+                + [{"title": "Xatoni oldindan ko‘ring", "text": " ".join(LESSON_NOTES[slug])}],
                 "exercises": exercises,
                 "sources": [
                     {"title": "Lichess — asosiy qoidalar va amaliyot", "url": "https://lichess.org/learn"}

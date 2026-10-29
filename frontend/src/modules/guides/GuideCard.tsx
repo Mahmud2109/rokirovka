@@ -8,11 +8,9 @@ import type { GuideSummary } from "./types";
 
 export function GuideCard({
   guide,
-  featured = false,
   onSaved,
 }: {
   guide: GuideSummary;
-  featured?: boolean;
   onSaved?: () => void;
 }) {
   const { user, ensureUser } = useSession();
@@ -38,20 +36,26 @@ export function GuideCard({
     }
   };
   return (
-    <article
-      className={"guide-card" + (featured ? " guide-featured" : "")}
-      style={{ "--guide-color": guide.color } as React.CSSProperties}
-    >
+    <article className="guide-card">
       <Link to={"/guides/" + guide.slug} className="guide-card-main">
-        <div className="guide-card-art">
-          <Icon name={guide.icon} size={featured ? 48 : 30} />
-          <span className="guide-art-pattern" />
-          <Icon name="ArrowUpRight" size={18} />
-        </div>
+        <span className="guide-card-icon">
+          <Icon name={guide.icon} size={22} />
+        </span>
         <div className="guide-card-copy">
           <span className="guide-category">{guide.category}</span>
           <h3>{guide.title}</h3>
           <p>{guide.summary}</p>
+          {(guide.example_count > 0 || guide.check_count > 0) && (
+            <div className="guide-card-format">
+              <Icon
+                name={guide.example_count ? "Grid2X2" : "CircleHelp"}
+                size={13}
+              />
+              {guide.example_count > 0 &&
+                `${guide.example_count} doskali misol · `}
+              {guide.check_count > 0 && "Bilimni tekshirish"}
+            </div>
+          )}
         </div>
       </Link>
       <div className="guide-card-footer">

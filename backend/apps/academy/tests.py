@@ -23,7 +23,8 @@ class AcademyTests(TestCase):
         self.assertEqual(Lesson.objects.count(), 30)
         self.assertEqual(Lesson.objects.filter(stage__slug="poydevor").count(), 5)
         for lesson in Lesson.objects.all():
-            self.assertEqual(len(lesson.sections), 3)
+            self.assertGreaterEqual(len(lesson.sections), 4)
+            self.assertGreater(sum(len(s["text"].split()) for s in lesson.sections), 100)
             self.assertTrue(all(s["title"].strip() and s["text"].strip() for s in lesson.sections))
             self.assertGreater(len(lesson.exercises), 0)
             for ex in lesson.exercises:

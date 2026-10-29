@@ -37,7 +37,6 @@ import {
   Search,
   Settings2,
   Shield,
-  Sparkles,
   Sun,
   Target,
   Trophy,
@@ -101,7 +100,6 @@ const icons = {
   Search,
   Settings2,
   Shield,
-  Sparkles,
   Sun,
   Target,
   Trophy,
@@ -136,7 +134,7 @@ export function Icon({
   className?: string;
   strokeWidth?: number;
 }) {
-  const Component = icons[name as keyof typeof icons] || Sparkles;
+  const Component = icons[name as keyof typeof icons] || CircleHelp;
   return (
     <Component size={size} strokeWidth={1.7} aria-hidden="true" {...props} />
   );

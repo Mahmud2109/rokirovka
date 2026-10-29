@@ -5,7 +5,8 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.academy.models import GlossaryTerm, Guide, Lesson, Resource, Stage
-from apps.academy.reading_data import EXTRA_RESOURCES, EXTRA_TERMS, GUIDES
+from apps.academy.reading_data import EXTRA_RESOURCES, EXTRA_TERMS
+from apps.academy.reading_enrichment import NEW_TERMS, all_guides
 from apps.academy.seed_data import RESOURCES, STAGES, TERMS, build_lessons
 from apps.training.models import Puzzle
 
@@ -65,7 +66,7 @@ class Command(BaseCommand):
                     "order": i,
                 },
             )
-        for term, english, russian, description in [*TERMS, *EXTRA_TERMS]:
+        for term, english, russian, description in [*TERMS, *EXTRA_TERMS, *NEW_TERMS]:
             GlossaryTerm.objects.update_or_create(
                 term=term, defaults={"english": english, "russian": russian, "description": description}
             )
@@ -126,7 +127,7 @@ class Command(BaseCommand):
             data = dict(item)
             slug = data.pop("slug")
             Resource.objects.update_or_create(slug=slug, defaults={**data, "order": 30 + index})
-        for index, item in enumerate(GUIDES):
+        for index, item in enumerate(all_guides()):
             data = dict(item)
             slug = data.pop("slug")
             Guide.objects.update_or_create(slug=slug, defaults={**data, "order": index})

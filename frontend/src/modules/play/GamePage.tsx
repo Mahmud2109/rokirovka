@@ -152,7 +152,7 @@ export default function GamePage() {
     >
       <div className="player-avatar">
         {game[color].kind === "computer" ? (
-          <Icon name="Sparkles" size={22} />
+          <Icon name="Swords" size={22} />
         ) : (
           game[color].name.charAt(0)
         )}

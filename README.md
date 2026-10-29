@@ -34,14 +34,14 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 
 ## Imkoniyatlar
 
-- 6 bosqichli yo‘l xaritasi; 30 original o‘zbekcha dars va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 40 ta atama.
+- 6 bosqichli yo‘l xaritasi va amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 60 ta atama.
 - Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
 - Stockfish bilan 6 darajada o‘yin, bitta qurilmada o‘yin, do‘stga taklif, reytingli matchmaking; server soatlari, rokirovka, en passant, aylanish, mot va durang.
 - PGN matni yoki faylini ochish va yuklab olish, yurishlarni klaviaturada qayta ko‘rish, FEN pozitsiyasini havola orqali ulashish va uch variantli engine tahlili.
 - 1–5 turli turnirlar, juftlash, bye, natijalar, Buchholz va g‘alaba bo‘yicha saralash. Turlarni tashkilotchi boshqaradi.
 - Koordinatalar, ot safari, doska xotirasi, himoyasiz dona, haqiqiy grossmeyster yurishi va endshpil missiyasi.
-- 8 original o‘zbekcha qo‘llanma: birinchi hafta, mashg‘ulot rejasi, yurishni tanlash, debyut, tahlil, endshpil, vaqt va turnirga tayyorgarlik. Mundarija, o‘qish jarayoni va shaxsiy saqlash.
-- 7 kitob, 2 video va 3 bepul interaktiv manba; mos o‘zbekcha qo‘llanmalarga havolalar, qidiriladigan shaxsiy javon, dars/puzzle statistikasi va kundalik maqsad.
+- 14 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 12 yurishma-yurish doska misoli, 14 tekshiruv savoli, mundarija va shaxsiy saqlash. Misolni joriy pozitsiyasidan tahlilga ochish mumkin.
+- 7 kitob, 2 video va 3 bepul interaktiv manba; har bir kitob uchun o‘qish topshirig‘i va mos o‘zbekcha qo‘llanma. Kutubxonada muallif, til, daraja va rasmiy manba ko‘rsatilgan.
 - Tugallanmagan shaxsiy mashqni profildan davom ettirish, mashq tarixidan haqiqiy natijani ochish va puzzle yechimini tahlil doskasida sinash. Storm taymeri davom etadi; muddati tugagan mashqlar davom ettirishga taklif qilinmaydi.
 - O‘zbek shaxmatchilari, davri ko‘rsatilgan rasmiy FIDE reytinglari, mavsumlar, manbali natijalar va partiyalar.
 - Alohida `/login` va `/register`, mehmon progressini akkauntga ko‘chirish, xavfsiz qaytish manzili; mobil/desktop, yorug‘/qorong‘i ko‘rinish, klaviatura boshqaruvi va Ctrl K qidiruvi.
@@ -77,7 +77,7 @@ npm test
 npm run build
 ```
 
-Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, to‘liq ko‘rik [usability review](docs/usability-review.md) da, mashq va tahlildagi keyingi yaxshilanishlar [training workflow review](docs/training-workflows.md) da qayd etilgan.
+Testlar akkaunt/progress ajratilishi, CSRF, puzzle reytingi va server vaqti, haqiqiy o‘yin qoidalari, taklif/navbat, turnir turlari, mini-o‘yinlar va manbali kontentni tekshiradi. Dastlabki yetkazib berish [implementation log](docs/implementation.md) da, yangi dizayn [design refresh](docs/design-refresh.md) da, to‘liq ko‘rik [usability review](docs/usability-review.md) da, mashq va tahlil [training workflow review](docs/training-workflows.md) da, kontent va tahririy soddalashtirish [content review](docs/content-review.md) da qayd etilgan.
 
 ## Docker va server
 

@@ -88,31 +88,31 @@ export default function AuthPage() {
       <main className="auth-main" id="main">
         <section className="auth-story" aria-label="Rokirovka bilan o‘rganish">
           <div className="auth-story-top">
-            <span className="auth-edition">O‘zbekcha shaxmat makoni</span>
-            <span className="auth-story-dot" />
+            <span className="auth-edition">Rokirovka profili</span>
           </div>
           <h2>
-            Yaxshi yurish.
+            Darslar va natijalar
             <br />
-            <span>Yangi imkoniyat.</span>
+            <span>profilingizda.</span>
           </h2>
-          <p>O‘rganing, doskada sinang va o‘z o‘yiningizni toping.</p>
-          <div className="auth-chess-art" aria-hidden="true">
-            <div className="auth-board-pattern" />
-            <span className="auth-piece rear">♜</span>
-            <span className="auth-piece front">♞</span>
-            <div className="auth-art-orbit" />
-          </div>
-          <div className="auth-story-bottom">
-            <span>
-              <Icon name="GraduationCap" size={18} />
-              O‘zbekcha darslar
-            </span>
-            <span>
-              <Icon name="Target" size={18} />
-              Har kuni mashq
-            </span>
-          </div>
+          <p>
+            Mehmon natijalari akkaunt yaratganda saqlanadi. Email orqali boshqa
+            qurilmadan ham kirishingiz mumkin.
+          </p>
+          <ul className="auth-benefits">
+            <li>
+              <Icon name="GraduationCap" size={21} />
+              <span>Tugallangan darslar va takrorlashlar</span>
+            </li>
+            <li>
+              <Icon name="Bookmark" size={21} />
+              <span>Saqlangan kitob va qo‘llanmalar</span>
+            </li>
+            <li>
+              <Icon name="BarChart3" size={21} />
+              <span>Puzzle natijalari va partiyalar tarixi</span>
+            </li>
+          </ul>
         </section>
         <section className="auth-form-section">
           {loading ? (
@@ -122,13 +122,11 @@ export default function AuthPage() {
               <span className="auth-form-icon">
                 <Icon name={register ? "UserPlus" : "LogIn"} size={24} />
               </span>
-              <h1>
-                {register ? "O‘z yo‘lingizni boshlang." : "Yana xush kelibsiz."}
-              </h1>
+              <h1>{register ? "Akkaunt yaratish" : "Akkauntga kirish"}</h1>
               <p>
                 {register
-                  ? "Bitta akkaunt. Barcha dars va natijalaringiz."
-                  : "Qolgan joyingizdan davom eting."}
+                  ? "Darslar va mashq natijalarini saqlang."
+                  : "Email va parolingizni kiriting."}
               </p>
               {user?.is_guest && register && (
                 <Alert
@@ -261,10 +259,6 @@ export default function AuthPage() {
                 <Icon name="Compass" size={18} />
                 Mehmon sifatida davom etish
               </Button>
-              <span className="auth-note">
-                <Icon name="ShieldCheck" size={14} />
-                Faqat o‘rganish. Reklamasiz.
-              </span>
             </div>
           )}
         </section>

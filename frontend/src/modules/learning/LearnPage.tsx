@@ -39,8 +39,8 @@ export default function LearnPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Izchil o‘rganish"
-        title="Sizning shaxmat yo‘lingiz."
+        eyebrow="TA’LIM"
+        title="O‘rganish yo‘l xaritasi"
         description="Qoidalardan ongli o‘yingacha. Har darsda tushuncha va doskada amaliyot."
         action={
           <Button
@@ -243,6 +243,29 @@ export default function LearnPage() {
                             </span>
                           ))}
                         </div>
+                        {stage.study_plan && (
+                          <div className="stage-study-plan">
+                            <div>
+                              <span className="overline">
+                                15 daqiqalik amaliyot
+                              </span>
+                              <h3>{stage.study_plan.goal}</h3>
+                            </div>
+                            <ol>
+                              {stage.study_plan.routine.map((step) => (
+                                <li key={step}>{step}</li>
+                              ))}
+                            </ol>
+                            <p>
+                              <strong>Keyingi bosqichga tayyormisiz?</strong>{" "}
+                              {stage.study_plan.checkpoint}
+                            </p>
+                            <Link to={"/guides/" + stage.study_plan.guide}>
+                              Bosqich qo‘llanmasini ochish
+                              <Icon name="ArrowUpRight" size={15} />
+                            </Link>
+                          </div>
+                        )}
                       </div>
                     </section>
                   );

@@ -134,7 +134,7 @@ export default function TournamentsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="BIRGA KUCHAYING"
+        eyebrow="TURNIRLAR"
         title={tournament?.title || "Do‘stona turnirlar."}
         description={
           tournament
@@ -174,7 +174,7 @@ export default function TournamentsPage() {
           {list.loading && <Loading />}
           {list.data?.length === 0 && (
             <Empty
-              title="Birinchi turnirni siz yarating"
+              title="Hozircha turnir yo‘q"
               text="Do‘stlaringiz bilan o‘ynash uchun nom, tur soni va vaqt nazoratini tanlash kifoya."
             />
           )}

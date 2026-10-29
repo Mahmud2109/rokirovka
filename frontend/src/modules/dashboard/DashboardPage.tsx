@@ -47,12 +47,12 @@ export default function DashboardPage() {
     return (
       <>
         <PageIntro
-          eyebrow="SIZNING SHAXMAT YO‘LINGIZ"
+          eyebrow="PROFIL"
           title="Mening mashg‘ulotim."
-          description="Progress va navbatdagi qadamlaringiz, bir joyda."
+          description="Darslar progressi, puzzle natijalari va takrorlashlar."
         />
         <Empty
-          title="Birinchi yurishga tayyormisiz?"
+          title="Natijalarni saqlash uchun profil oching"
           text="Mehmon profilini oching va hoziroq o‘rganishni boshlang. Keyin akkaunt yaratib progressni saqlashingiz mumkin."
         />
         <div className="center-actions">
@@ -126,8 +126,8 @@ export default function DashboardPage() {
     <>
       <PageIntro
         eyebrow="MENING MASHG‘ULOTIM"
-        title={`Xush kelibsiz, ${user.name.trim().split(/\s+/)[0]}.`}
-        description="Bugungi mashqingizni tanlang, kechagi g‘oyani mustahkamlang."
+        title="Mashg‘ulotlarim"
+        description="Darslar progressi, puzzle natijalari va takrorlashlar."
         action={
           <div className="profile-rating">
             <Icon name="Target" />
@@ -262,8 +262,8 @@ export default function DashboardPage() {
               <h3>Bugungi maqsad</h3>
               <p>
                 {(data?.today_solved || 0) >= user.daily_goal
-                  ? "Bugungi maqsadga erishdingiz!"
-                  : "Bir nechta puzzle bilan kunni foydali davom ettiring."}
+                  ? "Bugungi maqsad bajarildi."
+                  : `${Math.max(0, user.daily_goal - (data?.today_solved || 0))} ta puzzle qoldi.`}
               </p>
               <Button component={Link} to="/puzzles">
                 Mashq qilish
@@ -275,7 +275,7 @@ export default function DashboardPage() {
             <section className="panel weak-topics">
               <SectionTitle
                 eyebrow="SO‘NGGI XATOLARINGIZDAN"
-                title="Shu g‘oyalarni yana sinang."
+                title="Qayta mashq qilish"
               />
               {weakTopics.map(([topic, count]) => (
                 <Link

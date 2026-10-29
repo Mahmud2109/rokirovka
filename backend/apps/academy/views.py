@@ -11,8 +11,10 @@ from rest_framework.response import Response
 from common.api import member
 
 from .models import Bookmark, GlossaryTerm, Guide, Lesson, LessonProgress, Resource, Stage
+from .reading_enrichment import GUIDE_RELATED, TERM_GUIDES
 from .search import search_fields
 from .services import answer_lesson, review_lesson
+from .study_data import BOOK_NOTES, STAGE_PLANS
 
 
 def lesson_summary(lesson):
@@ -57,6 +59,7 @@ def curriculum(request):
                 "color": stage.color,
                 "order": stage.order,
                 "objectives": stage.objectives,
+                "study_plan": STAGE_PLANS.get(stage.slug),
                 "lessons": lessons,
             }
         )
@@ -137,6 +140,7 @@ def resources(request):
                     ]
                 },
                 "saved": r.slug in saved,
+                "study_note": BOOK_NOTES.get(r.slug),
             }
             for r in Resource.objects.all()
         ]
@@ -160,8 +164,18 @@ def bookmarks(request):
 
 @api_view(["GET"])
 def glossary(request):
+    published = set(Guide.objects.filter(is_published=True).values_list("slug", flat=True))
+    terms = GlossaryTerm.objects.order_by("term").values("term", "english", "russian", "description")
     return Response(
-        list(GlossaryTerm.objects.order_by("term").values("term", "english", "russian", "description"))
+        [
+            {
+                **term,
+                "guide": TERM_GUIDES.get(term["term"])
+                if TERM_GUIDES.get(term["term"]) in published
+                else None,
+            }
+            for term in terms
+        ]
     )
 
 
@@ -172,6 +186,8 @@ def guide_summary(guide, saved):
             for field in ("slug", "title", "summary", "category", "icon", "color", "minutes")
         },
         "saved": guide.slug in saved,
+        "example_count": sum(len(section.get("examples", [])) for section in guide.sections),
+        "check_count": sum(bool(section.get("check")) for section in guide.sections),
     }
 
 
@@ -193,16 +209,23 @@ def guides(request):
 def guide_detail(request, slug):
     guide = get_object_or_404(Guide, slug=slug, is_published=True)
     saved = saved_guides(request.user)
+    priorities = {slug: index for index, slug in enumerate(GUIDE_RELATED.get(guide.slug, []))}
+    related = sorted(
+        Guide.objects.filter(is_published=True).exclude(pk=guide.pk),
+        key=lambda item: (
+            priorities.get(item.slug, len(priorities)),
+            item.category != guide.category,
+            abs(item.order - guide.order),
+            item.order,
+        ),
+    )[:3]
     return Response(
         {
             **guide_summary(guide, saved),
             "sections": guide.sections,
             "takeaways": guide.takeaways,
             "links": guide.links,
-            "related": [
-                guide_summary(item, saved)
-                for item in Guide.objects.filter(is_published=True).exclude(pk=guide.pk)[:3]
-            ],
+            "related": [guide_summary(item, saved) for item in related],
         }
     )
 

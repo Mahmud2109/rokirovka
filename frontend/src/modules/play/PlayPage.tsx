@@ -78,7 +78,7 @@ export default function PlayPage() {
   return (
     <>
       <PageIntro
-        eyebrow="DOSKA SIZNI KUTYAPTI"
+        eyebrow="O‘YIN"
         title="Shaxmat o‘ynash."
         description="Kompyuter bilan mashq qiling yoki do‘stingizni taklif eting."
         action={
@@ -95,7 +95,7 @@ export default function PlayPage() {
               "computer",
               "Kompyuter bilan",
               "Stockfish bilan olti darajada mashq.",
-              "Sparkles",
+              "Swords",
               "#dbe8ce",
             ],
             [
@@ -319,7 +319,7 @@ export default function PlayPage() {
                 to={`/play/${game.id}`}
                 key={game.id}
               >
-                <Icon name={game.mode === "computer" ? "Sparkles" : "Swords"} />
+                <Icon name="Swords" />
                 <div>
                   <strong>
                     {game.white.name} — {game.black.name}

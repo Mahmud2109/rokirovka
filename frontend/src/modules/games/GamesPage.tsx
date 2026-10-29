@@ -24,8 +24,7 @@ const games = [
     title: "Ot safari",
     icon: "Compass",
     color: "#d8d3eb",
-    description:
-      "Otni a1 dan h8 ga olib boring. Eng qisqa yo‘lni topa olasizmi?",
+    description: "Otni a1 dan h8 ga eng kam yurishda olib boring.",
     tag: "TASAVVUR VA YO‘L",
   },
   {
@@ -60,7 +59,7 @@ const games = [
     icon: "Flag",
     color: "#c6dfcf",
     description: "Rux va shoh bilan kompyuter himoyasini yengib, mot qo‘ying.",
-    tag: "YAKUNLASH SAN’ATI",
+    tag: "RUX BILAN MOT",
   },
 ];
 const previews: Record<string, { fen: string; highlights?: string[] }> = {
@@ -193,7 +192,7 @@ export default function GamesPage() {
   return (
     <>
       <PageIntro
-        eyebrow="O‘YNAB O‘RGANING"
+        eyebrow="O‘QUV O‘YINLARI"
         title={current?.title || "O‘quv o‘yinlari"}
         description={
           current?.description ||

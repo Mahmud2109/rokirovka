@@ -34,33 +34,25 @@ export function dateLabel(value: string) {
 }
 export function PlayerCard({ player }: { player: Player }) {
   return (
-    <Link to={`/uzbekistan/players/${player.slug}`} className="player-card">
-      <div
-        className="player-portrait"
-        style={{ "--player-color": player.color } as React.CSSProperties}
-      >
-        <span className="player-title">{player.title}</span>
-        <span className="portrait-letter">
-          {player.name
-            .split(" ")
-            .map((n) => n[0])
-            .join("")}
-        </span>
-        <div className="portrait-grid" />
-        <span className="portrait-piece">♞</span>
-        <Icon name="ArrowUpRight" size={19} />
-      </div>
-      <div className="player-card-info">
+    <Link to={`/uzbekistan/players/${player.slug}`} className="player-entry">
+      <span className="player-entry-initials" aria-hidden="true">
+        {player.name
+          .split(" ")
+          .map((n) => n[0])
+          .join("")}
+      </span>
+      <div className="player-entry-info">
+        <span>{player.title} · O‘zbekiston</span>
         <h3>{player.name}</h3>
-        <span>O‘zbekiston · {player.born}</span>
         <div>
           <strong>{player.rating?.standard || "—"}</strong>
           <small>
-            FIDE standard
+            Klassik
             {player.rating && ` · ${player.rating.period.slice(0, 7)}`}
           </small>
         </div>
       </div>
+      <Icon name="ArrowUpRight" size={16} />
     </Link>
   );
 }
@@ -102,7 +94,7 @@ export default function UzbekistanPage() {
   return (
     <>
       <PageIntro
-        eyebrow="BIZNING SHAXMAT"
+        eyebrow="ARXIV"
         title="O‘zbekiston shaxmati."
         description="Shaxmatchilar, FIDE reytinglari va tanlangan musobaqalar natijalari."
       />

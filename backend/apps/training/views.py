@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from apps.academy.study_data import TOPIC_GUIDANCE
 from common.api import member
 
 from .models import Puzzle, TrainingRun
@@ -28,6 +29,7 @@ def catalog(request):
                     "key": key,
                     "title": title,
                     "count": sum(1 for themes in puzzles if key == "all" or key in themes),
+                    **TOPIC_GUIDANCE.get(key, {}),
                 }
                 for key, title in THEMES.items()
             ],

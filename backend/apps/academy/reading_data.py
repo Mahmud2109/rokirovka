@@ -64,7 +64,7 @@ GUIDES = [
     },
     {
         "slug": "20-daqiqalik-mashgulot",
-        "title": "20 daqiqani foydali mashqqa aylantiring",
+        "title": "20 daqiqalik mashg‘ulot rejasi",
         "summary": "Qisqa mashg‘ulot uchun to‘rtta qadam va tayyor kunlik tartib.",
         "category": "Mashg‘ulot",
         "icon": "Clock3",
@@ -110,7 +110,7 @@ GUIDES = [
     },
     {
         "slug": "yurishdan-oldin",
-        "title": "Yurishdan oldingi uch savol",
+        "title": "Yurishdan oldingi tekshiruv",
         "summary": "Raqib tahdidi, nomzod yurishlar va oxirgi xavfsizlik tekshiruvi.",
         "category": "Fikrlash",
         "icon": "Lightbulb",
@@ -148,7 +148,7 @@ GUIDES = [
     },
     {
         "slug": "debyutni-tushunish",
-        "title": "Debyutni yodlamasdan tushunish",
+        "title": "Debyut: markaz, rivojlanish va rokirovka",
         "summary": "Markaz, rivojlanish va shoh xavfsizligi orqali birinchi rejani topish.",
         "category": "Debyut",
         "icon": "Compass",
@@ -189,7 +189,7 @@ GUIDES = [
     },
     {
         "slug": "xatodan-rejaga",
-        "title": "Partiyani qanday tahlil qilish kerak?",
+        "title": "Partiya tahlili va mashq rejasi",
         "summary": "Engine bahosidan amaliy xulosaga: uch vaziyat, ikki nomzod, bitta mashq.",
         "category": "Tahlil",
         "icon": "Focus",
@@ -230,7 +230,7 @@ GUIDES = [
     },
     {
         "slug": "endshpil-hisoblash",
-        "title": "Endshpilda nimalarni sanash kerak?",
+        "title": "Endshpilni hisoblash",
         "summary": "Faol shoh, piyoda poygasi va patdan ehtiyot bo‘lish uchun amaliy yo‘l.",
         "category": "Endshpil",
         "icon": "Flag",
@@ -271,7 +271,7 @@ GUIDES = [
     },
     {
         "slug": "vaqtni-boshqarish",
-        "title": "Soat bilan do‘stlashish",
+        "title": "Partiyada vaqtni boshqarish",
         "summary": "Vaqt nazoratini tanlash, muhim qarorlarga vaqt ajratish va shoshilishni kamaytirish.",
         "category": "Amaliyot",
         "icon": "Clock3",
@@ -307,7 +307,7 @@ GUIDES = [
     },
     {
         "slug": "turnirga-tayyorgarlik",
-        "title": "Birinchi do‘stona turniringiz",
+        "title": "Do‘stona turnirga tayyorgarlik",
         "summary": "Ro‘yxatdan o‘tishdan tur yakunigacha: nimalarni oldindan tekshirish kerak?",
         "category": "Amaliyot",
         "icon": "Trophy",

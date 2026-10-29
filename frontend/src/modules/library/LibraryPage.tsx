@@ -92,9 +92,9 @@ export default function LibraryPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Bilim javoni"
+        eyebrow="KUTUBXONA"
         title="Shaxmat kutubxonasi."
-        description="O‘zbekcha qo‘llanmalar, sinalgan kitoblar va foydali videodarslar."
+        description="O‘zbekcha qo‘llanmalar, shaxmat kitoblari va tashqi darslar."
         action={
           <span className="library-total">
             <Icon name="Layers" size={18} />
@@ -103,50 +103,23 @@ export default function LibraryPage() {
         }
       />
       {filter === "all" && !query && (
-        <div className="library-feature">
-          <div className="library-feature-copy">
-            <span className="overline">Nimadan boshlashni bilmayapsizmi?</span>
-            <h2>
-              Avval odat.
-              <br />
-              Keyin mahorat.
-            </h2>
+        <section className="library-start">
+          <div>
+            <h2>Boshlovchilar uchun</h2>
             <p>
-              Birinchi haftangiz uchun sodda reja. Har kuni bitta yangi g‘oya,
-              bitta amaliy qadam.
+              Qoidalarni endi o‘rganayotgan bo‘lsangiz, birinchi hafta
+              qo‘llanmasidan boshlang.
             </p>
-            <Button
-              component={Link}
-              to="/guides/birinchi-hafta"
-              variant="contained"
-            >
-              7 kunlik rejani ochish
-              <Icon name="ArrowRight" size={17} />
-            </Button>
           </div>
-          <div className="library-book-scene" aria-hidden="true">
-            <div className="library-display-book back">
-              <span>ILYA MAIZELIS</span>
-              <strong>
-                The Soviet
-                <br />
-                Chess Primer
-              </strong>
-              <i>♜</i>
-              <small>POYDEVOR</small>
-            </div>
-            <div className="library-display-book front">
-              <span>BOBBY FISCHER</span>
-              <strong>
-                Teaches
-                <br />
-                Chess
-              </strong>
-              <i>♞</i>
-              <small>BIRINCHI MOTDAN BOSHLANG</small>
-            </div>
-          </div>
-        </div>
+          <Button
+            component={Link}
+            to="/guides/birinchi-hafta"
+            variant="outlined"
+          >
+            7 kunlik reja
+            <Icon name="ArrowRight" size={16} />
+          </Button>
+        </section>
       )}
       <div className="library-toolbar">
         <div className="filter-row library-tabs">
@@ -248,42 +221,11 @@ export default function LibraryPage() {
                 />
               )}
               <div className="resource-grid">
-                {resources.map((resource, i) => (
+                {resources.map((resource) => (
                   <article
                     className={"resource-card resource-" + resource.kind}
                     key={resource.slug}
                   >
-                    <a
-                      href={resource.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="resource-cover"
-                      style={
-                        {
-                          "--book-color": resource.color,
-                        } as React.CSSProperties
-                      }
-                      aria-label={resource.title + " — rasmiy manba"}
-                    >
-                      <span>{resource.author.split(",")[0]}</span>
-                      <strong>{resource.title}</strong>
-                      <i aria-hidden="true">
-                        {resource.kind === "video" ? (
-                          <Icon name="Play" size={35} />
-                        ) : resource.kind === "course" ? (
-                          <Icon name="Focus" size={35} />
-                        ) : (
-                          ["♞", "♜", "♝", "♛"][i % 4]
-                        )}
-                      </i>
-                      <small>
-                        {resource.kind === "book"
-                          ? "ROKIROVKA JAVONI"
-                          : resource.kind === "video"
-                            ? "VIDEO"
-                            : "INTERAKTIV"}
-                      </small>
-                    </a>
                     <div className="resource-info">
                       <div className="resource-meta">
                         <Pill>{resource.level}</Pill>
@@ -315,6 +257,15 @@ export default function LibraryPage() {
                       </h3>
                       <span className="resource-author">{resource.author}</span>
                       <p>{resource.description}</p>
+                      {resource.study_note && (
+                        <details className="resource-study-note">
+                          <summary>
+                            Doska bilan o‘qish
+                            <Icon name="ChevronDown" size={13} />
+                          </summary>
+                          <p>{resource.study_note}</p>
+                        </details>
+                      )}
                       <div className="resource-bottom">
                         {resource.kind === "book" ? (
                           <Link to={bookReading(resource.topics)}>

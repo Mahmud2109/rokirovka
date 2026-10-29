@@ -28,6 +28,12 @@ export interface Stage {
   color: string;
   order: number;
   objectives: string[];
+  study_plan?: {
+    guide: string;
+    goal: string;
+    routine: string[];
+    checkpoint: string;
+  } | null;
   lessons: LessonSummary[];
 }
 export interface Exercise {
@@ -60,10 +66,18 @@ export interface Resource {
   sample_url: string;
   color: string;
   saved: boolean;
+  study_note?: string | null;
 }
 export interface TrainingCatalog {
   total: number;
-  themes: { key: string; title: string; count: number }[];
+  themes: {
+    key: string;
+    title: string;
+    count: number;
+    description?: string;
+    guide?: string;
+    focus?: string;
+  }[];
 }
 export interface Run {
   id: string;

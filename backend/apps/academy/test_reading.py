@@ -1,9 +1,10 @@
+import chess
 from django.core.management import call_command
 from django.test import TestCase
 
 from apps.accounts.models import Account
 
-from .models import Guide
+from .models import GlossaryTerm, Guide, Lesson, LessonProgress, Resource
 
 
 class ReadingTests(TestCase):
@@ -11,16 +12,102 @@ class ReadingTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_academy", verbosity=0)
 
-    def test_eight_original_guides_have_substantive_reading_and_actions(self):
-        self.assertEqual(Guide.objects.count(), 8)
+    def test_fourteen_original_guides_have_substantive_reading_and_actions(self):
+        self.assertEqual(Guide.objects.count(), 14)
         for guide in Guide.objects.all():
             self.assertGreaterEqual(len(guide.sections), 4)
             self.assertGreater(sum(len(section["text"].split()) for section in guide.sections), 200)
             self.assertEqual(len(guide.takeaways), 3)
             self.assertTrue(all(link["to"].startswith("/") for link in guide.links))
         data = self.client.get("/api/guides/").json()
-        self.assertEqual(len(data), 8)
+        self.assertEqual(len(data), 14)
         self.assertNotIn("sections", data[0])
+
+    def test_every_study_line_is_legal_and_notation_matches_the_board(self):
+        examples = []
+        for guide in Guide.objects.all():
+            for section in guide.sections:
+                for example in section.get("examples", []):
+                    board = chess.Board(example["fen"])
+                    self.assertTrue(board.is_valid(), example["title"])
+                    self.assertEqual(len(example["moves"]), len(example["san"]))
+                    for uci, san in zip(example["moves"], example["san"]):
+                        move = chess.Move.from_uci(uci)
+                        self.assertIn(move, board.legal_moves, example["title"])
+                        self.assertEqual(board.san(move), san)
+                        board.push(move)
+                    examples.append(example)
+        self.assertGreaterEqual(len(examples), 10)
+        guide = Guide.objects.get(slug="mot-pat-durang")
+        mate, pat = guide.sections[1]["examples"]
+        boards = []
+        for example in [mate, pat]:
+            board = chess.Board(example["fen"])
+            for move in example["moves"]:
+                board.push_uci(move)
+            boards.append(board)
+        self.assertTrue(boards[0].is_checkmate())
+        self.assertTrue(boards[1].is_stalemate())
+
+    def test_every_guide_has_a_self_check_and_truthful_catalog_counts(self):
+        summaries = {item["slug"]: item for item in self.client.get("/api/guides/").json()}
+        for guide in Guide.objects.all():
+            questions = [section["check"] for section in guide.sections if "check" in section]
+            self.assertEqual(len(questions), 1, guide.slug)
+            for question in questions:
+                self.assertIn(question["answer"], range(len(question["choices"])))
+                self.assertGreaterEqual(len(question["choices"]), 3)
+                self.assertGreater(len(question["explanation"].split()), 10)
+            self.assertEqual(summaries[guide.slug]["check_count"], len(questions))
+            self.assertEqual(
+                summaries[guide.slug]["example_count"],
+                sum(len(s.get("examples", [])) for s in guide.sections),
+            )
+
+    def test_study_routes_themes_and_glossary_links_resolve_to_published_content(self):
+        slugs = set(Guide.objects.filter(is_published=True).values_list("slug", flat=True))
+        for stage in self.client.get("/api/curriculum/").json():
+            self.assertIn(stage["study_plan"]["guide"], slugs)
+            self.assertEqual(len(stage["study_plan"]["routine"]), 3)
+        for topic in self.client.get("/api/training/").json()["themes"]:
+            if topic["key"] != "all":
+                self.assertIn(topic["guide"], slugs)
+                self.assertTrue(topic["description"])
+        self.assertEqual(GlossaryTerm.objects.count(), 60)
+        for term in self.client.get("/api/glossary/").json():
+            if term["guide"]:
+                self.assertIn(term["guide"], slugs)
+        for book in self.client.get("/api/resources/").json():
+            if book["kind"] == "book":
+                self.assertTrue(book["study_note"])
+
+    def test_related_reading_is_curated_and_excludes_unpublished_guides(self):
+        url = "/api/guides/endshpil-hisoblash/"
+        data = self.client.get(url).json()
+        self.assertEqual(data["related"][0]["slug"], "shoh-va-piyoda")
+        Guide.objects.filter(slug="shoh-va-piyoda").update(is_published=False)
+        self.assertNotIn("shoh-va-piyoda", [g["slug"] for g in self.client.get(url).json()["related"]])
+        term = next(t for t in self.client.get("/api/glossary/").json() if t["term"] == "Kvadrat qoidasi")
+        self.assertIsNone(term["guide"])
+
+    def test_content_reseed_preserves_completed_exercises_and_saved_reading(self):
+        user = Account.objects.create_user(username="existing-learner")
+        lesson = Lesson.objects.get(slug="doska-va-rux")
+        solved = [item["id"] for item in lesson.exercises]
+        progress = LessonProgress.objects.create(user=user, lesson=lesson, solved=solved, attempts=3)
+        self.client.force_login(user)
+        self.client.post(
+            "/api/bookmarks/", {"kind": "guide", "slug": "birinchi-hafta"}, content_type="application/json"
+        )
+        call_command("seed_academy", verbosity=0)
+        progress.refresh_from_db()
+        lesson.refresh_from_db()
+        self.assertEqual(progress.solved, solved)
+        self.assertEqual(progress.attempts, 3)
+        self.assertEqual([item["id"] for item in lesson.exercises], solved)
+        self.assertTrue(self.client.get("/api/guides/birinchi-hafta/").json()["saved"])
+        self.assertEqual(Guide.objects.count(), 14)
+        self.assertEqual(Resource.objects.filter(kind="book").count(), 7)
 
     def test_guide_bookmarks_are_persistent_and_private(self):
         first = Account.objects.create_user(username="reader-one")
@@ -56,8 +143,8 @@ class ReadingTests(TestCase):
         self.assertEqual(following["previous_lesson"]["slug"], first["slug"])
 
     def test_search_accepts_keyboard_apostrophes_and_opens_the_matched_book(self):
-        data = self.client.get("/api/search/?q=do%27stlashish").json()
-        self.assertTrue(any(item["url"] == "/guides/vaqtni-boshqarish" for item in data))
+        data = self.client.get("/api/search/?q=bog%27lash").json()
+        self.assertTrue(any(item["url"] == "/guides/taktik-naqshlar" for item in data))
         books = self.client.get("/api/search/?q=Fischer").json()
         match = next(item for item in books if item["kind"] == "Kutubxona")
         self.assertIn("tab=book", match["url"])

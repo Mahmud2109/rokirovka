@@ -308,7 +308,7 @@ export default function AnalysisPage() {
   return (
     <>
       <PageIntro
-        eyebrow="G‘OYANI TEKSHIRING"
+        eyebrow="TAHLIL"
         title="Tahlil doskasi."
         description="Partiyangizni oching, variantlar sinang va Stockfish bilan tekshiring."
       />
@@ -408,7 +408,7 @@ export default function AnalysisPage() {
         <aside className="analysis-sidebar">
           <section className="panel">
             <div className="engine-heading">
-              <Icon name="Sparkles" />
+              <Icon name="Focus" />
               <strong>Stockfish</strong>
               <Pill>Pozitsiya tahlili</Pill>
             </div>

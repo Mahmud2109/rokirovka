@@ -16,6 +16,8 @@ import type { Guide, GuideSummary } from "./types";
 import { post } from "../../shared/api";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
+import { StudyExample } from "./StudyExample";
+import { KnowledgeCheck } from "./KnowledgeCheck";
 
 function GuideCatalog() {
   const { user } = useSession();
@@ -45,9 +47,9 @@ function GuideCatalog() {
   return (
     <>
       <PageIntro
-        eyebrow="O‘qishdan amaliyotga"
+        eyebrow="QO‘LLANMALAR"
         title="Shaxmat qo‘llanmalari"
-        description="Shaxmatni tushunish va izchil mashq qilish uchun o‘zbekcha qo‘llanmalar."
+        description="Tushunchani o‘qing, yurishlarni doskada ko‘ring va qisqa savol bilan bilimingizni tekshiring."
         action={
           <Button component={Link} to="/learn" variant="outlined">
             <Icon name="GraduationCap" size={18} />
@@ -99,12 +101,8 @@ function GuideCatalog() {
         <Loading />
       ) : (
         <div className="guides-grid">
-          {guides?.map((guide, i) => (
-            <GuideCard
-              key={guide.slug}
-              guide={guide}
-              featured={category === "all" && !query && i === 0}
-            />
+          {guides?.map((guide) => (
+            <GuideCard key={guide.slug} guide={guide} />
           ))}
         </div>
       )}
@@ -120,10 +118,8 @@ function GuideCatalog() {
           <Icon name="Target" size={23} />
         </span>
         <div>
-          <h3>O‘qigan g‘oyangizni doskada sinang.</h3>
-          <p>
-            Bitta vaziyat — tushunishni tekshirish uchun yetarli boshlanish.
-          </p>
+          <h3>Mavzu bo‘yicha puzzle yeching</h3>
+          <p>Sanchqi, bog‘lash yoki endshpil mavzusini tanlab mashq qiling.</p>
         </div>
         <Button component={Link} to="/puzzles" variant="outlined">
           Mashqlarga o‘tish
@@ -316,11 +312,25 @@ function GuideReader({ slug }: { slug: string }) {
                   ))}
                 </ul>
               )}
+              {section.examples?.map((example) => (
+                <StudyExample key={example.title} example={example} />
+              ))}
+              {section.check && <KnowledgeCheck question={section.check} />}
+              {section.source && (
+                <a
+                  className="reader-source"
+                  href={section.source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {section.source.title}
+                  <Icon name="ExternalLink" size={14} />
+                </a>
+              )}
             </section>
           ))}
           <section className="reader-takeaways">
-            <span className="overline">Esda qolsin</span>
-            <h2>Uchta asosiy g‘oya</h2>
+            <h2>Esda tuting</h2>
             <ol>
               {data.takeaways.map((item) => (
                 <li key={item}>{item}</li>
@@ -371,10 +381,10 @@ function GuideReader({ slug }: { slug: string }) {
           </div>
           <div className="reader-practice">
             <Icon name="Target" size={27} />
-            <h3>G‘oyani mashqqa aylantiring.</h3>
-            <p>O‘qishdan so‘ng bitta vaziyatni mustaqil yeching.</p>
-            <Link to="/puzzles">
-              Puzzle ishlash
+            <h3>Mavzuni mashq qilish</h3>
+            <p>Qo‘llanmadagi keyingi qadamni amalda bajaring.</p>
+            <Link to={data.links[0]?.to || "/puzzles"}>
+              {data.links[0]?.title || "Puzzle ishlash"}
               <Icon name="ArrowRight" size={15} />
             </Link>
           </div>

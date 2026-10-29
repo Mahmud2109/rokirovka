@@ -1,15 +1,17 @@
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Button } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
 import { PageIntro, Loading, ErrorMessage, Empty } from "../../shared/ui";
+import { Icon } from "../../shared/Icon";
 
 interface Term {
   term: string;
   english: string;
   russian: string;
   description: string;
+  guide: string | null;
 }
 export default function GlossaryPage() {
   const { data, loading, error, reload } = useResource<Term[]>("/glossary/");
@@ -88,6 +90,12 @@ export default function GlossaryPage() {
               {t.english} · {t.russian}
             </span>
             <p>{t.description}</p>
+            {t.guide && (
+              <Link className="term-guide-link" to={"/guides/" + t.guide}>
+                Misolda o‘rganish
+                <Icon name="ArrowUpRight" size={14} />
+              </Link>
+            )}
           </article>
         ))}
       </div>

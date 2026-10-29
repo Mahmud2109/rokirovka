@@ -1,6 +1,10 @@
 # Content provenance
 
-The Uzbek lessons, composed teaching exercises and library descriptions are original Rokirovka content in `backend/apps/academy/seed_data.py`. Book links lead to publishers or their lawful samples; the website does not reproduce commercial books. Code-generated covers are visual interpretations.
+The Uzbek lessons, composed teaching exercises and library descriptions are original Rokirovka content in `backend/apps/academy/seed_data.py`, `reading_data.py`, `study_data.py` and `reading_enrichment.py`. The catalog contains 30 lessons, 14 guides, 12 replayable study examples, 14 formative questions and 60 multilingual glossary entries. Guide questions are local learning aids and do not award lesson or puzzle credit.
+
+The positions in the guides are composed teaching examples or common opening move sequences, not attributed historical games. Every line is checked with python-chess and its SAN notation is derived from the actual position. The distinction between mate and stalemate is tested on the final board states. Rules are referenced to the [FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023); [Lichess practice](https://lichess.org/practice) is linked as further practice.
+
+Book links lead to publishers or their lawful samples; the website does not reproduce commercial books. The library presents bibliographic entries and original reading assignments. Decorative book jackets and player illustrations were removed during the editorial review.
 
 `puzzles-import.json` records the bounded import of the official Lichess CC0 database. Original CSV FEN precedes the opponent's first move; the importer applies that move and validates the entire remaining legal line. Playable answers always finish on the solver's turn. The full multi-gigabyte database is streamed, never fully downloaded.
 

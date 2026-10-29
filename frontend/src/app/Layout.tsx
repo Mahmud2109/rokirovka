@@ -78,7 +78,7 @@ export function Layout() {
           <div className="footer-top">
             <div className="footer-brand">
               <Brand />
-              <p>Yaxshi yurish shu yerdan boshlanadi.</p>
+              <p>O‘zbekcha shaxmat darslari va mashqlar.</p>
               <span>
                 <span className="live-dot" />
                 O‘zbek tilida, shaxmat uchun.

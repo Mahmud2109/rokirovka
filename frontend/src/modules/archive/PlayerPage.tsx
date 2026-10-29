@@ -51,18 +51,13 @@ export default function PlayerPage() {
         O‘zbekiston shaxmati
       </Link>
       <section className="player-profile-hero">
-        <div
-          className="profile-portrait player-portrait"
-          style={{ "--player-color": player.color } as React.CSSProperties}
-        >
-          <span className="portrait-letter">
+        <div className="profile-initials" aria-hidden="true">
+          <span>
             {player.name
               .split(" ")
               .map((n) => n[0])
               .join("")}
           </span>
-          <div className="portrait-grid" />
-          <span className="portrait-piece">♞</span>
         </div>
         <div>
           <Pill>{player.title} · O‘zbekiston</Pill>

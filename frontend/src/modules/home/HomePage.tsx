@@ -20,15 +20,13 @@ const modes = [
     text: "Vaqtsiz o‘ylang. Eng kuchli davomni toping.",
     icon: "Target",
     tag: "REYTINGLI",
-    number: "01",
   },
   {
     key: "storm",
     title: "Puzzle Storm",
-    text: "Uch daqiqa. Aniqlik. Yangi shaxsiy rekord.",
+    text: "Uch daqiqada ko‘proq puzzle yeching. Xato vaqtni kamaytiradi.",
     icon: "Zap",
     tag: "3 DAQIQA",
-    number: "3:00",
   },
   {
     key: "streak",
@@ -36,7 +34,6 @@ const modes = [
     text: "Birinchi xatogacha qancha uzoqqa borasiz?",
     icon: "Flame",
     tag: "BIR IMKONIYAT",
-    number: "03",
   },
 ];
 export default function HomePage() {
@@ -75,20 +72,17 @@ export default function HomePage() {
     <>
       <section className="home-hero">
         <div className="hero-copy">
-          <span className="hero-kicker">
-            <span className="live-dot" />
-            O‘zbekcha shaxmat makoni
-          </span>
+          <span className="hero-kicker">Darslar, mashqlar va partiyalar</span>
           <h1>
-            Yaxshi yurish
+            Shaxmatni
             <br />
-            <span>tushunishdan</span>
+            <span>o‘zbekcha</span>
             <br />
-            boshlanadi.
+            o‘rganing.
           </h1>
           <p>
-            Shaxmatni o‘zbekcha o‘rganing. Dars, puzzle va haqiqiy partiya — bir
-            makonda.
+            Qoidalardan boshlab partiya tahliligacha. Darsni o‘qing, doskada
+            mashq qiling va o‘rganganingizni o‘yinda sinang.
           </p>
           <div className="hero-buttons">
             <Button
@@ -97,7 +91,7 @@ export default function HomePage() {
               size="large"
               variant="contained"
             >
-              {user ? "Davom etish" : "O‘rganishni boshlash"}
+              {user ? "Mashg‘ulotlarim" : "Darslarni ochish"}
               <Icon name="ArrowRight" size={18} />
             </Button>
             <Button component={Link} to="/play" size="large" variant="outlined">
@@ -107,17 +101,17 @@ export default function HomePage() {
           </div>
           <Link className="hero-quiet-link" to="/puzzles?mode=daily">
             <Icon name="Sun" size={16} />
-            Bugungi puzzle’ni sinab ko‘ring
+            Bugungi puzzle
             <Icon name="ArrowUpRight" size={14} />
           </Link>
         </div>
         <div className="hero-art">
-          <span className="hero-art-caption">DOSKADA BIR G‘OYA</span>
+          <span className="hero-art-caption">DOSKADA SINAB KO‘RING</span>
           <div className="hero-board-shell">
             <div className="hero-board-title">
               <span>
                 <span className={solved ? "sample-success-dot" : "white-dot"} />
-                {solved ? "Yaxshi topdingiz" : "Oq yuradi"}
+                {solved ? "Mot qo‘yildi" : "Oq yuradi"}
               </span>
               <span>1 yurishda mot</span>
             </div>
@@ -163,11 +157,6 @@ export default function HomePage() {
               <Icon name="ArrowUpRight" size={14} />
             </Link>
           </div>
-          <div className="hero-line-art" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
         </div>
       </section>
       <div className="home-facts">
@@ -194,8 +183,8 @@ export default function HomePage() {
       </div>
       <section className="home-section home-journey">
         <SectionTitle
-          eyebrow="BIRINCHI QADAM"
-          title="Qayerdan boshlaymiz?"
+          eyebrow="YO‘L XARITASI"
+          title="Boshlang‘ich darslar"
           to="/learn"
           label="To‘liq yo‘l xaritasi"
         />
@@ -258,8 +247,8 @@ export default function HomePage() {
       </section>
       <section className="home-section">
         <SectionTitle
-          eyebrow="AMALDA KUCHAYING"
-          title="Bugungi mashqni tanlang."
+          eyebrow="PUZZLE"
+          title="Mashq rejimlari"
           to="/puzzles"
           label="Barcha mashqlar"
         />
@@ -277,9 +266,6 @@ export default function HomePage() {
                 <span>{mode.tag}</span>
                 <Icon name="ArrowUpRight" size={18} />
               </div>
-              <div className="training-card-number" aria-hidden="true">
-                {mode.number}
-              </div>
               <h3>{mode.title}</h3>
               <p>{mode.text}</p>
               <span className="training-card-link">
@@ -294,16 +280,16 @@ export default function HomePage() {
             <Icon name="Users" size={22} />
           </span>
           <div>
-            <strong>Do‘stlar bilan bir xil vaziyat. Bir vaqtda start.</strong>
-            <span>Puzzle poygasi · 2–8 kishi</span>
+            <strong>Puzzle poygasi</strong>
+            <span>2–8 kishi · bir xil vaziyatlar · 3 daqiqa</span>
           </div>
           <Icon name="ArrowUpRight" size={20} />
         </Link>
       </section>
       <section className="home-section">
         <SectionTitle
-          eyebrow="BILIM JAVONI"
-          title="O‘qishdan yaxshi odatga."
+          eyebrow="O‘QISH UCHUN"
+          title="O‘zbekcha qo‘llanmalar"
           to="/guides"
           label="Barcha qo‘llanmalar"
         />
@@ -319,17 +305,13 @@ export default function HomePage() {
             <Icon name="Flag" size={16} />
             O‘zbekiston shaxmati
           </span>
-          <h2>
-            Bizning doska.
-            <br />
-            <span>Jahon sahnasi.</span>
-          </h2>
+          <h2>Shaxmatchilar va natijalar</h2>
           <p>
-            Shaxmatchilarimiz, rasmiy natijalar va har mavsumning muhim
-            partiyalari.
+            FIDE reytinglari, tanlangan musobaqalar natijalari va qayta ko‘rish
+            uchun partiyalar.
           </p>
           <Button component={Link} to="/uzbekistan" variant="contained">
-            Kuzatib boring
+            Arxivni ochish
             <Icon name="ArrowUpRight" size={17} />
           </Button>
         </div>
