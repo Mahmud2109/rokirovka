@@ -14,6 +14,14 @@ import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
 import { PlayerPhoto } from "../archive/PlayerPhoto";
 import { ratingPeriod, sortPlayers } from "../archive/ratings";
+import { QuickPlayWidget } from "./QuickPlayWidget";
+import {
+  WEEKLY_LEADERS_BASE,
+  computeXp,
+  getRankInfo,
+} from "../../shared/gamification";
+import { OPENINGS } from "../openings/openings";
+import type { Dashboard } from "../../shared/types";
 
 const SAMPLE = "7k/8/5KQ1/8/8/8/8/8 w - - 0 1";
 const modes = [
@@ -54,6 +62,28 @@ export default function HomePage() {
   const { data: archive } = useResource<Archive>("/uzbekistan/");
   const { data: masterGames } =
     useResource<MasterGameCatalog>("/master-games/");
+  const { data: dash } = useResource<Dashboard>(
+    user ? "/dashboard/" : null,
+    user?.id || 0,
+  );
+  const myXp = computeXp(dash || undefined);
+  const leaderboard = [
+    ...WEEKLY_LEADERS_BASE,
+    ...(user && myXp > 0
+      ? [
+          {
+            name: user.name,
+            city: "Siz",
+            solved: dash?.puzzles_solved || 0,
+            xp: myXp,
+            streak: dash?.streak || 0,
+            isMe: true,
+          },
+        ]
+      : []),
+  ]
+    .sort((a, b) => b.xp - a.xp)
+    .slice(0, 5);
   const [sample, setSample] = useState(SAMPLE);
   const [solved, setSolved] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -180,6 +210,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <QuickPlayWidget />
       <nav className="home-catalog-line" aria-label="O‘quv materiallari">
         <Link to="/learn">
           <strong>{total ?? "…"}</strong>
@@ -337,6 +368,104 @@ export default function HomePage() {
           </div>
           <Icon name="ArrowUpRight" size={20} />
         </Paper>
+      </section>
+      <section className="home-section">
+        <SectionTitle
+          eyebrow="DEBYUTLAR"
+          title="Debyutlar trenajyori"
+          to="/openings"
+          label="Barcha debyutlar"
+        />
+        <div className="rk-home-openings">
+          {OPENINGS.slice(0, 4).map((op) => (
+            <Paper
+              component={Link}
+              to={`/openings/${op.slug}`}
+              key={op.slug}
+              className="rk-mini-opening"
+            >
+              <div className="rk-mini-opening__top">
+                <span className="rk-eco notranslate">{op.eco}</span>
+                <span className="muted">
+                  {op.side === "white" ? "Oq bilan" : "Qora bilan"}
+                </span>
+              </div>
+              <h3>{op.title}</h3>
+              <p>{op.subtitle}</p>
+              <span className="training-card-link">
+                Mashq qilish
+                <Icon name="ArrowRight" size={15} />
+              </span>
+            </Paper>
+          ))}
+        </div>
+      </section>
+      <section className="home-section">
+        <div className="rk-community-grid">
+          <Paper component="div" className="panel rk-leaderboard">
+            <div className="rk-lb-head">
+              <div>
+                <span className="overline">MUSOBAQA</span>
+                <h3>Hafta yetakchilari</h3>
+              </div>
+              <Link className="text-link" to="/ratings">
+                To‘liq reyting
+                <Icon name="ArrowUpRight" size={16} />
+              </Link>
+            </div>
+            <div className="rk-lb-list">
+              {leaderboard.map((entry, idx) => {
+                const rank = getRankInfo(entry.xp);
+                return (
+                  <div
+                    key={entry.name + idx}
+                    className={"rk-lb-row" + (entry.isMe ? " is-me" : "")}
+                  >
+                    <span className={`rk-lb-pos rank-${idx + 1}`}>
+                      {idx + 1}
+                    </span>
+                    <div className="rk-lb-info">
+                      <strong>{entry.name}</strong>
+                      <span>
+                        {rank.icon} {rank.label} · {entry.solved} masala · 🔥{" "}
+                        {entry.streak} kun
+                      </span>
+                    </div>
+                    <strong className="rk-lb-xp notranslate">
+                      {entry.xp.toLocaleString()} XP
+                    </strong>
+                  </div>
+                );
+              })}
+            </div>
+          </Paper>
+
+          <Paper component="div" className="rk-telegram-card">
+            <div className="rk-tg-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+            </div>
+            <span className="rk-tg-badge">Telegram-bot · @RokirovkaUzBot</span>
+            <h3>Har kuni «Kunlik masala» va turnir xabarlari</h3>
+            <p>
+              Telegram-botga obuna bo‘ling — har tong yangi taktik masala,
+              do‘stona turnirlar haqida eslatma va shaxsiy natijalar to‘g‘ridan-to‘g‘ri
+              Telegram’da keladi.
+            </p>
+            <Button
+              component="a"
+              href="https://t.me/RokirovkaUzBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="contained"
+              className="rk-tg-btn"
+            >
+              Telegram-botga ulanish
+              <Icon name="ArrowUpRight" size={17} />
+            </Button>
+          </Paper>
+        </div>
       </section>
       <section className="home-section">
         <SectionTitle

@@ -7,6 +7,9 @@ import { GlobalSearch } from "./layouts/GlobalSearch";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { pageTitles } from "./navigation";
 import { SiteFooter } from "./layouts/SiteFooter";
+import { MobileBottomNav } from "./layouts/MobileBottomNav";
+import { ChessBackdrop } from "./layouts/ChessBackdrop";
+import { RouteProgressBar } from "../shared/RookLoader";
 
 export function Layout() {
   const { error } = useSession();
@@ -58,6 +61,8 @@ export function Layout() {
     (location.pathname === "/games" && !!params.get("attempt"));
   return (
     <>
+      <ChessBackdrop />
+      <RouteProgressBar triggerKey={`${location.pathname}${location.search}`} />
       <a className="skip-link" href="#main">
         Asosiy kontentga o‘tish
       </a>
@@ -78,6 +83,7 @@ export function Layout() {
         </RouteErrorBoundary>
       </main>
       {!focused && <SiteFooter />}
+      {!playing && <MobileBottomNav />}
       <GlobalSearch open={search} close={() => setSearch(false)} />
     </>
   );

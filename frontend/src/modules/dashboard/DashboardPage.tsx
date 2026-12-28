@@ -15,6 +15,7 @@ import { Icon } from "../../shared/Icon";
 import type { Dashboard } from "../../shared/types";
 import { post, api } from "../../shared/api";
 import { trainingName } from "../../shared/training";
+import { RANKS, computeXp, getRankInfo } from "../../shared/gamification";
 
 export default function DashboardPage() {
   const {
@@ -200,6 +201,66 @@ export default function DashboardPage() {
             </Paper>
           )}
           <div className="dashboard-grid">
+            {(() => {
+              const rank = getRankInfo(computeXp(data || undefined));
+              return (
+                <Paper
+                  component="section"
+                  className="panel rk-xp-card"
+                  style={{ gridColumn: "1 / -1" }}
+                >
+                  <div className="rk-xp-head">
+                    <div className="rk-xp-badge">
+                      <span className="rk-xp-piece">{rank.icon}</span>
+                      <div>
+                        <span className="overline">SHAXMAT DARAJANGIZ</span>
+                        <h2>
+                          {rank.label} ·{" "}
+                          <span className="notranslate">{rank.xp} XP</span>
+                        </h2>
+                      </div>
+                    </div>
+                    <div className="rk-xp-streak">
+                      <Icon name="Flame" size={18} />
+                      <strong>{data?.streak || 0} kun</strong>
+                      <span>Kunlik seriya</span>
+                    </div>
+                  </div>
+
+                  <div className="rk-xp-bar-wrap">
+                    <ProgressBar value={rank.progress} label="XP darajasi" />
+                    <div className="rk-xp-meta">
+                      <span>{rank.progress}% bajarildi</span>
+                      <span>
+                        {rank.nextLabel && rank.nextXp !== null
+                          ? `Keyingi daraja: ${rank.nextLabel} (${rank.nextXp - rank.xp} XP qoldi)`
+                          : "Eng yuqori daraja — Grossmeyster!"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="rk-rank-ladder" aria-label="Darajalar jadvali">
+                    {RANKS.map((r) => {
+                      const unlocked = rank.xp >= r.minXp;
+                      const current = rank.id === r.id;
+                      return (
+                        <div
+                          key={r.id}
+                          className={
+                            "rk-rank-step" +
+                            (current ? " is-current" : unlocked ? " is-done" : "")
+                          }
+                        >
+                          <span className="rk-rank-icon">{r.icon}</span>
+                          <strong>{r.label}</strong>
+                          <small className="notranslate">{r.minXp}+</small>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </Paper>
+              );
+            })()}
             <Paper component="section" className="continue-card">
               <div className="eyebrow">
                 <span />

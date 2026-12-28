@@ -12,6 +12,7 @@ import { ErrorMessage } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
 import { searchText } from "../../shared/text";
 import { exploreNavigation, primaryNavigation } from "../navigation";
+import { OPENINGS } from "../../modules/openings/openings";
 
 export function GlobalSearch({
   open,
@@ -36,6 +37,7 @@ export function GlobalSearch({
   );
   const icons: Record<string, string> = {
     "Bo‘lim": "Grid2X2",
+    Debyut: "Compass",
     Dars: "GraduationCap",
     "Qo‘llanma": "Compass",
     Kutubxona: "BookOpen",
@@ -54,7 +56,19 @@ export function GlobalSearch({
           )
           .map((item) => ({ title: item.label, kind: "Bo‘lim", url: item.to }))
       : [];
-  const matches = [...pageMatches, ...(results.data || [])];
+  const openingMatches =
+    debounced.length >= 2
+      ? OPENINGS.filter((op) =>
+          searchText(`${op.title} ${op.subtitle} ${op.eco} ${op.idea} debyut`).includes(
+            searchText(debounced),
+          ),
+        ).map((op) => ({
+          title: `${op.title} (${op.eco})`,
+          kind: "Debyut",
+          url: `/openings/${op.slug}`,
+        }))
+      : [];
+  const matches = [...pageMatches, ...openingMatches, ...(results.data || [])];
   return (
     <Dialog
       open={open}

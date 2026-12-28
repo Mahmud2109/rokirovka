@@ -4,9 +4,9 @@ import { Button } from "@mui/material";
 import { SessionProvider } from "./Session";
 import { AppearanceProvider } from "./providers/Appearance";
 import { Layout } from "./Layout";
-import { Loading } from "../shared/ui";
 import { Icon } from "../shared/Icon";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
+import { BrandSplashLoader, RouteSkeletonLoader } from "../shared/RookLoader";
 
 const Home = lazy(() => import("../modules/home/HomePage"));
 const Learn = lazy(() => import("../modules/learning/LearnPage"));
@@ -28,6 +28,7 @@ const Event = lazy(() => import("../modules/archive/EventPage"));
 const MasterGames = lazy(() => import("../modules/archive/MasterGamesPage"));
 const Auth = lazy(() => import("../modules/auth/AuthPage"));
 const Guides = lazy(() => import("../modules/guides/GuidesPage"));
+const Openings = lazy(() => import("../modules/openings/OpeningsPage"));
 
 function MissingPage() {
   return (
@@ -46,12 +47,13 @@ export default function App() {
   return (
     <AppearanceProvider>
       <SessionProvider>
+        <BrandSplashLoader />
         <BrowserRouter>
           <RouteErrorBoundary>
             <Suspense
               fallback={
                 <div className="route-loading">
-                  <Loading />
+                  <RouteSkeletonLoader />
                 </div>
               }
             >
@@ -62,6 +64,8 @@ export default function App() {
                   <Route index element={<Home />} />
                   <Route path="learn" element={<Learn />} />
                   <Route path="learn/:slug" element={<Lesson />} />
+                  <Route path="openings" element={<Openings />} />
+                  <Route path="openings/:slug" element={<Openings />} />
                   <Route path="puzzles" element={<Puzzles />} />
                   <Route path="puzzles/race" element={<Race />} />
                   <Route path="puzzles/race/:id" element={<Race />} />

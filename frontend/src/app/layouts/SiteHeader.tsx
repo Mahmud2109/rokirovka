@@ -17,10 +17,18 @@ import { Icon } from "../../shared/Icon";
 import { authLink } from "../../shared/navigation";
 import { post } from "../../shared/api";
 import { useSession } from "../Session";
+import { useAppearance } from "../providers/Appearance";
+import { useResource } from "../../shared/useResource";
+import { computeXp, getRankInfo } from "../../shared/gamification";
+import type { Dashboard } from "../../shared/types";
 import { exploreNavigation, primaryNavigation } from "../navigation";
 
 export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const { user, setUser } = useSession();
+  const { script, toggleScript } = useAppearance();
+  const dash = useResource<Dashboard>(user ? "/dashboard/" : null, user?.id || 0);
+  const xpInfo = getRankInfo(computeXp(dash.data || undefined));
+  const streakCount = dash.data?.streak || 0;
   const location = useLocation();
   const navigate = useNavigate();
   const [drawer, setDrawer] = useState(false);
@@ -105,7 +113,25 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <Icon name="Search" size={19} />
               </IconButton>
             </Tooltip>
+            <Tooltip title={script === "latn" ? "Кирилл ёзувига ўтиш" : "Lotin yozuviga o‘tish"}>
+              <button
+                type="button"
+                className="rk-script-btn notranslate"
+                onClick={toggleScript}
+                aria-label="Alifboni almashtirish"
+              >
+                {script === "latn" ? "LOT" : "КИР"}
+              </button>
+            </Tooltip>
             <ThemeButton />
+            {user && (
+              <Tooltip title={`Kunlik seriya: ${streakCount} kun · ${xpInfo.label} (${xpInfo.xp} XP)`}>
+                <Link to="/dashboard" className="rk-header-streak notranslate" aria-label="Kunlik seriya va XP">
+                  <Icon name="Flame" size={15} />
+                  <span>{streakCount}</span>
+                </Link>
+              </Tooltip>
+            )}
             <span className="header-action-separator" />
             {user ? (
               <Tooltip title="Profil">

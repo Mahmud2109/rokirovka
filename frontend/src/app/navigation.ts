@@ -31,9 +31,10 @@ export const primaryNavigation = [
   },
 ];
 export const exploreNavigation = [
+  { to: "/openings", label: "Debyutlar", icon: "Compass" },
   { to: "/master-games", label: "Mashhur partiyalar", icon: "Crown" },
   { to: "/ratings", label: "Live reyting", icon: "BarChart3" },
-  { to: "/guides", label: "Qo‘llanmalar", icon: "Compass" },
+  { to: "/guides", label: "Qo‘llanmalar", icon: "Map" },
   { to: "/games", label: "O‘quv o‘yinlari", icon: "Grid2X2" },
   { to: "/analysis", label: "Tahlil doskasi", icon: "Focus" },
   { to: "/tournaments", label: "Turnirlar", icon: "Trophy" },
@@ -41,6 +42,7 @@ export const exploreNavigation = [
 ];
 export const pageTitles: Record<string, string> = {
   "/": "O‘zbekcha shaxmat",
+  "/openings": "Debyutlar trenajyori",
   "/ratings": "Jahon reytingi",
   "/master-games": "Mashhur partiyalar",
   "/learn": "O‘rganish",
